@@ -1,0 +1,40 @@
+# Local-only personal data and evaluation material
+/画像/
+/画像本机逐条确认包/
+/留出/
+/评测/
+
+# Sensitive packaged deliverables
+/交付/画像本机逐条确认包.zip
+
+# Credentials and local environment
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+/secrets/
+/credentials/
+
+# Python environments and caches
+**/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local data, logs, and backups
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.bak
+
+# Editor and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
