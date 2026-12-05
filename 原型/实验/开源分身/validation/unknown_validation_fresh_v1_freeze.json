@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-05",
+  "scope": "dormitory_assignment",
+  "production_files": {
+    "原型/model_rules.py": "B74B37FD8D3D0D427D50D396E699443C33AE39064AF0A8EBB54EDEB5995B6870",
+    "原型/core.py": "8BA935954A9DF4C47A269EBFF4B2056EF42411D54E3336483A458E2A0F2B9ABD",
+    "原型/run_stage_c.py": "B562FD12E8F87FF9F13DBC1CF443D6709DDD8236AE1E14B9C1E0C72E11FB3D99"
+  },
+  "validation_script": "原型/实验/开源分身/validation/unknown_validation_fresh_v1.py",
+  "validation_script_sha256": "3D742650172D9FB73EC08C8C9EA1ED72FCAD4D703D0BE3B38D9692C6F41DD087",
+  "rule": "开发题已反复运行；本冷复验在冻结后只运行一次，失败只记录，不据此再改规则。"
+}

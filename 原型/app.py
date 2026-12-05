@@ -11,11 +11,13 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 from core import ASKERS, Answer, answer_question
+from local_reranker import try_load_local_retrieval_provider
 from profile_fields import (
     ANSWER_KINDS, CATEGORIES, CONFIDENCES, EXPRESSION_KINDS, MATERIAL_KINDS,
     SCENE, SENSITIVITIES, STATUSES, USER, Entry,
 )
 from storage import Proposal, Storage
+from retrieval import VectorRetrievalUnavailable
 
 
 def default_database_path() -> str:
@@ -32,6 +34,7 @@ class DormAgentApp(tk.Tk):
         self.geometry("1180x760")
         self.minsize(950, 600)
         self.store = Storage(database_path or default_database_path())
+        self.retrieval_provider, self.retrieval_note = try_load_local_retrieval_provider()
         self.active_id = ""
         self.proposal_id = ""
         self.last_answer: Answer | None = None
@@ -477,13 +480,32 @@ class DormAgentApp(tk.Tk):
         question = self.question_text.get("1.0", "end").strip()
         if not question:
             return
-        result = answer_question(self.store, question, self.asker_var.get(),
-                                 active_condition=self.active_condition.get().strip())
         self._clear_answer()
+        if self.retrieval_provider is None:
+            messagebox.showerror(
+                "本地画像检索不可用",
+                f"{self.retrieval_note}。本次未改用关键词检索。",
+            )
+            self.answer_note.set(f"{self.retrieval_note} · 本次未执行检索")
+            return
+        try:
+            result = answer_question(
+                self.store, question, self.asker_var.get(),
+                active_condition=self.active_condition.get().strip(),
+                embedding_provider=self.retrieval_provider,
+            )
+        except VectorRetrievalUnavailable as error:
+            note = f"Qwen 本地支持性检索不可用：{error}。本次未改用关键词检索。"
+            self.answer_note.set(note)
+            messagebox.showerror("本地画像检索不可用", note)
+            return
         self.last_answer = result
         self._show_text(self.reply_text, result.reply)
         self.followup_var.set(result.follow_up)
-        self.answer_note.set(result.validation_note or f"本机模板 · 发问者 {self.asker_var.get()}")
+        detail = result.validation_note or "本机模板"
+        self.answer_note.set(
+            f"{self.retrieval_note} · {detail} · 发问者 {self.asker_var.get()}"
+        )
         if not result.evidence:
             self._show_text(self.evidence_details, "本次未使用画像依据。")
         for item in result.evidence:

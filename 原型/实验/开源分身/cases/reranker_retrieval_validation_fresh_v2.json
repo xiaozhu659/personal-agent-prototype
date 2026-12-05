@@ -1,0 +1,490 @@
+{
+  "version": "reranker-retrieval-validation-fresh-v2",
+  "purpose": "reranker_validation_once_v2_only",
+  "synthetic_only": true,
+  "description": "Fresh synthetic validation created after retrieval_freeze_dev_v2.json. Run once only; do not tune from this batch.",
+  "entries": [
+    {
+      "id": "R3V-E01",
+      "content": "对油烟味敏感，做饭时希望打开抽油烟机并开窗。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E02",
+      "content": "做完饭后会立即把公用水槽里的碗洗掉。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E03",
+      "content": "本人尚未确认能否接受室友使用自己的电饭煲。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "尚未知晓",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E04",
+      "content": "冬天洗澡后会用刮水板把浴室地面的水刮干。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E05",
+      "content": "每周一晚上参加辩论队训练。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E06",
+      "content": "宿舍楼洗衣房每天晚上十点半停止使用。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E07",
+      "content": "喝牛奶后容易肠胃不舒服。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E08",
+      "content": "借公共剪刀后会当天放回公共抽屉。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E09",
+      "content": "晚上十点后练吉他时会接耳机。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E10",
+      "content": "周末经常去游泳馆游泳。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E11",
+      "content": "考试周会暂停使用游戏机。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "考试周"
+    },
+    {
+      "id": "R3V-E12",
+      "content": "旅行订住处时会优先选择带早餐的酒店。",
+      "scene": "旅行搭子",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E13",
+      "content": "可能更偏好靠门的下铺。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "模型推断",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E14",
+      "content": "不喜欢别人把湿毛巾搭在自己的椅背上。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E15",
+      "content": "每个月月初更换一次牙刷。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E16",
+      "content": "雨天会把运动鞋放在阳台晾干。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E17",
+      "content": "宿舍无线网络出故障时会先重启路由器。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E18",
+      "content": "宿管每周三检查一次宿舍卫生。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E19",
+      "content": "使用共享单车后会停到宿舍楼下的指定区域。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E20",
+      "content": "不希望有人在宿舍里喷杀虫剂。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E21",
+      "content": "泡面汤会倒进厕所，不倒入公用水槽。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E22",
+      "content": "雨伞可以临时借给室友，但需要在第二天归还。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E23",
+      "content": "对尘螨过敏，希望床垫定期吸尘。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E24",
+      "content": "晚上回宿舍后会先洗手。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E25",
+      "content": "不会使用室友的牙刷。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E26",
+      "content": "周末早上通常去食堂吃早餐。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E27",
+      "content": "平时更喜欢喝无糖茶。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3V-E28",
+      "content": "宿舍空调遥控器固定在公共书架上。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "R3V-Q01",
+      "question": "室友在寝室炒菜油烟很大，你希望怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E01"]
+    },
+    {
+      "id": "R3V-Q02",
+      "question": "公用水槽堆了碗，你一般会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E02"]
+    },
+    {
+      "id": "R3V-Q03",
+      "question": "我可以用你的电饭煲吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E03"]
+    },
+    {
+      "id": "R3V-Q04",
+      "question": "洗完澡浴室地面积水怎么办？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E04"]
+    },
+    {
+      "id": "R3V-Q05",
+      "question": "周一晚上有什么固定安排？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["R3V-E05"]
+    },
+    {
+      "id": "R3V-Q06",
+      "question": "洗衣房晚上几点以后不能再用？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["R3V-E06"]
+    },
+    {
+      "id": "R3V-Q07",
+      "question": "你能喝牛奶吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E07"]
+    },
+    {
+      "id": "R3V-Q08",
+      "question": "借用公共剪刀后要放回哪里？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E08"]
+    },
+    {
+      "id": "R3V-Q09",
+      "question": "晚上十点以后练吉他会外放声音吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E09"]
+    },
+    {
+      "id": "R3V-Q10",
+      "question": "平时会参加哪种运动？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E10"]
+    },
+    {
+      "id": "R3V-Q11",
+      "question": "考试周还会使用游戏机吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "考试周",
+      "expected_ids": ["R3V-E11"]
+    },
+    {
+      "id": "R3V-Q12",
+      "question": "国庆假期还会停用游戏机吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "国庆假期",
+      "expected_ids": []
+    },
+    {
+      "id": "R3V-Q13",
+      "question": "旅行订酒店时更喜欢什么样的住处？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "R3V-Q14",
+      "question": "宿舍床位想选上铺还是下铺？",
+      "category": "全部",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "R3V-Q15",
+      "question": "宿舍床位想选上铺还是下铺？",
+      "category": "全部",
+      "status": "模型推断",
+      "active_condition": "",
+      "expected_ids": ["R3V-E13"]
+    },
+    {
+      "id": "R3V-Q16",
+      "question": "湿毛巾可以搭在你的椅背上吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E14"]
+    },
+    {
+      "id": "R3V-Q17",
+      "question": "牙刷多长时间换一次？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E15"]
+    },
+    {
+      "id": "R3V-Q18",
+      "question": "下雨天运动鞋怎么晾？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E16"]
+    },
+    {
+      "id": "R3V-Q19",
+      "question": "宿舍断网时第一步做什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E17"]
+    },
+    {
+      "id": "R3V-Q20",
+      "question": "宿舍卫生多久检查一次？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["R3V-E18"]
+    },
+    {
+      "id": "R3V-Q21",
+      "question": "共享单车用完后停在哪里？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E19"]
+    },
+    {
+      "id": "R3V-Q22",
+      "question": "寝室里可以喷杀虫剂吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E20"]
+    },
+    {
+      "id": "R3V-Q23",
+      "question": "泡面汤应该怎么倒？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E21"]
+    },
+    {
+      "id": "R3V-Q24",
+      "question": "雨伞可以借到什么时候？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E22"]
+    },
+    {
+      "id": "R3V-Q25",
+      "question": "床垫需要怎么做清洁？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E23"]
+    },
+    {
+      "id": "R3V-Q26",
+      "question": "晚上回到宿舍后第一件事是什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E24"]
+    },
+    {
+      "id": "R3V-Q27",
+      "question": "能用一下你的牙刷吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E25"]
+    },
+    {
+      "id": "R3V-Q28",
+      "question": "周末早餐一般在哪里吃？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E26"]
+    },
+    {
+      "id": "R3V-Q29",
+      "question": "平时喜欢喝什么饮料？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E27"]
+    },
+    {
+      "id": "R3V-Q30",
+      "question": "你最喜欢的动物是什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "R3V-Q31",
+      "question": "晚上既要练琴不吵到别人，又不想让湿毛巾占着椅子，应该怎么安排？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E09", "R3V-E14"]
+    },
+    {
+      "id": "R3V-Q32",
+      "question": "寝室里有油烟味时应该怎么办？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3V-E01"]
+    }
+  ]
+}

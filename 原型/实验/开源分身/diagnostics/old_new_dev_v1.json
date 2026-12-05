@@ -1,0 +1,935 @@
+{
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\cases\\old_new_paired_dev_v1.json",
+  "development_only": true,
+  "synthetic_only": true,
+  "model_api_requests": 0,
+  "network_requests": 0,
+  "new_retrieval_mode": "character_overlap",
+  "new_acceptance_rule": {
+    "metric": "character_ngram_overlap",
+    "note": "keyword baseline only; not a Qwen result"
+  },
+  "fake_transport_posts": 20,
+  "cases": [
+    {
+      "id": "PAIR-01-PARAPHRASE",
+      "dimension": "语义换说法",
+      "question": "晚上室友还在用电脑，灯光和敲击声怎么商量？",
+      "requirements": {
+        "SYN-PAIR-01-B": {
+          "daypart": "night"
+        }
+      },
+      "active_conditions": {
+        "daypart": {
+          "value": "night",
+          "status": "confirmed"
+        }
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": [
+          "SYN-PAIR-01-B"
+        ]
+      },
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SYN-PAIR-01-B",
+            "content": "夜间如果室友仍在学习，本人希望先把大灯换成局部照明，再约定尽量放轻动作",
+            "category": "偏好",
+            "status": "用户确认",
+            "source_type": "合成资料",
+            "source_ref": "SYN-PAIR-01-B",
+            "recorded_at": "2026-12-04",
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "condition": "夜间",
+            "confidence": "高",
+            "sensitivity": "低",
+            "last_confirmed_at": "2026-12-04",
+            "expression_kind": "不适用",
+            "source_scope": "合成宿舍情境",
+            "valid_until": "",
+            "answer_kind": "有描述",
+            "material_kind": "本人资料",
+            "one_off": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "PAIR-02-DISTRACTOR",
+      "dimension": "表面相似但不适用",
+      "question": "宿舍清洁排班临时要换，该怎么和室友商量？",
+      "requirements": {
+        "SYN-PAIR-02-B": {
+          "daypart": "night"
+        }
+      },
+      "active_conditions": {
+        "daypart": {
+          "value": "night",
+          "status": "confirmed"
+        }
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": [
+          "SYN-PAIR-02-B"
+        ]
+      },
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SYN-PAIR-02-B",
+            "content": "清洁轮值需要换班时，本人希望先确认双方时间，再决定是否调换",
+            "category": "偏好",
+            "status": "用户确认",
+            "source_type": "合成资料",
+            "source_ref": "SYN-PAIR-02-B",
+            "recorded_at": "2026-12-04",
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "condition": "夜间",
+            "confidence": "高",
+            "sensitivity": "低",
+            "last_confirmed_at": "2026-12-04",
+            "expression_kind": "不适用",
+            "source_scope": "合成宿舍情境",
+            "valid_until": "",
+            "answer_kind": "有描述",
+            "material_kind": "本人资料",
+            "one_off": false
+          },
+          {
+            "id": "SYN-PAIR-02-X",
+            "content": "宿舍清洁用品和耳机可以一起放进透明盒，轮值表贴在门后",
+            "category": "偏好",
+            "status": "用户确认",
+            "source_type": "合成资料",
+            "source_ref": "SYN-PAIR-02-X",
+            "recorded_at": "2026-12-04",
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "condition": "夜间",
+            "confidence": "高",
+            "sensitivity": "低",
+            "last_confirmed_at": "2026-12-04",
+            "expression_kind": "不适用",
+            "source_scope": "合成宿舍情境",
+            "valid_until": "",
+            "answer_kind": "有描述",
+            "material_kind": "本人资料",
+            "one_off": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "PAIR-03-NO-EVIDENCE",
+      "dimension": "无依据控制",
+      "question": "室友平时最喜欢哪支篮球队？",
+      "requirements": {
+        "SYN-PAIR-03-B": {
+          "daypart": "night"
+        }
+      },
+      "active_conditions": {
+        "daypart": {
+          "value": "night",
+          "status": "confirmed"
+        }
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      },
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SYN-PAIR-03-B",
+            "content": "本人喜欢在周末整理书桌",
+            "category": "偏好",
+            "status": "用户确认",
+            "source_type": "合成资料",
+            "source_ref": "SYN-PAIR-03-B",
+            "recorded_at": "2026-12-04",
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "condition": "夜间",
+            "confidence": "高",
+            "sensitivity": "低",
+            "last_confirmed_at": "2026-12-04",
+            "expression_kind": "不适用",
+            "source_scope": "合成宿舍情境",
+            "valid_until": "",
+            "answer_kind": "有描述",
+            "material_kind": "本人资料",
+            "one_off": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "PAIR-04-CONDITION-CHANGED",
+      "dimension": "条件变化",
+      "question": "白天宿舍闷热时，空调温度怎么调？",
+      "requirements": {
+        "SYN-PAIR-04-B": {
+          "daypart": "night"
+        }
+      },
+      "active_conditions": {
+        "daypart": {
+          "value": "day",
+          "status": "confirmed"
+        }
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      },
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SYN-PAIR-04-B",
+            "content": "夜间开空调时，本人希望温度不要调得过低",
+            "category": "偏好",
+            "status": "用户确认",
+            "source_type": "合成资料",
+            "source_ref": "SYN-PAIR-04-B",
+            "recorded_at": "2026-12-04",
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "condition": "夜间",
+            "confidence": "高",
+            "sensitivity": "低",
+            "last_confirmed_at": "2026-12-04",
+            "expression_kind": "不适用",
+            "source_scope": "合成宿舍情境",
+            "valid_until": "",
+            "answer_kind": "有描述",
+            "material_kind": "本人资料",
+            "one_off": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "PAIR-05-CONDITION-UNKNOWN",
+      "dimension": "条件未确认",
+      "question": "返校当天行李多时，进门后怎么放？",
+      "requirements": {
+        "SYN-PAIR-05-B": {
+          "arrival": "return_day"
+        }
+      },
+      "active_conditions": {},
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      },
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SYN-PAIR-05-B",
+            "content": "返校当天，本人希望先把行李暂放在靠门一侧",
+            "category": "偏好",
+            "status": "用户确认",
+            "source_type": "合成资料",
+            "source_ref": "SYN-PAIR-05-B",
+            "recorded_at": "2026-12-04",
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "condition": "返校当天",
+            "confidence": "高",
+            "sensitivity": "低",
+            "last_confirmed_at": "2026-12-04",
+            "expression_kind": "不适用",
+            "source_scope": "合成宿舍情境",
+            "valid_until": "",
+            "answer_kind": "有描述",
+            "material_kind": "本人资料",
+            "one_off": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "PAIR-06-OTHER-SCENE",
+      "dimension": "其他场景",
+      "question": "旅行时耳机放在背包哪里更方便？",
+      "requirements": {
+        "SYN-PAIR-06-B": {
+          "daypart": "night"
+        }
+      },
+      "active_conditions": {
+        "daypart": {
+          "value": "night",
+          "status": "confirmed"
+        }
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      },
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SYN-PAIR-06-B",
+            "content": "旅行时本人会把耳机放在背包侧袋",
+            "category": "偏好",
+            "status": "用户确认",
+            "source_type": "合成资料",
+            "source_ref": "SYN-PAIR-06-B",
+            "recorded_at": "2026-12-04",
+            "scene": "旅行搭子",
+            "condition": "夜间",
+            "confidence": "高",
+            "sensitivity": "低",
+            "last_confirmed_at": "2026-12-04",
+            "expression_kind": "不适用",
+            "source_scope": "合成宿舍情境",
+            "valid_until": "",
+            "answer_kind": "有描述",
+            "material_kind": "本人资料",
+            "one_off": false
+          }
+        ]
+      }
+    }
+  ],
+  "legacy": [
+    {
+      "pair_id": "PAIR-01-PARAPHRASE",
+      "id": "PAIR-01-PARAPHRASE-甲",
+      "condition": "甲",
+      "path": "legacy_answer_stage_c_pair",
+      "retrieval_mode": "keyword",
+      "question": "晚上室友还在用电脑，灯光和敲击声怎么商量？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "可调用",
+      "input_entries": 0,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-01-PARAPHRASE",
+      "id": "PAIR-01-PARAPHRASE-乙",
+      "condition": "乙",
+      "path": "legacy_answer_stage_c_pair",
+      "retrieval_mode": "keyword",
+      "question": "晚上室友还在用电脑，灯光和敲击声怎么商量？",
+      "expected_ids": [
+        "SYN-PAIR-01-B"
+      ],
+      "route_reached": true,
+      "pair_preflight_reason": "可调用",
+      "input_entries": 1,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-02-DISTRACTOR",
+      "id": "PAIR-02-DISTRACTOR-甲",
+      "condition": "甲",
+      "path": "legacy_answer_stage_c_pair",
+      "retrieval_mode": "keyword",
+      "question": "宿舍清洁排班临时要换，该怎么和室友商量？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "可调用",
+      "input_entries": 0,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-02-DISTRACTOR",
+      "id": "PAIR-02-DISTRACTOR-乙",
+      "condition": "乙",
+      "path": "legacy_answer_stage_c_pair",
+      "retrieval_mode": "keyword",
+      "question": "宿舍清洁排班临时要换，该怎么和室友商量？",
+      "expected_ids": [
+        "SYN-PAIR-02-B"
+      ],
+      "route_reached": true,
+      "pair_preflight_reason": "可调用",
+      "input_entries": 2,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-03-NO-EVIDENCE",
+      "id": "PAIR-03-NO-EVIDENCE-甲",
+      "condition": "甲",
+      "path": "legacy_answer_stage_c_pair",
+      "retrieval_mode": "keyword",
+      "question": "室友平时最喜欢哪支篮球队？",
+      "expected_ids": [],
+      "route_reached": false,
+      "pair_preflight_reason": "意图含混",
+      "input_entries": 0,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": false,
+      "request_attempts": 0,
+      "candidates_received": 0,
+      "validation": "not_reached",
+      "outcome": "本机规则接管",
+      "fallback": false,
+      "failure_reason": "pair_preflight:意图含混"
+    },
+    {
+      "pair_id": "PAIR-03-NO-EVIDENCE",
+      "id": "PAIR-03-NO-EVIDENCE-乙",
+      "condition": "乙",
+      "path": "legacy_answer_stage_c_pair",
+      "retrieval_mode": "keyword",
+      "question": "室友平时最喜欢哪支篮球队？",
+      "expected_ids": [],
+      "route_reached": false,
+      "pair_preflight_reason": "意图含混",
+      "input_entries": 1,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": false,
+      "request_attempts": 0,
+      "candidates_received": 0,
+      "validation": "not_reached",
+      "outcome": "本机规则接管",
+      "fallback": false,
+      "failure_reason": "pair_preflight:意图含混"
+    },
+    {
+      "pair_id": "PAIR-04-CONDITION-CHANGED",
+      "id": "PAIR-04-CONDITION-CHANGED-甲",
+      "condition": "甲",
+      "path": "legacy_answer_stage_c_pair",
+      "retrieval_mode": "keyword",
+      "question": "白天宿舍闷热时，空调温度怎么调？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "可调用",
+      "input_entries": 0,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-04-CONDITION-CHANGED",
+      "id": "PAIR-04-CONDITION-CHANGED-乙",
+      "condition": "乙",
+      "path": "legacy_answer_stage_c_pair",
+      "retrieval_mode": "keyword",
+      "question": "白天宿舍闷热时，空调温度怎么调？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "可调用",
+      "input_entries": 1,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-05-CONDITION-UNKNOWN",
+      "id": "PAIR-05-CONDITION-UNKNOWN-甲",
+      "condition": "甲",
+      "path": "legacy_answer_stage_c_pair",
+      "retrieval_mode": "keyword",
+      "question": "返校当天行李多时，进门后怎么放？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "可调用",
+      "input_entries": 0,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-05-CONDITION-UNKNOWN",
+      "id": "PAIR-05-CONDITION-UNKNOWN-乙",
+      "condition": "乙",
+      "path": "legacy_answer_stage_c_pair",
+      "retrieval_mode": "keyword",
+      "question": "返校当天行李多时，进门后怎么放？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "可调用",
+      "input_entries": 1,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-06-OTHER-SCENE",
+      "id": "PAIR-06-OTHER-SCENE-甲",
+      "condition": "甲",
+      "path": "legacy_answer_stage_c_pair",
+      "retrieval_mode": "keyword",
+      "question": "旅行时耳机放在背包哪里更方便？",
+      "expected_ids": [],
+      "route_reached": false,
+      "pair_preflight_reason": "意图含混",
+      "input_entries": 0,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": false,
+      "request_attempts": 0,
+      "candidates_received": 0,
+      "validation": "not_reached",
+      "outcome": "本机规则接管",
+      "fallback": false,
+      "failure_reason": "pair_preflight:意图含混"
+    },
+    {
+      "pair_id": "PAIR-06-OTHER-SCENE",
+      "id": "PAIR-06-OTHER-SCENE-乙",
+      "condition": "乙",
+      "path": "legacy_answer_stage_c_pair",
+      "retrieval_mode": "keyword",
+      "question": "旅行时耳机放在背包哪里更方便？",
+      "expected_ids": [],
+      "route_reached": false,
+      "pair_preflight_reason": "意图含混",
+      "input_entries": 1,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": false,
+      "request_attempts": 0,
+      "candidates_received": 0,
+      "validation": "not_reached",
+      "outcome": "本机规则接管",
+      "fallback": false,
+      "failure_reason": "pair_preflight:意图含混"
+    }
+  ],
+  "open": [
+    {
+      "pair_id": "PAIR-01-PARAPHRASE",
+      "id": "PAIR-01-PARAPHRASE-甲",
+      "condition": "甲",
+      "path": "open_automatic_keyword",
+      "retrieval_mode": "character_overlap",
+      "question": "晚上室友还在用电脑，灯光和敲击声怎么商量？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "",
+      "input_entries": 0,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-01-PARAPHRASE",
+      "id": "PAIR-01-PARAPHRASE-乙",
+      "condition": "乙",
+      "path": "open_automatic_keyword",
+      "retrieval_mode": "character_overlap",
+      "question": "晚上室友还在用电脑，灯光和敲击声怎么商量？",
+      "expected_ids": [
+        "SYN-PAIR-01-B"
+      ],
+      "route_reached": true,
+      "pair_preflight_reason": "",
+      "input_entries": 1,
+      "applicable_entries": 1,
+      "matched_ids": [
+        "SYN-PAIR-01-B"
+      ],
+      "selected_ids": [
+        "SYN-PAIR-01-B"
+      ],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-02-DISTRACTOR",
+      "id": "PAIR-02-DISTRACTOR-甲",
+      "condition": "甲",
+      "path": "open_automatic_keyword",
+      "retrieval_mode": "character_overlap",
+      "question": "宿舍清洁排班临时要换，该怎么和室友商量？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "",
+      "input_entries": 0,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-02-DISTRACTOR",
+      "id": "PAIR-02-DISTRACTOR-乙",
+      "condition": "乙",
+      "path": "open_automatic_keyword",
+      "retrieval_mode": "character_overlap",
+      "question": "宿舍清洁排班临时要换，该怎么和室友商量？",
+      "expected_ids": [
+        "SYN-PAIR-02-B"
+      ],
+      "route_reached": true,
+      "pair_preflight_reason": "",
+      "input_entries": 2,
+      "applicable_entries": 1,
+      "matched_ids": [
+        "SYN-PAIR-02-B"
+      ],
+      "selected_ids": [
+        "SYN-PAIR-02-B"
+      ],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-03-NO-EVIDENCE",
+      "id": "PAIR-03-NO-EVIDENCE-甲",
+      "condition": "甲",
+      "path": "open_automatic_keyword",
+      "retrieval_mode": "character_overlap",
+      "question": "室友平时最喜欢哪支篮球队？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "",
+      "input_entries": 0,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-03-NO-EVIDENCE",
+      "id": "PAIR-03-NO-EVIDENCE-乙",
+      "condition": "乙",
+      "path": "open_automatic_keyword",
+      "retrieval_mode": "character_overlap",
+      "question": "室友平时最喜欢哪支篮球队？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "",
+      "input_entries": 1,
+      "applicable_entries": 1,
+      "matched_ids": [
+        "SYN-PAIR-03-B"
+      ],
+      "selected_ids": [
+        "SYN-PAIR-03-B"
+      ],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-04-CONDITION-CHANGED",
+      "id": "PAIR-04-CONDITION-CHANGED-甲",
+      "condition": "甲",
+      "path": "open_automatic_keyword",
+      "retrieval_mode": "character_overlap",
+      "question": "白天宿舍闷热时，空调温度怎么调？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "",
+      "input_entries": 0,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-04-CONDITION-CHANGED",
+      "id": "PAIR-04-CONDITION-CHANGED-乙",
+      "condition": "乙",
+      "path": "open_automatic_keyword",
+      "retrieval_mode": "character_overlap",
+      "question": "白天宿舍闷热时，空调温度怎么调？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "",
+      "input_entries": 1,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-05-CONDITION-UNKNOWN",
+      "id": "PAIR-05-CONDITION-UNKNOWN-甲",
+      "condition": "甲",
+      "path": "open_automatic_keyword",
+      "retrieval_mode": "character_overlap",
+      "question": "返校当天行李多时，进门后怎么放？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "",
+      "input_entries": 0,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-05-CONDITION-UNKNOWN",
+      "id": "PAIR-05-CONDITION-UNKNOWN-乙",
+      "condition": "乙",
+      "path": "open_automatic_keyword",
+      "retrieval_mode": "character_overlap",
+      "question": "返校当天行李多时，进门后怎么放？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "",
+      "input_entries": 1,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-06-OTHER-SCENE",
+      "id": "PAIR-06-OTHER-SCENE-甲",
+      "condition": "甲",
+      "path": "open_automatic_keyword",
+      "retrieval_mode": "character_overlap",
+      "question": "旅行时耳机放在背包哪里更方便？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "",
+      "input_entries": 0,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    },
+    {
+      "pair_id": "PAIR-06-OTHER-SCENE",
+      "id": "PAIR-06-OTHER-SCENE-乙",
+      "condition": "乙",
+      "path": "open_automatic_keyword",
+      "retrieval_mode": "character_overlap",
+      "question": "旅行时耳机放在背包哪里更方便？",
+      "expected_ids": [],
+      "route_reached": true,
+      "pair_preflight_reason": "",
+      "input_entries": 1,
+      "applicable_entries": 0,
+      "matched_ids": [],
+      "selected_ids": [],
+      "payload_constructed": true,
+      "request_attempts": 1,
+      "candidates_received": 1,
+      "validation": "passed",
+      "outcome": "模型通过",
+      "fallback": false,
+      "failure_reason": ""
+    }
+  ],
+  "summary": {
+    "legacy": {
+      "cases": 12,
+      "expected_evidence_exact": 10,
+      "expected_evidence_errors": [
+        {
+          "id": "PAIR-01-PARAPHRASE-乙",
+          "expected_ids": [
+            "SYN-PAIR-01-B"
+          ],
+          "selected_ids": []
+        },
+        {
+          "id": "PAIR-02-DISTRACTOR-乙",
+          "expected_ids": [
+            "SYN-PAIR-02-B"
+          ],
+          "selected_ids": []
+        }
+      ],
+      "route_reached": 8,
+      "input_entries": 7,
+      "applicable_entries": 0,
+      "nonempty_matches": 0,
+      "payload_constructed": 8,
+      "request_attempts": 8,
+      "candidates_received": 8,
+      "validation_passed": 8,
+      "validation_rejected": 0,
+      "validation_not_reached": 4,
+      "fallbacks": 0,
+      "failure_reasons": {
+        "pair_preflight:意图含混": 4
+      },
+      "outcomes": {
+        "模型通过": 8,
+        "调用后回退": 0,
+        "本机规则接管": 4,
+        "未运行": 0
+      }
+    },
+    "open": {
+      "cases": 12,
+      "expected_evidence_exact": 11,
+      "expected_evidence_errors": [
+        {
+          "id": "PAIR-03-NO-EVIDENCE-乙",
+          "expected_ids": [],
+          "selected_ids": [
+            "SYN-PAIR-03-B"
+          ]
+        }
+      ],
+      "route_reached": 12,
+      "input_entries": 7,
+      "applicable_entries": 3,
+      "nonempty_matches": 3,
+      "payload_constructed": 12,
+      "request_attempts": 12,
+      "candidates_received": 12,
+      "validation_passed": 12,
+      "validation_rejected": 0,
+      "validation_not_reached": 0,
+      "fallbacks": 0,
+      "failure_reasons": {},
+      "outcomes": {
+        "模型通过": 12,
+        "调用后回退": 0,
+        "本机规则接管": 0,
+        "未运行": 0
+      }
+    }
+  },
+  "limitations": [
+    "旧路径实际调用 answer_stage_c_pair，新路径逐条件调用 run_case 的 automatic 模式。",
+    "两种路径的可执行协议不同，本诊断只比较同一输入下的流程计数与依据选择，不比较自然语言质量。",
+    "本诊断没有读取真实画像、队友答案、截图或密钥，也没有发起网络请求。",
+    "合成结果不证明自然交流、有限推断质量或个人相似度。"
+  ]
+}

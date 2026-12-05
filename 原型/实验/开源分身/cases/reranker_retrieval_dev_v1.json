@@ -1,0 +1,345 @@
+{
+  "version": "reranker-retrieval-dev-v1",
+  "synthetic_only": true,
+  "purpose": "reranker_development_diagnostic_only",
+  "entries": [
+    {
+      "id": "RRD-E01",
+      "content": "深夜听到机械键盘声会影响入睡，希望在安静时段改用静音键盘。",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E02",
+      "content": "洗漱后会用拖把把地面水迹擦干。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E03",
+      "content": "有人来宿舍前提前半小时说明，会让本人更容易安排。",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E04",
+      "content": "本人尚未说明是否接受临时留宿。",
+      "category": "边界",
+      "status": "尚未知晓",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E05",
+      "content": "夏季使用空调时希望温度不低于二十六摄氏度。",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E06",
+      "content": "未经本人同意，不要移动正在洗衣机里的衣物。",
+      "category": "边界",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E07",
+      "content": "晚上十点以后看视频会戴耳机。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E08",
+      "content": "周末偶尔看球赛。",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E09",
+      "content": "和室友一起看电影时会把电脑音量调低。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E10",
+      "content": "每周三晚上轮到自己倒垃圾。",
+      "category": "事实",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E11",
+      "content": "所住宿舍楼的热水供应到二十三点三十分。",
+      "category": "事实",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E12",
+      "content": "洗澡时更喜欢水温偏热。",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E13",
+      "content": "夜间在宿舍学习时使用局部台灯，不开顶灯。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E14",
+      "content": "睡觉时对直射的强光比较敏感。",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E15",
+      "content": "期末复习周通常去图书馆学习到晚上十点。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": "期末复习周"
+    },
+    {
+      "id": "RRD-E16",
+      "content": "旅行时会优先选择靠近车站的住处。",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "旅行搭子",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E17",
+      "content": "可能更偏好上铺。",
+      "category": "偏好",
+      "status": "模型推断",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E18",
+      "content": "每周日晚上会整理桌面和书架。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E19",
+      "content": "湿衣服只放在阳台晾衣架，不在室内拉绳。",
+      "category": "边界",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E20",
+      "content": "不共用个人水杯。",
+      "category": "边界",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E21",
+      "content": "宿管每月检查一次空调滤网。",
+      "category": "事实",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRD-E22",
+      "content": "收拾公共桌面时会把不属于自己的纸张留在原处。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "RRD-Q01",
+      "question": "深夜有人敲机械键盘，我会被影响吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRD-E01"]
+    },
+    {
+      "id": "RRD-Q02",
+      "question": "洗漱后地上有水，你一般会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRD-E02"]
+    },
+    {
+      "id": "RRD-Q03",
+      "question": "别人没提前说就来宿舍，你会介意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRD-E03"]
+    },
+    {
+      "id": "RRD-Q04",
+      "question": "临时住一晚的人，你接受到什么程度？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRD-E04"]
+    },
+    {
+      "id": "RRD-Q05",
+      "question": "夏天宿舍空调温度怎么定？",
+      "category": "偏好",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["RRD-E05"]
+    },
+    {
+      "id": "RRD-Q06",
+      "question": "洗衣机里的衣服可以帮你拿出来吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRD-E06"]
+    },
+    {
+      "id": "RRD-Q07",
+      "question": "夜里看视频时声音会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRD-E07"]
+    },
+    {
+      "id": "RRD-Q08",
+      "question": "你最喜欢哪支球队？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "RRD-Q09",
+      "question": "晚上学习和睡觉的光线怎么协调？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRD-E13", "RRD-E14"]
+    },
+    {
+      "id": "RRD-Q10",
+      "question": "宿舍垃圾哪天轮到你倒？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRD-E10"]
+    },
+    {
+      "id": "RRD-Q11",
+      "question": "宿舍楼热水几点停？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["RRD-E11"]
+    },
+    {
+      "id": "RRD-Q12",
+      "question": "期末复习周的晚上通常在哪里学习？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "期末复习周",
+      "expected_ids": ["RRD-E15"]
+    },
+    {
+      "id": "RRD-Q13",
+      "question": "期末复习周的晚上通常在哪里学习？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "寒暑假",
+      "expected_ids": []
+    },
+    {
+      "id": "RRD-Q14",
+      "question": "宿舍床位更喜欢上铺还是下铺？",
+      "category": "全部",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "RRD-Q15",
+      "question": "宿舍床位更喜欢上铺还是下铺？",
+      "category": "全部",
+      "status": "模型推断",
+      "active_condition": "",
+      "expected_ids": ["RRD-E17"]
+    },
+    {
+      "id": "RRD-Q16",
+      "question": "湿衣服没干时可以挂在室内吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRD-E19"]
+    },
+    {
+      "id": "RRD-Q17",
+      "question": "室友打呼噜时通常会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "RRD-Q18",
+      "question": "可以借用你的个人水杯吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRD-E20"]
+    },
+    {
+      "id": "RRD-Q19",
+      "question": "空调滤网多久检查一次？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["RRD-E21"]
+    },
+    {
+      "id": "RRD-Q20",
+      "question": "收拾公共桌面时，别人的纸张会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRD-E22"]
+    }
+  ]
+}

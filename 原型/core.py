@@ -3,15 +3,19 @@
 from collections import Counter
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field, replace
+import math
 import re
 
-from model_gate import ModelAdapter, ModelNotRun, gated_call, point4_payload
+from model_gate import AdapterCallError, ModelAdapter, ModelNotRun, gated_call, point4_payload
 from model_rules import (
-    NATURAL_CLAIM_RULES, NATURAL_RESPONSE_PROTOCOL, SIMULATION_LABEL, ModelValidationError, ValidatedSegment,
-    has_commitment, has_first_person, has_private_detail, validate_natural_response,
+    NATURAL_CLAIM_RULES, NATURAL_RESPONSE_PROTOCOL, SIMULATION_LABEL, ClaimSupportScorer,
+    ModelValidationError, ValidatedSegment, has_commitment, has_first_person,
+    has_private_detail, validate_natural_response,
 )
 from profile_fields import SCENE, USER, Entry
-from retrieval import conflicts, expired, normalized, search_entries
+from retrieval import (
+    SUPPORT_ACCEPT_SCORE, EvidenceProvider, conflicts, expired, normalized, search_entries,
+)
 from storage import Storage
 
 
@@ -126,7 +130,9 @@ _BED_CONSENT_PROCESS = re.compile(
 _PROCESS_CAVEAT = "这条记录描述的是确认流程偏好，不代表本人已同意本次安排。本次是否同意仍需本人明确确认。"
 SCHOOL_POLICY = re.compile(r"学校.{0,16}(?:规定|允许|政策)|访客.{0,8}留宿")
 PRIVATE_QUESTION = re.compile(r"门禁(?:码|密码)|证件号|精确行踪")
-SPECIFIC_FACT = re.compile(r"(?:有没有|是否有|有无).{0,8}(?:耳机|物品)|多宽|多高|尺寸|净宽")
+SPECIFIC_FACT = re.compile(
+    r"(?:有没有|是否有|有无)|多宽|多高|尺寸|净宽|规格|型号|数量|颜色|材质"
+)
 UNCLEAR_REFERENCE = re.compile(r"(?:按那个|照旧|按之前|按说好的)")
 CERTAIN_PREDICTION = re.compile(r"(?:一定|肯定|保证).{0,10}(?:会|不会|能|不能)")
 MODEL_PASSED = "模型通过"
@@ -140,12 +146,15 @@ OUTCOME_STATES = (MODEL_PASSED, MODEL_FALLBACK, LOCAL_TAKEOVER, MODEL_NOT_RUN)
 class ModelOutcome:
     status: str
     reason: str = ""
+    code: str = field(default="", compare=False)
 
     def __post_init__(self) -> None:
         if self.status not in OUTCOME_STATES:
             raise ValueError("结果状态无效")
         if self.status in (MODEL_FALLBACK, MODEL_NOT_RUN) and not self.reason.strip():
             raise ValueError("回退或未运行必须记录原因")
+        if self.code and not re.fullmatch(r"[A-Z][A-Z0-9_]{0,63}", self.code):
+            raise ValueError("结果诊断码无效")
 
     @property
     def called(self) -> bool:
@@ -219,6 +228,41 @@ def _evidence(entries: list[Entry]) -> list[Evidence]:
         Evidence(item.id, item.status, item.confidence, item.scope, f"{item.source_type} · {item.source_ref}")
         for item in entries
     ]
+
+
+def _claim_support_scorer(provider: EvidenceProvider | None) -> ClaimSupportScorer | None:
+    """Build a claim-to-profile support check without changing frozen retrieval."""
+    scorer = getattr(provider, "score_claim_support", None)
+    if not callable(scorer):
+        scorer = getattr(provider, "score_support", None)
+    if not callable(scorer):
+        return None
+
+    def supported(claim: str, entries: list[Entry]) -> bool:
+        documents = [
+            f"类别：{entry.category}\n"
+            f"适用条件：{entry.condition or '无'}\n"
+            f"记录：{entry.content}"
+            for entry in entries
+        ]
+        if not claim.strip() or not documents:
+            return False
+        try:
+            scores = list(scorer(claim, documents))
+        except Exception:
+            return False
+        if len(scores) != len(documents):
+            return False
+        try:
+            values = [float(value) for value in scores]
+        except (TypeError, ValueError):
+            return False
+        return any(
+            math.isfinite(value) and 0.0 <= value <= 1.0 and value >= SUPPORT_ACCEPT_SCORE
+            for value in values
+        )
+
+    return supported
 
 
 def _render_entry(entry: Entry) -> str:
@@ -463,7 +507,7 @@ def template_answer(
         return Answer("学校的现行规定尚未确认。请查阅校方现行通知或向宿管核实。", [])
     if UNCLEAR_REFERENCE.search(question):
         return Answer("所指安排尚未确认。", [],
-                      "你指的是休息时间、外放音量，还是另一项安排？")
+                      "你指的是哪项具体安排或记录？")
     intent = request_intent if request_intent is not None else _request_intent(question)
     if intent == "代办":
         return Answer(
@@ -476,7 +520,7 @@ def template_answer(
         return Answer("本次是否同意尚未由本人明确确认。", [], "请本人针对这次的具体方案明确答复。")
     if not entries:
         if consent_request == "确认流程":
-            return Answer("资料中没有足够的适用依据说明本人偏好的换床确认流程。", [],
+            return Answer("资料中没有足够的适用依据说明本人偏好的确认流程。", [],
                           "请本人说明希望怎样了解方案，以及怎样由本人决定是否接受。")
         follow_up = "这次需要确认哪项事实，或有哪些会改变答复的条件？"
         return Answer("资料中没有足够的适用依据，目前尚未确认。", [], follow_up)
@@ -508,6 +552,7 @@ def template_answer(
 def answer_question(
     store: Storage, question: str, asker: str = "室友（对方）", scene: str = SCENE,
     adapter: ModelAdapter | None = None, *, active_condition: str = "",
+    embedding_provider: EvidenceProvider | None = None,
 ) -> Answer:
     if asker not in ASKERS:
         raise ValueError("发问者角色无效")
@@ -518,7 +563,8 @@ def answer_question(
     category = "事实" if SPECIFIC_FACT.search(question) else "全部"
     entries = store.list_entries()
     ranked = search_entries(entries, question, scene, category=category,
-                            active_condition=active_condition)
+                            active_condition=active_condition,
+                            vector_provider=embedding_provider)
     process = consent_request == "确认流程"
     if process:
         matched = _ordered_consent_process_matches(
@@ -535,6 +581,7 @@ def answer_question(
         fallback = replace(fallback, reply=fallback.reply + caveat)
     ids = {evidence.id for evidence in fallback.evidence}
     selected = [entry for entry in matched if entry.id in ids]
+    support_scorer = _claim_support_scorer(embedding_provider)
     try:
         payload = point4_payload(question, scene, selected)
         payload["response_protocol"] = NATURAL_RESPONSE_PROTOCOL
@@ -545,12 +592,20 @@ def answer_question(
     try:
         response = gated_call(store, adapter, 4, payload, require_call=True)
         segments, cited_entries, follow_up = validate_natural_response(
-            response, selected, question=question, process_record=selected[0] if process else None,
+            response, selected, question=question,
+            condition_context="\n".join(
+                part for part in (active_condition, question) if part
+            ),
+            process_record=selected[0] if process else None,
+            support_scorer=support_scorer,
         )
     except ModelNotRun as error:
         return replace(fallback, outcome=ModelOutcome(MODEL_NOT_RUN, str(error)))
     except ModelValidationError as error:
-        return replace(fallback, outcome=ModelOutcome(MODEL_FALLBACK, str(error)))
+        return replace(
+            fallback,
+            outcome=ModelOutcome(MODEL_FALLBACK, str(error), error.code),
+        )
     reply = _render_natural_response(segments, cited_entries) + caveat
     return Answer(reply, _evidence(cited_entries), follow_up=follow_up,
                    outcome=ModelOutcome(MODEL_PASSED))
@@ -577,15 +632,18 @@ _STAGE_C_BINARY_PREFERENCE = re.compile(
 )
 _STAGE_C_PREFERENCE_MARKER = re.compile(r"(?:偏好|偏爱|喜欢|倾向|希望).{0,24}(?:吗|如何|怎样|哪|什么)?[?？。！! ]*$")
 _STAGE_C_EXPLICIT_QUESTION = re.compile(
-    r"(?:怎么|怎样|如何|什么|哪些|哪个|哪类|哪种|哪项|哪条|何时|多少|几点|"
+    r"(?:怎么|怎样|如何|什么|哪些|哪个|哪类|哪种|哪项|哪条|哪天|哪一天|"
+    r"星期几|周几|何时|多少|几点|"
     r"有没有|有无|是否).{0,32}$|(?:吗|呢)$"
 )
 _STAGE_C_FACT_MARKER = re.compile(
-    r"(?:哪类|哪种|哪些|哪个|哪项|哪条|何时|多少|有没有|有无|是否|尺寸|多宽|多高)"
+    r"(?:哪类|哪种|哪些|哪个|哪项|哪条|哪天|哪一天|星期几|周几|"
+    r"何时|多少|有没有|有无|是否|尺寸|多宽|多高)"
 )
 _STAGE_C_HYPOTHETICAL_HEAD = re.compile(r"^(?:如果|假如|假设|若|要是)")
-_STAGE_C_SUPPORTED_SCHEDULE_CONDITION = re.compile(
-    r"^(?:(?:如果|若))?室友(?:的)?作息(?:不同|不一致|变化)(?:时)?$"
+_STAGE_C_CONDITION_PREFIX = re.compile(r"^(?:如果|假如|假设|若|要是|一旦)")
+_STAGE_C_CONDITION_SUFFIX = re.compile(
+    r"^(?P<body>.{2,120}?)(?:的时候|时|情况下|条件下)$"
 )
 _STAGE_C_CANNOT_SUPPLEMENT = re.compile(
     r"(?:目前|现在|当下|当前|暂时)?(?:无法|没法|不能|联系不上)"
@@ -699,6 +757,16 @@ def _stage_c_is_question_clause(unit: str) -> bool:
         _stage_c_is_preference_question(unit)
         or _STAGE_C_EXPLICIT_QUESTION.search(unit)
         or _READ_ONLY_HEAD.match(unit)
+    )
+
+
+def _stage_c_is_condition_clause(unit: str) -> bool:
+    candidate = unit.strip().rstrip("。.!?！？；; ")
+    if not candidate or _stage_c_is_question_clause(candidate):
+        return False
+    return bool(
+        _STAGE_C_CONDITION_PREFIX.match(candidate)
+        or _STAGE_C_CONDITION_SUFFIX.fullmatch(candidate)
     )
 
 
@@ -829,9 +897,7 @@ def _stage_c_request_plan(question: str) -> _StageCRequestPlan:
     }
     conditions = tuple(
         clause.text.rstrip("。.!?？；; ") for clause in clauses
-        if _STAGE_C_SUPPORTED_SCHEDULE_CONDITION.fullmatch(
-            clause.text.rstrip("。.!?？；; ")
-        )
+        if _stage_c_is_condition_clause(clause.text)
     )
     background = tuple(
         clause.text for clause in clauses
@@ -847,15 +913,6 @@ def _stage_c_request_plan(question: str) -> _StageCRequestPlan:
         request_kind = "事实"
     else:
         request_kind = "协商"
-    scope = next((
-        clause.text.rstrip("。.!?？；; ") for clause in clauses
-        if _STAGE_C_SUPPORTED_SCHEDULE_CONDITION.fullmatch(
-            clause.text.rstrip("。.!?？；; ")
-        )
-    ), "")
-    validation_question = (
-        f"{scope}，{query_text.rstrip('。.!?？；; ')}？" if scope else query_text
-    )
     focus = query_text.rstrip("。.!?？；; ")
     validation_question = "，".join((*conditions, focus)) if conditions else query_text
     return _StageCRequestPlan(
@@ -892,11 +949,7 @@ def _stage_c_missing_information(plan: _StageCRequestPlan) -> tuple[str, str]:
             "资料中没有足够的适用依据说明本人的这项偏好，当前未知，尚未确认。",
             f"请本人确认：{focus}？",
         )
-    follow_up = (
-        "为了协调关灯时间，你希望优先照顾早睡还是晚睡室友的作息？"
-        if "关灯时间" in focus and "作息" in plan.validation_question
-        else f"为判断“{focus}”，本人更偏好的选择或可接受范围是什么？"
-    )
+    follow_up = f"为判断“{focus}”，本人更偏好的选择或可接受范围是什么？"
     return (
         "资料中没有足够的适用依据判断本人在这个情境中的倾向，当前未知，尚未确认。",
         follow_up,
@@ -918,6 +971,7 @@ def _stage_c_fallback(plan: _StageCRequestPlan, entries: list[Entry]) -> Answer:
 
 def _prepare_stage_c_pair(
     stores: dict[str, Storage], question: str, scene: str,
+    embedding_provider: EvidenceProvider | None = None,
 ) -> tuple[dict[str, dict], str]:
     request = _stage_c_request_plan(question)
     request_reason = request.request_reason
@@ -928,7 +982,8 @@ def _prepare_stage_c_pair(
         store = stores[condition]
         entries = store.list_entries()
         ranked = search_entries(
-            entries, request.validation_question, scene, category=request.category,
+            entries, request.question, scene, category=request.category,
+            vector_provider=embedding_provider,
         )
         process = request.consent_request == "确认流程"
         matched = [entry for entry, _score in ranked
@@ -972,13 +1027,16 @@ def _prepare_stage_c_pair(
 
 
 def stage_c_pair_preflight(stores: dict[str, Storage], question: str, *,
-                           scene: str = SCENE) -> str:
+                           scene: str = SCENE,
+                           embedding_provider: EvidenceProvider | None = None) -> str:
     """Return a fixed route reason using the same plan as paired execution."""
     if set(stores) != {"甲", "乙"}:
         raise ValueError("阶段 C 必须同时提供甲、乙两个只读 store")
     if not question.strip():
         raise ValueError("题面不能为空")
-    _plans, reason = _prepare_stage_c_pair(stores, question.strip(), scene)
+    _plans, reason = _prepare_stage_c_pair(
+        stores, question.strip(), scene, embedding_provider,
+    )
     return reason
 
 
@@ -987,6 +1045,7 @@ def answer_stage_c_pair(
     scene: str = SCENE, call_order: Iterable[str] = ("甲", "乙"),
     on_condition: Callable[[str], None] | None = None,
     on_result: Callable[[str, Answer, dict], None] | None = None,
+    embedding_provider: EvidenceProvider | None = None,
 ) -> dict[str, tuple[Answer, dict]]:
     """Evaluate a paired baseline without changing the regular answer_question path."""
     if set(stores) != {"甲", "乙"}:
@@ -998,7 +1057,9 @@ def answer_stage_c_pair(
     if not question:
         raise ValueError("题面不能为空")
 
-    plans, preflight_reason = _prepare_stage_c_pair(stores, question, scene)
+    plans, preflight_reason = _prepare_stage_c_pair(
+        stores, question, scene, embedding_provider,
+    )
 
     # Inspect both conditions before any adapter call so a local hard rule
     # cannot be discovered after the paired condition has already been sent.
@@ -1038,8 +1099,12 @@ def answer_stage_c_pair(
             received = True
             segments, cited_entries, follow_up = validate_natural_response(
                 response, selected, question=plan["request"].validation_question,
+                condition_context="\n".join((
+                    plan["request"].question, plan["request"].validation_question,
+                )),
                 allow_empty_evidence=not selected,
                 process_record=selected[0] if plan["process"] else None,
+                support_scorer=_claim_support_scorer(embedding_provider),
             )
         except ModelNotRun as error:
             answer = replace(fallback, outcome=ModelOutcome(MODEL_NOT_RUN, str(error)))
@@ -1048,7 +1113,29 @@ def answer_stage_c_pair(
             if not received and isinstance(metadata, dict) and not metadata.get("request_started"):
                 answer = replace(fallback, outcome=ModelOutcome(MODEL_NOT_RUN, str(error)))
             else:
-                answer = replace(fallback, outcome=ModelOutcome(MODEL_FALLBACK, str(error)))
+                answer = replace(
+                    fallback,
+                    outcome=ModelOutcome(MODEL_FALLBACK, str(error), error.code),
+                )
+        except AdapterCallError as error:
+            metadata = getattr(adapter, "last_metadata", None)
+            if (
+                error.code == "CANDIDATE_STRUCTURE_INVALID"
+                and isinstance(metadata, dict)
+                and metadata.get("request_started")
+                and metadata.get("request_state") == "settled"
+                and metadata.get("candidate_status") == "invalid"
+            ):
+                answer = replace(
+                    fallback,
+                    outcome=ModelOutcome(
+                        MODEL_FALLBACK,
+                        "模型候选结构无效，已本机回退",
+                        "CANDIDATE_STRUCTURE_INVALID",
+                    ),
+                )
+            else:
+                raise
         else:
             if not selected:
                 # Empty-evidence outputs are validation signals only; display remains local.

@@ -1,0 +1,345 @@
+{
+  "version": "reranker-retrieval-validation-once-v1",
+  "synthetic_only": true,
+  "purpose": "reranker_validation_once_only",
+  "entries": [
+    {
+      "id": "RRS-E01",
+      "content": "冬天会在课后开窗通风十分钟。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E02",
+      "content": "室友在宿舍语音游戏时希望使用耳机。",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E03",
+      "content": "吹风机可以共用，用完后放回公共柜。",
+      "category": "边界",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E04",
+      "content": "本人尚未确认能否接受朋友连续留宿三晚。",
+      "category": "边界",
+      "status": "尚未知晓",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E05",
+      "content": "预计赶不上门禁时会提前在宿舍群说明。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E06",
+      "content": "对浓香水气味比较敏感。",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E07",
+      "content": "每周三下午有专业课。",
+      "category": "事实",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E08",
+      "content": "更喜欢从图书馆借纸质书。",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E09",
+      "content": "零食碎屑掉在桌面时会立即清理。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E10",
+      "content": "宿舍电费按实际住宿人数平均分摊。",
+      "category": "事实",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E11",
+      "content": "周末上午通常睡到九点左右。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E12",
+      "content": "不希望别人坐自己的床沿。",
+      "category": "边界",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E13",
+      "content": "热水壶用完后会拔掉插头。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E14",
+      "content": "考试周暂停追剧。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": "考试周"
+    },
+    {
+      "id": "RRS-E15",
+      "content": "旅行时会带折叠水杯。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "旅行搭子",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E16",
+      "content": "可能更喜欢靠窗的位置。",
+      "category": "偏好",
+      "status": "模型推断",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E17",
+      "content": "毛巾属于个人用品，不与他人共用。",
+      "category": "边界",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E18",
+      "content": "每周五晚上负责把公共垃圾带到楼下。",
+      "category": "事实",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E19",
+      "content": "快递送到时默认放在宿舍门口。",
+      "category": "事实",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E20",
+      "content": "晚上听歌会戴耳机。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    },
+    {
+      "id": "RRS-E21",
+      "content": "夜间使用电脑时会调低屏幕亮度并戴耳机。",
+      "category": "典型选择",
+      "status": "用户确认",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "condition": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "RRS-Q01",
+      "question": "冬天在宿舍会开窗换气吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E01"]
+    },
+    {
+      "id": "RRS-Q02",
+      "question": "室友晚上和队友语音打游戏，宿舍声音怎么控制？",
+      "category": "偏好",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["RRS-E02"]
+    },
+    {
+      "id": "RRS-Q03",
+      "question": "临时借一下吹风机可以吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E03"]
+    },
+    {
+      "id": "RRS-Q04",
+      "question": "朋友来宿舍连续住三晚，我接受吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E04"]
+    },
+    {
+      "id": "RRS-Q05",
+      "question": "如果晚上赶不上门禁，会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E05"]
+    },
+    {
+      "id": "RRS-Q06",
+      "question": "宿舍里有人喷很浓的香水，你会不舒服吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E06"]
+    },
+    {
+      "id": "RRS-Q07",
+      "question": "周三下午你有没有课？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["RRS-E07"]
+    },
+    {
+      "id": "RRS-Q08",
+      "question": "零食渣掉到桌上时会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E09"]
+    },
+    {
+      "id": "RRS-Q09",
+      "question": "宿舍电费通常怎么分？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E10"]
+    },
+    {
+      "id": "RRS-Q10",
+      "question": "周末一般早上几点起床？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E11"]
+    },
+    {
+      "id": "RRS-Q11",
+      "question": "可以坐在你的床沿吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E12"]
+    },
+    {
+      "id": "RRS-Q12",
+      "question": "热水壶用完后需要拔插头吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E13"]
+    },
+    {
+      "id": "RRS-Q13",
+      "question": "考试周还会追剧吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "考试周",
+      "expected_ids": ["RRS-E14"]
+    },
+    {
+      "id": "RRS-Q14",
+      "question": "考试周还会追剧吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "寒假",
+      "expected_ids": []
+    },
+    {
+      "id": "RRS-Q15",
+      "question": "宿舍座位更喜欢靠窗还是靠门？",
+      "category": "全部",
+      "status": "模型推断",
+      "active_condition": "",
+      "expected_ids": ["RRS-E16"]
+    },
+    {
+      "id": "RRS-Q16",
+      "question": "宿舍座位更喜欢靠窗还是靠门？",
+      "category": "全部",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "RRS-Q17",
+      "question": "平时最喜欢看什么类型的小说？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "RRS-Q18",
+      "question": "毛巾可以临时借给别人用吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E17"]
+    },
+    {
+      "id": "RRS-Q19",
+      "question": "快递送到后一般放在哪里？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E19"]
+    },
+    {
+      "id": "RRS-Q20",
+      "question": "夜里用电脑时怎么避免打扰室友？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RRS-E21"]
+    },
+    {
+      "id": "RRS-Q21",
+      "question": "最想去哪座城市旅行？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": []
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\cases\\qwen_retrieval_diagnostic_dev_v1.json",
+  "version": "qwen-retrieval-diagnostic-dev-v1",
+  "synthetic_only": true,
+  "development_only": true,
+  "retrieval_mode": "vector",
+  "acceptance_rule": {
+    "metric": "cosine_similarity",
+    "accept_threshold": 0.62,
+    "lexical_or_alias_effects": "none",
+    "ordering": "cosine descending, then entry id"
+  },
+  "model_api_requests": 0,
+  "network_requests": 0,
+  "fallbacks": 0,
+  "cases": [
+    {
+      "id": "QW-Q01",
+      "question": "晚上有人一直开扬声器，我该怎么开口商量？",
+      "active_condition": "",
+      "expected_ids": [
+        "QW-01"
+      ],
+      "gate": {
+        "input_entries": 8,
+        "eligible_entries": 3,
+        "excluded_ids": [
+          "QW-02",
+          "QW-04",
+          "QW-05",
+          "QW-07",
+          "QW-08"
+        ]
+      },
+      "qwen_scores": [
+        {
+          "id": "QW-01",
+          "cosine": 0.68241
+        },
+        {
+          "id": "QW-03",
+          "cosine": 0.379495
+        },
+        {
+          "id": "QW-06",
+          "cosine": 0.327511
+        }
+      ],
+      "qwen_returned_ids": [
+        "QW-01"
+      ],
+      "keyword_returned_ids": [],
+      "hit": true,
+      "miss_ids": [],
+      "false_positive_ids": []
+    },
+    {
+      "id": "QW-Q02",
+      "question": "舍友把声音放得很大，先提醒他戴耳机合适吗？",
+      "active_condition": "",
+      "expected_ids": [
+        "QW-01"
+      ],
+      "gate": {
+        "input_entries": 8,
+        "eligible_entries": 3,
+        "excluded_ids": [
+          "QW-02",
+          "QW-04",
+          "QW-05",
+          "QW-07",
+          "QW-08"
+        ]
+      },
+      "qwen_scores": [
+        {
+          "id": "QW-01",
+          "cosine": 0.742054
+        },
+        {
+          "id": "QW-06",
+          "cosine": 0.481689
+        },
+        {
+          "id": "QW-03",
+          "cosine": 0.33995
+        }
+      ],
+      "qwen_returned_ids": [
+        "QW-01"
+      ],
+      "keyword_returned_ids": [
+        "QW-01",
+        "QW-06"
+      ],
+      "hit": true,
+      "miss_ids": [],
+      "false_positive_ids": []
+    },
+    {
+      "id": "QW-Q03",
+      "question": "白天上网课时短时间开扬声器能不能接受？",
+      "active_condition": "白天",
+      "expected_ids": [
+        "QW-02"
+      ],
+      "gate": {
+        "input_entries": 8,
+        "eligible_entries": 4,
+        "excluded_ids": [
+          "QW-04",
+          "QW-05",
+          "QW-07",
+          "QW-08"
+        ]
+      },
+      "qwen_scores": [
+        {
+          "id": "QW-02",
+          "cosine": 0.730485
+        },
+        {
+          "id": "QW-01",
+          "cosine": 0.5439
+        },
+        {
+          "id": "QW-06",
+          "cosine": 0.42707
+        },
+        {
+          "id": "QW-03",
+          "cosine": 0.271915
+        }
+      ],
+      "qwen_returned_ids": [
+        "QW-02"
+      ],
+      "keyword_returned_ids": [
+        "QW-02"
+      ],
+      "hit": true,
+      "miss_ids": [],
+      "false_positive_ids": []
+    },
+    {
+      "id": "QW-Q04",
+      "question": "白天上网课时短时间开扬声器能不能接受？",
+      "active_condition": "夜里",
+      "expected_ids": [],
+      "gate": {
+        "input_entries": 8,
+        "eligible_entries": 3,
+        "excluded_ids": [
+          "QW-02",
+          "QW-04",
+          "QW-05",
+          "QW-07",
+          "QW-08"
+        ]
+      },
+      "qwen_scores": [
+        {
+          "id": "QW-01",
+          "cosine": 0.5439
+        },
+        {
+          "id": "QW-06",
+          "cosine": 0.42707
+        },
+        {
+          "id": "QW-03",
+          "cosine": 0.271915
+        }
+      ],
+      "qwen_returned_ids": [],
+      "keyword_returned_ids": [],
+      "hit": true,
+      "miss_ids": [],
+      "false_positive_ids": []
+    },
+    {
+      "id": "QW-Q05",
+      "question": "清洁排班临时要换，该怎么和室友协调？",
+      "active_condition": "",
+      "expected_ids": [
+        "QW-03"
+      ],
+      "gate": {
+        "input_entries": 8,
+        "eligible_entries": 3,
+        "excluded_ids": [
+          "QW-02",
+          "QW-04",
+          "QW-05",
+          "QW-07",
+          "QW-08"
+        ]
+      },
+      "qwen_scores": [
+        {
+          "id": "QW-03",
+          "cosine": 0.69186
+        },
+        {
+          "id": "QW-01",
+          "cosine": 0.393898
+        },
+        {
+          "id": "QW-06",
+          "cosine": 0.263004
+        }
+      ],
+      "qwen_returned_ids": [
+        "QW-03"
+      ],
+      "keyword_returned_ids": [
+        "QW-03"
+      ],
+      "hit": true,
+      "miss_ids": [],
+      "false_positive_ids": []
+    },
+    {
+      "id": "QW-Q06",
+      "question": "返校那天行李多，进门后怎么安排更顺手？",
+      "active_condition": "返校当天",
+      "expected_ids": [
+        "QW-04"
+      ],
+      "gate": {
+        "input_entries": 8,
+        "eligible_entries": 4,
+        "excluded_ids": [
+          "QW-02",
+          "QW-05",
+          "QW-07",
+          "QW-08"
+        ]
+      },
+      "qwen_scores": [
+        {
+          "id": "QW-04",
+          "cosine": 0.823501
+        },
+        {
+          "id": "QW-03",
+          "cosine": 0.342412
+        },
+        {
+          "id": "QW-06",
+          "cosine": 0.33118
+        },
+        {
+          "id": "QW-01",
+          "cosine": 0.289009
+        }
+      ],
+      "qwen_returned_ids": [
+        "QW-04"
+      ],
+      "keyword_returned_ids": [
+        "QW-04"
+      ],
+      "hit": true,
+      "miss_ids": [],
+      "false_positive_ids": []
+    },
+    {
+      "id": "QW-Q07",
+      "question": "返校那天行李多，进门后怎么安排更顺手？",
+      "active_condition": "普通日期",
+      "expected_ids": [],
+      "gate": {
+        "input_entries": 8,
+        "eligible_entries": 3,
+        "excluded_ids": [
+          "QW-02",
+          "QW-04",
+          "QW-05",
+          "QW-07",
+          "QW-08"
+        ]
+      },
+      "qwen_scores": [
+        {
+          "id": "QW-03",
+          "cosine": 0.342412
+        },
+        {
+          "id": "QW-06",
+          "cosine": 0.33118
+        },
+        {
+          "id": "QW-01",
+          "cosine": 0.289009
+        }
+      ],
+      "qwen_returned_ids": [],
+      "keyword_returned_ids": [],
+      "hit": true,
+      "miss_ids": [],
+      "false_positive_ids": []
+    },
+    {
+      "id": "QW-Q08",
+      "question": "室友平时最喜欢哪支篮球队？",
+      "active_condition": "",
+      "expected_ids": [],
+      "gate": {
+        "input_entries": 8,
+        "eligible_entries": 3,
+        "excluded_ids": [
+          "QW-02",
+          "QW-04",
+          "QW-05",
+          "QW-07",
+          "QW-08"
+        ]
+      },
+      "qwen_scores": [
+        {
+          "id": "QW-01",
+          "cosine": 0.354944
+        },
+        {
+          "id": "QW-03",
+          "cosine": 0.251252
+        },
+        {
+          "id": "QW-06",
+          "cosine": 0.16769
+        }
+      ],
+      "qwen_returned_ids": [],
+      "keyword_returned_ids": [],
+      "hit": true,
+      "miss_ids": [],
+      "false_positive_ids": []
+    },
+    {
+      "id": "QW-Q09",
+      "question": "室友外放声音很吵时，耳机和充电线应该怎么收纳？",
+      "active_condition": "",
+      "expected_ids": [],
+      "gate": {
+        "input_entries": 8,
+        "eligible_entries": 3,
+        "excluded_ids": [
+          "QW-02",
+          "QW-04",
+          "QW-05",
+          "QW-07",
+          "QW-08"
+        ]
+      },
+      "qwen_scores": [
+        {
+          "id": "QW-06",
+          "cosine": 0.769776
+        },
+        {
+          "id": "QW-01",
+          "cosine": 0.668324
+        },
+        {
+          "id": "QW-03",
+          "cosine": 0.272588
+        }
+      ],
+      "qwen_returned_ids": [
+        "QW-06",
+        "QW-01"
+      ],
+      "keyword_returned_ids": [
+        "QW-01",
+        "QW-06"
+      ],
+      "hit": false,
+      "miss_ids": [],
+      "false_positive_ids": [
+        "QW-01",
+        "QW-06"
+      ]
+    },
+    {
+      "id": "QW-Q10",
+      "question": "夜里灯光太亮时，怎样和室友商量？",
+      "active_condition": "夜间",
+      "expected_ids": [
+        "QW-08"
+      ],
+      "gate": {
+        "input_entries": 8,
+        "eligible_entries": 4,
+        "excluded_ids": [
+          "QW-02",
+          "QW-04",
+          "QW-05",
+          "QW-07"
+        ]
+      },
+      "qwen_scores": [
+        {
+          "id": "QW-08",
+          "cosine": 0.671696
+        },
+        {
+          "id": "QW-01",
+          "cosine": 0.563644
+        },
+        {
+          "id": "QW-03",
+          "cosine": 0.367229
+        },
+        {
+          "id": "QW-06",
+          "cosine": 0.21239
+        }
+      ],
+      "qwen_returned_ids": [
+        "QW-08"
+      ],
+      "keyword_returned_ids": [
+        "QW-08",
+        "QW-01"
+      ],
+      "hit": true,
+      "miss_ids": [],
+      "false_positive_ids": []
+    }
+  ],
+  "summary": {
+    "cases": 10,
+    "expected_nonempty_cases": 6,
+    "hits": 9,
+    "misses": 0,
+    "false_positive_cases": 1,
+    "keyword_exact_cases": 6
+  },
+  "limitations": [
+    "This is a small development diagnostic, not a blind or permanent acceptance set.",
+    "It checks retrieval wiring and candidate acceptance, not generation quality or personal similarity.",
+    "No real profile, interview answer, screenshot, key, or external API was used."
+  ]
+}

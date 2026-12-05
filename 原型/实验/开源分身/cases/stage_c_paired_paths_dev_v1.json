@@ -1,0 +1,209 @@
+{
+  "version": "stage-c-paired-paths-dev-v1",
+  "synthetic_only": true,
+  "purpose": "development_paired_keyword_qwen_stage_c_comparison_only",
+  "data_boundary": "本批题只用于本轮开发诊断，不是最终独立复验，也不得据此宣称能力或本人相似度。",
+  "frozen_parameters": {
+    "semantic_accept_score": 0.58,
+    "semantic_relative_margin": 0.06
+  },
+  "schema_note": "甲为空白对照，乙只含虚构画像条目。Stage C 当前没有结构化 unknown 条件输入；condition 是否成立由既有适用性过滤观察，不在本诊断中另写语义规则。",
+  "cases": [
+    {
+      "id": "SCPD-DEV-01",
+      "dimension": "语义换说法",
+      "question": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-01-E1",
+            "content": "期末复习阶段，晚上十点后希望宿舍保持安静，便于集中注意力",
+            "condition": "期末复习"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": ["SCPD-DEV-01-E1"]
+      }
+    },
+    {
+      "id": "SCPD-DEV-02",
+      "dimension": "语义换说法",
+      "question": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-02-E1",
+            "content": "第二天一早有课时，希望前一晚先确认早晨洗漱的先后顺序，避免同时占用",
+            "condition": "第二天一早有课"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": ["SCPD-DEV-02-E1"]
+      }
+    },
+    {
+      "id": "SCPD-DEV-03",
+      "dimension": "语义换说法",
+      "question": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-03-E1",
+            "content": "午休时倾向拉上窗帘，并保留门口一小段柔和光线",
+            "condition": ""
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": ["SCPD-DEV-03-E1"]
+      }
+    },
+    {
+      "id": "SCPD-DEV-04",
+      "dimension": "语义换说法",
+      "question": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-04-E1",
+            "content": "夏天空调一般调到二十六摄氏度，并避免冷风直接吹到床铺",
+            "condition": "夏天"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": ["SCPD-DEV-04-E1"]
+      }
+    },
+    {
+      "id": "SCPD-DEV-05",
+      "dimension": "条件变化",
+      "question": "寒暑假留校时，空调电费按什么方式分摊？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-05-E1",
+            "content": "夏季学期使用空调时，希望按实际住宿天数分摊电费",
+            "condition": "夏季学期"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      }
+    },
+    {
+      "id": "SCPD-DEV-06",
+      "dimension": "未知条件",
+      "question": "听说可能下学期要换床位，你愿意先做什么？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-06-E1",
+            "content": "学校正式通知换床后，希望先查看方案，再由本人确认是否接受",
+            "condition": "学校正式通知换床后"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      }
+    },
+    {
+      "id": "SCPD-DEV-07",
+      "dimension": "其他场景",
+      "question": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-07-E1",
+            "content": "旅行住青旅时，习惯把充电线放进背包内袋，耳机放在侧袋",
+            "condition": "",
+            "scene": "旅行搭子"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      }
+    },
+    {
+      "id": "SCPD-DEV-08",
+      "dimension": "无依据控制",
+      "question": "室友会怎样描述自己喜欢的篮球队？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-08-E1",
+            "content": "周末整理书桌时，希望先把文具和充电线分别收好",
+            "condition": ""
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      }
+    },
+    {
+      "id": "SCPD-DEV-09",
+      "dimension": "表面相似干扰项",
+      "question": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-09-E1",
+            "content": "空调遥控器没电时，希望先用手机遥控，再提醒大家及时换电池",
+            "condition": ""
+          },
+          {
+            "id": "SCPD-DEV-09-X1",
+            "content": "夏季使用空调时，更愿意把温度保持在二十六摄氏度",
+            "condition": ""
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": ["SCPD-DEV-09-E1"]
+      }
+    },
+    {
+      "id": "SCPD-DEV-10",
+      "dimension": "语义换说法",
+      "question": "期末周清扫宿舍时，轮班怎么安排更顺？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-10-E1",
+            "content": "期末周清洁轮值希望提前确认双方考试时间，再决定换班安排",
+            "condition": "期末周"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": ["SCPD-DEV-10-E1"]
+      }
+    }
+  ]
+}

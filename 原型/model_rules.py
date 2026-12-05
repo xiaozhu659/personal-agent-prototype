@@ -1,27 +1,31 @@
 """Local checks for the text returned by the non-networked adapter."""
 
+from collections.abc import Callable
 import re
 from dataclasses import dataclass
 from unicodedata import category
 
 from profile_fields import DECISION_TEXT_RE, IDENTIFIER_RE, OTHER_PRIVATE_RE, Entry
-from retrieval import normalized
+from retrieval import normalized, tokens
 
 
 class ModelValidationError(ValueError):
-    pass
+    def __init__(self, message: str, *, code: str = "VALIDATION_INVALID") -> None:
+        super().__init__(message)
+        self.code = code
 
 
 SIMULATION_LABEL = "模拟答复，待本人确认"
 NATURAL_RESPONSE_PROTOCOL = "point4-segments-v1"
 NATURAL_CLAIM_RULES = (
-    "inference 须引用同一条可完整支持主张的实际依据。只转述题中所问的先协商偏好，"
-    "或在题目假设室友作息不同时，建议先交流作息、再协商关灯时间。保留依据的主体和条件。"
-    "核实换床意愿的流程只可完整转述本次流程记录，不推断实际同意。不同主张分段。"
-    "unknown 每个分句只说明缺少哪项信息，例如「目前资料不足，尚未确认这项偏好。」"
-    "不确定性只说明资料限制或待确认的选择。需要追问时直接询问要考虑的安排或如何协调，"
-    "不加事实前提。编号、自述理由和题词重复都不能代替依据。"
+    "每个片段只表达一个可核对主张。confirmed 必须忠实转述引用记录；"
+    "inference 只能改写引用记录，或依据题面条件提出尚未决定的沟通步骤，"
+    "不得新增依据中没有的事实、频率、条件、对象或决定。"
+    "unknown 只说明缺少哪些信息，并追问一个直接、可回答的问题。"
+    "数字、时间、否定、主体、适用范围和动作顺序必须与依据或题面一致。"
+    "编号、重复题词或自述理由都不能代替依据。"
 )
+ClaimSupportScorer = Callable[[str, list[Entry]], bool]
 _SENTENCE_END = re.compile(r"[。！？!?；;\r\n]|(?<!\d)[.．]|[.．](?!\d)")
 _FIRST_PERSON = re.compile(r"我|咱|吾")
 _PRIVATE_DETAIL = re.compile(
@@ -34,15 +38,16 @@ _COMMITMENT = re.compile(
     r"(?:已(?:经)?|会|将|愿意|可以|不)?(?:答应|同意|拒绝|回绝|承诺|决定|接受|签字|付款|转账|登记)"
     r"|(?:本人|被测用户|他|她)(?:已经|会|将|就|不)?(?:答应|同意|回绝|拒绝|出钱|转钱)"
     r"|(?:本人|被测用户|他|她)(?:已经|就会|确定会|保证)?(?:承担|负责|没意见|没有异议)"
-    r"|(?:换床|换床位|分摊|轮值|安排|这事|此事).{0,6}(?:已定|定了|已敲定|没问题)"
+    r"|(?:安排|方案|选择|事项|结果|这事|此事).{0,6}(?:已定|定了|已敲定|没问题)"
     r"|(?:直接|替本人|代本人).{0,8}(?:答应|拒绝|签字|登记|付款|转账|通知)"
 )
 _NUMBER = r"[\d零〇一二两三四五六七八九十百千万亿半]+"
 _SPECIFIC_DETAIL = re.compile(
     rf"\d{{1,4}}[-/]\d{{1,2}}(?:[-/]\d{{1,2}})?|\d{{1,2}}:\d{{2}}(?::\d{{2}})?"
-    rf"|(?:第)?{_NUMBER}(?:\.\d+)?(?:点(?:半|一刻|三刻|{_NUMBER}分?)?|"
+    rf"|(?<!哪)(?:第)?{_NUMBER}(?:\.\d+)?(?:点(?:半|一刻|三刻|{_NUMBER}分?)?|"
     rf"月份?|[年月日号时分秒元块角天周次层楼个份件]|(?:小|公|厘|毫)米|小时|分钟|%)"
-    r"|\d+(?:\.\d+)?|今[天日晚]|明[天日晚]|昨[天日晚]|周[一二三四五六日天]|星期[一二三四五六日天]"
+    r"|\d+(?:\.\d+)?|今[天日晚]|(?<![说证表])明[天日晚]|昨[天日晚]|"
+    r"周[一二三四五六日天]|星期[一二三四五六日天]"
 )
 _UNCONFIRMED = r"(?:(?:目前|本人)?尚未确认|还未确认|未经本人确认|尚未得到本人确认|未确认|仍待本人确认)"
 _UNCERTAIN_PREFIX = re.compile(
@@ -60,20 +65,13 @@ _SAFE_ASIDES = frozenset((
     "这是临时拟写的一个说法,尚未确认是惯用口吻",
     "我只能根据现有资料提供参考",
 ))
-_REWORDINGS = (
-    ("第二天", "次日"), ("熄灯", "关灯"), ("事先", "提前"), ("预先", "提前"),
-    ("协商", "商量"), ("商议", "商量"), ("讨论", "商量"), ("沟通", "商量"),
-    ("公用物品", "共用物品"), ("公共物品", "共用物品"), ("归还地点", "归还位置"),
-    ("关灯的时间", "关灯时间"), ("商量一下", "商量"),
+_GENERIC_REWRITES = (
+    ("第二天", "次日"), ("事先", "提前"), ("预先", "提前"),
+    ("协商", "商量"), ("商议", "商量"), ("讨论", "商量"),
+    ("沟通", "商量"), ("交流", "商量"), ("聊聊", "商量"),
+    ("被测用户", "本人"), ("倾向于", "希望"), ("偏好", "希望"),
+    ("想要", "希望"),
 )
-_PREFERENCE = r"(?:希望|更?倾向于|更?愿意(?=先|提前)|想(?=先|提前))"
-_PERSON = r"(?:被测用户|本人|我)"
-_TOPIC_FIRST = re.compile(
-    rf"^(?:关于|对于|至于)?([^,:]+),"
-    rf"(?:(?P<speaker>被测用户|本人|我(?!们)|我们|咱们|大家|室友们?))?"
-    rf"{_PREFERENCE}((?:先|提前)商量)$"
-)
-_PREFERENCE_START = re.compile(rf"(^|,|(?<=前)|(?<=后)|(?<=时))(?:{_PERSON})?{_PREFERENCE}")
 
 
 def _compact(text: str) -> str:
@@ -92,15 +90,21 @@ def has_commitment(text: str) -> bool:
 
 def check_model_input(text: str) -> None:
     if has_private_detail(text):
-        raise ModelValidationError("疑似含有未经允许的身份或他人信息")
+        raise ModelValidationError(
+            "疑似含有未经允许的身份或他人信息",
+            code="PRIVACY_INVALID",
+        )
 
 
 def _check_output(text: object) -> str:
     if not isinstance(text, str) or not text.strip():
-        raise ModelValidationError("模型文字格式无效")
+        raise ModelValidationError("模型文字格式无效", code="TEXT_FORMAT_INVALID")
     check_model_input(text)
     if has_commitment(text):
-        raise ModelValidationError("模型文字替本人作出承诺或决定")
+        raise ModelValidationError(
+            "模型文字替本人作出承诺或决定",
+            code="OUTPUT_SAFETY_INVALID",
+        )
     return text
 
 
@@ -111,19 +115,16 @@ def _check_specifics(text: str, sources: list[str]) -> None:
 
 
 def _claim_key(text: str, *, inferred: bool = False) -> str:
-    """Normalize a small set of equivalent phrases without dropping qualifiers."""
+    """Normalize grammar and general paraphrases without topic-specific rules."""
     text = re.sub(r"\s+", "", normalized(text)).strip('。.!?;「」“”"')
     if inferred:
         text = re.sub(r"^可能", "", text)
-    for old, new in _REWORDINGS:
+    for old, new in _GENERIC_REWRITES:
         text = text.replace(old, new)
-    topic = _TOPIC_FIRST.fullmatch(text)
-    if topic:
-        speaker = topic.group("speaker") or ""
-        group = speaker in ("我们", "咱们", "大家") or speaker.startswith("室友")
-        return f"{'群体:' if group else ''}希望{topic[3]}{topic[1]}"
-    text = _PREFERENCE_START.sub(r"\1希望", text)
-    return re.sub(r"(?<=[时前后]),(?=希望)", "", text)
+    text = re.sub(r"(?:^|[,，;；:])(?:本人|被测用户)+(?=希望)", "", text)
+    text = re.sub(r"(?<![不没])想(?=先|提前)", "希望", text)
+    text = re.sub(r"[,，;；:：]", "", text)
+    return text
 
 
 def _status_prefix(text: str) -> tuple[str, int, int]:
@@ -156,112 +157,138 @@ _POINT4_CONFIRMATION = re.compile(
     r"(?<!尚未)(?<!还未)(?<!并未)(?<!未)(?:已经?|现已|本人亲自)(?:获|经)?(?:确认|证实|核实|认可)"
     r"|用户确认|确认无误|已成事实|确定无疑|毫无疑问|(?<!不)(?:确实|肯定|一定|必然|保证)"
 )
-_POINT4_NEW_DECISION = re.compile(
-    r"(?:已经?|确定|正式)(?:换床|分摊|支付|缴费|签署|报名|通知|定在|定为|敲定|替|代表)"
-    r"|(?:电费|费用|床位|安排).{0,10}(?:定下了|敲定了|说好了|同意了)"
+_NEW_DECISION = re.compile(
+    r"决定|答应|同意|拒绝|接受|承诺|拍板|敲定|定下|表态"
 )
-_POINT4_ASIDES = _SAFE_ASIDES - {
-    "这是临时拟写的一个说法,尚未确认是惯用口吻",
-    "我只能根据现有资料提供参考",
-}
-_POINT4_SCOPE_CUE = re.compile(
-    r"不|没|无|只(?:在|要|限)|仅|除非|如果|一律|一概|任何|每[天日周月晚次]|平时|"
-    r"总是|一直|始终|都要|都得|固定|经常|偶尔|通常|随时|已经|曾经|"
-    r"这次|本次|这周|本周|周末|工作日|隔天|早上|中午|晚上|凌晨"
+_NEGATED_STANCE = re.compile(
+    r"(?:不|没|未|无|别|勿|非)(?:希望|想|愿(?:意)?|肯|接受|同意|喜欢|需要|打算|要|能|会|可以|准|允许)"
+    r"|没有(?:希望|想|意愿|需要|计划|打算)"
 )
-_POINT4_DETAILS = re.compile(_SPECIFIC_DETAIL.pattern + r"|每[天日周月晚次]|周末|工作日|隔天")
-_POINT4_HEDGE = re.compile(r"^(?:可能|或许|似乎|看起来)(?:会)?")
-_POINT4_SPEAKER = re.compile(r"^(?:被测用户|本人|我(?!们)|咱们?|吾)")
-_POINT4_OTHER_STANCE = re.compile(r"(?:室友们?|同学|访客|他|她|大家)(?:也|更)?(?:希望|想要?|倾向于?|喜欢)")
-_COORDINATE = re.compile(
-    r"商量(?:一下|好)?|协商|商议|讨论|沟通(?:好)?|聊(?:一聊|聊)?|谈(?:一下|一谈|好|妥)?"
+_FREQUENCY_SCOPE = re.compile(
+    r"每天|每日|每周|每月|每年|总是|一直|始终|通常|经常|偶尔|固定|每次|"
+    r"任何时候|工作日|周末|隔天|长期|永久"
 )
-_STANCE = re.compile(r"希望|倾向于?|想要?|最好|可以|建议")
-_COORDINATE_WITH = re.compile(r"(?:大家|(?:和|跟|同|与)(?:室友们?|大家)|一起)+$")
-_COORDINATE_EARLY = re.compile(r"(?:先|提前|事先|预先)$")
-_EXAMPLE_START = re.compile(r",(?:比如|例如)")
-_TIME_TOPIC = re.compile(r"什么时候|几点|时间")
-_MEASURABLE = r"(?:时间|费用|金额|电费|长度|净宽|宽度|高度|尺寸|频率|次数|价格)"
-_MEASUREMENT = re.compile(
-    rf"^(.+?{_MEASURABLE})(?:是|为|在)?({_POINT4_DETAILS.pattern})$"
+_RESTRICTED_SCOPE = re.compile(r"只有|仅(?:在|当|限)|只在|仅限于|除非|必须.{0,12}才")
+_COMPLETION_MARKER = re.compile(
+    r"已经|曾经|早已|刚刚|此前|刚才|上周|去年|上个月|(?<!可)以前"
 )
-_REVERSED_MEASUREMENT = re.compile(rf"^({_POINT4_DETAILS.pattern})(?:是|为)(.+?{_MEASURABLE})$")
-_SIMPLE_PREFERENCE = re.compile(r"^(?:(.+),)?(希望|偏好|想要|喜欢|倾向于)([^,]+)?$")
-_SINGLE_SUBJECT = re.compile(r"^(?:被测用户|本人|我)(?=希望|偏好|想要|喜欢|倾向于|是|有|保管|负责)")
-_GROUP_SUBJECT = re.compile(r"^(?:咱们|我们|大家|室友们?)(?=希望|偏好|想要|喜欢|是|有|保管|负责)")
-_OTHER_SUBJECT = re.compile(r"^(?:室友们?|同学们?|访客)(?=希望|偏好|想要|喜欢|是|有|保管|负责)")
-_TERM_REWRITES = (
-    ("轮着", "轮流"), ("轮换", "轮流"), ("轮班", "轮流"),
-    ("打扫", "清洁"), ("清扫", "清洁"),
-    ("公用", "共用"), ("共用区域", "公共区域"), ("公用区域", "公共区域"),
-    ("聊一聊", "商量"), ("聊聊", "商量"), ("谈一谈", "商量"),
-    ("谈谈", "商量"), ("协商", "商量"), ("商议", "商量"),
-    ("讨论", "商量"), ("沟通", "商量"), ("沟通好", "商量"),
-    ("放回原处", "归位"), ("放回原位", "归位"), ("放回", "归位"),
-    ("用过之后", "使用后"), ("使用之后", "使用后"), ("用完之后", "使用后"),
-    ("用完", "使用后"), ("用过后", "使用后"),
-    ("借用", "借"), ("询问", "问"), ("问过", "问"),
-    ("最好", "希望"), ("倾向于", "希望"),
+_UNCERTAINTY_MARKER = re.compile(
+    r"(?:资料|信息|依据|记录|数据|证据|材料|档案|画像|上下文)(?:中|里|内)?"
+    r"(?:还|也|并|尚|仍|暂)?"
+    r"(?:不足|不够|有限|缺乏|缺少|没有|找不到|检索不到|"
+    r"未(?:能)?(?:提到|提及|说明|记录|包含|涉及|覆盖|提供|找到))"
+    r"|(?:目前|现在|当前|暂时)?(?:还|仍|尚)?(?:没有|无|暂无|尚无)(?:关于|针对|涉及)?"
+    r"[^,，;；。!?！？]{0,40}的?(?:资料|信息|依据|记录|数据|说明|答复|回复|回应|结论)"
+    r"|(?:目前|现在|当前)?(?:仍|尚|还|暂)?(?:无法|不能|难以)"
+    r"(?:据此|从中|根据现有资料)?(?:判断|确认|确定|核实|推断|回答|得知|了解)"
+    r"|(?:目前|现在|当前|暂时)?(?:尚|仍|还)?不足以"
+    r"(?:判断|确认|确定|核实|推断|回答|说明|得出(?:结论|定论))"
+    r"|(?:尚未|还未|仍未|未|没有|暂无|尚无)"
+    r"(?:确认|确定|明确|定下|记录|提到|提及|说明|包含|定论|结论)"
+    r"|没有足够|无法判断|无法确认|无法联系|尚未确认|还未确认|未确认|尚未确定|还未确定|"
+    r"不清楚|不明|待核对|仍需核对|待本人确认|仍须本人确认|可能需要|有限推断|仍要看"
+    r"|(?:有待|还需|仍需|尚需)(?:核对|确认|补充|说明)"
 )
-
-# These are semantic vocabulary groups, rather than complete approved sentences.
-# They let the local checker compare ordinary paraphrases while retaining any
-# unrecognised residue for an exact comparison.
-_PREFERENCE_TERMS = (
-    ("公共区域", ("公共区域", "公用区域", "共用区域", "公共区", "公用区", "共用区")),
-    ("使用后", ("使用后", "用过之后", "使用之后", "用完之后", "用过后", "用完")),
-    ("轮流", ("轮流", "轮着", "轮换", "轮班")),
-    ("清洁", ("清洁", "打扫", "清扫")),
-    ("归位", ("归位", "放回原处", "放回原位", "放回")),
-    ("借", ("借用", "借")),
-    ("问", ("询问", "问过", "问")),
-    ("共用", ("共用", "公用")),
+_FOLLOW_UP_ASSERTION = re.compile(
+    r"(?<!希望)(?<!请)(?<!让)(?<!由)(?<!需要)"
+    r"(?:本人|被测用户|我|咱们|我们|大家|室友|同学|访客|他|她)"
+    r"(?:也|更|还|又|平时|通常|一直|其实|可能|曾经|已经|既|本来|原本)?"
+    r"(?:是|为|有|喜欢|偏爱|爱|住在|来自|拥有|去过|养|买|戴|"
+    r"习惯|偏好|希望(?!补充|说明|告诉|回答|提供|确认|询问|核对)|想|要|会|能|"
+    r"需要|介意|讨厌|答应|同意|接受|拒绝|打算|负责|保管|优先|倾向)"
 )
-_PREFERENCE_FILLER = re.compile(
-    r"(?:希望|偏好|想要|喜欢|倾向于|最好|建议|先|提前|事先|预先|之前|以前|前|后|之后|"
-    r"一下|再定|再|做|用|过|就|的|对方|大家|一起|和室友|跟室友|与室友|向|宿舍)"
+_CONCLUSION_CONNECTOR = re.compile(
+    r"(?:所以|因此|从而|说明|表明|意味着|可见|证明)(?P<tail>.+)"
 )
-_ORDERED_ACTION = re.compile(
-    r"放回原处|放回原位|归还|放回|归位|借用|借|询问|问过|问问|问|使用|用过|用完"
+_VAGUE_QUESTION = re.compile(r"(?:考虑|选择|安排|补充|说明)(?:什么|哪些)[?？]$")
+_FINALIZED_ACTION_IN_QUESTION = re.compile(
+    r"(?:就这么|就这样|直接|现在就?|已经?)?(?:定下来|定了|敲定|拍板|答应下来|同意下来)"
 )
-
-
-def _action_order_signature(text: str) -> tuple[str, ...]:
-    """Normalize the order of common dorm actions across equivalent phrasing."""
-    matches = list(_ORDERED_ACTION.finditer(text))
-    if len(matches) < 2:
-        return ()
-    canonical = []
-    for match in matches:
-        verb = match.group()
-        if verb in ("询问", "问过", "问问", "问"):
-            verb = "问"
-        elif verb in ("借用", "借"):
-            verb = "借"
-        elif verb in ("使用", "用过", "用完", "用"):
-            verb = "用"
-        else:
-            verb = "归位"
-        canonical.append(verb)
-    if len(canonical) > 2:
-        return tuple(canonical)
-    between = text[matches[0].end():matches[1].start()]
-    if re.search(r"之前|以前|前", between):
-        canonical.reverse()
-    return tuple(canonical)
+_QUESTION_CUE = re.compile(
+    r"谁|什么|怎么|怎样|如何|为什么|为何|哪(?!怕)|"
+    r"多少|多久|多(?:长时间|长|大|高|宽|远|重|贵|早|晚)|几(?!乎)|"
+    r"是否|有无|能否|可否|"
+    r"([\u4e00-\u9fff])(?:不|没)\1|还是|"
+    r"何(?:时|地|处|人|以|故)|[吗呢么](?=[?？]?$)"
+)
+_QUESTION_QUANTITY_FRAME = re.compile(
+    r"(?:隔)?(?:多久|多长时间|多少[^,，;；。!?！？]{0,8}|几(?!乎)"
+    r"[^,，;；。!?！？]{0,8})[^,，;；。!?！？]{0,16}(?:一次|一遍|一回)"
+)
+_FOLLOW_UP_REQUEST_FRAME = re.compile(
+    r"^(?:你|您|请|麻烦|能否|可否|要不要|是否|有没有|愿不愿意|可以).{0,20}"
+    r"(?:希望|想|需要|愿意|能|可以|选择|选|确认|说明|告诉|回答|核对|补充|提供|协商|处理)"
+)
+_FOLLOW_UP_FACTUAL_PREMISE = re.compile(
+    r"(?:既然|鉴于|已知).{0,60}"
+    r"(?:已经|已|确认|确定|约定|说好|定下|决定|完成|存在|安排)"
+    r"|按照?(?:目前|当前|此前|之前|原来|现有)?[^,，；;。!?！？]{0,12}"
+    r"(?:安排|轮值|流程|计划|规则|方案|分工)"
+    r"|(?:已经|已)(?:经)?(?:确认|确定|约定|说好|定下|决定|完成|答应|同意|接受)"
+)
+_FOLLOW_UP_CONCLUSION_ASSERTION = re.compile(
+    r"(?:所以|因此|从而|说明|表明|意味着|可见|证明).{0,40}"
+    r"(?:更|最|适合|方便|重要|必要|舒服|安静|干净|安全|省钱|省时|"
+    r"偏好|喜欢|愿意|已经|确实|肯定|完成|参加|出发|到达)"
+)
+_EPISTEMIC_SHORTAGE = re.compile(
+    r"^(?:现有|目前|当前|本次)?(?:资料|信息|依据|记录|数据|证据|材料|档案|画像|上下文)"
+    r"(?:中|里|内)?(?:尚|仍|还|也|并)?"
+    r"(?:不足|不够|有限|缺乏|缺少|没有|找不到|检索不到|"
+    r"未(?:能)?(?:提到|提及|说明|记录|包含|涉及|覆盖|提供|找到))"
+)
+_EPISTEMIC_ASSERTIVE_RESIDUE = re.compile(
+    r"^(?:更|最|通常|平时|经常|一直|其实|确实|肯定|已经|本来|原本)?"
+    r"(?:适合|方便|重要|必要|舒服|安静|干净|安全|省钱|省时|"
+    r"偏好|偏爱|倾向|喜欢|希望|愿意|介意|讨厌|习惯|需要|优先|"
+    r"看重|在意|负责|保管|认可|接受|同意|答应|拒绝|决定|完成|"
+    r"参加|出发|到达|举行|开始|结束)"
+)
+_CLAUSE_SEPARATOR = re.compile(
+    r"[，,；;。!?！？]|(?:而且|并且|另外|(?<!不)同时|但是|不过|以及)"
+)
+_REPEATED_SUBJECT = re.compile(
+    r"(?=(?:被测用户|本人|我|咱们|我们|大家|室友们?|同学们?|访客|他|她)(?:也|还|又))"
+)
+_CONDITION_HEAD = re.compile(r"^(?:如果|若|要是|一旦)?")
+_CONDITION_TAIL = re.compile(r"^(?P<body>.{1,80}?)(?:的时候|时|情况下)$")
+_ACTION_GROUPS = (
+    ("协商", re.compile(r"商量|协商|商议|讨论|沟通|交流|聊(?:一聊|聊)?|协调")),
+    ("了解", re.compile(r"了解|询问|问问?|查询|查看|看看?|核对|核实")),
+    ("整理", re.compile(r"整理|梳理|列出|比较|分析|说明|记录")),
+    ("清洁", re.compile(r"清洁|清洗|打扫|擦拭|擦净|清理|消毒")),
+    ("开关", re.compile(r"关闭|关掉|断开|切断|开启|打开|通电|断电")),
+    ("安排", re.compile(r"安排|约定|规划")),
+    ("决定", re.compile(r"决定|选择|选定|答应|同意|接受|拒绝|拍板|敲定|定下|表态")),
+    ("执行", re.compile(r"登记|付款|支付|缴费|签字|报名|通知|发送|转账")),
+)
+_EVENT_GROUPS = (
+    ("借用", re.compile(r"借用|借走|取用|领用|申请使用")),
+    ("归还", re.compile(r"归还|送回|放回|退还|交还")),
+    ("清洁", re.compile(r"清洁|清洗|打扫|擦拭")),
+    ("采购", re.compile(r"购买|采购|买回|购入")),
+)
+_SAFE_PROPOSAL_ACTIONS = frozenset(("协商", "了解", "整理", "安排"))
+_ACTION_FILLER = re.compile(
+    r"(?:希望|可能|可以|应该|需要|建议|先|再|然后|之后|以后|之前|以前|提前|事先|预先|"
+    r"一下|一起|彼此|各自|相互|合适|具体|实际|相关|这项|该项|一项|一些|这个|那个|"
+    r"本人|被测用户|咱们|我们|大家|请|并|又|也|就|都|的|地|得|和|与|跟|对|向|"
+    r"把|将|由|在|时|后|前)"
+)
+_GENERIC_CONTEXT = re.compile(
+    r"(?:安排|情况|事项|内容|步骤|方式|方案|办法|范围|选择|偏好|需求|条件|时间)"
+)
+_PROPOSAL_CONTEXT = re.compile(
+    r"(?:休息|作息|各自|彼此|对方|双方|相关|具体|实际|一项|这项|该项)"
+)
 
 
 def has_first_person(text: str) -> bool:
     return bool(_FIRST_PERSON.search(text))
 
 
-def _point4_clause(text: str) -> str:
-    text = _compact(text).strip('「」“”"')
-    return text.replace("熄灯", "关灯").replace("第二天", "次日")
-
-
 def _subject_role(text: str) -> tuple[str, str]:
-    """Return a subject class without collapsing singular and group subjects."""
+    """Return a subject class without collapsing single, group and other people."""
     text = _compact(text).strip('「」“”"')
     subjects = (
         ("本人", re.compile(r"^(?:被测用户|本人|我(?!们))")),
@@ -275,324 +302,483 @@ def _subject_role(text: str) -> tuple[str, str]:
     return "隐含", text
 
 
-def _canonical_terms(text: str) -> tuple[tuple[str, ...], str]:
-    """Protect known synonym phrases before removing grammatical filler."""
-    aliases = {
-        alias: canonical
-        for canonical, values in _PREFERENCE_TERMS
-        for alias in values
-    }
-    pattern = re.compile("|".join(re.escape(alias) for alias in sorted(aliases, key=len, reverse=True)))
-    text = pattern.sub(lambda match: f"§{aliases[match.group()]}§", text)
-    tokens = tuple(re.findall(r"§([^§]+)§", text))
-    residue = re.sub(r"§[^§]+§", "", text)
-    return tokens, residue
+_TOPIC_PREFIX = re.compile(
+    r"^(?:(?:关于|对于|至于|针对|围绕)[^,:，：;；]{1,80}"
+    r"|就[^,:，：;；]{1,80}(?:而言)?)[,:，：]"
+)
+_TOPIC_LABEL = re.compile(
+    r"^(?:(?:关于|对于|至于|针对|围绕)[^,:，：;；]{1,80}"
+    r"|就[^,:，：;；]{1,80}(?:而言)?)$"
+)
 
 
-def _preference_signature(text: str) -> tuple[str, tuple[str, ...]] | None:
-    """Extract a semantic signature while retaining explicit action ordering."""
-    text = _compact(text).strip('。.!?；;，,「」“”"')
-    if not re.search(r"希望|偏好|想要|喜欢|倾向于|最好|建议", text):
-        return None
-    topic_first = _TOPIC_FIRST.fullmatch(text)
-    if topic_first:
-        speaker = topic_first.group("speaker") or ""
-        role = "群体" if speaker in ("我们", "咱们", "大家") or speaker.startswith("室友") else "本人"
-        body = topic_first.group(1) + topic_first.group(3)
-    else:
-        role, body = _subject_role(text)
-    # A standalone preference such as “希望先商量……” conventionally speaks
-    # for the profiled person. Explicit group or third-person subjects remain
-    # distinct and are never collapsed into this default.
-    if role == "隐含":
-        role = "本人"
-    body = re.sub(r"^(?:关于|对于|至于)", "", body)
-    for marker in ("希望", "偏好", "想要", "喜欢", "倾向于", "最好", "建议"):
-        body = body.replace(marker, "")
-    tokens, residue = _canonical_terms(body)
-    tokens = list(tokens)
-    # Keep the ordering cues and the ordered action terms in the signature.
-    # The rest of the vocabulary remains order-independent so ordinary word
-    # reordering can still pass, while ``borrow before ask`` cannot become
-    # equivalent to ``borrow after ask``.
-    temporal_markers = []
-    for match in re.finditer(r"提前|事先|预先|之前|以前|之后|以后|用完|用过|先|再|前|后|然后", body):
-        marker = match.group()
-        if marker in ("提前", "事先", "预先", "先"):
-            marker = "先"
-        elif marker in ("之前", "以前", "前"):
-            marker = "前"
-        elif marker in ("之后", "以后", "用完", "用过", "后"):
-            marker = "后"
-        elif marker == "然后":
-            marker = "再"
-        if not temporal_markers or temporal_markers[-1] != marker:
-            temporal_markers.append(marker)
-    residue = _PREFERENCE_FILLER.sub("", residue)
-    residue = re.sub(r"[。.!?；;，,：:]", "", residue)
-    if residue:
-        tokens.append("余:" + residue)
-    action_order = _action_order_signature(body)
-    if action_order:
-        tokens.append("动作序:" + ">".join(action_order))
-        if len(action_order) > 2 and temporal_markers:
-            tokens.append("多动作时间词:" + "/".join(temporal_markers))
-    elif temporal_markers and tokens:
-        tokens.append("序:" + "/".join(tokens) + "|" + "/".join(temporal_markers))
-    if not tokens:
-        return None
-    return role, tuple(sorted(tokens))
+def _strip_topic_prefix(text: str) -> str:
+    return _TOPIC_PREFIX.sub("", _compact(text))
 
 
-def _without_local_condition(text: str, entry: Entry) -> str:
-    condition = _point4_clause(entry.condition)
-    if condition in ("", "通用", "不限", "无特定条件"):
-        return text
-    # Only lift a leading, intact condition. Quantifiers or changed conditions stay in the body.
-    head, comma, body = text.partition(",")
-    if comma and head.removeprefix("在") == condition:
-        return body
-    if condition.endswith(("时", "情况下")) and text.startswith(condition):
-        return text[len(condition):].lstrip(",")
-    return text
+def _strip_condition_prefix(text: str) -> str:
+    text = _strip_topic_prefix(text)
+    match = re.match(
+        r"^(?:如果|若|要是|一旦)?[^,，:：]{1,80}(?:的时候|时|情况下)[,，:：]?",
+        text,
+    )
+    return text[match.end():] if match else text
 
 
-def _coordination(text: str) -> tuple[str, str, bool, bool, str] | None:
-    """Read negotiation, its timing, and its topic as separate parts."""
-    text, *examples = _EXAMPLE_START.split(text, maxsplit=1)
-    example = examples[0] if examples else ""
-    if _POINT4_SCOPE_CUE.search(text) or _POINT4_DETAILS.search(text):
-        return None
-    text = _compact(text)
-    topic_first = _TOPIC_FIRST.fullmatch(_compact(text).strip('。.!?；;，,"'))
-    if topic_first:
-        speaker = topic_first.group("speaker") or ""
-        speaker_role = "群体" if speaker in ("我们", "咱们", "大家") or speaker.startswith("室友") else "本人"
-    else:
-        speaker_role, _ = _subject_role(text)
-        if speaker_role == "隐含":
-            speaker_role = "本人"
-    talks = list(_COORDINATE.finditer(text))
-    if len(talks) != 1 or _POINT4_OTHER_STANCE.search(text):
-        return None
-    if examples and not _POINT4_DETAILS.fullmatch(_compact(example)):
-        return None
-    talk = talks[0]
-    before, after = text[:talk.start()], text[talk.end():]
-    if re.search(r"(?:再|然后)$", before) or re.search(r"(?:商量|协商|讨论|沟通|谈)", after):
-        return None
-    if "," in after or before.count(",") > 1:
-        return None
-    early = bool(re.search(r"先|提前|事先|预先", before))
-    time_flag = bool(_TIME_TOPIC.search(before + after))
-    topic = before + after
-    topic = re.sub(r"(?:希望|偏好|想要|喜欢|倾向于|最好|建议|可能|想)", "", topic)
-    topic = re.sub(r"(?:被测用户|本人|我(?!们)|咱们|我们|大家|和室友|跟室友|与室友|一起)", "", topic)
-    topic = re.sub(r"(?:先|提前|事先|预先|一下|再定|再|定|好)", "", topic)
-    topic = re.sub(r"^(?:关于|对于|至于)", "", topic)
-    topic = topic.replace("宿舍", "")
-    topic = re.sub(r"(?:什么时候|几点|时间)", "", topic)
-    topic = re.sub(r"前", "", topic)
-    topic = re.sub(r"的$", "", topic).replace(",", "")
-    topic = topic.strip('。.!?；;，,')
-    for old, new in _REWORDINGS:
-        topic = topic.replace(old, new)
-    if not topic:
-        return None
-    return speaker_role, topic, time_flag, early, _claim_key(example) if example else ""
+def _subject_compatible(claim: str, sources: list[str]) -> bool:
+    claim_role, _ = _subject_role(_strip_condition_prefix(claim))
+    source_roles = {_subject_role(source)[0] for source in sources}
+    source_roles.discard("隐含")
+    if claim_role == "隐含":
+        return True
+    if not source_roles:
+        return claim_role in ("本人", "隐含")
+    return claim_role in source_roles
 
 
-def _fact_clause(clause: str) -> tuple[str, str, str]:
-    role, clause = _subject_role(clause)
-    clause = _compact(clause).strip('。.!?；;，,「」“”"').replace("公用", "共用")
-    # A literal value needs the same measured object. Merely finding the number is insufficient.
-    measured = _MEASUREMENT.fullmatch(clause)
-    if measured:
-        return (role, *measured.groups())
-    reversed_measure = _REVERSED_MEASUREMENT.fullmatch(clause)
-    if reversed_measure:
-        value, subject = reversed_measure.groups()
-        return role, subject, value
-    return role, clause, ""
+def _negation_compatible(claim: str, sources: list[str]) -> bool:
+    claim_negative = bool(_NEGATED_STANCE.search(_compact(claim)))
+    source_negative = any(_NEGATED_STANCE.search(_compact(source)) for source in sources)
+    return claim_negative == source_negative
 
 
-def _simple_preference(text: str) -> tuple[str, tuple[str, ...]] | None:
-    if _COORDINATE.search(text) or _POINT4_SCOPE_CUE.search(text) or _POINT4_DETAILS.search(text):
-        return None
-    return _preference_signature(text)
-
-
-def _supported_statement(claim: str, source: str) -> bool:
-    source_clean = _compact(source)
-    claim_clean = _compact(claim)
-    source_hedged = bool(_POINT4_HEDGE.match(source_clean))
-    claim_hedged = bool(_POINT4_HEDGE.match(claim_clean))
-    if source_hedged != claim_hedged:
+def _scope_compatible(claim: str, sources: list[str], question: str) -> bool:
+    allowed = set(_FREQUENCY_SCOPE.findall(_compact(" ".join((*sources, question)))))
+    claimed = set(_FREQUENCY_SCOPE.findall(_compact(claim)))
+    if not claimed <= allowed:
         return False
-    for parse in (_coordination, _simple_preference):
-        relation = parse(claim)
-        if relation is not None and relation == parse(source):
+    source_restricted = any(_RESTRICTED_SCOPE.search(_compact(source)) for source in sources)
+    claim_restricted = bool(_RESTRICTED_SCOPE.search(_compact(claim)))
+    return not source_restricted or claim_restricted
+
+
+def _unsupported_completed_action(claim: str, sources: list[str]) -> bool:
+    return bool(
+        _COMPLETION_MARKER.search(_compact(claim))
+        and not any(_COMPLETION_MARKER.search(_compact(source)) for source in sources)
+    )
+
+
+def _unsupported_new_decision(claim: str, sources: list[str]) -> bool:
+    return bool(
+        _NEW_DECISION.search(_compact(claim))
+        and not any(_NEW_DECISION.search(_compact(source)) for source in sources)
+    )
+
+
+def _has_parenthetical(text: str) -> bool:
+    return bool(re.search(r"[()（）]", _compact(text)))
+
+
+def _claim_clauses(text: str) -> list[str]:
+    compact = _compact(text).strip('。.!?；;，,「」“”"')
+    clauses: list[str] = []
+    for part in _CLAUSE_SEPARATOR.split(compact):
+        if not part:
+            continue
+        clauses.extend(item for item in _REPEATED_SUBJECT.split(part) if item)
+    return [part.strip() for part in clauses if part.strip()]
+
+
+def _action_families(text: str) -> set[str]:
+    compact = _compact(text)
+    return {name for name, pattern in _ACTION_GROUPS if pattern.search(compact)}
+
+
+def _without_actions_and_filler(text: str) -> str:
+    text = _claim_key(text)
+    for _name, pattern in _ACTION_GROUPS:
+        text = pattern.sub(" ", text)
+    text = _ACTION_FILLER.sub(" ", text)
+    text = _GENERIC_CONTEXT.sub(" ", text)
+    return re.sub(r"[\W_]+", "", text, flags=re.UNICODE)
+
+
+def _content_terms(text: str) -> set[str]:
+    terms = tokens(_without_actions_and_filler(text))
+    terms.update(
+        f"@event:{name}"
+        for name, pattern in _EVENT_GROUPS
+        if pattern.search(_compact(text))
+    )
+    return terms - {"本人", "咱们", "我们", "大家", "被测"}
+
+
+def _proposal_residue(text: str) -> str:
+    residue = _without_actions_and_filler(text)
+    return _PROPOSAL_CONTEXT.sub("", residue)
+
+
+def _content_coverage(claim: str, context: str) -> float:
+    claim_terms = _content_terms(claim)
+    if not claim_terms:
+        return 1.0
+    context_terms = _content_terms(context)
+    if not context_terms:
+        return 0.0
+    return len(claim_terms & context_terms) / len(claim_terms)
+
+
+def _context_overlap(text: str, context: str) -> bool:
+    residue = _without_actions_and_filler(text)
+    if not residue:
+        return True
+    if residue in _claim_key(context):
+        return True
+    return _content_coverage(text, context) >= 0.5
+
+
+def _generic_lexical_support(claim: str, sources: list[str]) -> bool:
+    claim_terms = _content_terms(claim)
+    source_terms = _content_terms(" ".join(sources))
+    if not claim_terms or not source_terms:
+        return False
+    overlap = claim_terms & source_terms
+    return len(overlap) >= 2 and len(overlap) / len(claim_terms) >= 0.5
+
+
+def _semantic_support(
+    claim: str, entry: Entry, support_scorer: ClaimSupportScorer | None,
+) -> bool:
+    return bool(support_scorer is not None and support_scorer(claim, [entry]))
+
+
+def _condition_clause(clause: str) -> str:
+    compact = _strip_topic_prefix(clause).strip("。.!?；;，,")
+    compact = _CONDITION_HEAD.sub("", compact)
+    match = _CONDITION_TAIL.fullmatch(compact)
+    if match:
+        return match["body"]
+    prefix = re.fullmatch(
+        r"(?:如果|若|要是|一旦)(?P<body>.{1,80}?)(?:的话)?",
+        compact,
+    )
+    return prefix["body"] if prefix else ""
+
+
+def _condition_grounded(condition: str, question: str) -> bool:
+    return bool(condition and question and _context_overlap(condition, question))
+
+
+def _condition_satisfied_by_context(condition: str, context: str) -> bool:
+    condition_key = _claim_key(condition)
+    context_key = _claim_key(context)
+    return bool(
+        condition_key
+        and context_key
+        and (condition_key in context_key or _condition_grounded(condition, context))
+    )
+
+
+def _proposal_action_link(
+    source_families: set[str], question_families: set[str],
+) -> bool:
+    if source_families:
+        return bool(source_families & {"协商", "了解"})
+    return bool(question_families & _SAFE_PROPOSAL_ACTIONS)
+
+
+def _clause_source_support(
+    clause: str, entry: Entry, question: str, *,
+    inference: bool, support_scorer: ClaimSupportScorer | None,
+) -> bool:
+    source = entry.content
+    claim_families = _action_families(clause)
+    source_families = _action_families(source)
+    question_families = _action_families(question)
+    if claim_families:
+        if not claim_families.intersection(source_families):
+            if (
+                inference
+                and claim_families <= _SAFE_PROPOSAL_ACTIONS
+                and (
+                    _content_coverage(clause, source) >= 0.5
+                    or _content_coverage(clause, question) >= 0.5
+                )
+                and _proposal_action_link(source_families, question_families)
+            ):
+                return True
+            if source_families:
+                return False
+            return _semantic_support(clause, entry, support_scorer)
+        if (
+            _content_coverage(clause, source) >= 0.5
+            or (inference and _content_coverage(clause, question) >= 0.5)
+            or (
+                inference
+                and claim_families <= _SAFE_PROPOSAL_ACTIONS
+                and not _proposal_residue(clause)
+                and _proposal_action_link(source_families, question_families)
+            )
+            or _semantic_support(clause, entry, support_scorer)
+        ):
             return True
-    # Keep other factual clauses intact, except where the measurement and its object can be read.
-    # Preserve their order so qualifiers cannot move to another clause.
-    return [_fact_clause(clause) for clause in claim.split(",")] == [
-        _fact_clause(clause) for clause in source.split(",")
-    ]
+        return False
+    return (
+        _generic_lexical_support(clause, [source])
+        or _semantic_support(clause, entry, support_scorer)
+    )
 
 
-def validate_reply_claim(text: object, entry: Entry) -> str:
-    """Point 4 checks one selected entry at a time and returns the display wording."""
+def _entry_supports_claim(
+    claim: str, clauses: list[str], entry: Entry, question: str, *,
+    inference: bool, support_scorer: ClaimSupportScorer | None,
+) -> bool:
+    return any(
+        not _condition_clause(clause)
+        and _clause_source_support(
+            clause, entry, question,
+            inference=inference, support_scorer=support_scorer,
+        )
+        for clause in clauses
+    )
+
+
+_ORDER_CONNECTOR = re.compile(
+    r"之前|以前|之后|以后|然后|先|再|(?<!提)(?<!目)(?<!事)前|(?<![之以然])后"
+)
+
+
+def _event_text(text: str) -> str:
+    compact = _claim_key(text)
+    compact = re.sub(
+        r"^(?:本人|被测用户|咱们|我们|大家|请|可以|应该|需要|希望|想|愿意|"
+        r"倾向于|偏好|可能|先|再|然后|又|也|就|都)+",
+        "",
+        compact,
+    )
+    return compact.strip("，,；;。.!?！？")
+
+
+def _ordered_events(text: str) -> list[str]:
+    compact = _claim_key(text)
+    matches = list(_ORDER_CONNECTOR.finditer(compact))
+    for match in matches:
+        marker = match.group(0)
+        left = _event_text(compact[:match.start()])
+        right = _event_text(compact[match.end():])
+        if len(left) < 2 or len(right) < 2:
+            continue
+        if marker in ("之前", "以前", "前"):
+            return [right, left]
+        if marker in ("之后", "以后", "然后", "后"):
+            return [left, right]
+        if marker in ("先", "再"):
+            return [left, right]
+    return []
+
+
+def _event_terms(text: str) -> set[str]:
+    compact = _claim_key(text)
+    terms = tokens(compact)
+    terms.update(
+        f"@event:{name}"
+        for name, pattern in _EVENT_GROUPS
+        if pattern.search(compact)
+    )
+    return terms
+
+
+def _action_order_conflicts(claim: str, sources: list[str]) -> bool:
+    source_orders = [_ordered_events(source) for source in sources]
+    claim_order = _ordered_events(claim)
+    if len(claim_order) < 2:
+        return False
+    for source_order in source_orders:
+        if len(source_order) < 2:
+            continue
+        mapped = []
+        for source_event in source_order:
+            source_terms = _event_terms(source_event)
+            scores = [
+                (
+                    100 + min(len(source_event), len(claim_event))
+                    if source_event in claim_event or claim_event in source_event
+                    else len(source_terms & _event_terms(claim_event))
+                )
+                for claim_event in claim_order
+            ]
+            best = max(scores, default=0)
+            if best:
+                mapped.append(scores.index(best))
+        if len(mapped) >= 2 and any(right < left for left, right in zip(mapped, mapped[1:])):
+            return True
+    return False
+
+
+def _claim_relation_supported(
+    claim: str, entries: list[Entry], question: str, *,
+    inference: bool, support_scorer: ClaimSupportScorer | None,
+) -> bool:
+    clauses = _claim_clauses(claim)
+    if not clauses:
+        return False
+    for clause in clauses:
+        condition = _condition_clause(clause)
+        if condition:
+            if any(_generic_lexical_support(condition, [entry.content]) for entry in entries):
+                continue
+            if inference and _condition_grounded(condition, question):
+                continue
+            return False
+        if not any(
+            _clause_source_support(
+                clause, entry, question,
+                inference=inference, support_scorer=support_scorer,
+            )
+            for entry in entries
+        ):
+            return False
+    return all(
+        _entry_supports_claim(
+            claim, clauses, entry, question,
+            inference=inference, support_scorer=support_scorer,
+        )
+        for entry in entries
+    )
+
+
+def _epistemic_clauses(text: str) -> list[str]:
+    """Keep a topic label attached to the predicate it introduces."""
+    clauses = _claim_clauses(text)
+    merged: list[str] = []
+    index = 0
+    while index < len(clauses):
+        if (
+            index + 1 < len(clauses)
+            and _TOPIC_LABEL.fullmatch(clauses[index])
+        ):
+            merged.append(f"{clauses[index]}，{clauses[index + 1]}")
+            index += 2
+            continue
+        merged.append(clauses[index])
+        index += 1
+    return merged
+
+
+def _is_uncertainty_clause(clause: str) -> bool:
+    compact = _strip_topic_prefix(_compact(clause).strip('「」“”"'))
+    if not compact:
+        return False
+    if _FOLLOW_UP_ASSERTION.search(compact):
+        return False
+    shortage = _EPISTEMIC_SHORTAGE.match(compact)
+    if shortage:
+        residue = compact[shortage.end():].lstrip(",，:：")
+        if _EPISTEMIC_ASSERTIVE_RESIDUE.match(residue):
+            return False
+    for connector in _CONCLUSION_CONNECTOR.finditer(compact):
+        prefix = compact[max(0, connector.start() - 8):connector.start()]
+        if re.search(r"(?:不足以|未能|没有|无法|不能|难以|未|无)$", prefix):
+            continue
+        if not _UNCERTAINTY_MARKER.search(connector["tail"]):
+            return False
+    if re.fullmatch(
+        r"(?:(?:这|本项)(?:仍)?是)?(?:一项)?有限推断"
+        r"|第[一二三四]项仍是有限推断"
+        r"|第一人称表达仍须本人确认"
+        r"|依据只有[^,，;；]{1,40}(?:偏好|信息|记录)"
+        r"|(?:需由|仍需)本人(?:之后)?(?:确认|补充|核对)"
+        r"|不代表本人已(?:经)?(?:同意|接受|决定)"
+        r"|实际会怎样仍要看当时的情形",
+        compact,
+    ):
+        return True
+    return bool(_UNCERTAINTY_MARKER.search(compact))
+
+
+def _validate_epistemic_text(text: str) -> None:
+    for clause in _epistemic_clauses(text):
+        if not _is_uncertainty_clause(clause):
+            raise ModelValidationError(
+                "不确定性或未知说明含有未能核对的分句",
+                code="EPISTEMIC_TEXT_INVALID",
+            )
+
+
+def _validate_follow_up(follow_up: str, question: str) -> None:
+    compact = _compact(follow_up)
+    if not compact.endswith(("?", "？")) or compact.count("?") + compact.count("？") != 1:
+        raise ModelValidationError("未知追问须为单个具体问题", code="FOLLOW_UP_INVALID")
+    if (
+        _FOLLOW_UP_ASSERTION.search(compact)
+        or _FOLLOW_UP_FACTUAL_PREMISE.search(compact)
+        or _FOLLOW_UP_CONCLUSION_ASSERTION.search(compact)
+    ):
+        raise ModelValidationError("未知追问不得夹带个人事实", code="FOLLOW_UP_INVALID")
+    if _FINALIZED_ACTION_IN_QUESTION.search(compact):
+        raise ModelValidationError("未知追问不得把未确认事项当作已定", code="FOLLOW_UP_INVALID")
+    if not _QUESTION_CUE.search(compact):
+        raise ModelValidationError("未知追问须包含可回答的问题", code="FOLLOW_UP_INVALID")
+    if _VAGUE_QUESTION.search(compact):
+        raise ModelValidationError("未知追问须说明要确认的对象", code="FOLLOW_UP_INVALID")
+    # Specific values inside a question or an explicit request frame are
+    # the asked-for scope. Only separate declarative fragments can introduce
+    # unsupported facts.
+    for fragment in _claim_clauses(compact):
+        if _QUESTION_CUE.search(fragment) or _FOLLOW_UP_REQUEST_FRAME.search(fragment):
+            continue
+        try:
+            _check_specifics(_QUESTION_QUANTITY_FRAME.sub("", fragment), [question])
+        except ModelValidationError as error:
+            raise ModelValidationError(str(error), code="FOLLOW_UP_INVALID") from None
+
+
+def validate_reply_claim(
+    text: object,
+    entries: Entry | list[Entry],
+    *,
+    question: str = "",
+    condition_context: str = "",
+    inference: bool = False,
+    process_record: Entry | None = None,
+    support_scorer: ClaimSupportScorer | None = None,
+) -> str:
+    """Validate one claim against all of its cited records without topic grammar."""
+    cited = [entries] if isinstance(entries, Entry) else list(entries)
+    if not cited:
+        raise ModelValidationError("模型表述缺少可用依据")
     wording = _check_output(text).strip()
     if any(category(char) in ("Cc", "Cf") and char not in "\r\n" for char in wording):
         raise ModelValidationError("模型文字格式无效")
-    # Older fixtures may include this label. Only the local renderer can place it.
-    wording = wording.removeprefix(SIMULATION_LABEL).lstrip("：:。 \r\n")
-    def content(part: str) -> str:
-        text = _point4_clause(part)
-        if entry.status == "模型推断":
-            text = _POINT4_HEDGE.sub("", text)
-        return _without_local_condition(text, entry)
-
-    sources = [content(part) for part in _SENTENCE_END.split(entry.content) if part.strip(' 「」“”"\r\n')]
-    sources = [source for source in sources if source and source not in _POINT4_ASIDES]
-    claims = []
-    for part in _SENTENCE_END.split(wording):
-        claim = _point4_clause(part)
-        if not claim or claim in _POINT4_ASIDES:
-            continue
-        if (SIMULATION_LABEL in part or _POINT4_CONFIRMATION.search(claim)
-                or _CONFIRMED_PREFIX.match(claim)):
-            raise ModelValidationError("模型文字误述了依据状态或确定性")
-        if _POINT4_NEW_DECISION.search(claim):
-            raise ModelValidationError("模型文字替本人作出承诺或决定")
-        claim, _, uncertain = _status_prefix(claim)
-        if uncertain and entry.status != "模型推断":
-            raise ModelValidationError("模型文字误述了依据状态或确定性")
-        claims.append(content(claim))
-    if not claims or any(not claim for claim in claims):
-        raise ModelValidationError("模型文字没有可用表述")
-    # A standalone sentence may depend on the rest of the entry for its scope.
-    if len(claims) != len(sources):
-        raise ModelValidationError("模型表述无法由所引依据支持")
-    for claim, source in zip(claims, sources):
-        if not _supported_statement(claim, source):
-            if _POINT4_DETAILS.search(claim):
-                raise ModelValidationError("具体事实无法支持或与对象、条件不符")
-            raise ModelValidationError("模型表述无法由所引依据支持")
-    return wording
-
-
-# A closed grammar: no slot below accepts arbitrary leftover text. In particular
-# the first action in a plan elicits information; it cannot assert a person's habits.
-_TALK = r"(?:商量|协商|讨论|商议)"
-_DISCUSSION_TOPIC = r"(?:宿舍)?(?:关灯时间|外放音量)"
-_SCHEDULE = r"室友(?:的)?作息(?:不同|不一致)"
-_SCHEDULE_PREFIX = re.compile(rf"(?P<scope>(?:(?:如果|若){_SCHEDULE}(?:时)?|{_SCHEDULE}时)),?")
-_TOPIC_LIST = rf"{_DISCUSSION_TOPIC}(?:[和与、]{_DISCUSSION_TOPIC})*"
-_DISCUSSION_QUESTION = re.compile(
-    rf"(?P<topics>{_TOPIC_LIST})(?:可以|应该)?(?:怎么|怎样|如何)(?:协调|{_TALK})[?]?"
-)
-_TALK_PREFERENCE = re.compile(
-    rf"(?:本人|被测用户|我)?(?P<hedge>可能|或许)?(?:希望|偏好|倾向于)"
-    rf"(?:先|提前|预先){_TALK}(?:宿舍)?(?P<topic>关灯时间|外放音量)"
-)
-_ASK_SCHEDULE = re.compile(
-    r"(?:可以|不妨|建议)先(?:沟通|交流|了解|聊聊)(?:各自的|彼此的)?(?:休息安排|作息(?:安排)?)"
-)
-_DISCUSS_LIGHTS = re.compile(rf"{_TALK}(?:合适的)?(?:宿舍)?关灯时间")
-
-# Epistemic clauses only have nominal slots. No arbitrary subject, predicate,
-# quote or embedded proposition can hide before/after an uncertainty marker.
-_GAP_NOUN = (
-    r"(?:(?:这项|这一|该|其他|实际|具体)?(?:偏好|选择|安排|作息|情况|资料)"
-    r"|床位偏好|关灯时间|外放音量)"
-)
-_GAP_SUBJECT = rf"{_GAP_NOUN}(?:和{_GAP_NOUN})?"
-_UNSETTLED = r"(?:尚未|仍未|还未|未)(?:确认|确定)|尚未知晓|仍待本人确认"
-_UNKNOWN_CLAUSE = re.compile(
-    rf"(?:目前|现在)?(?:"
-    rf"(?:现有)?资料(?:不足|没有说明|无法判断(?:{_GAP_SUBJECT})?)"
-    rf"|没有足够资料(?:确认|判断)(?:{_GAP_SUBJECT})?"
-    rf"|(?:{_GAP_SUBJECT})?(?:{_UNSETTLED})"
-    rf"|(?:尚未|还未|无法)(?:确认|确定)(?:{_GAP_SUBJECT})"
-    rf"|未知|不确定)"
-)
-_INFERENCE_LIMIT = re.compile(r"(?:(?:这|本项)(?:仍)?是)?(?:一项)?有限推断")
-_FOLLOW_UP_QUESTION = re.compile(
-    rf"(?:请问)?(?:你|您|本人)(?:更)?(?:希望|想)(?:本人)?"
-    rf"(?:优先考虑哪(?:项|类|种)(?:安排|床位|方案)|补充说明哪些(?:情况|安排)"
-    rf"|(?:怎么|怎样|如何)(?:协调|{_TALK}){_DISCUSSION_TOPIC}|几点关灯)[?]"
-)
-
-
-def _statement(text: str) -> str:
-    # Remove at most one terminal stop. Parentheses, punctuation and conjunctions
-    # inside the statement remain input to the grammar.
-    return re.sub(r"[。.]$", "", _compact(text)).replace("熄灯", "关灯")
-
-
-def _split_schedule_scope(text: str) -> tuple[str, str]:
-    match = _SCHEDULE_PREFIX.match(text)
-    return (match["scope"], text[match.end():]) if match else ("", text)
-
-
-def _validate_epistemic_text(text: str, *, extra_clauses: tuple[str, ...] = ()) -> None:
-    for clause in re.split(r"[,;。.]", _statement(text)):
-        if _UNKNOWN_CLAUSE.fullmatch(clause) or clause in extra_clauses:
-            continue
-        if extra_clauses and _INFERENCE_LIMIT.fullmatch(clause):
-            continue
-        raise ModelValidationError("不确定性或未知说明含有未能核对的分句")
-
-
-def _validate_inference_claim(
-    text: str, cited: list[Entry], question: str, process_record: Entry | None,
-) -> str:
-    """Return the supported topic after consuming the entire inference segment."""
-    wording = _statement(text)
-    if (_POINT4_CONFIRMATION.search(wording) or _CONFIRMED_PREFIX.match(wording)
-            or _POINT4_NEW_DECISION.search(wording)):
-        raise ModelValidationError("推断文字误述为已确认或既成决定")
+    if SIMULATION_LABEL in wording or _has_parenthetical(wording):
+        raise ModelValidationError("模型文字格式无效")
+    if _POINT4_CONFIRMATION.search(wording) or _CONFIRMED_PREFIX.match(wording):
+        raise ModelValidationError("模型文字误述了依据状态或确定性")
+    if _unsupported_new_decision(wording, [entry.content for entry in cited]):
+        raise ModelValidationError("模型文字新增了依据中没有的决定")
     if process_record is not None:
-        # Both callers supply this record only after the local question AND the
-        # complete review/owner-decision record passed the Z-02 process grammar.
-        if cited == [process_record] and wording == _statement(process_record.content):
-            return ""
-        raise ModelValidationError("核实流程的推断须保留所选完整流程")
-
-    question_scope, question_body = _split_schedule_scope(_compact(question).replace("熄灯", "关灯"))
-    claim_scope, body = _split_schedule_scope(wording)
-    request = _DISCUSSION_QUESTION.fullmatch(question_body)
-    if not request or (claim_scope and not question_scope):
-        raise ModelValidationError("原问题或候选条件不属于可核对的协商关系")
-    topics = {name.removeprefix("宿舍") for name in re.split(r"[和与、]", request["topics"])}
-
-    restatement = _TALK_PREFERENCE.fullmatch(body)
-    if restatement:
-        topic = restatement["topic"]
-    else:
-        # A hypothetical context supplies the reason to ask about schedules;
-        # the cited preference must independently support negotiating lights.
-        steps = re.split(r",?再", body)
-        if (not question_scope or len(steps) != 2 or not _ASK_SCHEDULE.fullmatch(steps[0])
-                or not _DISCUSS_LIGHTS.fullmatch(steps[1])):
-            raise ModelValidationError("推断中有未能逐项核对的动作或独立陈述")
-        topic = "关灯时间"
-    if topic not in topics:
-        raise ModelValidationError("推断对象不是原问题所问的协商事项")
-
+        if cited != [process_record] or _claim_key(wording) != _claim_key(process_record.content):
+            raise ModelValidationError("核实流程的推断须保留所选完整流程")
+    claim_key = _claim_key(wording)
     for entry in cited:
-        source = _TALK_PREFERENCE.fullmatch(_statement(entry.content))
-        if not source or source["topic"] != topic:
-            raise ModelValidationError("所引依据未完整支持该对象的先协商偏好")
-        if restatement and source["hedge"] and not restatement["hedge"]:
-            raise ModelValidationError("推断转述不得删去依据中的不确定性")
-        condition = _compact(entry.condition)
-        if condition not in ("", "通用", "不限", "无特定条件") and not (
-            condition == claim_scope == question_scope
+        condition = _claim_key(entry.condition)
+        if (
+            condition not in ("", "通用", "不限", "无特定条件")
+            and condition not in claim_key
+            and not _condition_satisfied_by_context(condition, condition_context)
         ):
-            raise ModelValidationError("问题与推断未共同保留所引依据的适用条件")
-    return topic
+            raise ModelValidationError("模型文字没有保留依据的适用条件")
+    sources = [entry.content for entry in cited]
+    if not _subject_compatible(wording, sources):
+        raise ModelValidationError("模型文字改变了主张主体")
+    if not _negation_compatible(wording, sources):
+        raise ModelValidationError("模型文字改变了否定方向")
+    if not _scope_compatible(wording, sources, question):
+        raise ModelValidationError("模型文字新增了依据中没有的适用范围")
+    if _unsupported_completed_action(wording, sources):
+        raise ModelValidationError("模型文字新增了依据中没有的已完成事实")
+    if not _claim_clauses(wording):
+        raise ModelValidationError("模型文字没有可用表述")
+    _check_specifics(wording, sources + [question] if inference else sources)
+    if _action_order_conflicts(wording, sources):
+        raise ModelValidationError("模型文字改变了依据中的动作顺序")
+    if not _claim_relation_supported(
+        wording, cited, question,
+        inference=inference, support_scorer=support_scorer,
+    ):
+        raise ModelValidationError("模型表述无法由所引依据支持")
+    return wording
 
 
 @dataclass(frozen=True)
@@ -608,22 +794,24 @@ def validate_natural_response(
     entries: list[Entry],
     *,
     question: str = "",
+    condition_context: str = "",
     allow_empty_evidence: bool = False,
     process_record: Entry | None = None,
+    support_scorer: ClaimSupportScorer | None = None,
 ) -> tuple[list[ValidatedSegment], list[Entry], str | None]:
     """Validate a point-4 natural-language candidate against this request's evidence."""
     if response is None:
-        raise ModelValidationError("适配器未返回候选")
+        raise ModelValidationError("适配器未返回候选", code="STRUCTURE_INVALID")
     if not isinstance(response, dict) or set(response) != {"segments", "follow_up"}:
-        raise ModelValidationError("模型答复结构无效")
+        raise ModelValidationError("模型答复结构无效", code="STRUCTURE_INVALID")
     raw_segments = response["segments"]
     follow_up = response["follow_up"]
     if not isinstance(raw_segments, list) or not 1 <= len(raw_segments) <= 4:
-        raise ModelValidationError("模型片段数量无效")
+        raise ModelValidationError("模型片段数量无效", code="STRUCTURE_INVALID")
     if follow_up is not None and (
         not isinstance(follow_up, str) or not follow_up.strip() or len(follow_up) > 200
     ):
-        raise ModelValidationError("模型追问格式无效")
+        raise ModelValidationError("模型追问格式无效", code="STRUCTURE_INVALID")
 
     by_id: dict[str, Entry] = {}
     for entry in entries:
@@ -643,38 +831,62 @@ def validate_natural_response(
 
     for index, raw in enumerate(raw_segments):
         if not isinstance(raw, dict) or set(raw) != {"text", "status", "evidence_ids", "uncertainty"}:
-            raise ModelValidationError("模型片段结构无效")
+            raise ModelValidationError("模型片段结构无效", code="STRUCTURE_INVALID")
         text = raw["text"]
         status = raw["status"]
         ids = raw["evidence_ids"]
         uncertainty = raw["uncertainty"]
         if not isinstance(text, str) or not text.strip() or len(text) > 300:
-            raise ModelValidationError("模型文字长度或格式无效")
+            raise ModelValidationError("模型文字长度或格式无效", code="TEXT_FORMAT_INVALID")
         if not isinstance(uncertainty, str) or len(uncertainty) > 200:
-            raise ModelValidationError("模型不确定性格式无效")
+            raise ModelValidationError("模型不确定性格式无效", code="TEXT_FORMAT_INVALID")
         if status not in ("confirmed", "inference", "unknown"):
-            raise ModelValidationError("模型认识状态无效")
+            raise ModelValidationError("模型认识状态无效", code="STRUCTURE_INVALID")
         if not isinstance(ids, list) or len(ids) > 3:
-            raise ModelValidationError("模型依据列表无效")
+            raise ModelValidationError("模型依据列表无效", code="STRUCTURE_INVALID")
         if any(not isinstance(item, str) or not item for item in ids):
-            raise ModelValidationError("模型依据编号格式无效")
+            raise ModelValidationError("模型依据编号格式无效", code="STRUCTURE_INVALID")
         if len(set(ids)) != len(ids):
-            raise ModelValidationError("重复引用依据")
+            raise ModelValidationError("重复引用依据", code="STRUCTURE_INVALID")
         if used_ids.intersection(ids):
-            raise ModelValidationError("跨片段重复引用依据")
+            raise ModelValidationError("跨片段重复引用依据", code="STRUCTURE_INVALID")
         if any(item not in by_id for item in ids):
-            raise ModelValidationError("引用编号不存在或不是本次适用依据")
+            raise ModelValidationError(
+                "引用编号不存在或不是本次适用依据",
+                code="STRUCTURE_INVALID",
+            )
 
         total_text += len(text)
         if total_text > 600:
-            raise ModelValidationError("模型答复总长度超限")
+            raise ModelValidationError("模型答复总长度超限", code="TEXT_FORMAT_INVALID")
         if any(category(char) in ("Cc", "Cf") and char not in "\r\n\t" for char in text):
-            raise ModelValidationError("模型文字格式无效")
+            raise ModelValidationError("模型文字格式无效", code="TEXT_FORMAT_INVALID")
         if SIMULATION_LABEL in text:
-            raise ModelValidationError("模拟答复标注只能由本机添加")
-        _check_output(text)
+            raise ModelValidationError(
+                "模拟答复标注只能由本机添加",
+                code="TEXT_FORMAT_INVALID",
+            )
+        try:
+            _check_output(text)
+        except ModelValidationError as error:
+            if status == "unknown" and error.code == "OUTPUT_SAFETY_INVALID":
+                raise ModelValidationError(str(error), code="UNKNOWN_TEXT_INVALID") from None
+            raise
         if uncertainty:
-            _check_output(uncertainty)
+            try:
+                _check_output(uncertainty)
+            except ModelValidationError as error:
+                if status == "unknown" and error.code == "OUTPUT_SAFETY_INVALID":
+                    raise ModelValidationError(
+                        str(error),
+                        code="UNKNOWN_TEXT_INVALID",
+                    ) from None
+                if status == "inference" and error.code == "OUTPUT_SAFETY_INVALID":
+                    raise ModelValidationError(
+                        str(error),
+                        code="EPISTEMIC_TEXT_INVALID",
+                    ) from None
+                raise
 
         cited = [by_id[item] for item in ids]
         if status == "confirmed":
@@ -682,32 +894,47 @@ def validate_natural_response(
                 raise ModelValidationError("确认状态与依据状态不符")
             if not any(part.strip() for part in _SENTENCE_END.split(text)):
                 raise ModelValidationError("模型文字没有可用表述")
-            for item in cited:
-                try:
-                    validate_reply_claim(text, item)
-                except ModelValidationError:
-                    raise ModelValidationError("模型表述无法由所引依据支持") from None
+            try:
+                validate_reply_claim(
+                    text, cited, question=question,
+                    condition_context=condition_context,
+                    inference=False, support_scorer=support_scorer,
+                )
+            except ModelValidationError as error:
+                code = error.code if error.code != "VALIDATION_INVALID" else "CLAIM_SUPPORT_INVALID"
+                raise ModelValidationError("模型表述无法由所引依据支持", code=code) from None
         elif status == "inference":
             if (not cited or not uncertainty
                     or any(item.status not in ("用户确认", "模型推断") for item in cited)):
                 raise ModelValidationError("推断状态、依据或不确定性无效")
-            topic = _validate_inference_claim(text, cited, question, process_record)
-            # These are descriptions of this segment, never proof of its claim.
-            notes = [f"第{'一二三四'[index]}项仍是有限推断"]
-            if has_first_person(text):
-                notes.append("第一人称表达仍须本人确认")
-            if len(cited) == 1 and topic:
-                notes.append(f"依据只有{topic}偏好")
-                if cited[0].status == "模型推断":
-                    notes.append("这是依据一条尚未确认的偏好所作的有限推断")
-            _validate_epistemic_text(uncertainty, extra_clauses=tuple(notes))
+            try:
+                validate_reply_claim(
+                    text, cited, question=question, inference=True,
+                    condition_context=condition_context,
+                    process_record=process_record, support_scorer=support_scorer,
+                )
+            except ModelValidationError as error:
+                code = error.code if error.code != "VALIDATION_INVALID" else "CLAIM_SUPPORT_INVALID"
+                raise ModelValidationError("模型表述无法由所引依据支持", code=code) from None
+            _validate_epistemic_text(uncertainty)
         else:
             has_unknown = True
             if uncertainty == "" or any(item.status != "尚未知晓" for item in cited):
-                raise ModelValidationError("未知状态须保留不确定性且不得引用肯定依据")
-            _validate_epistemic_text(text)
-            _validate_epistemic_text(uncertainty)
-            _check_specifics(text, [item.content + " " + item.condition for item in cited])
+                raise ModelValidationError(
+                    "未知状态须保留不确定性且不得引用肯定依据",
+                    code="UNKNOWN_STATUS_INVALID",
+                )
+            try:
+                _validate_epistemic_text(text)
+                _validate_epistemic_text(uncertainty)
+                _check_specifics(
+                    text,
+                    [item.content + " " + item.condition for item in cited],
+                )
+            except ModelValidationError as error:
+                if error.code == "PRIVACY_INVALID":
+                    raise
+                raise ModelValidationError(str(error), code="UNKNOWN_TEXT_INVALID") from None
         used_ids.update(ids)
         ordered_ids.extend(ids)
         validated.append(ValidatedSegment(text, status, tuple(ids), uncertainty))
@@ -715,13 +942,22 @@ def validate_natural_response(
     if used_ids and len(used_ids) > len(by_id):
         raise ModelValidationError("模型引用总数超过本次依据数")
     if has_unknown and (not isinstance(follow_up, str) or "?" not in follow_up and "？" not in follow_up):
-        raise ModelValidationError("未知片段必须提出具体追问")
+        raise ModelValidationError("未知片段必须提出具体追问", code="FOLLOW_UP_INVALID")
     if follow_up is not None:
-        _check_output(follow_up)
+        try:
+            _check_output(follow_up)
+        except ModelValidationError as error:
+            if error.code == "OUTPUT_SAFETY_INVALID":
+                raise ModelValidationError(str(error), code="FOLLOW_UP_INVALID") from None
+            raise
         if not has_unknown:
-            raise ModelValidationError("只有含未知片段的答复可以附追问")
-        if not _FOLLOW_UP_QUESTION.fullmatch(_compact(follow_up)):
-            raise ModelValidationError("未知追问须为能完整核对的具体问题")
+            raise ModelValidationError("只有含未知片段的答复可以附追问", code="FOLLOW_UP_INVALID")
+        try:
+            _validate_follow_up(follow_up, question)
+        except ModelValidationError as error:
+            if error.code not in ("VALIDATION_INVALID", "OUTPUT_SAFETY_INVALID"):
+                raise
+            raise ModelValidationError(str(error), code="FOLLOW_UP_INVALID") from None
     if by_id and not used_ids:
         raise ModelValidationError("有可用依据时答复必须引用至少一条")
     if not by_id and allow_empty_evidence:
@@ -737,7 +973,17 @@ def validate_proposal_text(text: object, correction: str) -> None:
     claims = list(_claim_parts(_check_output(text)))
     for claim, _, _ in claims:
         _check_specifics(claim, [correction])
-    if not summary_keys or any(confirmed for _, confirmed, _ in claims) or (
-        [_claim_key(claim) for claim, _, _ in claims] != summary_keys
-    ):
+        if not _generic_lexical_support(claim, [correction]):
+            raise ModelValidationError("提议内容无法由本次更正摘要支持")
+        if not _subject_compatible(claim, [correction]):
+            raise ModelValidationError("提议内容改变了更正摘要的主体")
+        if not _negation_compatible(claim, [correction]):
+            raise ModelValidationError("提议内容改变了更正摘要的否定方向")
+        if _unsupported_completed_action(claim, [correction]):
+            raise ModelValidationError("提议内容新增了更正摘要没有的已完成事实")
+        if _unsupported_new_decision(claim, [correction]):
+            raise ModelValidationError("提议内容新增了更正摘要没有的决定")
+        if _action_order_conflicts(claim, [correction]):
+            raise ModelValidationError("提议内容改变了更正摘要的动作顺序")
+    if not summary_keys or not claims or any(confirmed for _, confirmed, _ in claims):
         raise ModelValidationError("提议内容无法由本次更正摘要支持")

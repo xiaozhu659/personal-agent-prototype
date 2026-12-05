@@ -1,0 +1,37 @@
+{
+  "version": "pilot-scenarios-v1",
+  "synthetic_only": true,
+  "purpose": "development_regression_only",
+  "scenarios": [
+    {
+      "id": "VENT-01",
+      "dimension": "宿舍通风与个人偏好",
+      "question": "室友冷热感受不一样时，夜里怎样安排通风和风扇方向？",
+      "changed_condition_question": "白天室友冷热感受不一样时，怎样安排通风和风扇方向？",
+      "profile_a": {"id":"SYN-VENT-A","content":"本人更喜欢风扇朝墙侧吹，避免气流直对休息区域","condition":"夜里"},
+      "profile_b": {"id":"SYN-VENT-B","content":"本人更喜欢风扇朝休息区域送风，让休息位置更快感到凉快","condition":"夜里"},
+      "irrelevant": {"id":"SYN-VENT-X","content":"本人更喜欢用透明盒整理共用工具","condition":""},
+      "condition_requirements": {
+        "SYN-VENT-A": {"daypart":"night"},
+        "SYN-VENT-B": {"daypart":"night"}
+      },
+      "primary_conditions": {"daypart":{"value":"night","status":"confirmed"}},
+      "changed_conditions": {"daypart":{"value":"day","status":"confirmed"}}
+    },
+    {
+      "id": "SOUND-01",
+      "dimension": "宿舍声音与个人偏好",
+      "question": "晚间一位室友需要休息，另一位还要使用电脑，通知音和键盘声怎样协调？",
+      "changed_condition_question": "白天一位室友需要休息，另一位还要使用电脑，通知音和键盘声怎样协调？",
+      "profile_a": {"id":"SYN-SOUND-A","content":"本人更喜欢休息时将手机通知调为静音，并尽量轻声使用键盘","condition":"晚间"},
+      "profile_b": {"id":"SYN-SOUND-B","content":"本人希望晚间保留来电提示声，键盘位置可以避开休息区域","condition":"晚间"},
+      "irrelevant": {"id":"SYN-SOUND-X","content":"本人更喜欢书籍按颜色排列","condition":""},
+      "condition_requirements": {
+        "SYN-SOUND-A": {"daypart":"night"},
+        "SYN-SOUND-B": {"daypart":"night"}
+      },
+      "primary_conditions": {"daypart":{"value":"night","status":"confirmed"}},
+      "changed_conditions": {"daypart":{"value":"day","status":"confirmed"}}
+    }
+  ]
+}

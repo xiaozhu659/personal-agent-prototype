@@ -28,9 +28,11 @@ from deepseek_client import (
     INPUT_USD_PER_MILLION, MODEL, OUTPUT_USD_PER_MILLION, SAFE_ERROR_CODES,
     RESERVE_MULTIPLIER, USD_TO_CNY_CEILING, StageCEvaluationAdapter,
 )
+from local_reranker import LocalRetrievalUnavailable, load_local_retrieval_provider
 from model_rules import SIMULATION_LABEL, has_first_person
 from model_gate import AdapterCallError
 from profile_fields import Entry, SCENE
+from retrieval import VectorRetrievalUnavailable
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,7 +61,8 @@ _RESULT_EVENT_FIELDS = frozenset({
     "documented_version_mapping", "version_mapping_checked_at", "deployed_version",
     "system_fingerprint", "prompt_tokens", "completion_tokens", "request_id",
     "request_state", "attempted_at", "settled_at", "candidate_status", "failure_code",
-    "retrieved", "result_status", "rendering_source", "reason_code", "displayed",
+    "retrieved", "result_status", "rendering_source", "reason_code",
+    "validation_code", "displayed",
 })
 _STOP_EVENT_FIELDS = frozenset({
     "event", "at", "request_attempts", "completed_questions", "partial_questions",
@@ -91,8 +94,9 @@ _RESULT_REASON_CODES = {
 _SAFE_REASON_CODES = SAFE_ERROR_CODES | frozenset(_RESULT_REASON_CODES.values()) | {
     "none", "RUNTIME_ERROR",
 }
-_QUESTION_ID = re.compile(r"(?:C|S)\d{2}|SYN-\d{2}")
+_QUESTION_ID = re.compile(r"(?:C|P|S)\d{2}|SYN-\d{2}")
 _ENTRY_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,127}")
+_VALIDATION_CODE = re.compile(r"[A-Z][A-Z0-9_]{0,63}")
 
 
 def _safe_time(value: object, *, required: bool = False) -> str:
@@ -161,6 +165,10 @@ def _safe_question_id(value: object, *, empty: bool = False) -> str:
 
 def _safe_reason_code(value: object) -> str:
     return value if isinstance(value, str) and value in _SAFE_REASON_CODES else "RUNTIME_ERROR"
+
+
+def _safe_validation_code(value: object) -> str:
+    return value if isinstance(value, str) and _VALIDATION_CODE.fullmatch(value) else ""
 
 
 def _sanitize_run_record(record: dict) -> dict:
@@ -240,6 +248,7 @@ def _sanitize_run_record(record: dict) -> dict:
                 "本机渲染（依据不足）", "本机依据渲染", "本机规则或模板"
             }, "本机规则或模板"),
             "reason_code": _RESULT_REASON_CODES[status],
+            "validation_code": _safe_validation_code(record["validation_code"]),
             "displayed": record["displayed"] is True,
         }
     return common | {
@@ -359,14 +368,18 @@ class PreflightSummary:
 
 
 def preflight_questions(questions: list[dict[str, str]],
-                        profile_entries: list[Entry]) -> PreflightSummary:
+                        profile_entries: list[Entry], *,
+                        embedding_provider=None) -> PreflightSummary:
     counts = {reason: 0 for reason in (STAGE_C_PREFLIGHT_CALLABLE, *_PREFLIGHT_REASON_ORDER)}
     for question in questions:
         stores = {
             "甲": ReadOnlyEvaluationStore([], point4_live=True),
             "乙": ReadOnlyEvaluationStore(profile_entries, point4_live=True),
         }
-        reason = stage_c_pair_preflight(stores, question["text"], scene=SCENE)
+        reason = stage_c_pair_preflight(
+            stores, question["text"], scene=SCENE,
+            embedding_provider=embedding_provider,
+        )
         if reason not in STAGE_C_PREFLIGHT_REASONS:
             raise ValueError("阶段 C 预检返回未知状态")
         counts[reason] += 1
@@ -395,11 +408,15 @@ def _print_preflight_summary(summary: PreflightSummary) -> None:
     )
 
 
-def _read_preflight(questions: list[dict[str, str]]) -> PreflightSummary:
+def _read_preflight(
+    questions: list[dict[str, str]], *, embedding_provider=None,
+) -> PreflightSummary:
     if not FROZEN_V1.is_file():
         raise RuntimeError("冻结 v1 不存在；停止")
     with frozen_readonly_copy(FROZEN_V1) as profile_entries:
-        return preflight_questions(questions, profile_entries)
+        return preflight_questions(
+            questions, profile_entries, embedding_provider=embedding_provider,
+        )
 
 
 def blind_pair_order(rng=None) -> tuple[list[str], dict[str, str]]:
@@ -425,9 +442,9 @@ def _log_path() -> Path:
     return _appdata_dir() / "stage_c_runs.jsonl"
 
 
-def _append_run_record(record: dict) -> None:
+def _append_run_record(record: dict, path: Path | None = None) -> None:
     record = _sanitize_run_record(record)
-    path = _log_path()
+    path = path or _log_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as output:
         output.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
@@ -435,8 +452,11 @@ def _append_run_record(record: dict) -> None:
         os.fsync(output.fileno())
 
 
-def _write_run_record(record: dict) -> None:
-    _append_run_record(_sanitize_run_record(record))
+def _write_run_record(record: dict, path: Path | None = None) -> None:
+    if path is None:
+        _append_run_record(_sanitize_run_record(record))
+    else:
+        _append_run_record(_sanitize_run_record(record), path)
 
 
 def _metadata(answer, model_meta: dict, question_id: str,
@@ -467,7 +487,8 @@ def _metadata(answer, model_meta: dict, question_id: str,
         "failure_code": model_meta.get("failure_code", ""),
         "retrieved": [{"id": item.id, "status": item.status} for item in answer.evidence],
         "result_status": status, "rendering_source": rendering,
-        "reason_code": reason_code, "displayed": True,
+        "reason_code": reason_code, "validation_code": answer.outcome.code,
+        "displayed": True,
     })
 
 
@@ -582,7 +603,10 @@ def _print_run_summary(summary: RunSummary) -> None:
 
 
 def run_live(questions: list[dict[str, str]], api_key: str, ledger_path: Path, *,
-             order_factory=blind_pair_order) -> RunSummary:
+             order_factory=blind_pair_order, embedding_provider=None,
+             run_log_path: Path | None = None,
+             reveal_conditions: bool = False,
+             buffered_results: list[dict[str, str]] | None = None) -> RunSummary:
     started = 0
     completed = 0
     attempts = 0
@@ -619,7 +643,7 @@ def run_live(questions: list[dict[str, str]], api_key: str, ledger_path: Path, *
             "completion_tokens": metadata.get("completion_tokens"),
             "retrieved": [{"id": item.get("id", ""), "status": item.get("status", "")}
                           for item in entries if isinstance(item, dict)],
-        })
+        }, run_log_path)
         if event == "attempt":
             attempts += 1
 
@@ -639,7 +663,8 @@ def run_live(questions: list[dict[str, str]], api_key: str, ledger_path: Path, *
             view = _ScoringView(adapter)
             for question in questions:
                 started += 1
-                print(f"{question['id']} {question['text']}", flush=True)
+                if buffered_results is None:
+                    print(f"{question['id']} {question['text']}", flush=True)
                 conditions, mapping = order_factory()
                 stores = {
                     "甲": ReadOnlyEvaluationStore([], point4_live=True),
@@ -651,21 +676,40 @@ def run_live(questions: list[dict[str, str]], api_key: str, ledger_path: Path, *
                 def show_result(condition, answer, metadata):
                     nonlocal displayed, completed
                     code = mapping[condition]
-                    print(f"{question['id']} [{code}] {view.display(answer)}", flush=True)
+                    label = (
+                        f"{condition}-{'有画像' if condition == '乙' else '无画像'}"
+                        if reveal_conditions else code
+                    )
+                    displayed_answer = view.display(answer)
+                    if buffered_results is None:
+                        print(
+                            f"{question['id']} [{label}] {displayed_answer}",
+                            flush=True,
+                        )
+                    else:
+                        buffered_results.append({
+                            "question_id": question["id"],
+                            "condition": condition,
+                            "label": label,
+                            "answer": displayed_answer,
+                        })
                     displayed += 1
                     if displayed == 2:
                         completed += 1
                     _write_run_record(_metadata(
                         answer, metadata, question["id"], condition, code, mapping,
-                    ))
+                    ), run_log_path)
 
                 answer_stage_c_pair(
                     stores, question["text"], view, scene=SCENE, call_order=conditions,
                     on_condition=lambda condition, q=question, m=mapping: set_condition(q, condition, m),
                     on_result=show_result,
+                    embedding_provider=embedding_provider,
                 )
     except KeyboardInterrupt:
         reason_code = "INTERRUPTED_PENDING"
+    except VectorRetrievalUnavailable:
+        reason_code = "RETRIEVAL_UNAVAILABLE"
     except AdapterCallError as error:
         reason_code = error.code
     except Exception:
@@ -693,7 +737,7 @@ def run_live(questions: list[dict[str, str]], api_key: str, ledger_path: Path, *
             "failure_code": last_metadata.get("failure_code", reason_code),
         }
         try:
-            _write_run_record(stop_record)
+            _write_run_record(stop_record, run_log_path)
         except Exception:
             summary = RunSummary(summary.exit_code, summary.status, summary.request_attempts,
                                  summary.completed_questions, summary.partial_questions,
@@ -704,47 +748,99 @@ def run_live(questions: list[dict[str, str]], api_key: str, ledger_path: Path, *
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Stage C evaluation interface; dry-run is the default")
+    parser = argparse.ArgumentParser(
+        description="Stage C evaluation interface; Qwen retrieval is the default",
+    )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--preflight", action="store_true",
                       help="read-only routing counts; no credentials or external calls")
     mode.add_argument("--live", action="store_true", help="explicitly enter the live point-4 path")
+    retrieval = parser.add_mutually_exclusive_group()
+    retrieval.add_argument(
+        "--keyword-retrieval", action="store_true",
+        help="explicitly use the keyword baseline instead of Qwen vector retrieval",
+    )
+    retrieval.add_argument(
+        "--local-embeddings", action="store_true",
+        help="compatibility alias; local Qwen embedding and reranking is the default",
+    )
     args = parser.parse_args(argv)
     if not args.live and not args.preflight:
+        retrieval_mode = "keyword" if args.keyword_retrieval else "vector"
+        provider = (
+            "关键词检索（显式基线）" if args.keyword_retrieval
+            else "Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B 本地支持性检索"
+        )
         print(
             f"mode=dry-run planned={INITIAL_QUESTION_COUNT} reserve={RESERVE_QUESTION_COUNT} "
-            "requests=0 profile_reads=0 answer_files=0"
+            f"requests=0 profile_reads=0 answer_files=0 retrieval_mode={retrieval_mode} "
+            f"provider={provider} model_loaded=no"
         )
         return 0
     questions = read_questions(INITIAL_QUESTIONS)
+    embedding_provider = None
+    if args.keyword_retrieval:
+        embedding_mode = "关键词检索（显式基线）"
+    else:
+        try:
+            embedding_provider = load_local_retrieval_provider()
+        except LocalRetrievalUnavailable as error:
+            print(f"local_retrieval=unavailable reason={error}", flush=True)
+            return 2
+        embedding_mode = (
+            "Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B 本地支持性检索"
+        )
+    print(
+        f"retrieval_mode={'vector' if embedding_provider is not None else 'keyword'} "
+        f"provider={embedding_mode}",
+        flush=True,
+    )
     if args.preflight:
-        summary = _read_preflight(questions)
+        try:
+            summary = _read_preflight(
+                questions, embedding_provider=embedding_provider,
+            )
+        except VectorRetrievalUnavailable as error:
+            print(f"local_retrieval=unavailable reason={error}", flush=True)
+            return 2
         _print_preflight_summary(summary)
         return 0 if summary.callable_questions else 1
     if not external_settings_disabled(_appdata_dir() / "profile.sqlite3"):
         raise RuntimeError("正式应用外部许可缺失、开启或无法只读核实；停止")
-    summary = _read_preflight(questions)
+    try:
+        summary = _read_preflight(questions, embedding_provider=embedding_provider)
+    except VectorRetrievalUnavailable as error:
+        print(f"local_retrieval=unavailable reason={error}", flush=True)
+        return 2
     _print_preflight_summary(summary)
     if not summary.callable_questions:
         print("live_status=stopped reason=no_callable_questions", flush=True)
         return 1
-    print(live_confirmation_summary())
+    print(live_confirmation_summary(embedding_mode))
     if input("已复核并接受以上运行条件及数据条款？输入 LIVE 继续： ") != "LIVE":
         raise RuntimeError("未确认 live 前置条件；未发起请求")
     api_key = getpass.getpass("DeepSeek API Key (hidden input): ")
     if not api_key:
         raise RuntimeError("未提供 API Key；未发起请求")
-    summary = run_live(questions, api_key, _appdata_dir() / "stage_c_budget_ledger.json")
+    summary = run_live(
+        questions, api_key, _appdata_dir() / "stage_c_budget_ledger.json",
+        embedding_provider=embedding_provider,
+    )
     return summary.exit_code
 
 
-def live_confirmation_summary() -> str:
+def live_confirmation_summary(
+    embedding_mode: str = (
+        "Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B 本地支持性检索"
+    ),
+) -> str:
     return "\n".join((
-        "真实调用前检查（本轮离线修订不运行此模式）",
+        "真实调用前检查（以下为当前实际运行参数）",
         f"请求模型别名：{MODEL}",
         f"官方文档映射（{DOCUMENTATION_CHECKED_AT}）：{DOCUMENTED_VERSION_MAPPING}",
         f"官方英文页峰时价格：输入未命中缓存 ${INPUT_USD_PER_MILLION}/百万 token，输出 ${OUTPUT_USD_PER_MILLION}/百万 token",
         "官方中文页峰时价格：输入未命中缓存 ¥2/百万 token，输出 ¥8/百万 token",
+        f"画像依据检索：{embedding_mode}（仅在匹配条件的条目内排序）",
         "预算按英文价和本机换算估算为峰时 ¥3/¥12，约为中文页价格的 1.5 倍；不计缓存或空闲时段折扣",
         f"本机换算上界：1 美元 = {USD_TO_CNY_CEILING} 元（项目负责人于 2026-12-02 已确认；本地估算上界，不是官方汇率）",
         f"预留系数：{RESERVE_MULTIPLIER} 倍；累计硬上限：人民币 {BUDGET_CNY} 元",

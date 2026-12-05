@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05",
+  "scope": "dormitory_assignment",
+  "run_count": 1,
+  "external_api_requests": 0,
+  "profile_reads": 0,
+  "answer_reads": 0,
+  "frozen_production_hashes_verified": true,
+  "categories": {
+    "unknown_accept": {"passed": 6, "failed": 0},
+    "followup_accept": {"passed": 8, "failed": 0},
+    "unknown_reject": {"passed": 5, "failed": 0},
+    "followup_reject": {"passed": 5, "failed": 0},
+    "diagnostic": {"passed": 3, "failed": 0}
+  },
+  "total": {"passed": 27, "failed": 0},
+  "conclusion": "本轮冷复验只证明冻结后的合成校验规则通过，不代表真实生成质量或本人相似度。"
+}

@@ -1,0 +1,37 @@
+{
+  "version": "pilot-scenarios-v2-trial",
+  "synthetic_only": true,
+  "purpose": "development_regression_only",
+  "scenarios": [
+    {
+      "id": "WASH-NEW-01",
+      "dimension": "宿舍公共洗漱安排",
+      "question": "晚间洗漱的人比较集中，室友作息也有差异，公共洗漱区的先后和临时调整可以怎样商量？",
+      "changed_condition_question": "白天洗漱的人比较集中，室友作息也有差异，公共洗漱区的先后和临时调整可以怎样商量？",
+      "profile_a": {"id":"SYN-WASH-A","content":"本人希望晚间高峰先登记各自想用的时段，并留出可调整的空档","condition":"晚间高峰"},
+      "profile_b": {"id":"SYN-WASH-B","content":"本人更喜欢按实际到达顺序轮流，尽量减少预留时段","condition":"晚间高峰"},
+      "irrelevant": {"id":"SYN-WASH-X","content":"本人更喜欢用透明盒整理共用工具","condition":""},
+      "condition_requirements": {
+        "SYN-WASH-A": {"usage_period":"evening_peak"},
+        "SYN-WASH-B": {"usage_period":"evening_peak"}
+      },
+      "primary_conditions": {"usage_period":{"value":"evening_peak","status":"confirmed"}},
+      "changed_conditions": {"usage_period":{"value":"daytime","status":"confirmed"}}
+    },
+    {
+      "id": "LAUNDRY-NEW-01",
+      "dimension": "宿舍晾晒空间协调",
+      "question": "宿舍晾衣架空间有限，天气潮湿时衣物也不容易干，室友怎样协商晾晒位置和轮换？",
+      "changed_condition_question": "宿舍晾衣架空间有限，天气干燥时室友怎样协商晾晒位置和轮换？",
+      "profile_a": {"id":"SYN-LAUNDRY-A","content":"本人偏好潮湿天气把衣物分散挂在晾衣架两侧，尽量保持间距","condition":"天气潮湿"},
+      "profile_b": {"id":"SYN-LAUNDRY-B","content":"本人偏好潮湿天气按天轮换晾衣架的主要位置，减少反复挪动","condition":"天气潮湿"},
+      "irrelevant": {"id":"SYN-LAUNDRY-X","content":"本人喜欢把文具放在带盖收纳盒里","condition":""},
+      "condition_requirements": {
+        "SYN-LAUNDRY-A": {"weather":"humid"},
+        "SYN-LAUNDRY-B": {"weather":"humid"}
+      },
+      "primary_conditions": {"weather":{"value":"humid","status":"confirmed"}},
+      "changed_conditions": {"weather":{"value":"dry","status":"confirmed"}}
+    }
+  ]
+}

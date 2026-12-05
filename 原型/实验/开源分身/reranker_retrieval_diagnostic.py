@@ -1,0 +1,415 @@
+"""Compare cosine acceptance with embedding recall plus local support reranking."""
+
+from __future__ import annotations
+
+import argparse
+from contextlib import contextmanager
+import hashlib
+import http.client
+import json
+from pathlib import Path
+import re
+import socket
+import sys
+import time
+import urllib.request
+
+
+HERE = Path(__file__).resolve().parent
+PROTOTYPE = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(PROTOTYPE))
+
+from local_reranker import load_local_retrieval_provider
+from profile_fields import SCENE, Entry
+from retrieval import (
+    SEMANTIC_RECALL_LIMIT, SUPPORT_ACCEPT_SCORE, SUPPORT_FACET_ACCEPT_SCORE,
+    SUPPORT_RELATIVE_MARGIN, _cosine, _eligible_entries, _support_score_matrix,
+    search_entries,
+)
+
+
+LEGACY_ACCEPT_SCORE = 0.58
+LEGACY_RELATIVE_MARGIN = 0.06
+THRESHOLD_SWEEP = (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+@contextmanager
+def _network_disabled():
+    def blocked(*_args, **_kwargs):
+        raise RuntimeError("network access is disabled for this diagnostic")
+
+    originals = (
+        socket.create_connection,
+        socket.getaddrinfo,
+        http.client.HTTPConnection.connect,
+        urllib.request.urlopen,
+    )
+    socket.create_connection = blocked
+    socket.getaddrinfo = blocked
+    http.client.HTTPConnection.connect = blocked
+    urllib.request.urlopen = blocked
+    try:
+        yield
+    finally:
+        (
+            socket.create_connection,
+            socket.getaddrinfo,
+            http.client.HTTPConnection.connect,
+            urllib.request.urlopen,
+        ) = originals
+
+
+def _entry(row: dict) -> Entry:
+    return Entry(
+        id=row["id"],
+        content=row["content"],
+        category=row["category"],
+        status=row["status"],
+        source_type="合成资料",
+        source_ref=row["id"],
+        recorded_at="2026-12-05",
+        scene=row["scene"],
+        condition=row["condition"],
+        confidence="中",
+        sensitivity="低",
+        last_confirmed_at="2026-12-05",
+        source_scope="仅本次虚构检索诊断",
+    )
+
+
+def _load_dataset(path: Path) -> dict:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if data.get("synthetic_only") is not True:
+        raise ValueError("dataset must be explicitly synthetic-only")
+    if data.get("purpose") not in (
+        "reranker_development_diagnostic_only",
+        "reranker_validation_once_only",
+        "reranker_validation_once_v2_only",
+    ):
+        raise ValueError("dataset purpose is invalid")
+    entries = data.get("entries")
+    cases = data.get("cases")
+    if not isinstance(entries, list) or not entries or not isinstance(cases, list) or not cases:
+        raise ValueError("dataset entries and cases are required")
+    entry_ids = [row.get("id") for row in entries]
+    case_ids = [row.get("id") for row in cases]
+    if len(entry_ids) != len(set(entry_ids)) or not all(
+        isinstance(item, str) and re.fullmatch(r"R[A-Z0-9]+-E\d+", item)
+        for item in entry_ids
+    ):
+        raise ValueError("entry IDs must be unique diagnostic identifiers")
+    if len(case_ids) != len(set(case_ids)) or not all(
+        isinstance(item, str) and re.fullmatch(r"R[A-Z0-9]+-Q\d+", item)
+        for item in case_ids
+    ):
+        raise ValueError("case IDs must be unique diagnostic identifiers")
+    for case in cases:
+        expected = case.get("expected_ids")
+        if not isinstance(expected, list) or not set(expected).issubset(entry_ids):
+            raise ValueError("case expected IDs are invalid")
+    return data
+
+
+def _legacy_accept(scores: list[tuple[Entry, float]]) -> list[Entry]:
+    if not scores:
+        return []
+    top = scores[0][1]
+    return [
+        entry for entry, score in scores
+        if score >= LEGACY_ACCEPT_SCORE
+        and top - score <= LEGACY_RELATIVE_MARGIN
+    ]
+
+
+def _accept_at(
+    recalled: list[tuple[Entry, float]], support_scores: dict[str, float],
+    threshold: float,
+) -> list[Entry]:
+    return [
+        entry for entry, _cosine_score in recalled
+        if support_scores[entry.id] >= threshold
+    ]
+
+
+def _outcome(expected_ids: list[str], actual: list[Entry]) -> dict:
+    expected = set(expected_ids)
+    actual_ids = [entry.id for entry in actual]
+    actual_set = set(actual_ids)
+    return {
+        "returned_ids": actual_ids,
+        "exact": actual_set == expected,
+        "miss_ids": sorted(expected - actual_set),
+        "false_positive_ids": sorted(actual_set - expected),
+    }
+
+
+def _summarize(rows: list[dict], outcome_key: str) -> dict:
+    outcomes = [row[outcome_key] for row in rows]
+    return {
+        "cases": len(outcomes),
+        "exact_cases": sum(row["exact"] for row in outcomes),
+        "miss_cases": sum(bool(row["miss_ids"]) for row in outcomes),
+        "missed_expected_items": sum(len(row["miss_ids"]) for row in outcomes),
+        "false_positive_cases": sum(bool(row["false_positive_ids"]) for row in outcomes),
+        "false_positive_items": sum(len(row["false_positive_ids"]) for row in outcomes),
+    }
+
+
+def _summarize_miss_stages(rows: list[dict]) -> dict:
+    expected_items = sum(len(row["expected_ids"]) for row in rows)
+    recall_misses = sum(len(row["missed_at_embedding_recall"]) for row in rows)
+    support_misses = sum(len(row["missed_at_support_rerank"]) for row in rows)
+    accepted = sum(
+        len(row["expected_ids"])
+        - len(row["missed_at_embedding_recall"])
+        - len(row["missed_at_support_rerank"])
+        for row in rows
+    )
+    return {
+        "expected_items": expected_items,
+        "accepted_expected_items": accepted,
+        "missed_at_embedding_recall": recall_misses,
+        "missed_at_support_rerank": support_misses,
+    }
+
+
+def _run_case(entries: list[Entry], case: dict, provider) -> dict:
+    eligible = _eligible_entries(
+        entries,
+        case["question"],
+        SCENE,
+        case["category"],
+        case["status"],
+        case["active_condition"],
+    )
+    embedding_started = time.perf_counter()
+    query_vector = provider.embed_query(case["question"])
+    document_vectors = provider.embed_documents([entry.content for entry in eligible])
+    embedding_seconds = time.perf_counter() - embedding_started
+    cosine_rows = sorted(
+        (
+            (entry, max(0.0, _cosine(query_vector, vector)))
+            for entry, vector in zip(eligible, document_vectors)
+        ),
+        key=lambda match: (-match[1], match[0].id),
+    )
+    recalled = cosine_rows[:SEMANTIC_RECALL_LIMIT]
+
+    rerank_started = time.perf_counter()
+    support_queries, support_columns = _support_score_matrix(
+        recalled, case["question"], provider,
+    )
+    reranker_seconds = time.perf_counter() - rerank_started
+    full_support = support_columns[0]
+    effective_support = [
+        max(column[index] for column in support_columns)
+        for index in range(len(recalled))
+    ]
+    support_scores = {
+        entry.id: float(score)
+        for (entry, _cosine_score), score in zip(recalled, full_support)
+    }
+    effective_support_scores = {
+        entry.id: float(score)
+        for (entry, _cosine_score), score in zip(recalled, effective_support)
+    }
+
+    combined = search_entries(
+        entries,
+        case["question"],
+        SCENE,
+        case["category"],
+        case["status"],
+        case["active_condition"],
+        vector_provider=provider,
+    )
+    combined_entries = [entry for entry, _score in combined]
+    combined_ids = {entry.id for entry in combined_entries}
+    expected_ids = list(case["expected_ids"])
+    expected_set = set(expected_ids)
+    recalled_set = {entry.id for entry, _score in recalled}
+    missed_at_embedding_recall = sorted(expected_set - recalled_set)
+    missed_at_support_rerank = sorted(
+        (expected_set & recalled_set) - combined_ids
+    )
+    expected_diagnostics = []
+    eligible_by_id = {entry.id: entry for entry in eligible}
+    cosine_by_id = {entry.id: score for entry, score in cosine_rows}
+    recall_rank_by_id = {
+        entry.id: rank for rank, (entry, _score) in enumerate(recalled, start=1)
+    }
+    for entry_id in expected_ids:
+        if entry_id not in eligible_by_id:
+            stage = "applicability_gate"
+        elif entry_id not in recalled_set:
+            stage = "embedding_recall"
+        elif entry_id not in combined_ids:
+            stage = "support_rerank"
+        else:
+            stage = "accepted"
+        expected_diagnostics.append({
+            "id": entry_id,
+            "stage": stage,
+            "recall_rank": recall_rank_by_id.get(entry_id),
+            "cosine": (
+                round(cosine_by_id[entry_id], 6)
+                if entry_id in cosine_by_id else None
+            ),
+            "support_score": (
+                round(support_scores[entry_id], 6)
+                if entry_id in support_scores else None
+            ),
+            "effective_support_score": (
+                round(effective_support_scores[entry_id], 6)
+                if entry_id in effective_support_scores else None
+            ),
+        })
+    return {
+        "id": case["id"],
+        "question": case["question"],
+        "category": case["category"],
+        "status": case["status"],
+        "active_condition": case["active_condition"],
+        "expected_ids": expected_ids,
+        "expected_diagnostics": expected_diagnostics,
+        "missed_at_embedding_recall": missed_at_embedding_recall,
+        "missed_at_support_rerank": missed_at_support_rerank,
+        "eligible_ids": [entry.id for entry in eligible],
+        "cosines": [
+            {"id": entry.id, "score": round(score, 6)}
+            for entry, score in cosine_rows
+        ],
+        "recalled_ids": [entry.id for entry, _score in recalled],
+        "support_scores": [
+            {"id": entry.id, "score": round(support_scores[entry.id], 6)}
+            for entry, _score in recalled
+        ],
+        "effective_support_scores": [
+            {
+                "id": entry.id,
+                "score": round(effective_support_scores[entry.id], 6),
+            }
+            for entry, _score in recalled
+        ],
+        "support_queries": list(support_queries),
+        "embedding_seconds": round(embedding_seconds, 6),
+        "reranker_seconds": round(reranker_seconds, 6),
+        "legacy_cosine_outcome": _outcome(expected_ids, _legacy_accept(cosine_rows)),
+        "two_stage_outcome": _outcome(expected_ids, combined_entries),
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--dataset", type=Path,
+        default=HERE / "cases" / "reranker_retrieval_dev_v1.json",
+    )
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--embedding-model-dir", type=Path)
+    parser.add_argument("--reranker-model-dir", type=Path)
+    args = parser.parse_args(argv)
+
+    dataset_path = args.dataset.expanduser().resolve()
+    data = _load_dataset(dataset_path)
+    entries = [_entry(row) for row in data["entries"]]
+
+    load_started = time.perf_counter()
+    with _network_disabled():
+        provider = load_local_retrieval_provider(
+            args.embedding_model_dir, args.reranker_model_dir,
+        )
+    load_seconds = time.perf_counter() - load_started
+
+    with _network_disabled():
+        rows = [_run_case(entries, case, provider) for case in data["cases"]]
+
+    sweep = []
+    for threshold in THRESHOLD_SWEEP:
+        outcomes = []
+        for row in rows:
+            expected = set(row["expected_ids"])
+            actual = {
+                score["id"] for score in row["effective_support_scores"]
+                if score["score"] >= threshold
+            }
+            outcomes.append({
+                "exact": actual == expected,
+                "miss_ids": sorted(expected - actual),
+                "false_positive_ids": sorted(actual - expected),
+            })
+        sweep.append({
+            "threshold": threshold,
+            **_summarize([{"outcome": outcome} for outcome in outcomes], "outcome"),
+        })
+
+    report = {
+        "dataset": str(dataset_path),
+        "dataset_sha256": _sha256(dataset_path),
+        "version": data["version"],
+        "synthetic_only": True,
+        "purpose": data["purpose"],
+        "frozen_parameters": {
+            "semantic_recall_limit": SEMANTIC_RECALL_LIMIT,
+            "support_accept_score": SUPPORT_ACCEPT_SCORE,
+            "support_facet_accept_score": SUPPORT_FACET_ACCEPT_SCORE,
+            "support_relative_margin": SUPPORT_RELATIVE_MARGIN,
+            "legacy_cosine_accept_score": LEGACY_ACCEPT_SCORE,
+            "legacy_relative_margin": LEGACY_RELATIVE_MARGIN,
+        },
+        "runtime": {
+            "embedding_model": "Qwen3-Embedding-0.6B",
+            "reranker_model": "Qwen3-Reranker-0.6B",
+            "embedding_model_dir": str(provider.embedding_provider.model_dir),
+            "reranker_model_dir": str(provider.reranker_provider.model_dir),
+            "load_seconds": round(load_seconds, 3),
+            "total_embedding_seconds": round(
+                sum(row["embedding_seconds"] for row in rows), 6,
+            ),
+            "total_reranker_seconds": round(
+                sum(row["reranker_seconds"] for row in rows), 6,
+            ),
+            "model_api_requests": 0,
+            "external_network_requests": 0,
+            "real_profile_reads": 0,
+        },
+        "legacy_cosine_summary": _summarize(rows, "legacy_cosine_outcome"),
+        "two_stage_summary": _summarize(rows, "two_stage_outcome"),
+        "miss_stage_summary": _summarize_miss_stages(rows),
+        "support_threshold_sweep": sweep,
+        "cases": rows,
+        "limitations": [
+            "Synthetic retrieval diagnostics do not establish natural conversation or personal similarity.",
+            "The development batch may guide one parameter freeze and is not independent validation.",
+            "No real profile, teammate answer, screenshot, API key, or external model API was used.",
+        ],
+    }
+    rendered = json.dumps(report, ensure_ascii=False, indent=2)
+    if args.output:
+        target = args.output.expanduser().resolve()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(rendered + "\n", encoding="utf-8")
+        print(f"report={target}")
+    print(json.dumps({
+        "legacy": report["legacy_cosine_summary"],
+        "two_stage": report["two_stage_summary"],
+        "miss_stages": report["miss_stage_summary"],
+        "load_seconds": report["runtime"]["load_seconds"],
+        "embedding_seconds": report["runtime"]["total_embedding_seconds"],
+        "reranker_seconds": report["runtime"]["total_reranker_seconds"],
+        "network_requests": 0,
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

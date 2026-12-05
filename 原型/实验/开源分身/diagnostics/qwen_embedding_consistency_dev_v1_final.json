@@ -1,0 +1,38 @@
+{
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\cases\\qwen_embedding_consistency_dev_v1.json",
+  "version": "qwen-embedding-consistency-dev-v1",
+  "synthetic_only": true,
+  "query_dimension": 1024,
+  "document_dimensions": [
+    1024,
+    1024,
+    1024
+  ],
+  "query_all_finite": true,
+  "documents_all_finite": true,
+  "query_batch_vs_individual_cosine": 1.0,
+  "document_comparisons": [
+    {
+      "text": "夜里需要安静。",
+      "cosine": 1.0,
+      "batch_finite": true,
+      "individual_finite": true
+    },
+    {
+      "text": "室友外放声音较大时，我希望先请他戴上耳机。",
+      "cosine": 1.0,
+      "batch_finite": true,
+      "individual_finite": true
+    },
+    {
+      "text": "返校当天行李很多，可以先靠墙摆放并留出通道。",
+      "cosine": 1.0,
+      "batch_finite": true,
+      "individual_finite": true
+    }
+  ],
+  "cache_policy": "A fresh provider object was created for each round; no vector was reused between rounds.",
+  "model_api_requests": 0,
+  "network_requests": 0,
+  "passed": true
+}

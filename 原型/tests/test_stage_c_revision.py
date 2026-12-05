@@ -402,6 +402,7 @@ class StageCZeroEvidenceTests(unittest.TestCase):
         for required in (MODEL, DOCUMENTED_VERSION_MAPPING, "输入未命中缓存 $0.30", "输出 $1.20",
                          "官方中文页峰时价格", "¥3/¥12", "10 元", "已确认",
                          "2 倍", "100 元", "Improve the model for everyone",
+                         "Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B 本地支持性检索",
                          "API 留存、训练使用、删除条款：未完全核实"):
             self.assertIn(required, text)
 
@@ -578,11 +579,37 @@ class StageCLiveRunSafetyTests(unittest.TestCase):
         self.assertNotIn("本人喜欢打篮球", shown)
         self.assertTrue(all(call["status"] == "settled" for call in ledger["calls"]))
 
+    def test_malformed_candidate_falls_back_and_run_continues(self):
+        summary, transport, records, ledger, shown, _ = self.execute(
+            "malformed-fallback",
+            ["bad_candidate", "auto", "auto", "auto"],
+            question_count=2,
+        )
+        self.assertEqual(len(transport.calls), 4)
+        self.assertEqual(summary.exit_code, 0)
+        self.assertEqual(
+            (summary.request_attempts, summary.completed_questions,
+             summary.partial_questions, summary.not_started_questions),
+            (4, 2, 0, 0),
+        )
+        self.assertEqual(summary.ledger_status, "ready")
+        self.assertFalse(any(row.get("event") == "run_stopped" for row in records))
+        results = [row for row in records if row.get("event") == "condition_result"]
+        self.assertEqual(
+            [row["result_status"] for row in results],
+            [MODEL_FALLBACK, MODEL_PASSED, MODEL_PASSED, MODEL_PASSED],
+        )
+        self.assertIn("调用后回退", shown)
+        self.assertTrue(all(call["status"] == "settled" for call in ledger["calls"]))
+        self.assertEqual(ledger["calls"][0]["candidate_status"], "invalid")
+        self.assertEqual(
+            ledger["calls"][0]["error_code"], "CANDIDATE_STRUCTURE_INVALID"
+        )
+
     def test_first_runtime_failure_stops_before_same_pair_or_next_question(self):
         for name, first, expected_state, expected_ledger_status in (
             ("timeout", TimeoutError("fictional timeout"), "pending_reconciliation",
              "pending_reconciliation"),
-            ("candidate", "bad_candidate", "settled", "ready"),
             ("model", "wrong_model", "settled_unverified", "blocked"),
             ("usage", "missing_usage", "pending_reconciliation", "pending_reconciliation"),
         ):
@@ -599,8 +626,6 @@ class StageCLiveRunSafetyTests(unittest.TestCase):
                 self.assertEqual(sum(row.get("event") == "attempt" for row in records), 1)
                 self.assertFalse(any(row.get("event") == "condition_result" for row in records))
                 self.assertFalse(ledger["calls"][0]["error_code"] == "")
-                if name == "candidate":
-                    self.assertEqual(ledger["calls"][0]["candidate_status"], "invalid")
                 if expected_state == "pending_reconciliation":
                     self.assertGreater(Decimal(ledger["reserved_cny"]), Decimal("0"))
                 if name == "model":
@@ -780,6 +805,7 @@ class StageCRoutingPreflightTests(unittest.TestCase):
             "宿舍读书角的坐垫你偏爱薄一点还是厚一点？",
             "你更倾向选靠窗还是靠门的床位？",
             "你更喜欢用透明盒还是帆布袋收纳公共工具？",
+            "根据已有资料，公共阅览区每周哪一天检查消防通道？",
             "如果室友晚睡，怎样表达希望一起协商关灯时间？",
         )
         for question in questions:
@@ -985,6 +1011,27 @@ class StageCRoutingPreflightTests(unittest.TestCase):
 
         self.assertEqual(selected_by_question, [[], [entry.id]])
 
+    def test_condition_and_content_in_background_are_available_to_retrieval(self):
+        entry = fictional_entry(
+            content="本人希望先商量宿舍关灯时间", ref="F-ROUTE-BACKGROUND-CONDITION",
+            condition="期末复习周",
+        )
+
+        selected_by_question = []
+        for question in (
+            "宿舍关灯时间怎么商量？",
+            "临近期末复习周，宿舍关灯时间怎么商量？",
+        ):
+            with self.subTest(question=question):
+                adapter = self.CountingAdapter()
+                results = answer_stage_c_pair(self.make_stores([entry]), question, adapter)
+                selected = [record["id"] for record in adapter.calls[1][1]["entries"]]
+                selected_by_question.append(selected)
+                self.assertEqual(len(adapter.calls), 2)
+                self.assertEqual(results["乙"][0].outcome.status, MODEL_PASSED)
+
+        self.assertEqual(selected_by_question, [[], [entry.id]])
+
     def test_fact_question_retrieves_fact_without_background_pollution(self):
         preference = fictional_entry(
             content="本人希望先商量宿舍关灯时间", ref="F-ROUTE-FACT-PREFERENCE",
@@ -1048,7 +1095,7 @@ class StageCRoutingPreflightTests(unittest.TestCase):
             shown = view.display(answer)
             self.assertIn("未知，尚未确认", shown)
             self.assertIn("追问：", shown)
-            self.assertIn("早睡还是晚睡", shown)
+            self.assertIn("本人更偏好的选择或可接受范围", shown)
             self.assertNotIn("请本人确认：", shown)
 
     def test_pair_uses_plan_for_unknown_and_supported_inference_display(self):
@@ -1308,6 +1355,8 @@ class StageCRoutingPreflightTests(unittest.TestCase):
                            create=True) as confirm,
               patch.object(run_stage_c.getpass, "getpass",
                            side_effect=AssertionError("key prompted")) as secret,
+              patch.object(run_stage_c, "load_local_retrieval_provider",
+                           return_value=object()) as load_retrieval,
               patch.object(run_stage_c, "StageCEvaluationAdapter") as adapter,
               patch.object(run_stage_c, "_write_run_record") as write_record,
               redirect_stdout(output)):
@@ -1318,6 +1367,7 @@ class StageCRoutingPreflightTests(unittest.TestCase):
         self.assertIn("reason_behavior_boundary=1", output.getvalue())
         confirm.assert_not_called()
         secret.assert_not_called()
+        load_retrieval.assert_called_once_with()
         adapter.assert_not_called()
         write_record.assert_not_called()
         self.assertFalse((root / "appdata" / "stage_c_budget_ledger.json").exists())
@@ -1344,11 +1394,15 @@ class StageCRoutingPreflightTests(unittest.TestCase):
                            create=True) as confirm,
               patch.object(run_stage_c.getpass, "getpass",
                            side_effect=AssertionError("key prompt")) as secret,
+              patch.object(run_stage_c, "load_local_retrieval_provider",
+                           return_value=object()) as load_retrieval,
               redirect_stdout(output)):
             result = run_stage_c.main(["--preflight"])
         self.assertEqual(result, 0)
         self.assertEqual(
             output.getvalue().strip(),
+            "retrieval_mode=vector provider=Qwen3-Embedding-0.6B + "
+            "Qwen3-Reranker-0.6B 本地支持性检索\n"
             "preflight_status=ready total_questions=2 callable_questions=1 "
             "local_takeover_questions=1 reason_intent_ambiguous=0 "
             "reason_behavior_boundary=1 reason_evidence_applicability=0 "
@@ -1358,7 +1412,111 @@ class StageCRoutingPreflightTests(unittest.TestCase):
         write_record.assert_not_called()
         confirm.assert_not_called()
         secret.assert_not_called()
+        load_retrieval.assert_called_once_with()
         self.assertFalse((root / "stage_c_budget_ledger.json").exists())
+
+    def test_keyword_retrieval_is_an_explicit_preflight_baseline(self):
+        root = Path(self.temp.name)
+        frozen = root / "synthetic-frozen.sqlite3"
+        frozen.write_text("synthetic placeholder", encoding="utf-8")
+        questions = [{
+            "id": "SYN-KW-01", "category": "合成", "tag": "合成",
+            "text": "宿舍关灯时间怎么商量？",
+        }]
+        output = io.StringIO()
+        with (patch.object(run_stage_c, "read_questions", return_value=questions),
+              patch.object(run_stage_c, "FROZEN_V1", frozen),
+              patch.object(run_stage_c, "frozen_readonly_copy", return_value=nullcontext([])),
+              patch.object(
+                  run_stage_c, "load_local_retrieval_provider",
+                  side_effect=AssertionError("keyword mode must not load Qwen"),
+              ),
+              redirect_stdout(output)):
+            result = run_stage_c.main(["--preflight", "--keyword-retrieval"])
+
+        self.assertEqual(result, 0)
+        self.assertIn(
+            "retrieval_mode=keyword provider=关键词检索（显式基线）",
+            output.getvalue(),
+        )
+
+    def test_plain_dry_run_does_not_read_questions_or_load_qwen(self):
+        output = io.StringIO()
+        with (patch.object(run_stage_c, "read_questions",
+                           side_effect=AssertionError("questions must not be read")),
+              patch.object(run_stage_c, "load_local_retrieval_provider",
+                           side_effect=AssertionError("model must not be loaded")),
+              redirect_stdout(output)):
+            result = run_stage_c.main([])
+
+        self.assertEqual(result, 0)
+        self.assertIn("requests=0 profile_reads=0", output.getvalue())
+        self.assertIn(
+            "retrieval_mode=vector provider=Qwen3-Embedding-0.6B + "
+            "Qwen3-Reranker-0.6B 本地支持性检索",
+            output.getvalue(),
+        )
+        self.assertIn("model_loaded=no", output.getvalue())
+
+    def test_local_embedding_preflight_failure_is_nonzero_without_keyword_fallback(self):
+        root = Path(self.temp.name)
+        frozen = root / "synthetic-frozen.sqlite3"
+        frozen.write_text("synthetic placeholder", encoding="utf-8")
+        questions = [{
+            "id": "SYN-VEC-01", "category": "合成", "tag": "合成",
+            "text": "夜里宿舍声音怎么协调？",
+        }]
+
+        class BrokenProvider:
+            def embed_query(self, _text):
+                raise RuntimeError("synthetic vector failure")
+
+            def embed_documents(self, _texts):
+                raise AssertionError("query encoding should fail first")
+
+        output = io.StringIO()
+        with (patch.object(run_stage_c, "read_questions", return_value=questions),
+              patch.object(run_stage_c, "FROZEN_V1", frozen),
+              patch.object(
+                  run_stage_c, "frozen_readonly_copy",
+                  return_value=nullcontext([fictional_entry()]),
+              ),
+              patch.object(
+                  run_stage_c, "load_local_retrieval_provider",
+                  return_value=BrokenProvider(),
+              ),
+              patch.object(run_stage_c, "external_settings_disabled",
+                           side_effect=AssertionError("settings check")),
+              patch.object(run_stage_c, "StageCEvaluationAdapter") as adapter,
+              redirect_stdout(output)):
+            result = run_stage_c.main(["--preflight", "--local-embeddings"])
+
+        self.assertEqual(result, 2)
+        self.assertIn("retrieval_mode=vector", output.getvalue())
+        self.assertIn("local_retrieval=unavailable", output.getvalue())
+        self.assertNotIn("preflight_status=", output.getvalue())
+        adapter.assert_not_called()
+
+    def test_missing_local_qwen_stops_default_preflight_before_profile_read(self):
+        output = io.StringIO()
+        with (patch.object(run_stage_c, "read_questions", return_value=[]),
+              patch.object(
+                  run_stage_c, "load_local_retrieval_provider",
+                  side_effect=run_stage_c.LocalRetrievalUnavailable(
+                      "synthetic model missing"
+                  ),
+              ),
+              patch.object(run_stage_c, "FROZEN_V1") as frozen,
+              patch.object(run_stage_c, "external_settings_disabled",
+                           side_effect=AssertionError("settings check")),
+              redirect_stdout(output)):
+            result = run_stage_c.main(["--preflight"])
+
+        self.assertEqual(result, 2)
+        self.assertIn("local_retrieval=unavailable", output.getvalue())
+        self.assertIn("synthetic model missing", output.getvalue())
+        self.assertNotIn("preflight_status=", output.getvalue())
+        frozen.is_file.assert_not_called()
 
 
 class BudgetLedgerValidationTests(unittest.TestCase):

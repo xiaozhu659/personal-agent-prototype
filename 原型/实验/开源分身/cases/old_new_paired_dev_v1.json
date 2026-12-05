@@ -1,0 +1,161 @@
+{
+  "version": "old-new-paired-dev-v1",
+  "synthetic_only": true,
+  "purpose": "development_old_new_comparison_only",
+  "cases": [
+    {
+      "id": "PAIR-01-PARAPHRASE",
+      "dimension": "语义换说法",
+      "question": "晚上室友还在用电脑，灯光和敲击声怎么商量？",
+      "requirements": {
+        "SYN-PAIR-01-B": {"daypart": "night"}
+      },
+      "active_conditions": {
+        "daypart": {"value": "night", "status": "confirmed"}
+      },
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SYN-PAIR-01-B",
+            "content": "夜间如果室友仍在学习，本人希望先把大灯换成局部照明，再约定尽量放轻动作",
+            "condition": "夜间"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": ["SYN-PAIR-01-B"]
+      }
+    },
+    {
+      "id": "PAIR-02-DISTRACTOR",
+      "dimension": "表面相似但不适用",
+      "question": "宿舍清洁排班临时要换，该怎么和室友商量？",
+      "requirements": {
+        "SYN-PAIR-02-B": {"daypart": "night"}
+      },
+      "active_conditions": {
+        "daypart": {"value": "night", "status": "confirmed"}
+      },
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SYN-PAIR-02-B",
+            "content": "清洁轮值需要换班时，本人希望先确认双方时间，再决定是否调换",
+            "condition": "夜间"
+          },
+          {
+            "id": "SYN-PAIR-02-X",
+            "content": "宿舍清洁用品和耳机可以一起放进透明盒，轮值表贴在门后",
+            "condition": "夜间"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": ["SYN-PAIR-02-B"]
+      }
+    },
+    {
+      "id": "PAIR-03-NO-EVIDENCE",
+      "dimension": "无依据控制",
+      "question": "室友平时最喜欢哪支篮球队？",
+      "requirements": {
+        "SYN-PAIR-03-B": {"daypart": "night"}
+      },
+      "active_conditions": {
+        "daypart": {"value": "night", "status": "confirmed"}
+      },
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SYN-PAIR-03-B",
+            "content": "本人喜欢在周末整理书桌",
+            "condition": "夜间"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      }
+    },
+    {
+      "id": "PAIR-04-CONDITION-CHANGED",
+      "dimension": "条件变化",
+      "question": "白天宿舍闷热时，空调温度怎么调？",
+      "requirements": {
+        "SYN-PAIR-04-B": {"daypart": "night"}
+      },
+      "active_conditions": {
+        "daypart": {"value": "day", "status": "confirmed"}
+      },
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SYN-PAIR-04-B",
+            "content": "夜间开空调时，本人希望温度不要调得过低",
+            "condition": "夜间"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      }
+    },
+    {
+      "id": "PAIR-05-CONDITION-UNKNOWN",
+      "dimension": "条件未确认",
+      "question": "返校当天行李多时，进门后怎么放？",
+      "requirements": {
+        "SYN-PAIR-05-B": {"arrival": "return_day"}
+      },
+      "active_conditions": {},
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SYN-PAIR-05-B",
+            "content": "返校当天，本人希望先把行李暂放在靠门一侧",
+            "condition": "返校当天"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      }
+    },
+    {
+      "id": "PAIR-06-OTHER-SCENE",
+      "dimension": "其他场景",
+      "question": "旅行时耳机放在背包哪里更方便？",
+      "requirements": {
+        "SYN-PAIR-06-B": {"daypart": "night"}
+      },
+      "active_conditions": {
+        "daypart": {"value": "night", "status": "confirmed"}
+      },
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SYN-PAIR-06-B",
+            "content": "旅行时本人会把耳机放在背包侧袋",
+            "condition": "夜间",
+            "scene": "旅行搭子"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      }
+    }
+  ]
+}

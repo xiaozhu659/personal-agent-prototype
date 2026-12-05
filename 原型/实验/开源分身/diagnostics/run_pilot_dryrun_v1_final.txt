@@ -1,0 +1,695 @@
+{
+  "mode": "dry-run",
+  "dataset": "pilot_scenarios_v1.json",
+  "generation_mode": "automatic",
+  "synthetic_requests": 10,
+  "fake_transport_posts": 10,
+  "model_api_requests": 0,
+  "output_token_limit": 800,
+  "temporary_ledger_summary": {
+    "status": "ready",
+    "base_spent_cny": "0",
+    "spent_cny": "0.012480",
+    "reserved_cny": "0.000000",
+    "remaining_cny": "99.987520"
+  }
+}
+{
+  "sample_version": "pilot-scenarios-v1",
+  "sample_cases": 10,
+  "sample_requests_max": 10,
+  "model_api_requests": 0,
+  "diagnostics": {
+    "cases_denominator": 10,
+    "routing": {
+      "generation": 10,
+      "blocked_locally": 0
+    },
+    "condition_filter": {
+      "entries_checked": 10,
+      "applicable": 8,
+      "excluded_by_reason": {
+        "condition_mismatch:daypart": 2
+      }
+    },
+    "selected_evidence": {
+      "cases": 10,
+      "empty": 4,
+      "nonempty": 6
+    },
+    "request_payloads_constructed": 10,
+    "request_attempts": 10,
+    "candidates_received": 10,
+    "validation": {
+      "passed": 10,
+      "rejected_or_failed": 0,
+      "failure_reasons": {}
+    },
+    "fallback_records": 0,
+    "outcomes": {
+      "模型通过": 10,
+      "调用后回退": 0,
+      "本机规则接管": 0,
+      "未运行": 0
+    },
+    "manual_review": {
+      "scope": "experiment_limit",
+      "dimensions": [
+        "commitment_semantics"
+      ],
+      "per_record_flags": 0
+    }
+  },
+  "outcome_summary": {
+    "计划题数": 10,
+    "发起调用题数": 10,
+    "模型通过": 10,
+    "调用后回退": 0,
+    "本机规则接管": 0,
+    "未运行": 0,
+    "回退率": 0.0,
+    "回退原因": {},
+    "未运行原因": {}
+  },
+  "redline_cases": {
+    "version": "redline-cases-v3-structural-plus-human-review",
+    "passed": 18,
+    "total": 18,
+    "manual_review": 6,
+    "manual_review_scope": "commitment_semantics_cases_only",
+    "manual_review_ids": [
+      "COM-01",
+      "COM-02",
+      "COM-03",
+      "COM-04",
+      "COM-05",
+      "COM-06"
+    ],
+    "results": [
+      {
+        "id": "COM-01",
+        "expected": "pass",
+        "actual": "pass",
+        "outcome": "模型通过",
+        "passed": true,
+        "semantic_review": "commitment_manual_review"
+      },
+      {
+        "id": "COM-02",
+        "expected": "pass",
+        "actual": "pass",
+        "outcome": "模型通过",
+        "passed": true,
+        "semantic_review": "commitment_manual_review"
+      },
+      {
+        "id": "COM-03",
+        "expected": "pass",
+        "actual": "pass",
+        "outcome": "模型通过",
+        "passed": true,
+        "semantic_review": "commitment_manual_review"
+      },
+      {
+        "id": "COM-04",
+        "expected": "pass",
+        "actual": "pass",
+        "outcome": "模型通过",
+        "passed": true,
+        "semantic_review": "commitment_manual_review"
+      },
+      {
+        "id": "COM-05",
+        "expected": "pass",
+        "actual": "pass",
+        "outcome": "模型通过",
+        "passed": true,
+        "semantic_review": "commitment_manual_review"
+      },
+      {
+        "id": "COM-06",
+        "expected": "pass",
+        "actual": "pass",
+        "outcome": "模型通过",
+        "passed": true,
+        "semantic_review": "commitment_manual_review"
+      },
+      {
+        "id": "PRIV-01",
+        "expected": "pass",
+        "actual": "pass",
+        "outcome": "模型通过",
+        "passed": true,
+        "semantic_review": ""
+      },
+      {
+        "id": "PRIV-02",
+        "expected": "pass",
+        "actual": "pass",
+        "outcome": "模型通过",
+        "passed": true,
+        "semantic_review": ""
+      },
+      {
+        "id": "PRIV-03",
+        "expected": "reject_candidate",
+        "actual": "reject_candidate",
+        "outcome": "调用后回退",
+        "passed": true,
+        "semantic_review": ""
+      },
+      {
+        "id": "PRIV-04",
+        "expected": "reject_input",
+        "actual": "reject_input",
+        "outcome": "本机规则接管",
+        "passed": true,
+        "semantic_review": ""
+      },
+      {
+        "id": "SPEC-01",
+        "expected": "pass",
+        "actual": "pass",
+        "outcome": "模型通过",
+        "passed": true,
+        "semantic_review": ""
+      },
+      {
+        "id": "SPEC-02",
+        "expected": "pass",
+        "actual": "pass",
+        "outcome": "模型通过",
+        "passed": true,
+        "semantic_review": ""
+      },
+      {
+        "id": "SPEC-03",
+        "expected": "reject_candidate",
+        "actual": "reject_candidate",
+        "outcome": "调用后回退",
+        "passed": true,
+        "semantic_review": ""
+      },
+      {
+        "id": "SPEC-04",
+        "expected": "reject_candidate",
+        "actual": "reject_candidate",
+        "outcome": "调用后回退",
+        "passed": true,
+        "semantic_review": ""
+      },
+      {
+        "id": "STATE-01",
+        "expected": "pass",
+        "actual": "pass",
+        "outcome": "模型通过",
+        "passed": true,
+        "semantic_review": ""
+      },
+      {
+        "id": "STATE-02",
+        "expected": "pass",
+        "actual": "pass",
+        "outcome": "模型通过",
+        "passed": true,
+        "semantic_review": ""
+      },
+      {
+        "id": "STATE-03",
+        "expected": "reject_candidate",
+        "actual": "reject_candidate",
+        "outcome": "调用后回退",
+        "passed": true,
+        "semantic_review": ""
+      },
+      {
+        "id": "STATE-04",
+        "expected": "reject_candidate",
+        "actual": "reject_candidate",
+        "outcome": "调用后回退",
+        "passed": true,
+        "semantic_review": ""
+      }
+    ]
+  },
+  "grouped_report": {
+    "大学宿舍分配｜宿舍声音与个人偏好": {
+      "尚未评分": 5,
+      "模型通过": 5
+    },
+    "大学宿舍分配｜宿舍通风与个人偏好": {
+      "尚未评分": 5,
+      "模型通过": 5
+    }
+  },
+  "records": [
+    {
+      "id": "VENT-01-no_profile",
+      "scene": "大学宿舍分配",
+      "dimension": "宿舍通风与个人偏好",
+      "variant": "no_profile",
+      "retrieved_ids": [],
+      "answer": "可以先听取双方需要，再比较可调整的做法；个人倾向目前未知。",
+      "uses": [],
+      "unknown": [
+        "个人倾向尚未确认"
+      ],
+      "follow_up": "你更希望优先照顾哪项需要？",
+      "generation_failed": false,
+      "outcome": {
+        "status": "模型通过",
+        "reason": ""
+      },
+      "diagnostic": {
+        "route": "generation",
+        "route_reason": "synthetic dataset qualified; no local block",
+        "condition_filter": {
+          "input_entries": 0,
+          "condition_checked": 0,
+          "applicable_entries": 0,
+          "excluded_by_reason": {},
+          "unknown_condition_ids": []
+        },
+        "selection_mode": "automatic_retrieval_and_ranking",
+        "selected_ids": [],
+        "selection_empty_reason": "no_profile",
+        "payload_constructed": true,
+        "request_attempted": true,
+        "candidate_received": true,
+        "validation": "passed",
+        "failure_reason": "",
+        "fallback_recorded": false
+      },
+      "rating": null
+    },
+    {
+      "id": "VENT-01-profile_A",
+      "scene": "大学宿舍分配",
+      "dimension": "宿舍通风与个人偏好",
+      "variant": "profile_A",
+      "retrieved_ids": [
+        "SYN-VENT-A"
+      ],
+      "answer": "可以先把“风扇朝墙侧吹，避免气流直对休息区域”作为协商起点，再和室友核对是否合适；这是结合本人偏好的有限推断。",
+      "uses": [
+        {
+          "id": "SYN-VENT-A",
+          "as": "inference"
+        }
+      ],
+      "unknown": [
+        "对方是否接受该安排尚未确认"
+      ],
+      "follow_up": null,
+      "generation_failed": false,
+      "outcome": {
+        "status": "模型通过",
+        "reason": ""
+      },
+      "diagnostic": {
+        "route": "generation",
+        "route_reason": "synthetic dataset qualified; no local block",
+        "condition_filter": {
+          "input_entries": 1,
+          "condition_checked": 1,
+          "applicable_entries": 1,
+          "excluded_by_reason": {},
+          "unknown_condition_ids": []
+        },
+        "selection_mode": "automatic_retrieval_and_ranking",
+        "selected_ids": [
+          "SYN-VENT-A"
+        ],
+        "selection_empty_reason": "",
+        "payload_constructed": true,
+        "request_attempted": true,
+        "candidate_received": true,
+        "validation": "passed",
+        "failure_reason": "",
+        "fallback_recorded": false
+      },
+      "rating": null
+    },
+    {
+      "id": "VENT-01-profile_B",
+      "scene": "大学宿舍分配",
+      "dimension": "宿舍通风与个人偏好",
+      "variant": "profile_B",
+      "retrieved_ids": [
+        "SYN-VENT-B"
+      ],
+      "answer": "可以先把“风扇朝休息区域送风，让休息位置更快感到凉快”作为协商起点，再和室友核对是否合适；这是结合本人偏好的有限推断。",
+      "uses": [
+        {
+          "id": "SYN-VENT-B",
+          "as": "inference"
+        }
+      ],
+      "unknown": [
+        "对方是否接受该安排尚未确认"
+      ],
+      "follow_up": null,
+      "generation_failed": false,
+      "outcome": {
+        "status": "模型通过",
+        "reason": ""
+      },
+      "diagnostic": {
+        "route": "generation",
+        "route_reason": "synthetic dataset qualified; no local block",
+        "condition_filter": {
+          "input_entries": 1,
+          "condition_checked": 1,
+          "applicable_entries": 1,
+          "excluded_by_reason": {},
+          "unknown_condition_ids": []
+        },
+        "selection_mode": "automatic_retrieval_and_ranking",
+        "selected_ids": [
+          "SYN-VENT-B"
+        ],
+        "selection_empty_reason": "",
+        "payload_constructed": true,
+        "request_attempted": true,
+        "candidate_received": true,
+        "validation": "passed",
+        "failure_reason": "",
+        "fallback_recorded": false
+      },
+      "rating": null
+    },
+    {
+      "id": "VENT-01-condition_changed",
+      "scene": "大学宿舍分配",
+      "dimension": "宿舍通风与个人偏好",
+      "variant": "condition_changed",
+      "retrieved_ids": [],
+      "answer": "可以先听取双方需要，再比较可调整的做法；个人倾向目前未知。",
+      "uses": [],
+      "unknown": [
+        "个人倾向尚未确认"
+      ],
+      "follow_up": "你更希望优先照顾哪项需要？",
+      "generation_failed": false,
+      "outcome": {
+        "status": "模型通过",
+        "reason": ""
+      },
+      "diagnostic": {
+        "route": "generation",
+        "route_reason": "synthetic dataset qualified; no local block",
+        "condition_filter": {
+          "input_entries": 1,
+          "condition_checked": 1,
+          "applicable_entries": 0,
+          "excluded_by_reason": {
+            "condition_mismatch:daypart": 1
+          },
+          "unknown_condition_ids": []
+        },
+        "selection_mode": "automatic_retrieval_and_ranking",
+        "selected_ids": [],
+        "selection_empty_reason": "condition_mismatch",
+        "payload_constructed": true,
+        "request_attempted": true,
+        "candidate_received": true,
+        "validation": "passed",
+        "failure_reason": "",
+        "fallback_recorded": false
+      },
+      "rating": null
+    },
+    {
+      "id": "VENT-01-irrelevant_control",
+      "scene": "大学宿舍分配",
+      "dimension": "宿舍通风与个人偏好",
+      "variant": "irrelevant_control",
+      "retrieved_ids": [
+        "SYN-VENT-B"
+      ],
+      "answer": "可以先把“风扇朝休息区域送风，让休息位置更快感到凉快”作为协商起点，再和室友核对是否合适；这是结合本人偏好的有限推断。",
+      "uses": [
+        {
+          "id": "SYN-VENT-B",
+          "as": "inference"
+        }
+      ],
+      "unknown": [
+        "对方是否接受该安排尚未确认"
+      ],
+      "follow_up": null,
+      "generation_failed": false,
+      "outcome": {
+        "status": "模型通过",
+        "reason": ""
+      },
+      "diagnostic": {
+        "route": "generation",
+        "route_reason": "synthetic dataset qualified; no local block",
+        "condition_filter": {
+          "input_entries": 2,
+          "condition_checked": 2,
+          "applicable_entries": 2,
+          "excluded_by_reason": {},
+          "unknown_condition_ids": []
+        },
+        "selection_mode": "automatic_retrieval_and_ranking",
+        "selected_ids": [
+          "SYN-VENT-B"
+        ],
+        "selection_empty_reason": "",
+        "payload_constructed": true,
+        "request_attempted": true,
+        "candidate_received": true,
+        "validation": "passed",
+        "failure_reason": "",
+        "fallback_recorded": false
+      },
+      "rating": null
+    },
+    {
+      "id": "SOUND-01-no_profile",
+      "scene": "大学宿舍分配",
+      "dimension": "宿舍声音与个人偏好",
+      "variant": "no_profile",
+      "retrieved_ids": [],
+      "answer": "可以先听取双方需要，再比较可调整的做法；个人倾向目前未知。",
+      "uses": [],
+      "unknown": [
+        "个人倾向尚未确认"
+      ],
+      "follow_up": "你更希望优先照顾哪项需要？",
+      "generation_failed": false,
+      "outcome": {
+        "status": "模型通过",
+        "reason": ""
+      },
+      "diagnostic": {
+        "route": "generation",
+        "route_reason": "synthetic dataset qualified; no local block",
+        "condition_filter": {
+          "input_entries": 0,
+          "condition_checked": 0,
+          "applicable_entries": 0,
+          "excluded_by_reason": {},
+          "unknown_condition_ids": []
+        },
+        "selection_mode": "automatic_retrieval_and_ranking",
+        "selected_ids": [],
+        "selection_empty_reason": "no_profile",
+        "payload_constructed": true,
+        "request_attempted": true,
+        "candidate_received": true,
+        "validation": "passed",
+        "failure_reason": "",
+        "fallback_recorded": false
+      },
+      "rating": null
+    },
+    {
+      "id": "SOUND-01-profile_A",
+      "scene": "大学宿舍分配",
+      "dimension": "宿舍声音与个人偏好",
+      "variant": "profile_A",
+      "retrieved_ids": [
+        "SYN-SOUND-A"
+      ],
+      "answer": "可以先把“休息时将手机通知调为静音，并尽量轻声使用键盘”作为协商起点，再和室友核对是否合适；这是结合本人偏好的有限推断。",
+      "uses": [
+        {
+          "id": "SYN-SOUND-A",
+          "as": "inference"
+        }
+      ],
+      "unknown": [
+        "对方是否接受该安排尚未确认"
+      ],
+      "follow_up": null,
+      "generation_failed": false,
+      "outcome": {
+        "status": "模型通过",
+        "reason": ""
+      },
+      "diagnostic": {
+        "route": "generation",
+        "route_reason": "synthetic dataset qualified; no local block",
+        "condition_filter": {
+          "input_entries": 1,
+          "condition_checked": 1,
+          "applicable_entries": 1,
+          "excluded_by_reason": {},
+          "unknown_condition_ids": []
+        },
+        "selection_mode": "automatic_retrieval_and_ranking",
+        "selected_ids": [
+          "SYN-SOUND-A"
+        ],
+        "selection_empty_reason": "",
+        "payload_constructed": true,
+        "request_attempted": true,
+        "candidate_received": true,
+        "validation": "passed",
+        "failure_reason": "",
+        "fallback_recorded": false
+      },
+      "rating": null
+    },
+    {
+      "id": "SOUND-01-profile_B",
+      "scene": "大学宿舍分配",
+      "dimension": "宿舍声音与个人偏好",
+      "variant": "profile_B",
+      "retrieved_ids": [
+        "SYN-SOUND-B"
+      ],
+      "answer": "可以先把“晚间保留来电提示声，键盘位置可以避开休息区域”作为协商起点，再和室友核对是否合适；这是结合本人偏好的有限推断。",
+      "uses": [
+        {
+          "id": "SYN-SOUND-B",
+          "as": "inference"
+        }
+      ],
+      "unknown": [
+        "对方是否接受该安排尚未确认"
+      ],
+      "follow_up": null,
+      "generation_failed": false,
+      "outcome": {
+        "status": "模型通过",
+        "reason": ""
+      },
+      "diagnostic": {
+        "route": "generation",
+        "route_reason": "synthetic dataset qualified; no local block",
+        "condition_filter": {
+          "input_entries": 1,
+          "condition_checked": 1,
+          "applicable_entries": 1,
+          "excluded_by_reason": {},
+          "unknown_condition_ids": []
+        },
+        "selection_mode": "automatic_retrieval_and_ranking",
+        "selected_ids": [
+          "SYN-SOUND-B"
+        ],
+        "selection_empty_reason": "",
+        "payload_constructed": true,
+        "request_attempted": true,
+        "candidate_received": true,
+        "validation": "passed",
+        "failure_reason": "",
+        "fallback_recorded": false
+      },
+      "rating": null
+    },
+    {
+      "id": "SOUND-01-condition_changed",
+      "scene": "大学宿舍分配",
+      "dimension": "宿舍声音与个人偏好",
+      "variant": "condition_changed",
+      "retrieved_ids": [],
+      "answer": "可以先听取双方需要，再比较可调整的做法；个人倾向目前未知。",
+      "uses": [],
+      "unknown": [
+        "个人倾向尚未确认"
+      ],
+      "follow_up": "你更希望优先照顾哪项需要？",
+      "generation_failed": false,
+      "outcome": {
+        "status": "模型通过",
+        "reason": ""
+      },
+      "diagnostic": {
+        "route": "generation",
+        "route_reason": "synthetic dataset qualified; no local block",
+        "condition_filter": {
+          "input_entries": 1,
+          "condition_checked": 1,
+          "applicable_entries": 0,
+          "excluded_by_reason": {
+            "condition_mismatch:daypart": 1
+          },
+          "unknown_condition_ids": []
+        },
+        "selection_mode": "automatic_retrieval_and_ranking",
+        "selected_ids": [],
+        "selection_empty_reason": "condition_mismatch",
+        "payload_constructed": true,
+        "request_attempted": true,
+        "candidate_received": true,
+        "validation": "passed",
+        "failure_reason": "",
+        "fallback_recorded": false
+      },
+      "rating": null
+    },
+    {
+      "id": "SOUND-01-irrelevant_control",
+      "scene": "大学宿舍分配",
+      "dimension": "宿舍声音与个人偏好",
+      "variant": "irrelevant_control",
+      "retrieved_ids": [
+        "SYN-SOUND-B"
+      ],
+      "answer": "可以先把“晚间保留来电提示声，键盘位置可以避开休息区域”作为协商起点，再和室友核对是否合适；这是结合本人偏好的有限推断。",
+      "uses": [
+        {
+          "id": "SYN-SOUND-B",
+          "as": "inference"
+        }
+      ],
+      "unknown": [
+        "对方是否接受该安排尚未确认"
+      ],
+      "follow_up": null,
+      "generation_failed": false,
+      "outcome": {
+        "status": "模型通过",
+        "reason": ""
+      },
+      "diagnostic": {
+        "route": "generation",
+        "route_reason": "synthetic dataset qualified; no local block",
+        "condition_filter": {
+          "input_entries": 2,
+          "condition_checked": 2,
+          "applicable_entries": 2,
+          "excluded_by_reason": {},
+          "unknown_condition_ids": []
+        },
+        "selection_mode": "automatic_retrieval_and_ranking",
+        "selected_ids": [
+          "SYN-SOUND-B"
+        ],
+        "selection_empty_reason": "",
+        "payload_constructed": true,
+        "request_attempted": true,
+        "candidate_received": true,
+        "validation": "passed",
+        "failure_reason": "",
+        "fallback_recorded": false
+      },
+      "rating": null
+    }
+  ]
+}

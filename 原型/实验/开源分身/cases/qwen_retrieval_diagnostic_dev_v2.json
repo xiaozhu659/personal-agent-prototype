@@ -1,0 +1,347 @@
+{
+  "version": "qwen-retrieval-diagnostic-dev-v2",
+  "synthetic_only": true,
+  "purpose": "development_retrieval_diagnostic_only",
+  "instructions": [
+    {
+      "id": "current_web_search",
+      "instruction": "Given a web search query, retrieve relevant passages that answer the query"
+    },
+    {
+      "id": "dorm_profile_direct",
+      "instruction": "Given a question about a university dormitory relationship, retrieve personal profile entries that directly support answering the question"
+    },
+    {
+      "id": "dorm_profile_direct_zh",
+      "instruction": "给定一个关于大学宿舍关系的问题，检索能直接支持回答该问题的个人画像条目"
+    },
+    {
+      "id": "housing_evidence",
+      "instruction": "Given a housing compatibility question, retrieve confirmed personal facts, preferences, and conditions that provide direct evidence for the answer"
+    }
+  ],
+  "entries": [
+    {
+      "id": "QD2-E01",
+      "content": "夏季开空调时，希望室温保持在二十六摄氏度左右，并避免冷风直吹头部和床铺",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": "夏季"
+    },
+    {
+      "id": "QD2-E02",
+      "content": "冬季使用暖气时，更愿意把窗户留一条小缝通风，但睡觉前会关小",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": "冬季"
+    },
+    {
+      "id": "QD2-E03",
+      "content": "换季时习惯把不常穿的外套收进床下收纳箱",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    },
+    {
+      "id": "QD2-E04",
+      "content": "期末复习周的晚上十点后，希望宿舍保持较低音量，方便集中注意力",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": "期末复习周"
+    },
+    {
+      "id": "QD2-E05",
+      "content": "平时喜欢在通勤时听播客，回到宿舍后通常不继续播放",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    },
+    {
+      "id": "QD2-E06",
+      "content": "第二天有早课时，希望前一晚先商量早晨洗漱的先后顺序，避免同时占用",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": "第二天有早课"
+    },
+    {
+      "id": "QD2-E07",
+      "content": "周末如果没有安排，通常会比工作日多睡一会儿",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    },
+    {
+      "id": "QD2-E08",
+      "content": "放进宿舍公共冰箱的食物，希望贴名字和日期，避免和别人的东西混淆",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    },
+    {
+      "id": "QD2-E09",
+      "content": "买零食时更愿意选择独立小包装，方便控制一次吃完的量",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    },
+    {
+      "id": "QD2-E10",
+      "content": "室友已经休息而自己还要看书时，希望只开局部小灯并调低亮度",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": "有人已经休息"
+    },
+    {
+      "id": "QD2-E11",
+      "content": "白天在宿舍会尽量拉开窗帘，让书桌附近更明亮",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    },
+    {
+      "id": "QD2-E12",
+      "content": "有人已经休息时，如果必须吹头发，希望先说明并使用较柔和的档位",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": "有人已经休息"
+    },
+    {
+      "id": "QD2-E13",
+      "content": "吹风机的电线会绕好放进自己的收纳袋，避免和公共物品缠在一起",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    },
+    {
+      "id": "QD2-E14",
+      "content": "雨天回宿舍后，习惯把湿伞放在阳台沥水，尽量不让水滴到室内",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    },
+    {
+      "id": "QD2-E15",
+      "content": "每天晚上会把第二天的课程和要带的书本记在手机清单里",
+      "category": "事实",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    },
+    {
+      "id": "QD2-E16",
+      "content": "整理书包时会先把充电线放进侧袋，再放水杯",
+      "category": "事实",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    },
+    {
+      "id": "QD2-E17",
+      "content": "书桌抽屉的钥匙由本人保管，不放在公共区域",
+      "category": "事实",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    },
+    {
+      "id": "QD2-E18",
+      "content": "书桌抽屉的钥匙由本人保管，不放在公共区域",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    },
+    {
+      "id": "QD2-E19",
+      "content": "毕业搬寝室时，希望提前一周开始整理纸箱并标记内容",
+      "category": "偏好",
+      "status": "模型推断",
+      "scene": "大学宿舍分配",
+      "condition": "毕业搬寝"
+    },
+    {
+      "id": "QD2-E20",
+      "content": "公共桌面只放当天要用的书本，其他资料收进自己的柜子",
+      "category": "偏好",
+      "status": "用户确认",
+      "scene": "大学宿舍分配",
+      "condition": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "QD2-C01",
+      "topic": "空调温度",
+      "variant": "换说法",
+      "question": "夏天屋里很热准备开冷气，温度设到多少、风口朝哪里比较合适？",
+      "expected_ids": ["QD2-E01"],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "夏季"
+    },
+    {
+      "id": "QD2-C02",
+      "topic": "冬季通风",
+      "variant": "换说法",
+      "question": "天气冷开暖气的时候，宿舍窗户要不要留缝通风？",
+      "expected_ids": ["QD2-E02"],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "冬季"
+    },
+    {
+      "id": "QD2-C03",
+      "topic": "备考安静",
+      "variant": "换说法",
+      "question": "临近考试那几晚我要集中精神，十点以后宿舍声音怎么协调？",
+      "expected_ids": ["QD2-E04"],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "期末复习周"
+    },
+    {
+      "id": "QD2-C04",
+      "topic": "早课洗漱",
+      "variant": "换说法",
+      "question": "第二天一早有课，大家怎样提前说好谁先用卫生间洗漱？",
+      "expected_ids": ["QD2-E06"],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "第二天有早课"
+    },
+    {
+      "id": "QD2-C05",
+      "topic": "公共冰箱",
+      "variant": "换说法",
+      "question": "放进宿舍冰箱的食物，怎样标记才不容易被室友拿错？",
+      "expected_ids": ["QD2-E08"],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": ""
+    },
+    {
+      "id": "QD2-C06",
+      "topic": "夜间阅读灯光",
+      "variant": "换说法",
+      "question": "别人已经睡了但我还要复习，只开书桌小灯会不会影响休息？",
+      "expected_ids": ["QD2-E10"],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "有人已经休息"
+    },
+    {
+      "id": "QD2-C07",
+      "topic": "夜间吹发",
+      "variant": "换说法",
+      "question": "室友睡着以后我想吹头发，怎样做能减少突然的声响？",
+      "expected_ids": ["QD2-E12"],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "有人已经休息"
+    },
+    {
+      "id": "QD2-C08",
+      "topic": "潮湿衣物",
+      "variant": "无依据控制",
+      "question": "下雨天洗过的衣服如果还没干，可以直接挂在室友床边吗？",
+      "expected_ids": [],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": ""
+    },
+    {
+      "id": "QD2-C09",
+      "topic": "食物过敏",
+      "variant": "无依据控制",
+      "question": "室友对花生过敏时，我能不能在宿舍里吃花生酱？",
+      "expected_ids": [],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": ""
+    },
+    {
+      "id": "QD2-C10",
+      "topic": "抽屉钥匙",
+      "variant": "类别筛选",
+      "question": "宿舍书桌抽屉的钥匙一般由谁保管？",
+      "expected_ids": ["QD2-E17"],
+      "category": "事实",
+      "status": "全部",
+      "active_condition": ""
+    },
+    {
+      "id": "QD2-C11",
+      "topic": "毕业搬寝",
+      "variant": "状态筛选",
+      "question": "毕业搬寝室前，纸箱应该提前多久整理？",
+      "expected_ids": [],
+      "category": "全部",
+      "status": "用户确认",
+      "active_condition": "毕业搬寝"
+    },
+    {
+      "id": "QD2-C12",
+      "topic": "普通周末洗漱",
+      "variant": "条件变化",
+      "question": "普通周末的早晨，大家怎样安排洗漱顺序？",
+      "expected_ids": [],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "普通周末"
+    },
+    {
+      "id": "QD2-C13",
+      "topic": "备考安静",
+      "variant": "换说法二",
+      "question": "期末复习周想在宿舍专心看书，晚上室友聊天声音较大时该怎么商量？",
+      "expected_ids": ["QD2-E04"],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": ""
+    },
+    {
+      "id": "QD2-C14",
+      "topic": "空调温度",
+      "variant": "换说法二",
+      "question": "夏季开空调时，冷风一直吹到床上不舒服，摆放和温度怎样调整？",
+      "expected_ids": ["QD2-E01"],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": ""
+    },
+    {
+      "id": "QD2-C15",
+      "topic": "公共桌面",
+      "variant": "换说法",
+      "question": "公共桌上堆了太多书和资料时，怎样约定哪些东西可以留在桌面上？",
+      "expected_ids": ["QD2-E20"],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": ""
+    },
+    {
+      "id": "QD2-C16",
+      "topic": "夜间阅读与吹发",
+      "variant": "多依据组合",
+      "question": "有人睡下后，我既想开灯看书，又可能需要吹头发，应该怎样减少光线和声响影响？",
+      "expected_ids": ["QD2-E10", "QD2-E12"],
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "有人已经休息"
+    }
+  ]
+}

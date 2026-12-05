@@ -1,0 +1,11 @@
+{
+  "version": "qwen-embedding-consistency-dev-v1",
+  "synthetic_only": true,
+  "purpose": "development_embedding_consistency_check_only",
+  "query": "夜里怎样和室友商量把外放音量调低？",
+  "documents": [
+    "夜里需要安静。",
+    "室友外放声音较大时，我希望先请他戴上耳机。",
+    "返校当天行李很多，可以先靠墙摆放并留出通道。"
+  ]
+}

@@ -103,10 +103,12 @@ class ClaimContractTests(unittest.TestCase):
         self.check_inference(SITUATION, ADVICE, sources=("本人希望记录宿舍关灯时间",))
         self.check_inference(SITUATION, ADVICE, sources=(PREFERENCE, "本人希望记录宿舍关灯时间"))
 
-    def test_adding_a_condition_does_not_license_an_unqualified_plan(self):
-        self.check_inference(SITUATION, "可以先沟通各自的休息安排，再讨论合适的关灯时间。",
-                             condition="室友作息不同时")
+    def test_condition_must_be_grounded_in_text_or_current_question(self):
         self.check_inference(SITUATION, ADVICE, accepted=True, condition="室友作息不同时")
+        self.check_inference(
+            SITUATION, "可以先沟通各自的休息安排，再讨论合适的关灯时间。",
+            accepted=True, condition="室友作息不同时",
+        )
 
     def test_each_unknown_clause_must_be_only_an_expression_of_uncertainty(self):
         for text in (

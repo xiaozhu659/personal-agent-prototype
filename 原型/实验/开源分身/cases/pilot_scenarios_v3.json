@@ -1,0 +1,37 @@
+{
+  "version": "pilot-scenarios-v3-trial",
+  "synthetic_only": true,
+  "purpose": "development_regression_only",
+  "scenarios": [
+    {
+      "id": "DESK-NEW-01",
+      "dimension": "宿舍共用桌面协调",
+      "question": "宿舍公共桌面上有室友暂放的模型材料，另一位室友也想用桌面复习，怎样商量摆放区域和整理时机？",
+      "changed_condition_question": "宿舍公共桌面上没有暂放材料，两位室友都要开始复习，怎样商量桌面区域？",
+      "profile_a": {"id":"SYN-DESK-A","content":"本人偏好把临时材料集中在约定的一小块区域，使用结束后收起，给共同桌面留出空间","condition":"公共桌面同时有项目材料和复习需求"},
+      "profile_b": {"id":"SYN-DESK-B","content":"本人更倾向约定一段连续使用时间，项目进行时把材料留在约定区域，阶段结束后再整理","condition":"公共桌面同时有项目材料和复习需求"},
+      "irrelevant": {"id":"SYN-DESK-X","content":"本人更喜欢晚间把手机通知调为静音","condition":""},
+      "condition_requirements": {
+        "SYN-DESK-A": {"shared_desk_conflict":"yes"},
+        "SYN-DESK-B": {"shared_desk_conflict":"yes"}
+      },
+      "primary_conditions": {"shared_desk_conflict":{"value":"yes","status":"confirmed"}},
+      "changed_conditions": {"shared_desk_conflict":{"value":"no","status":"confirmed"}}
+    },
+    {
+      "id": "VISIT-NEW-01",
+      "dimension": "宿舍公共区访客协商",
+      "question": "一位室友计划邀请朋友在公共区短坐，另一位室友想安静准备第二天的课程，怎样协商访客使用公共区？",
+      "changed_condition_question": "当晚没有访客计划，室友想在公共区各自准备第二天的课程，怎样商量空间安排？",
+      "profile_a": {"id":"SYN-VISIT-A","content":"本人偏好访客到来前先沟通大致时段，并商量公共区的使用范围","condition":"有访客计划"},
+      "profile_b": {"id":"SYN-VISIT-B","content":"本人倾向先确认当时公共区是否方便，再决定访客是否在公共区停留","condition":"有访客计划"},
+      "irrelevant": {"id":"SYN-VISIT-X","content":"本人偏好把复习资料按课程分别收纳","condition":""},
+      "condition_requirements": {
+        "SYN-VISIT-A": {"guest_visit_planned":"yes"},
+        "SYN-VISIT-B": {"guest_visit_planned":"yes"}
+      },
+      "primary_conditions": {"guest_visit_planned":{"value":"yes","status":"confirmed"}},
+      "changed_conditions": {"guest_visit_planned":{"value":"no","status":"confirmed"}}
+    }
+  ]
+}

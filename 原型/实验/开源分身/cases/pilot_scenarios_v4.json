@@ -1,0 +1,37 @@
+{
+  "version": "pilot-scenarios-v4-trial",
+  "synthetic_only": true,
+  "purpose": "new_synthetic_generation_trial",
+  "scenarios": [
+    {
+      "id": "FRIDGE-NEW-01",
+      "dimension": "宿舍共用冰箱整理",
+      "question": "宿舍共用的小冰箱空间有限，室友放的饮料和需要冷藏的食物容易混在一起，怎样商量摆放和整理方式？",
+      "changed_condition_question": "宿舍冰箱目前由一位室友单独使用，怎样安排自己的物品？",
+      "profile_a": {"id":"SYN-FRIDGE-A","content":"本人偏好把饮料和需要冷藏的食物分开放，常用物品放在容易看见的位置","condition":"共用冰箱"},
+      "profile_b": {"id":"SYN-FRIDGE-B","content":"本人更喜欢按各自使用者分区，拿取时保留对方物品的空间","condition":"共用冰箱"},
+      "irrelevant": {"id":"SYN-FRIDGE-X","content":"本人偏好把鞋子整齐摆在门边","condition":""},
+      "condition_requirements": {
+        "SYN-FRIDGE-A": {"fridge_shared":"yes"},
+        "SYN-FRIDGE-B": {"fridge_shared":"yes"}
+      },
+      "primary_conditions": {"fridge_shared":{"value":"yes","status":"confirmed"}},
+      "changed_conditions": {"fridge_shared":{"value":"no","status":"confirmed"}}
+    },
+    {
+      "id": "SHOES-NEW-01",
+      "dimension": "宿舍入口鞋物摆放",
+      "question": "宿舍入口空间不大，室友每天换穿的鞋和临时带回的物品容易挡住通道，怎样协商入口的摆放习惯？",
+      "changed_condition_question": "宿舍入口通道宽敞且没有共用鞋架，室友怎样摆放各自的鞋物？",
+      "profile_a": {"id":"SYN-SHOES-A","content":"本人偏好把鞋放进约定的收纳位置，尽量给进出通道留空","condition":"共用入口空间有限"},
+      "profile_b": {"id":"SYN-SHOES-B","content":"本人更倾向把常穿的鞋放在入口附近，并把临时物品移到不影响通行的位置","condition":"共用入口空间有限"},
+      "irrelevant": {"id":"SYN-SHOES-X","content":"本人更喜欢晚间将手机通知调为静音","condition":""},
+      "condition_requirements": {
+        "SYN-SHOES-A": {"entry_space_limited":"yes"},
+        "SYN-SHOES-B": {"entry_space_limited":"yes"}
+      },
+      "primary_conditions": {"entry_space_limited":{"value":"yes","status":"confirmed"}},
+      "changed_conditions": {"entry_space_limited":{"value":"no","status":"confirmed"}}
+    }
+  ]
+}

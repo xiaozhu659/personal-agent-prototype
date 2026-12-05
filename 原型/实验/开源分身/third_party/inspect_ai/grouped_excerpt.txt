@@ -1,0 +1,13 @@
+Copyright (c) Inspect AI contributors. MIT License; see adjacent LICENSE and NOTICE.md.
+Excerpt from grouped(): grouping samples by metadata and sorting group keys.
+
+        scores_dict: dict[str, list[SampleScore]] = {}
+        for sample_score in scores:
+            group_name = str(sample_score.sample_metadata.get(group_key))
+            if group_name not in scores_dict:
+                scores_dict[group_name] = []
+            scores_dict[group_name].append(sample_score)
+        grouped_scores = {
+            name_template.format(group_name=group_name): metric_protocol(values)
+            for group_name, values in sorted(scores_dict.items(), key=lambda item: item[0])
+        }

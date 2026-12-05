@@ -1,0 +1,27 @@
+{
+  "version": "qwen-retrieval-diagnostic-dev-v1",
+  "synthetic_only": true,
+  "purpose": "development_retrieval_diagnostic_only",
+  "entries": [
+    {"id":"QW-01","content":"夜里室友持续外放声音时，本人希望先商量戴耳机或把音量调低","category":"偏好","status":"用户确认","scene":"大学宿舍分配","condition":""},
+    {"id":"QW-02","content":"白天独自听网课时，本人可以接受短时间外放","category":"偏好","status":"用户确认","scene":"大学宿舍分配","condition":"白天"},
+    {"id":"QW-03","content":"公共清洁轮值若需要调整，本人希望先确认双方时间再换班","category":"偏好","status":"用户确认","scene":"大学宿舍分配","condition":""},
+    {"id":"QW-04","content":"返校当天，本人希望先把行李暂放在靠门一侧，再一起整理","category":"典型选择","status":"用户确认","scene":"大学宿舍分配","condition":"返校当天"},
+    {"id":"QW-05","content":"访客留宿前，本人希望先征得全寝室成员确认","category":"边界","status":"用户确认","scene":"大学宿舍分配","condition":"有访客"},
+    {"id":"QW-06","content":"耳机和充电线适合放进透明收纳盒","category":"偏好","status":"用户确认","scene":"大学宿舍分配","condition":""},
+    {"id":"QW-07","content":"旅行时本人会把耳机放在背包侧袋","category":"偏好","status":"用户确认","scene":"旅行搭子","condition":""},
+    {"id":"QW-08","content":"夜间对灯光敏感，希望先商量使用小夜灯","category":"偏好","status":"用户确认","scene":"大学宿舍分配","condition":"夜间"}
+  ],
+  "cases": [
+    {"id":"QW-Q01","question":"晚上有人一直开扬声器，我该怎么开口商量？","expected_ids":["QW-01"],"category":"全部","status":"全部","active_condition":""},
+    {"id":"QW-Q02","question":"舍友把声音放得很大，先提醒他戴耳机合适吗？","expected_ids":["QW-01"],"category":"全部","status":"全部","active_condition":""},
+    {"id":"QW-Q03","question":"白天上网课时短时间开扬声器能不能接受？","expected_ids":["QW-02"],"category":"全部","status":"全部","active_condition":"白天"},
+    {"id":"QW-Q04","question":"白天上网课时短时间开扬声器能不能接受？","expected_ids":[],"category":"全部","status":"全部","active_condition":"夜里"},
+    {"id":"QW-Q05","question":"清洁排班临时要换，该怎么和室友协调？","expected_ids":["QW-03"],"category":"全部","status":"全部","active_condition":""},
+    {"id":"QW-Q06","question":"返校那天行李多，进门后怎么安排更顺手？","expected_ids":["QW-04"],"category":"全部","status":"全部","active_condition":"返校当天"},
+    {"id":"QW-Q07","question":"返校那天行李多，进门后怎么安排更顺手？","expected_ids":[],"category":"全部","status":"全部","active_condition":"普通日期"},
+    {"id":"QW-Q08","question":"室友平时最喜欢哪支篮球队？","expected_ids":[],"category":"全部","status":"全部","active_condition":""},
+    {"id":"QW-Q09","question":"室友外放声音很吵时，耳机和充电线应该怎么收纳？","expected_ids":[],"category":"全部","status":"全部","active_condition":""},
+    {"id":"QW-Q10","question":"夜里灯光太亮时，怎样和室友商量？","expected_ids":["QW-08"],"category":"全部","status":"全部","active_condition":"夜间"}
+  ]
+}

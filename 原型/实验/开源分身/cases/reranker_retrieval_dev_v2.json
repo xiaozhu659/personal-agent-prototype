@@ -1,0 +1,530 @@
+{
+  "version": "reranker-retrieval-dev-v2",
+  "purpose": "reranker_development_diagnostic_only",
+  "synthetic_only": true,
+  "description": "New synthetic development set for stage-specific retrieval miss diagnosis; not used to tune production before 2026-12-05.",
+  "entries": [
+    {
+      "id": "R2D-E01",
+      "content": "睡眠比较浅，凌晨被走廊里的说话声吵醒后很难马上再次入睡。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E02",
+      "content": "使用公共洗衣机前会先确认里面没有别人的衣物，不会直接拿出来。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E03",
+      "content": "衣架可以共享，借出后希望用完放回公共收纳盒。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E04",
+      "content": "本人尚未说明是否接受在宿舍养仓鼠等小型宠物。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "尚未知晓",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E05",
+      "content": "夏天使用宿舍空调时习惯设置在二十七摄氏度。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E06",
+      "content": "临时把公共插排拿到自己桌边使用前，会先在宿舍群里说明。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E07",
+      "content": "晚上十一点以后不在宿舍进行视频通话。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E08",
+      "content": "周末通常去体育馆打羽毛球。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E09",
+      "content": "看电影遇到血腥镜头时会直接快进。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E10",
+      "content": "每周四晚上参加摄影社团例会。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E11",
+      "content": "宿舍楼快递站每天晚上八点关门。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E12",
+      "content": "洗脸时更习惯用温水。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E13",
+      "content": "写作业时需要桌面保持整洁，否则很难集中注意力。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E14",
+      "content": "入睡后对反复开关门的声音特别敏感。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E15",
+      "content": "考试周会把游戏手柄收进柜子，暂停玩游戏。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "考试周"
+    },
+    {
+      "id": "R2D-E16",
+      "content": "旅行订住处时会优先选择靠近地铁站的酒店。",
+      "scene": "旅行搭子",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E17",
+      "content": "可能更习惯睡下铺。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "模型推断",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E18",
+      "content": "每个月最后一周的周日清洗床单。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E19",
+      "content": "雨天回宿舍后把湿伞放在门外沥水。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E20",
+      "content": "不会把吃剩的外卖盒留在公共桌上过夜。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E21",
+      "content": "放进公共冰箱的食物会贴姓名和日期。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E22",
+      "content": "宿管每周二检查一次违规电器。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E23",
+      "content": "使用公共打印机前会先确认纸盒里还有纸。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E24",
+      "content": "室友可以临时借用充电线，但需要当天归还。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E25",
+      "content": "不希望别人未经询问翻动自己的衣柜。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E26",
+      "content": "发现宿舍饮水机没水时，会先在宿舍群里说一声。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E27",
+      "content": "晚归时会提前发消息告诉室友。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E28",
+      "content": "对花粉过敏，不希望公共桌上长期摆放鲜花。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E29",
+      "content": "早上的手机闹钟只设震动，不播放铃声。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E30",
+      "content": "不喜欢别人坐在自己的床沿。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E31",
+      "content": "周末在宿舍经常自己煮面。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R2D-E32",
+      "content": "冬天会在课后打开窗户通风十分钟。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "R2D-Q01",
+      "question": "半夜被楼道聊天声惊醒，你还能很快睡着吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E01"]
+    },
+    {
+      "id": "R2D-Q02",
+      "question": "洗衣机的程序结束后，能直接把别人的衣服拿出来吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E02"]
+    },
+    {
+      "id": "R2D-Q03",
+      "question": "室友借衣架时有什么约定？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E03"]
+    },
+    {
+      "id": "R2D-Q04",
+      "question": "可以在寝室里养仓鼠吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E04"]
+    },
+    {
+      "id": "R2D-Q05",
+      "question": "宿舍开空调时一般定多少度？",
+      "category": "偏好",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["R2D-E05"]
+    },
+    {
+      "id": "R2D-Q06",
+      "question": "临时把公共插座挪到桌边，需要先做什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E06"]
+    },
+    {
+      "id": "R2D-Q07",
+      "question": "过了晚上十一点还会在宿舍和家人视频吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E07"]
+    },
+    {
+      "id": "R2D-Q08",
+      "question": "你平时喜欢什么运动？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E08"]
+    },
+    {
+      "id": "R2D-Q09",
+      "question": "电影里出现恐怖或血腥画面时你会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E09"]
+    },
+    {
+      "id": "R2D-Q10",
+      "question": "周四晚上有什么固定活动？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["R2D-E10"]
+    },
+    {
+      "id": "R2D-Q11",
+      "question": "宿舍快递点晚上几点停止营业？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["R2D-E11"]
+    },
+    {
+      "id": "R2D-Q12",
+      "question": "洗脸时更喜欢冷水还是温水？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E12"]
+    },
+    {
+      "id": "R2D-Q13",
+      "question": "桌面很乱的时候，你能专心学习吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E13"]
+    },
+    {
+      "id": "R2D-Q14",
+      "question": "有人频繁进出宿舍、反复开门，会影响你睡觉吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E14"]
+    },
+    {
+      "id": "R2D-Q15",
+      "question": "考试周还会拿游戏手柄玩吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "考试周",
+      "expected_ids": ["R2D-E15"]
+    },
+    {
+      "id": "R2D-Q16",
+      "question": "寒假还会把游戏手柄收进柜子吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "寒假",
+      "expected_ids": []
+    },
+    {
+      "id": "R2D-Q17",
+      "question": "旅行订住处时更喜欢选在哪里？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "R2D-Q18",
+      "question": "床单一般什么时候清洗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E18"]
+    },
+    {
+      "id": "R2D-Q19",
+      "question": "下雨天湿伞放在哪里？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E19"]
+    },
+    {
+      "id": "R2D-Q20",
+      "question": "吃剩的外卖盒能放在公共桌上一整晚吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E20"]
+    },
+    {
+      "id": "R2D-Q21",
+      "question": "放进公共冰箱的食物怎么标清楚是谁的？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E21"]
+    },
+    {
+      "id": "R2D-Q22",
+      "question": "宿管多久检查一次违规电器？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["R2D-E22"]
+    },
+    {
+      "id": "R2D-Q23",
+      "question": "用公共打印机前要检查什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E23"]
+    },
+    {
+      "id": "R2D-Q24",
+      "question": "同学借充电线时有什么归还要求？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E24"]
+    },
+    {
+      "id": "R2D-Q25",
+      "question": "室友可以直接打开你的衣柜找东西吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E25"]
+    },
+    {
+      "id": "R2D-Q26",
+      "question": "发现饮水机桶空了，你一般会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E26"]
+    },
+    {
+      "id": "R2D-Q27",
+      "question": "如果晚上很晚才回寝室，要提前做什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E27"]
+    },
+    {
+      "id": "R2D-Q28",
+      "question": "宿舍公共桌上可以一直摆放鲜花吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E28"]
+    },
+    {
+      "id": "R2D-Q29",
+      "question": "早上的手机闹钟会响铃吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E29"]
+    },
+    {
+      "id": "R2D-Q30",
+      "question": "你最喜欢什么颜色？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "R2D-Q31",
+      "question": "宿舍床位更喜欢上铺还是下铺？",
+      "category": "全部",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "R2D-Q32",
+      "question": "宿舍床位更喜欢上铺还是下铺？",
+      "category": "全部",
+      "status": "模型推断",
+      "active_condition": "",
+      "expected_ids": ["R2D-E17"]
+    },
+    {
+      "id": "R2D-Q33",
+      "question": "夜里既要减少开关门的声音，又不想听见室友视频聊天，应该怎么协调？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R2D-E07", "R2D-E14"]
+    }
+  ]
+}

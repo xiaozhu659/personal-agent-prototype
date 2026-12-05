@@ -1,0 +1,7662 @@
+{
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\cases\\reranker_retrieval_validation_fresh_v2.json",
+  "dataset_sha256": "0beeac1431549e5949132497801522f28e61b01d4d14232792452178cfa20aa1",
+  "version": "reranker-retrieval-validation-fresh-v2",
+  "synthetic_only": true,
+  "purpose": "reranker_validation_once_v2_only",
+  "frozen_parameters": {
+    "semantic_recall_limit": 8,
+    "support_accept_score": 0.8,
+    "support_facet_accept_score": 0.7,
+    "support_relative_margin": 0.12,
+    "legacy_cosine_accept_score": 0.58,
+    "legacy_relative_margin": 0.06
+  },
+  "runtime": {
+    "embedding_model": "Qwen3-Embedding-0.6B",
+    "reranker_model": "Qwen3-Reranker-0.6B",
+    "embedding_model_dir": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\models\\Qwen3-Embedding-0.6B",
+    "reranker_model_dir": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\models\\Qwen3-Reranker-0.6B",
+    "load_seconds": 6.504,
+    "total_embedding_seconds": 3.939641,
+    "total_reranker_seconds": 80.420664,
+    "model_api_requests": 0,
+    "external_network_requests": 0,
+    "real_profile_reads": 0
+  },
+  "legacy_cosine_summary": {
+    "cases": 32,
+    "exact_cases": 28,
+    "miss_cases": 3,
+    "missed_expected_items": 3,
+    "false_positive_cases": 2,
+    "false_positive_items": 2
+  },
+  "two_stage_summary": {
+    "cases": 32,
+    "exact_cases": 28,
+    "miss_cases": 3,
+    "missed_expected_items": 3,
+    "false_positive_cases": 1,
+    "false_positive_items": 1
+  },
+  "miss_stage_summary": {
+    "expected_items": 29,
+    "accepted_expected_items": 26,
+    "missed_at_embedding_recall": 0,
+    "missed_at_support_rerank": 3
+  },
+  "support_threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "cases": 32,
+      "exact_cases": 26,
+      "miss_cases": 1,
+      "missed_expected_items": 1,
+      "false_positive_cases": 5,
+      "false_positive_items": 8
+    },
+    {
+      "threshold": 0.4,
+      "cases": 32,
+      "exact_cases": 27,
+      "miss_cases": 1,
+      "missed_expected_items": 1,
+      "false_positive_cases": 4,
+      "false_positive_items": 5
+    },
+    {
+      "threshold": 0.5,
+      "cases": 32,
+      "exact_cases": 27,
+      "miss_cases": 2,
+      "missed_expected_items": 2,
+      "false_positive_cases": 3,
+      "false_positive_items": 4
+    },
+    {
+      "threshold": 0.6,
+      "cases": 32,
+      "exact_cases": 28,
+      "miss_cases": 2,
+      "missed_expected_items": 2,
+      "false_positive_cases": 2,
+      "false_positive_items": 3
+    },
+    {
+      "threshold": 0.7,
+      "cases": 32,
+      "exact_cases": 29,
+      "miss_cases": 2,
+      "missed_expected_items": 2,
+      "false_positive_cases": 1,
+      "false_positive_items": 1
+    },
+    {
+      "threshold": 0.8,
+      "cases": 32,
+      "exact_cases": 28,
+      "miss_cases": 3,
+      "missed_expected_items": 3,
+      "false_positive_cases": 1,
+      "false_positive_items": 1
+    },
+    {
+      "threshold": 0.9,
+      "cases": 32,
+      "exact_cases": 27,
+      "miss_cases": 4,
+      "missed_expected_items": 4,
+      "false_positive_cases": 1,
+      "false_positive_items": 1
+    }
+  ],
+  "cases": [
+    {
+      "id": "R3V-Q01",
+      "question": "室友在寝室炒菜油烟很大，你希望怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E01"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E01",
+          "stage": "accepted",
+          "recall_rank": 2,
+          "cosine": 0.577103,
+          "support_score": 0.973939,
+          "effective_support_score": 0.973939
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E03",
+          "score": 0.605646
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.577103
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.548811
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.523439
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.473914
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.444725
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.440173
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.42116
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.384856
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.375347
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.371836
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.363565
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.360968
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.346333
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.342684
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.330721
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.307332
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.298765
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.276846
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.27255
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.26379
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.248362
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.235604
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.228432
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.224915
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.198582
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E03",
+        "R3V-E01",
+        "R3V-E25",
+        "R3V-E20",
+        "R3V-E22",
+        "R3V-E14",
+        "R3V-E06",
+        "R3V-E18"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E03",
+          "score": 0.64871
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.973939
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.361939
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.902613
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.002934
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.007094
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.004181
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.008346
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E03",
+          "score": 0.64871
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.973939
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.361939
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.902613
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.002934
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.007094
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.004181
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.008346
+        }
+      ],
+      "support_queries": [
+        "室友在寝室炒菜油烟很大，你希望怎么处理？"
+      ],
+      "embedding_seconds": 0.827541,
+      "reranker_seconds": 2.614429,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E03"
+        ],
+        "exact": false,
+        "miss_ids": [
+          "R3V-E01"
+        ],
+        "false_positive_ids": [
+          "R3V-E03"
+        ]
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E01",
+          "R3V-E20"
+        ],
+        "exact": false,
+        "miss_ids": [],
+        "false_positive_ids": [
+          "R3V-E20"
+        ]
+      }
+    },
+    {
+      "id": "R3V-Q02",
+      "question": "公用水槽堆了碗，你一般会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E02"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E02",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.706217,
+          "support_score": 0.996927,
+          "effective_support_score": 0.996927
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E02",
+          "score": 0.706217
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.597202
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.51772
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.466501
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.435748
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.381
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.379714
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.374684
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.350499
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.350446
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.333311
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.330207
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.326506
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.325561
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.318731
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.313829
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.308577
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.287313
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.263963
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.233924
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.226758
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.22123
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.218362
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.210005
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.18829
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.174768
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E02",
+        "R3V-E21",
+        "R3V-E08",
+        "R3V-E04",
+        "R3V-E14",
+        "R3V-E03",
+        "R3V-E06",
+        "R3V-E24"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E02",
+          "score": 0.996927
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.576055
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.01024
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.00021
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.000956
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.000479
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.000219
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.000122
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E02",
+          "score": 0.996927
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.576055
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.01024
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.00021
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.000956
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.000479
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.000219
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.000122
+        }
+      ],
+      "support_queries": [
+        "公用水槽堆了碗，你一般会怎么处理？"
+      ],
+      "embedding_seconds": 0.106694,
+      "reranker_seconds": 2.587214,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E02"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E02"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q03",
+      "question": "我可以用你的电饭煲吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E03"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E03",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.743831,
+          "support_score": 0.993074,
+          "effective_support_score": 0.993074
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E03",
+          "score": 0.743831
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.413153
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.385709
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.372632
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.363709
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.353054
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.332529
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.32315
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.322833
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.316035
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.305559
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.284139
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.276892
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.250212
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.240391
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.238808
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.231909
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.220762
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.203261
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.200264
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.189148
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.182652
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.182036
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.174698
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.171407
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.164136
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E03",
+        "R3V-E02",
+        "R3V-E25",
+        "R3V-E21",
+        "R3V-E01",
+        "R3V-E07",
+        "R3V-E28",
+        "R3V-E06"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E03",
+          "score": 0.993074
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.000901
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.005274
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.000857
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.005242
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.000237
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.000108
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.000128
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E03",
+          "score": 0.993074
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.000901
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.005274
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.000857
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.005242
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.000237
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.000108
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.000128
+        }
+      ],
+      "support_queries": [
+        "我可以用你的电饭煲吗？"
+      ],
+      "embedding_seconds": 0.102256,
+      "reranker_seconds": 2.392221,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E03"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E03"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q04",
+      "question": "洗完澡浴室地面积水怎么办？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E04"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E04",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.715508,
+          "support_score": 0.994452,
+          "effective_support_score": 0.994452
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E04",
+          "score": 0.715508
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.450684
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.449638
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.420626
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.404447
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.385877
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.330287
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.310323
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.30792
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.303873
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.295112
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.290402
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.28578
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.285204
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.269967
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.25817
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.243455
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.240926
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.240778
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.240514
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.217613
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.180521
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.156478
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.15005
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.14775
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.118215
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E04",
+        "R3V-E02",
+        "R3V-E16",
+        "R3V-E21",
+        "R3V-E24",
+        "R3V-E06",
+        "R3V-E14",
+        "R3V-E10"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E04",
+          "score": 0.994452
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.002818
+        },
+        {
+          "id": "R3V-E16",
+          "score": 6.8e-05
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.001287
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.000163
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.000119
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.002596
+        },
+        {
+          "id": "R3V-E10",
+          "score": 7.9e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E04",
+          "score": 0.994452
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.002818
+        },
+        {
+          "id": "R3V-E16",
+          "score": 6.8e-05
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.001287
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.000163
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.000119
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.002596
+        },
+        {
+          "id": "R3V-E10",
+          "score": 7.9e-05
+        }
+      ],
+      "support_queries": [
+        "洗完澡浴室地面积水怎么办？"
+      ],
+      "embedding_seconds": 0.097784,
+      "reranker_seconds": 2.520289,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E04"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E04"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q05",
+      "question": "周一晚上有什么固定安排？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E05"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E05",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.574302,
+          "support_score": 0.96842,
+          "effective_support_score": 0.96842
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E18",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E05",
+          "score": 0.574302
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.427429
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.421031
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.267536
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.20935
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E18",
+        "R3V-E28",
+        "R3V-E07"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E05",
+          "score": 0.96842
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.003314
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.000325
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.000388
+        },
+        {
+          "id": "R3V-E07",
+          "score": 5.4e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E05",
+          "score": 0.96842
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.003314
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.000325
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.000388
+        },
+        {
+          "id": "R3V-E07",
+          "score": 5.4e-05
+        }
+      ],
+      "support_queries": [
+        "周一晚上有什么固定安排？"
+      ],
+      "embedding_seconds": 0.100757,
+      "reranker_seconds": 1.548349,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": false,
+        "miss_ids": [
+          "R3V-E05"
+        ],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E05"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q06",
+      "question": "洗衣房晚上几点以后不能再用？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E06"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E06",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.801501,
+          "support_score": 0.977991,
+          "effective_support_score": 0.977991
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E18",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E06",
+          "score": 0.801501
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.332727
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.270694
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.231243
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.222289
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E06",
+        "R3V-E18",
+        "R3V-E05",
+        "R3V-E28",
+        "R3V-E07"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E06",
+          "score": 0.977991
+        },
+        {
+          "id": "R3V-E18",
+          "score": 6.4e-05
+        },
+        {
+          "id": "R3V-E05",
+          "score": 9e-05
+        },
+        {
+          "id": "R3V-E28",
+          "score": 2.8e-05
+        },
+        {
+          "id": "R3V-E07",
+          "score": 5.4e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E06",
+          "score": 0.977991
+        },
+        {
+          "id": "R3V-E18",
+          "score": 6.4e-05
+        },
+        {
+          "id": "R3V-E05",
+          "score": 9e-05
+        },
+        {
+          "id": "R3V-E28",
+          "score": 2.8e-05
+        },
+        {
+          "id": "R3V-E07",
+          "score": 5.4e-05
+        }
+      ],
+      "support_queries": [
+        "洗衣房晚上几点以后不能再用？"
+      ],
+      "embedding_seconds": 0.092868,
+      "reranker_seconds": 1.588668,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E06"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E06"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q07",
+      "question": "你能喝牛奶吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E07"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E07",
+          "stage": "support_rerank",
+          "recall_rank": 1,
+          "cosine": 0.681951,
+          "support_score": 0.74749,
+          "effective_support_score": 0.74749
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [
+        "R3V-E07"
+      ],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E07",
+          "score": 0.681951
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.452894
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.373463
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.332736
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.292205
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.289061
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.286736
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.270799
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.269766
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.265739
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.265536
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.256967
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.237574
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.217881
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.213698
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.204275
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.20095
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.185011
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.18419
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.182138
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.178096
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.176039
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.174322
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.152236
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.111161
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.098859
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E07",
+        "R3V-E27",
+        "R3V-E21",
+        "R3V-E03",
+        "R3V-E26",
+        "R3V-E02",
+        "R3V-E25",
+        "R3V-E10"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E07",
+          "score": 0.74749
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.000845
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.000532
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.004151
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.000874
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.000322
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.00513
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.00035
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E07",
+          "score": 0.74749
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.000845
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.000532
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.004151
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.000874
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.000322
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.00513
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.00035
+        }
+      ],
+      "support_queries": [
+        "你能喝牛奶吗？"
+      ],
+      "embedding_seconds": 0.098999,
+      "reranker_seconds": 2.429848,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E07"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": false,
+        "miss_ids": [
+          "R3V-E07"
+        ],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q08",
+      "question": "借用公共剪刀后要放回哪里？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E08"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E08",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.867459,
+          "support_score": 0.999151,
+          "effective_support_score": 0.999151
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E08",
+          "score": 0.867459
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.451141
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.432582
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.423291
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.405879
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.376933
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.375737
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.362943
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.360023
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.345775
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.343978
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.316291
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.31533
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.311663
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.30976
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.263745
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.252718
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.225591
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.215364
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.203442
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.191
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.18248
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.179847
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.1676
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.145177
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.13053
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E08",
+        "R3V-E22",
+        "R3V-E25",
+        "R3V-E02",
+        "R3V-E19",
+        "R3V-E06",
+        "R3V-E24",
+        "R3V-E14"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E08",
+          "score": 0.999151
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.012112
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.000342
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.002077
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.015424
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.002172
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.000656
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.000462
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E08",
+          "score": 0.999151
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.012112
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.000342
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.002077
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.015424
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.002172
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.000656
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.000462
+        }
+      ],
+      "support_queries": [
+        "借用公共剪刀后要放回哪里？"
+      ],
+      "embedding_seconds": 0.098474,
+      "reranker_seconds": 2.496195,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E08"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E08"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q09",
+      "question": "晚上十点以后练吉他会外放声音吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E09"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E09",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.750633,
+          "support_score": 0.99758,
+          "effective_support_score": 0.99758
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E09",
+          "score": 0.750633
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.448698
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.403682
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.366317
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.340026
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.331557
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.321286
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.320858
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.30756
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.305223
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.294296
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.288165
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.287578
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.28049
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.279691
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.277943
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.275467
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.273771
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.273656
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.267287
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.26641
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.259858
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.232576
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.230609
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.224501
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.223647
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E09",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E08",
+        "R3V-E03",
+        "R3V-E10",
+        "R3V-E25",
+        "R3V-E16"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E09",
+          "score": 0.99758
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.000634
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.002726
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.001033
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.002223
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.000111
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.004868
+        },
+        {
+          "id": "R3V-E16",
+          "score": 7.7e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E09",
+          "score": 0.99758
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.000634
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.002726
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.001033
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.002223
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.000111
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.004868
+        },
+        {
+          "id": "R3V-E16",
+          "score": 7.7e-05
+        }
+      ],
+      "support_queries": [
+        "晚上十点以后练吉他会外放声音吗？"
+      ],
+      "embedding_seconds": 0.109817,
+      "reranker_seconds": 2.506139,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E09"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E09"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q10",
+      "question": "平时会参加哪种运动？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E10"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E10",
+          "stage": "support_rerank",
+          "recall_rank": 1,
+          "cosine": 0.598158,
+          "support_score": 0.042422,
+          "effective_support_score": 0.042422
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [
+        "R3V-E10"
+      ],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E10",
+          "score": 0.598158
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.53798
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.47635
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.417666
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.365369
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.333967
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.333736
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.33276
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.329573
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.326046
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.309951
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.301304
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.300205
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.298137
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.273324
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.27155
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.270173
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.266373
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.266221
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.255985
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.254343
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.245858
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.23826
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.224706
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.211268
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.207934
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E10",
+        "R3V-E05",
+        "R3V-E16",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E02",
+        "R3V-E24",
+        "R3V-E19"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E10",
+          "score": 0.042422
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.003139
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.002575
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.000118
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.00162
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.000104
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.000128
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.000376
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E10",
+          "score": 0.042422
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.003139
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.002575
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.000118
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.00162
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.000104
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.000128
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.000376
+        }
+      ],
+      "support_queries": [
+        "平时会参加哪种运动？"
+      ],
+      "embedding_seconds": 0.102042,
+      "reranker_seconds": 2.530701,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E10"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": false,
+        "miss_ids": [
+          "R3V-E10"
+        ],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q11",
+      "question": "考试周还会使用游戏机吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "考试周",
+      "expected_ids": [
+        "R3V-E11"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E11",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.739191,
+          "support_score": 0.998046,
+          "effective_support_score": 0.998046
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E11",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E11",
+          "score": 0.739191
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.330152
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.323218
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.315492
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.30944
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.300696
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.290759
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.281305
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.26549
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.262395
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.254528
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.250905
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.249796
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.249126
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.241594
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.237913
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.236895
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.218796
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.209224
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.206807
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.188295
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.181987
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.150451
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.144946
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.123289
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.120361
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.108622
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E11",
+        "R3V-E09",
+        "R3V-E18",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E17",
+        "R3V-E10",
+        "R3V-E08"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E11",
+          "score": 0.998046
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.000159
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.000398
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.000368
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.001109
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.000154
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.000587
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.000354
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E11",
+          "score": 0.998046
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.000159
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.000398
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.000368
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.001109
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.000154
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.000587
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.000354
+        }
+      ],
+      "support_queries": [
+        "考试周还会使用游戏机吗？"
+      ],
+      "embedding_seconds": 0.195339,
+      "reranker_seconds": 2.52011,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E11"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E11"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q12",
+      "question": "国庆假期还会停用游戏机吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "国庆假期",
+      "expected_ids": [],
+      "expected_diagnostics": [],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E09",
+          "score": 0.291883
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.286939
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.272628
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.262781
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.255495
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.245913
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.223394
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.221767
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.212366
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.211359
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.205296
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.202797
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.186792
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.185583
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.170175
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.159147
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.155011
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.153461
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.14941
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.136612
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.132077
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.12583
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.101456
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.087136
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.085603
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.057959
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E09",
+        "R3V-E08",
+        "R3V-E06",
+        "R3V-E17",
+        "R3V-E28",
+        "R3V-E25",
+        "R3V-E03",
+        "R3V-E20"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E09",
+          "score": 2.9e-05
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.000131
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.000908
+        },
+        {
+          "id": "R3V-E17",
+          "score": 4e-05
+        },
+        {
+          "id": "R3V-E28",
+          "score": 7.8e-05
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.000242
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.000208
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.000285
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E09",
+          "score": 2.9e-05
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.000131
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.000908
+        },
+        {
+          "id": "R3V-E17",
+          "score": 4e-05
+        },
+        {
+          "id": "R3V-E28",
+          "score": 7.8e-05
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.000242
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.000208
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.000285
+        }
+      ],
+      "support_queries": [
+        "国庆假期还会停用游戏机吗？"
+      ],
+      "embedding_seconds": 0.105391,
+      "reranker_seconds": 2.522078,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q13",
+      "question": "旅行订酒店时更喜欢什么样的住处？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [],
+      "expected_diagnostics": [],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E13",
+          "score": 0.540481
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.341147
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.340995
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.330146
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.326363
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.313686
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.310547
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.297235
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.287211
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.271559
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.271222
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.268049
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.262865
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.262477
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.246338
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.212463
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.207416
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.206046
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.201469
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.194016
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.188729
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.187309
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.185854
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.17268
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.171569
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.159893
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E13",
+        "R3V-E03",
+        "R3V-E20",
+        "R3V-E27",
+        "R3V-E19",
+        "R3V-E14",
+        "R3V-E18",
+        "R3V-E23"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E13",
+          "score": 0.411792
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.000418
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.000977
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.000332
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.000797
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.000544
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.000132
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.000575
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E13",
+          "score": 0.411792
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.000418
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.000977
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.000332
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.000797
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.000544
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.000132
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.000575
+        }
+      ],
+      "support_queries": [
+        "旅行订酒店时更喜欢什么样的住处？"
+      ],
+      "embedding_seconds": 0.103344,
+      "reranker_seconds": 2.522599,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q14",
+      "question": "宿舍床位想选上铺还是下铺？",
+      "category": "全部",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": [],
+      "expected_diagnostics": [],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E18",
+          "score": 0.382612
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.371967
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.360206
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.353901
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.352066
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.351129
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.326605
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.322323
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.320566
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.280007
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.273888
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.273643
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.237304
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.233938
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.233328
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.232934
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.222155
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.219066
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.216913
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.208186
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.20692
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.203617
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.190467
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.141627
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E18",
+        "R3V-E20",
+        "R3V-E19",
+        "R3V-E06",
+        "R3V-E28",
+        "R3V-E14",
+        "R3V-E23",
+        "R3V-E22"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E18",
+          "score": 0.000507
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.007995
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.010732
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.000378
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.000295
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.001234
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.001431
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.000985
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E18",
+          "score": 0.000507
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.007995
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.010732
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.000378
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.000295
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.001234
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.001431
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.000985
+        }
+      ],
+      "support_queries": [
+        "宿舍床位想选上铺还是下铺？"
+      ],
+      "embedding_seconds": 0.100916,
+      "reranker_seconds": 2.507636,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q15",
+      "question": "宿舍床位想选上铺还是下铺？",
+      "category": "全部",
+      "status": "模型推断",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E13"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E13",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.70745,
+          "support_score": 0.976739,
+          "effective_support_score": 0.976739
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E13"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E13",
+          "score": 0.70745
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E13"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E13",
+          "score": 0.976739
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E13",
+          "score": 0.976739
+        }
+      ],
+      "support_queries": [
+        "宿舍床位想选上铺还是下铺？"
+      ],
+      "embedding_seconds": 9e-06,
+      "reranker_seconds": 0.362821,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E13"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E13"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q16",
+      "question": "湿毛巾可以搭在你的椅背上吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E14"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E14",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.774745,
+          "support_score": 0.998941,
+          "effective_support_score": 0.998941
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E14",
+          "score": 0.774745
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.433223
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.404107
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.379635
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.37645
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.372932
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.359736
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.34575
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.33963
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.327407
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.324664
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.322452
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.319682
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.309966
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.307757
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.300115
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.286222
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.278451
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.274264
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.26525
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.26385
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.243578
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.212192
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.210432
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.198851
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.152429
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E14",
+        "R3V-E04",
+        "R3V-E22",
+        "R3V-E28",
+        "R3V-E16",
+        "R3V-E21",
+        "R3V-E13",
+        "R3V-E24"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E14",
+          "score": 0.998941
+        },
+        {
+          "id": "R3V-E04",
+          "score": 3.5e-05
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.001106
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.000122
+        },
+        {
+          "id": "R3V-E16",
+          "score": 9.3e-05
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.000169
+        },
+        {
+          "id": "R3V-E13",
+          "score": 7.7e-05
+        },
+        {
+          "id": "R3V-E24",
+          "score": 7.1e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E14",
+          "score": 0.998941
+        },
+        {
+          "id": "R3V-E04",
+          "score": 3.5e-05
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.001106
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.000122
+        },
+        {
+          "id": "R3V-E16",
+          "score": 9.3e-05
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.000169
+        },
+        {
+          "id": "R3V-E13",
+          "score": 7.7e-05
+        },
+        {
+          "id": "R3V-E24",
+          "score": 7.1e-05
+        }
+      ],
+      "support_queries": [
+        "湿毛巾可以搭在你的椅背上吗？"
+      ],
+      "embedding_seconds": 0.11125,
+      "reranker_seconds": 2.507166,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E14"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E14"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q17",
+      "question": "牙刷多长时间换一次？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E15"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E15",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.792277,
+          "support_score": 0.995756,
+          "effective_support_score": 0.995756
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E15",
+          "score": 0.792277
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.552674
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.320988
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.312525
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.304043
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.303407
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.28226
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.280984
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.280308
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.279522
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.260875
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.238357
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.229546
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.225282
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.220067
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.214968
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.213596
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.204304
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.199251
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.196265
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.191939
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.180863
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.180267
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.179801
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.106445
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.076181
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E15",
+        "R3V-E25",
+        "R3V-E08",
+        "R3V-E04",
+        "R3V-E18",
+        "R3V-E24",
+        "R3V-E27",
+        "R3V-E02"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E15",
+          "score": 0.995756
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.081711
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.00037
+        },
+        {
+          "id": "R3V-E04",
+          "score": 6.3e-05
+        },
+        {
+          "id": "R3V-E18",
+          "score": 4.8e-05
+        },
+        {
+          "id": "R3V-E24",
+          "score": 3.7e-05
+        },
+        {
+          "id": "R3V-E27",
+          "score": 3.6e-05
+        },
+        {
+          "id": "R3V-E02",
+          "score": 2.4e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E15",
+          "score": 0.995756
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.081711
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.00037
+        },
+        {
+          "id": "R3V-E04",
+          "score": 6.3e-05
+        },
+        {
+          "id": "R3V-E18",
+          "score": 4.8e-05
+        },
+        {
+          "id": "R3V-E24",
+          "score": 3.7e-05
+        },
+        {
+          "id": "R3V-E27",
+          "score": 3.6e-05
+        },
+        {
+          "id": "R3V-E02",
+          "score": 2.4e-05
+        }
+      ],
+      "support_queries": [
+        "牙刷多长时间换一次？"
+      ],
+      "embedding_seconds": 0.100094,
+      "reranker_seconds": 2.444009,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E15"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E15"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q18",
+      "question": "下雨天运动鞋怎么晾？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E16"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E16",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.860258,
+          "support_score": 0.998668,
+          "effective_support_score": 0.998668
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E16",
+          "score": 0.860258
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.435766
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.428698
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.358826
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.35812
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.351721
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.341928
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.306568
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.302434
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.295912
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.294461
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.288881
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.260126
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.255298
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.253453
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.253301
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.249647
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.238918
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.227523
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.217408
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.204803
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.19791
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.18163
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.171959
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.139182
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.112906
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E16",
+        "R3V-E22",
+        "R3V-E04",
+        "R3V-E14",
+        "R3V-E06",
+        "R3V-E19",
+        "R3V-E08",
+        "R3V-E20"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E16",
+          "score": 0.998668
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.010939
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.000153
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.082219
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.00052
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.000631
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.002687
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.001736
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E16",
+          "score": 0.998668
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.010939
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.000153
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.082219
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.00052
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.000631
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.002687
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.001736
+        }
+      ],
+      "support_queries": [
+        "下雨天运动鞋怎么晾？"
+      ],
+      "embedding_seconds": 0.100532,
+      "reranker_seconds": 2.515052,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E16"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E16"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q19",
+      "question": "宿舍断网时第一步做什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E17"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E17",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.672371,
+          "support_score": 0.978099,
+          "effective_support_score": 0.978099
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E17",
+          "score": 0.672371
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.464523
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.413404
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.402845
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.393345
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.389516
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.387766
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.383571
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.347898
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.318691
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.317688
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.282859
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.280764
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.276259
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.270009
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.257754
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.246305
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.245903
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.240344
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.230073
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.221789
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.220335
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.198584
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.195998
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.170303
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.168805
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E17",
+        "R3V-E24",
+        "R3V-E28",
+        "R3V-E20",
+        "R3V-E19",
+        "R3V-E06",
+        "R3V-E18",
+        "R3V-E03"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E17",
+          "score": 0.978099
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.002987
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.000722
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.028558
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.000832
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.002282
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.003037
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.001418
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E17",
+          "score": 0.978099
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.002987
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.000722
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.028558
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.000832
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.002282
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.003037
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.001418
+        }
+      ],
+      "support_queries": [
+        "宿舍断网时第一步做什么？"
+      ],
+      "embedding_seconds": 0.098837,
+      "reranker_seconds": 2.473191,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E17"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E17"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q20",
+      "question": "宿舍卫生多久检查一次？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E18"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E18",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.83924,
+          "support_score": 0.988915,
+          "effective_support_score": 0.988915
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E18",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E18",
+          "score": 0.83924
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.52357
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.319575
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.286371
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.151922
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E18",
+        "R3V-E06",
+        "R3V-E05",
+        "R3V-E28",
+        "R3V-E07"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E18",
+          "score": 0.988915
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.001198
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.000157
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.000169
+        },
+        {
+          "id": "R3V-E07",
+          "score": 3.9e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E18",
+          "score": 0.988915
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.001198
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.000157
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.000169
+        },
+        {
+          "id": "R3V-E07",
+          "score": 3.9e-05
+        }
+      ],
+      "support_queries": [
+        "宿舍卫生多久检查一次？"
+      ],
+      "embedding_seconds": 0.098409,
+      "reranker_seconds": 1.576869,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E18"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E18"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q21",
+      "question": "共享单车用完后停在哪里？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E19"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E19",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.816836,
+          "support_score": 0.993858,
+          "effective_support_score": 0.993858
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E19",
+          "score": 0.816836
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.468851
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.415454
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.392368
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.351517
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.327762
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.327661
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.326891
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.310853
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.300229
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.284933
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.270406
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.255933
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.253073
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.248856
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.243347
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.238609
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.232561
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.220862
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.21694
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.200011
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.197386
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.18873
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.171772
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.16594
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.119632
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E19",
+        "R3V-E08",
+        "R3V-E16",
+        "R3V-E06",
+        "R3V-E22",
+        "R3V-E02",
+        "R3V-E17",
+        "R3V-E28"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E19",
+          "score": 0.993858
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.04857
+        },
+        {
+          "id": "R3V-E16",
+          "score": 6.2e-05
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.001168
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.001218
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.000926
+        },
+        {
+          "id": "R3V-E17",
+          "score": 3.3e-05
+        },
+        {
+          "id": "R3V-E28",
+          "score": 2.3e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E19",
+          "score": 0.993858
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.04857
+        },
+        {
+          "id": "R3V-E16",
+          "score": 6.2e-05
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.001168
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.001218
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.000926
+        },
+        {
+          "id": "R3V-E17",
+          "score": 3.3e-05
+        },
+        {
+          "id": "R3V-E28",
+          "score": 2.3e-05
+        }
+      ],
+      "support_queries": [
+        "共享单车用完后停在哪里？"
+      ],
+      "embedding_seconds": 0.09998,
+      "reranker_seconds": 2.49783,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E19"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E19"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q22",
+      "question": "寝室里可以喷杀虫剂吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E20"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E20",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.710154,
+          "support_score": 0.997817,
+          "effective_support_score": 0.997817
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E20",
+          "score": 0.710154
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.399294
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.397075
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.393027
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.390984
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.381575
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.367948
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.298374
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.296921
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.292909
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.287398
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.283291
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.251608
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.249477
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.247786
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.232375
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.21755
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.212587
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.20758
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.205782
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.205113
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.195372
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.190073
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.190006
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.184518
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.124768
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E20",
+        "R3V-E25",
+        "R3V-E03",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E18",
+        "R3V-E06",
+        "R3V-E24"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E20",
+          "score": 0.997817
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.002659
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.009041
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.001147
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.000386
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.004279
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.001848
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.003827
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E20",
+          "score": 0.997817
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.002659
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.009041
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.001147
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.000386
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.004279
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.001848
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.003827
+        }
+      ],
+      "support_queries": [
+        "寝室里可以喷杀虫剂吗？"
+      ],
+      "embedding_seconds": 0.097868,
+      "reranker_seconds": 2.5255,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E20"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E20"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q23",
+      "question": "泡面汤应该怎么倒？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E21"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E21",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.703311,
+          "support_score": 0.999086,
+          "effective_support_score": 0.999086
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E21",
+          "score": 0.703311
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.382924
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.342511
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.316472
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.306337
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.283257
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.279036
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.259129
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.25244
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.242915
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.24182
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.226629
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.207715
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.206216
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.196214
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.193587
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.193175
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.180017
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.171081
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.16248
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.153171
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.152385
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.133338
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.132343
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.131327
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.124902
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E21",
+        "R3V-E02",
+        "R3V-E07",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E14",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E21",
+          "score": 0.999086
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.000444
+        },
+        {
+          "id": "R3V-E07",
+          "score": 9.1e-05
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.003196
+        },
+        {
+          "id": "R3V-E04",
+          "score": 3.8e-05
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.001875
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.000124
+        },
+        {
+          "id": "R3V-E28",
+          "score": 3.2e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E21",
+          "score": 0.999086
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.000444
+        },
+        {
+          "id": "R3V-E07",
+          "score": 9.1e-05
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.003196
+        },
+        {
+          "id": "R3V-E04",
+          "score": 3.8e-05
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.001875
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.000124
+        },
+        {
+          "id": "R3V-E28",
+          "score": 3.2e-05
+        }
+      ],
+      "support_queries": [
+        "泡面汤应该怎么倒？"
+      ],
+      "embedding_seconds": 0.092161,
+      "reranker_seconds": 2.583954,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E21"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E21"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q24",
+      "question": "雨伞可以借到什么时候？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E22"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E22",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.798542,
+          "support_score": 0.99845,
+          "effective_support_score": 0.99845
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E22",
+          "score": 0.798542
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.418324
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.393319
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.35925
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.353346
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.327464
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.315767
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.290603
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.290479
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.28002
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.266104
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.263615
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.257914
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.239506
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.237185
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.228157
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.226129
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.220467
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.215326
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.208739
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.204494
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.203223
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.182064
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.155041
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.149563
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.145343
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E22",
+        "R3V-E16",
+        "R3V-E08",
+        "R3V-E14",
+        "R3V-E06",
+        "R3V-E19",
+        "R3V-E09",
+        "R3V-E03"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E22",
+          "score": 0.99845
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.000282
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.007014
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.000986
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.000331
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.000439
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.000119
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.001807
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E22",
+          "score": 0.99845
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.000282
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.007014
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.000986
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.000331
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.000439
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.000119
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.001807
+        }
+      ],
+      "support_queries": [
+        "雨伞可以借到什么时候？"
+      ],
+      "embedding_seconds": 0.102779,
+      "reranker_seconds": 2.538024,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E22"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E22"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q25",
+      "question": "床垫需要怎么做清洁？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E23"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E23",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.563538,
+          "support_score": 0.809091,
+          "effective_support_score": 0.809091
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E23",
+          "score": 0.563538
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.372486
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.343704
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.331205
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.308732
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.305291
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.299855
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.297001
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.285178
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.280774
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.275822
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.25143
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.246671
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.221792
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.220957
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.216469
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.216458
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.213208
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.211292
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.197188
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.194271
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.187817
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.175252
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.174448
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.173346
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.117852
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E23",
+        "R3V-E04",
+        "R3V-E18",
+        "R3V-E13",
+        "R3V-E15",
+        "R3V-E14",
+        "R3V-E24",
+        "R3V-E25"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E23",
+          "score": 0.809091
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.000181
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.000605
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.000393
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.000115
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.005618
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.001251
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.010257
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E23",
+          "score": 0.809091
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.000181
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.000605
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.000393
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.000115
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.005618
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.001251
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.010257
+        }
+      ],
+      "support_queries": [
+        "床垫需要怎么做清洁？"
+      ],
+      "embedding_seconds": 0.098491,
+      "reranker_seconds": 2.437579,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": false,
+        "miss_ids": [
+          "R3V-E23"
+        ],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E23"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q26",
+      "question": "晚上回到宿舍后第一件事是什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E24"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E24",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.670344,
+          "support_score": 0.990685,
+          "effective_support_score": 0.990685
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E24",
+          "score": 0.670344
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.498212
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.486671
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.439712
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.436925
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.434576
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.428763
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.42337
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.415799
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.37027
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.363072
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.362828
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.354233
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.350082
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.347062
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.340348
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.329821
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.320582
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.317918
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.293521
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.27877
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.275832
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.266139
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.256997
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.23456
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.231447
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E24",
+        "R3V-E18",
+        "R3V-E06",
+        "R3V-E17",
+        "R3V-E20",
+        "R3V-E02",
+        "R3V-E05",
+        "R3V-E19"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E24",
+          "score": 0.990685
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.001817
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.095674
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.002707
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.052788
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.001104
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.00091
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.001339
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E24",
+          "score": 0.990685
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.001817
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.095674
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.002707
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.052788
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.001104
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.00091
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.001339
+        }
+      ],
+      "support_queries": [
+        "晚上回到宿舍后第一件事是什么？"
+      ],
+      "embedding_seconds": 0.097175,
+      "reranker_seconds": 2.49839,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E24"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E24"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q27",
+      "question": "能用一下你的牙刷吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E25"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E25",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.724125,
+          "support_score": 0.989019,
+          "effective_support_score": 0.989019
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E25",
+          "score": 0.724125
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.670639
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.413874
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.409236
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.363719
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.360508
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.348817
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.348616
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.34397
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.338474
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.328746
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.324307
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.322598
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.309117
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.300315
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.285225
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.282976
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.281602
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.25311
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.236073
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.230007
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.229386
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.218045
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.177094
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.173759
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.165306
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E25",
+        "R3V-E15",
+        "R3V-E03",
+        "R3V-E08",
+        "R3V-E02",
+        "R3V-E14",
+        "R3V-E24",
+        "R3V-E22"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E25",
+          "score": 0.989019
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.698077
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.002137
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.001068
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.000221
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.001832
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.003374
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.000914
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E25",
+          "score": 0.989019
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.698077
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.002137
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.001068
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.000221
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.001832
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.003374
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.000914
+        }
+      ],
+      "support_queries": [
+        "能用一下你的牙刷吗？"
+      ],
+      "embedding_seconds": 0.096911,
+      "reranker_seconds": 2.518157,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E25",
+          "R3V-E15"
+        ],
+        "exact": false,
+        "miss_ids": [],
+        "false_positive_ids": [
+          "R3V-E15"
+        ]
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E25"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q28",
+      "question": "周末早餐一般在哪里吃？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E26"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E26",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.717156,
+          "support_score": 0.998193,
+          "effective_support_score": 0.998193
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E26",
+          "score": 0.717156
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.408373
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.373415
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.337744
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.294569
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.292605
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.29199
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.291197
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.286567
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.281046
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.259827
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.256841
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.25343
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.248039
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.236721
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.233286
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.229896
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.229476
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.227357
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.222014
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.210536
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.205489
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.201249
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.189907
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.188544
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.145961
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E26",
+        "R3V-E05",
+        "R3V-E02",
+        "R3V-E10",
+        "R3V-E03",
+        "R3V-E21",
+        "R3V-E19",
+        "R3V-E18"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E26",
+          "score": 0.998193
+        },
+        {
+          "id": "R3V-E05",
+          "score": 4e-05
+        },
+        {
+          "id": "R3V-E02",
+          "score": 2.9e-05
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.006219
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.000654
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.000157
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.000333
+        },
+        {
+          "id": "R3V-E18",
+          "score": 2.4e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E26",
+          "score": 0.998193
+        },
+        {
+          "id": "R3V-E05",
+          "score": 4e-05
+        },
+        {
+          "id": "R3V-E02",
+          "score": 2.9e-05
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.006219
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.000654
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.000157
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.000333
+        },
+        {
+          "id": "R3V-E18",
+          "score": 2.4e-05
+        }
+      ],
+      "support_queries": [
+        "周末早餐一般在哪里吃？"
+      ],
+      "embedding_seconds": 0.092156,
+      "reranker_seconds": 2.516231,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E26"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E26"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q29",
+      "question": "平时喜欢喝什么饮料？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E27"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E27",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.632529,
+          "support_score": 0.991759,
+          "effective_support_score": 0.991759
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E27",
+          "score": 0.632529
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.455969
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.42641
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.359728
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.340267
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.338281
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.330121
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.314433
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.313996
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.308419
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.307681
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.304693
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.297857
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.290942
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.290505
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.27748
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.273994
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.268853
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.254665
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.253408
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.243299
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.238327
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.236725
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.235701
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.171348
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.154849
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E27",
+        "R3V-E10",
+        "R3V-E07",
+        "R3V-E26",
+        "R3V-E21",
+        "R3V-E02",
+        "R3V-E05",
+        "R3V-E16"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E27",
+          "score": 0.991759
+        },
+        {
+          "id": "R3V-E10",
+          "score": 9.5e-05
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.000473
+        },
+        {
+          "id": "R3V-E26",
+          "score": 9.1e-05
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.000201
+        },
+        {
+          "id": "R3V-E02",
+          "score": 4.8e-05
+        },
+        {
+          "id": "R3V-E05",
+          "score": 1.8e-05
+        },
+        {
+          "id": "R3V-E16",
+          "score": 2e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E27",
+          "score": 0.991759
+        },
+        {
+          "id": "R3V-E10",
+          "score": 9.5e-05
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.000473
+        },
+        {
+          "id": "R3V-E26",
+          "score": 9.1e-05
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.000201
+        },
+        {
+          "id": "R3V-E02",
+          "score": 4.8e-05
+        },
+        {
+          "id": "R3V-E05",
+          "score": 1.8e-05
+        },
+        {
+          "id": "R3V-E16",
+          "score": 2e-05
+        }
+      ],
+      "support_queries": [
+        "平时喜欢喝什么饮料？"
+      ],
+      "embedding_seconds": 0.103043,
+      "reranker_seconds": 2.445912,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E27"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E27"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q30",
+      "question": "你最喜欢的动物是什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [],
+      "expected_diagnostics": [],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E27",
+          "score": 0.327917
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.308857
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.306197
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.291796
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.287561
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.264708
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.257717
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.256116
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.245088
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.242763
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.240409
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.238137
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.211774
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.20992
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.208429
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.207025
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.20684
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.194809
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.194305
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.184125
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.168636
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.154768
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.140226
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.137334
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.134877
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.101549
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E27",
+        "R3V-E10",
+        "R3V-E14",
+        "R3V-E13",
+        "R3V-E20",
+        "R3V-E26",
+        "R3V-E03",
+        "R3V-E01"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E27",
+          "score": 9.5e-05
+        },
+        {
+          "id": "R3V-E10",
+          "score": 6.9e-05
+        },
+        {
+          "id": "R3V-E14",
+          "score": 7.5e-05
+        },
+        {
+          "id": "R3V-E13",
+          "score": 9.5e-05
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.000147
+        },
+        {
+          "id": "R3V-E26",
+          "score": 1.3e-05
+        },
+        {
+          "id": "R3V-E03",
+          "score": 3.6e-05
+        },
+        {
+          "id": "R3V-E01",
+          "score": 3.9e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E27",
+          "score": 9.5e-05
+        },
+        {
+          "id": "R3V-E10",
+          "score": 6.9e-05
+        },
+        {
+          "id": "R3V-E14",
+          "score": 7.5e-05
+        },
+        {
+          "id": "R3V-E13",
+          "score": 9.5e-05
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.000147
+        },
+        {
+          "id": "R3V-E26",
+          "score": 1.3e-05
+        },
+        {
+          "id": "R3V-E03",
+          "score": 3.6e-05
+        },
+        {
+          "id": "R3V-E01",
+          "score": 3.9e-05
+        }
+      ],
+      "support_queries": [
+        "你最喜欢的动物是什么？"
+      ],
+      "embedding_seconds": 0.100909,
+      "reranker_seconds": 2.46158,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q31",
+      "question": "晚上既要练琴不吵到别人，又不想让湿毛巾占着椅子，应该怎么安排？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E09",
+        "R3V-E14"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E09",
+          "stage": "support_rerank",
+          "recall_rank": 2,
+          "cosine": 0.585482,
+          "support_score": 0.01498,
+          "effective_support_score": 0.465022
+        },
+        {
+          "id": "R3V-E14",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.596197,
+          "support_score": 0.994694,
+          "effective_support_score": 0.998458
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [
+        "R3V-E09"
+      ],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E14",
+          "score": 0.596197
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.585482
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.452086
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.446353
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.422518
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.417741
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.41025
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.396006
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.395956
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.379517
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.356732
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.355107
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.350547
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.350257
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.337947
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.334075
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.328083
+        },
+        {
+          "id": "R3V-E01",
+          "score": 0.318142
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.311835
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.297102
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.291922
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.267855
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.247606
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.247344
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.241128
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.233452
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E14",
+        "R3V-E09",
+        "R3V-E06",
+        "R3V-E05",
+        "R3V-E22",
+        "R3V-E25",
+        "R3V-E16",
+        "R3V-E08"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E14",
+          "score": 0.994694
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.01498
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.002362
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.000264
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.002357
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.008844
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.000323
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.00234
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E14",
+          "score": 0.998458
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.465022
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.004717
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.000312
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.002357
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.026686
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.000323
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.00234
+        }
+      ],
+      "support_queries": [
+        "晚上既要练琴不吵到别人，又不想让湿毛巾占着椅子，应该怎么安排？",
+        "晚上既要练琴不吵到别人",
+        "不想让湿毛巾占着椅子"
+      ],
+      "embedding_seconds": 0.105572,
+      "reranker_seconds": 7.709534,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E14",
+          "R3V-E09"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E14"
+        ],
+        "exact": false,
+        "miss_ids": [
+          "R3V-E09"
+        ],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3V-Q32",
+      "question": "寝室里有油烟味时应该怎么办？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3V-E01"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3V-E01",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.641843,
+          "support_score": 0.98153,
+          "effective_support_score": 0.98153
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3V-E01",
+        "R3V-E02",
+        "R3V-E03",
+        "R3V-E04",
+        "R3V-E05",
+        "R3V-E06",
+        "R3V-E07",
+        "R3V-E08",
+        "R3V-E09",
+        "R3V-E10",
+        "R3V-E13",
+        "R3V-E14",
+        "R3V-E15",
+        "R3V-E16",
+        "R3V-E17",
+        "R3V-E18",
+        "R3V-E19",
+        "R3V-E20",
+        "R3V-E21",
+        "R3V-E22",
+        "R3V-E23",
+        "R3V-E24",
+        "R3V-E25",
+        "R3V-E26",
+        "R3V-E27",
+        "R3V-E28"
+      ],
+      "cosines": [
+        {
+          "id": "R3V-E01",
+          "score": 0.641843
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.502731
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.483469
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.46558
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.463362
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.434729
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.414709
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.391894
+        },
+        {
+          "id": "R3V-E24",
+          "score": 0.37446
+        },
+        {
+          "id": "R3V-E22",
+          "score": 0.373631
+        },
+        {
+          "id": "R3V-E02",
+          "score": 0.368517
+        },
+        {
+          "id": "R3V-E21",
+          "score": 0.365927
+        },
+        {
+          "id": "R3V-E28",
+          "score": 0.361439
+        },
+        {
+          "id": "R3V-E13",
+          "score": 0.350376
+        },
+        {
+          "id": "R3V-E17",
+          "score": 0.319115
+        },
+        {
+          "id": "R3V-E15",
+          "score": 0.305908
+        },
+        {
+          "id": "R3V-E19",
+          "score": 0.28641
+        },
+        {
+          "id": "R3V-E08",
+          "score": 0.281773
+        },
+        {
+          "id": "R3V-E26",
+          "score": 0.279067
+        },
+        {
+          "id": "R3V-E04",
+          "score": 0.277889
+        },
+        {
+          "id": "R3V-E05",
+          "score": 0.276898
+        },
+        {
+          "id": "R3V-E07",
+          "score": 0.272888
+        },
+        {
+          "id": "R3V-E27",
+          "score": 0.261876
+        },
+        {
+          "id": "R3V-E09",
+          "score": 0.24197
+        },
+        {
+          "id": "R3V-E10",
+          "score": 0.216893
+        },
+        {
+          "id": "R3V-E16",
+          "score": 0.17945
+        }
+      ],
+      "recalled_ids": [
+        "R3V-E01",
+        "R3V-E20",
+        "R3V-E03",
+        "R3V-E23",
+        "R3V-E25",
+        "R3V-E06",
+        "R3V-E18",
+        "R3V-E14"
+      ],
+      "support_scores": [
+        {
+          "id": "R3V-E01",
+          "score": 0.98153
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.323144
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.342434
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.001452
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.018607
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.006679
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.004095
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.001204
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3V-E01",
+          "score": 0.98153
+        },
+        {
+          "id": "R3V-E20",
+          "score": 0.323144
+        },
+        {
+          "id": "R3V-E03",
+          "score": 0.342434
+        },
+        {
+          "id": "R3V-E23",
+          "score": 0.001452
+        },
+        {
+          "id": "R3V-E25",
+          "score": 0.018607
+        },
+        {
+          "id": "R3V-E06",
+          "score": 0.006679
+        },
+        {
+          "id": "R3V-E18",
+          "score": 0.004095
+        },
+        {
+          "id": "R3V-E14",
+          "score": 0.001204
+        }
+      ],
+      "support_queries": [
+        "寝室里有油烟味时应该怎么办？"
+      ],
+      "embedding_seconds": 0.101243,
+      "reranker_seconds": 2.522389,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3V-E01"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3V-E01"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic retrieval diagnostics do not establish natural conversation or personal similarity.",
+    "The development batch may guide one parameter freeze and is not independent validation.",
+    "No real profile, teammate answer, screenshot, API key, or external model API was used."
+  ]
+}

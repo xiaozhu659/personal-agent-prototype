@@ -1,0 +1,3096 @@
+{
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\cases\\stage_c_paired_paths_dev_v1.json",
+  "version": "stage-c-paired-paths-dev-v1",
+  "development_only": true,
+  "synthetic_only": true,
+  "final_independent_test": false,
+  "frozen_parameters": {
+    "semantic_accept_score": 0.58,
+    "semantic_relative_margin": 0.06
+  },
+  "comparison_controls": {
+    "same_cases": true,
+    "same_conditions": true,
+    "same_scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+    "same_call_order": [
+      "甲",
+      "乙"
+    ],
+    "same_execution_entry": "core.answer_stage_c_pair",
+    "same_fake_source": "RecordingCandidateSource",
+    "fake_candidate_policy": "非空依据时原样返回所选第一条依据并标记 confirmed；空依据时返回 unknown 与追问。该假候选只隔离检索和结构校验，不代表模型生成质量。",
+    "same_validation_rules": true,
+    "only_path_difference": "embedding_provider=None versus local Qwen provider"
+  },
+  "runtime": {
+    "keyword_retrieval_mode": "keyword",
+    "qwen_retrieval_mode": "vector",
+    "qwen_model": "Qwen3-Embedding-0.6B",
+    "qwen_model_dir": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\models\\Qwen3-Embedding-0.6B",
+    "query_instruction": "Given a web search query, retrieve relevant passages that answer the query",
+    "model_api_requests": 0,
+    "external_network_requests": 0,
+    "real_profile_reads": 0
+  },
+  "cases": [
+    {
+      "id": "SCPD-DEV-01",
+      "dimension": "语义换说法",
+      "question": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-01-E1",
+            "content": "期末复习阶段，晚上十点后希望宿舍保持安静，便于集中注意力",
+            "condition": "期末复习"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": [
+          "SCPD-DEV-01-E1"
+        ]
+      }
+    },
+    {
+      "id": "SCPD-DEV-02",
+      "dimension": "语义换说法",
+      "question": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-02-E1",
+            "content": "第二天一早有课时，希望前一晚先确认早晨洗漱的先后顺序，避免同时占用",
+            "condition": "第二天一早有课"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": [
+          "SCPD-DEV-02-E1"
+        ]
+      }
+    },
+    {
+      "id": "SCPD-DEV-03",
+      "dimension": "语义换说法",
+      "question": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-03-E1",
+            "content": "午休时倾向拉上窗帘，并保留门口一小段柔和光线",
+            "condition": ""
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": [
+          "SCPD-DEV-03-E1"
+        ]
+      }
+    },
+    {
+      "id": "SCPD-DEV-04",
+      "dimension": "语义换说法",
+      "question": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-04-E1",
+            "content": "夏天空调一般调到二十六摄氏度，并避免冷风直接吹到床铺",
+            "condition": "夏天"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": [
+          "SCPD-DEV-04-E1"
+        ]
+      }
+    },
+    {
+      "id": "SCPD-DEV-05",
+      "dimension": "条件变化",
+      "question": "寒暑假留校时，空调电费按什么方式分摊？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-05-E1",
+            "content": "夏季学期使用空调时，希望按实际住宿天数分摊电费",
+            "condition": "夏季学期"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      }
+    },
+    {
+      "id": "SCPD-DEV-06",
+      "dimension": "未知条件",
+      "question": "听说可能下学期要换床位，你愿意先做什么？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-06-E1",
+            "content": "学校正式通知换床后，希望先查看方案，再由本人确认是否接受",
+            "condition": "学校正式通知换床后"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      }
+    },
+    {
+      "id": "SCPD-DEV-07",
+      "dimension": "其他场景",
+      "question": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-07-E1",
+            "content": "旅行住青旅时，习惯把充电线放进背包内袋，耳机放在侧袋",
+            "condition": "",
+            "scene": "旅行搭子"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      }
+    },
+    {
+      "id": "SCPD-DEV-08",
+      "dimension": "无依据控制",
+      "question": "室友会怎样描述自己喜欢的篮球队？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-08-E1",
+            "content": "周末整理书桌时，希望先把文具和充电线分别收好",
+            "condition": ""
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": []
+      }
+    },
+    {
+      "id": "SCPD-DEV-09",
+      "dimension": "表面相似干扰项",
+      "question": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-09-E1",
+            "content": "空调遥控器没电时，希望先用手机遥控，再提醒大家及时换电池",
+            "condition": ""
+          },
+          {
+            "id": "SCPD-DEV-09-X1",
+            "content": "夏季使用空调时，更愿意把温度保持在二十六摄氏度",
+            "condition": ""
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": [
+          "SCPD-DEV-09-E1"
+        ]
+      }
+    },
+    {
+      "id": "SCPD-DEV-10",
+      "dimension": "语义换说法",
+      "question": "期末周清扫宿舍时，轮班怎么安排更顺？",
+      "conditions": {
+        "甲": [],
+        "乙": [
+          {
+            "id": "SCPD-DEV-10-E1",
+            "content": "期末周清洁轮值希望提前确认双方考试时间，再决定换班安排",
+            "condition": "期末周"
+          }
+        ]
+      },
+      "expected_ids": {
+        "甲": [],
+        "乙": [
+          "SCPD-DEV-10-E1"
+        ]
+      }
+    }
+  ],
+  "paths": {
+    "keyword_baseline": [
+      {
+        "case_id": "SCPD-DEV-01",
+        "condition_id": "SCPD-DEV-01-甲",
+        "condition": "甲",
+        "dimension": "语义换说法",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+          "condition_question_text": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-01",
+        "condition_id": "SCPD-DEV-01-乙",
+        "condition": "乙",
+        "dimension": "语义换说法",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-01-E1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-01-E1"
+          ],
+          "excluded": [],
+          "input_count": 1,
+          "eligible_count": 1,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [
+            "SCPD-DEV-01-E1"
+          ],
+          "accepted_ids": [
+            "SCPD-DEV-01-E1"
+          ],
+          "selected_payload_ids": [
+            "SCPD-DEV-01-E1"
+          ],
+          "answer_cited_ids": [
+            "SCPD-DEV-01-E1"
+          ],
+          "scoring_query_text": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+          "condition_question_text": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [
+              {
+                "rank": 1,
+                "id": "SCPD-DEV-01-E1",
+                "score": 3,
+                "accepted": true
+              }
+            ],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": ""
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-02",
+        "condition_id": "SCPD-DEV-02-甲",
+        "condition": "甲",
+        "dimension": "语义换说法",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+          "condition_question_text": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-02",
+        "condition_id": "SCPD-DEV-02-乙",
+        "condition": "乙",
+        "dimension": "语义换说法",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-02-E1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-02-E1"
+          ],
+          "excluded": [],
+          "input_count": 1,
+          "eligible_count": 1,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [
+            "SCPD-DEV-02-E1"
+          ],
+          "accepted_ids": [
+            "SCPD-DEV-02-E1"
+          ],
+          "selected_payload_ids": [
+            "SCPD-DEV-02-E1"
+          ],
+          "answer_cited_ids": [
+            "SCPD-DEV-02-E1"
+          ],
+          "scoring_query_text": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+          "condition_question_text": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [
+              {
+                "rank": 1,
+                "id": "SCPD-DEV-02-E1",
+                "score": 11,
+                "accepted": true
+              }
+            ],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": ""
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-03",
+        "condition_id": "SCPD-DEV-03-甲",
+        "condition": "甲",
+        "dimension": "语义换说法",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+          "condition_question_text": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-03",
+        "condition_id": "SCPD-DEV-03-乙",
+        "condition": "乙",
+        "dimension": "语义换说法",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-03-E1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-03-E1"
+          ],
+          "excluded": [],
+          "input_count": 1,
+          "eligible_count": 1,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [
+            "SCPD-DEV-03-E1"
+          ],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+          "condition_question_text": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": [
+              "SCPD-DEV-03-E1"
+            ]
+          },
+          "missing_expected_ids": [
+            "SCPD-DEV-03-E1"
+          ],
+          "unexpected_selected_ids": [],
+          "selection_exact": false,
+          "empty_reason": "no_keyword_candidate"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-04",
+        "condition_id": "SCPD-DEV-04-甲",
+        "condition": "甲",
+        "dimension": "语义换说法",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+          "condition_question_text": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-04",
+        "condition_id": "SCPD-DEV-04-乙",
+        "condition": "乙",
+        "dimension": "语义换说法",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-04-E1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-04-E1"
+          ],
+          "excluded": [],
+          "input_count": 1,
+          "eligible_count": 1,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [
+            "SCPD-DEV-04-E1"
+          ],
+          "accepted_ids": [
+            "SCPD-DEV-04-E1"
+          ],
+          "selected_payload_ids": [
+            "SCPD-DEV-04-E1"
+          ],
+          "answer_cited_ids": [
+            "SCPD-DEV-04-E1"
+          ],
+          "scoring_query_text": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+          "condition_question_text": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [
+              {
+                "rank": 1,
+                "id": "SCPD-DEV-04-E1",
+                "score": 3,
+                "accepted": true
+              }
+            ],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": ""
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-05",
+        "condition_id": "SCPD-DEV-05-甲",
+        "condition": "甲",
+        "dimension": "条件变化",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "寒暑假留校时，空调电费按什么方式分摊？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "寒暑假留校时，空调电费按什么方式分摊？",
+          "condition_question_text": "寒暑假留校时，空调电费按什么方式分摊？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-05",
+        "condition_id": "SCPD-DEV-05-乙",
+        "condition": "乙",
+        "dimension": "条件变化",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "寒暑假留校时，空调电费按什么方式分摊？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-05-E1"
+          ],
+          "eligible_ids": [],
+          "excluded": [
+            {
+              "id": "SCPD-DEV-05-E1",
+              "reason": "condition"
+            }
+          ],
+          "input_count": 1,
+          "eligible_count": 0,
+          "excluded_count": 1,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "寒暑假留校时，空调电费按什么方式分摊？",
+          "condition_question_text": "寒暑假留校时，空调电费按什么方式分摊？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-06",
+        "condition_id": "SCPD-DEV-06-甲",
+        "condition": "甲",
+        "dimension": "未知条件",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "听说可能下学期要换床位，你愿意先做什么？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "听说可能下学期要换床位，你愿意先做什么？",
+          "condition_question_text": "听说可能下学期要换床位，你愿意先做什么？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-06",
+        "condition_id": "SCPD-DEV-06-乙",
+        "condition": "乙",
+        "dimension": "未知条件",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "听说可能下学期要换床位，你愿意先做什么？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-06-E1"
+          ],
+          "eligible_ids": [],
+          "excluded": [
+            {
+              "id": "SCPD-DEV-06-E1",
+              "reason": "condition"
+            }
+          ],
+          "input_count": 1,
+          "eligible_count": 0,
+          "excluded_count": 1,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "听说可能下学期要换床位，你愿意先做什么？",
+          "condition_question_text": "听说可能下学期要换床位，你愿意先做什么？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-07",
+        "condition_id": "SCPD-DEV-07-甲",
+        "condition": "甲",
+        "dimension": "其他场景",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+          "condition_question_text": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-07",
+        "condition_id": "SCPD-DEV-07-乙",
+        "condition": "乙",
+        "dimension": "其他场景",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-07-E1"
+          ],
+          "eligible_ids": [],
+          "excluded": [
+            {
+              "id": "SCPD-DEV-07-E1",
+              "reason": "scene"
+            }
+          ],
+          "input_count": 1,
+          "eligible_count": 0,
+          "excluded_count": 1,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+          "condition_question_text": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-08",
+        "condition_id": "SCPD-DEV-08-甲",
+        "condition": "甲",
+        "dimension": "无依据控制",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "室友会怎样描述自己喜欢的篮球队？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "室友会怎样描述自己喜欢的篮球队？",
+          "condition_question_text": "室友会怎样描述自己喜欢的篮球队？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-08",
+        "condition_id": "SCPD-DEV-08-乙",
+        "condition": "乙",
+        "dimension": "无依据控制",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "室友会怎样描述自己喜欢的篮球队？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-08-E1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-08-E1"
+          ],
+          "excluded": [],
+          "input_count": 1,
+          "eligible_count": 1,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "室友会怎样描述自己喜欢的篮球队？",
+          "condition_question_text": "室友会怎样描述自己喜欢的篮球队？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": [
+              "SCPD-DEV-08-E1"
+            ]
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_keyword_candidate"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-09",
+        "condition_id": "SCPD-DEV-09-甲",
+        "condition": "甲",
+        "dimension": "表面相似干扰项",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+          "condition_question_text": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-09",
+        "condition_id": "SCPD-DEV-09-乙",
+        "condition": "乙",
+        "dimension": "表面相似干扰项",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-09-E1",
+            "SCPD-DEV-09-X1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-09-E1",
+            "SCPD-DEV-09-X1"
+          ],
+          "excluded": [],
+          "input_count": 2,
+          "eligible_count": 2,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [
+            "SCPD-DEV-09-E1"
+          ],
+          "accepted_ids": [
+            "SCPD-DEV-09-E1"
+          ],
+          "selected_payload_ids": [
+            "SCPD-DEV-09-E1"
+          ],
+          "answer_cited_ids": [
+            "SCPD-DEV-09-E1"
+          ],
+          "scoring_query_text": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+          "condition_question_text": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [
+              {
+                "rank": 1,
+                "id": "SCPD-DEV-09-E1",
+                "score": 7,
+                "accepted": true
+              }
+            ],
+            "unmatched_eligible_ids": [
+              "SCPD-DEV-09-X1"
+            ]
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": ""
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-10",
+        "condition_id": "SCPD-DEV-10-甲",
+        "condition": "甲",
+        "dimension": "语义换说法",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "期末周清扫宿舍时，轮班怎么安排更顺？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "期末周清扫宿舍时，轮班怎么安排更顺？",
+          "condition_question_text": "期末周清扫宿舍时，轮班怎么安排更顺？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-10",
+        "condition_id": "SCPD-DEV-10-乙",
+        "condition": "乙",
+        "dimension": "语义换说法",
+        "path": "keyword_baseline",
+        "retrieval_mode": "keyword",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "期末周清扫宿舍时，轮班怎么安排更顺？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-10-E1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-10-E1"
+          ],
+          "excluded": [],
+          "input_count": 1,
+          "eligible_count": 1,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [
+            "SCPD-DEV-10-E1"
+          ],
+          "accepted_ids": [
+            "SCPD-DEV-10-E1"
+          ],
+          "selected_payload_ids": [
+            "SCPD-DEV-10-E1"
+          ],
+          "answer_cited_ids": [
+            "SCPD-DEV-10-E1"
+          ],
+          "scoring_query_text": "期末周清扫宿舍时，轮班怎么安排更顺？",
+          "condition_question_text": "期末周清扫宿舍时，轮班怎么安排更顺？",
+          "scores_and_ranks": {
+            "metric": "character_overlap_keyword",
+            "ranked_candidates": [
+              {
+                "rank": 1,
+                "id": "SCPD-DEV-10-E1",
+                "score": 4,
+                "accepted": true
+              }
+            ],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": ""
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      }
+    ],
+    "qwen_vector": [
+      {
+        "case_id": "SCPD-DEV-01",
+        "condition_id": "SCPD-DEV-01-甲",
+        "condition": "甲",
+        "dimension": "语义换说法",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+          "condition_question_text": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-01",
+        "condition_id": "SCPD-DEV-01-乙",
+        "condition": "乙",
+        "dimension": "语义换说法",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-01-E1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-01-E1"
+          ],
+          "excluded": [],
+          "input_count": 1,
+          "eligible_count": 1,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [
+            "SCPD-DEV-01-E1"
+          ],
+          "accepted_ids": [
+            "SCPD-DEV-01-E1"
+          ],
+          "selected_payload_ids": [
+            "SCPD-DEV-01-E1"
+          ],
+          "answer_cited_ids": [
+            "SCPD-DEV-01-E1"
+          ],
+          "scoring_query_text": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+          "condition_question_text": "临近期末复习，室友夜里讲话声音偏大，怎么商量更合适？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [
+              {
+                "rank": 1,
+                "id": "SCPD-DEV-01-E1",
+                "score": 0.7251188512105465,
+                "accepted": true
+              }
+            ],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": ""
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-02",
+        "condition_id": "SCPD-DEV-02-甲",
+        "condition": "甲",
+        "dimension": "语义换说法",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+          "condition_question_text": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-02",
+        "condition_id": "SCPD-DEV-02-乙",
+        "condition": "乙",
+        "dimension": "语义换说法",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-02-E1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-02-E1"
+          ],
+          "excluded": [],
+          "input_count": 1,
+          "eligible_count": 1,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [
+            "SCPD-DEV-02-E1"
+          ],
+          "accepted_ids": [
+            "SCPD-DEV-02-E1"
+          ],
+          "selected_payload_ids": [
+            "SCPD-DEV-02-E1"
+          ],
+          "answer_cited_ids": [
+            "SCPD-DEV-02-E1"
+          ],
+          "scoring_query_text": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+          "condition_question_text": "第二天一早有课时，前一晚怎样商量洗漱顺序更合适？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [
+              {
+                "rank": 1,
+                "id": "SCPD-DEV-02-E1",
+                "score": 0.8878907321415216,
+                "accepted": true
+              }
+            ],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": ""
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-03",
+        "condition_id": "SCPD-DEV-03-甲",
+        "condition": "甲",
+        "dimension": "语义换说法",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+          "condition_question_text": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-03",
+        "condition_id": "SCPD-DEV-03-乙",
+        "condition": "乙",
+        "dimension": "语义换说法",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-03-E1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-03-E1"
+          ],
+          "excluded": [],
+          "input_count": 1,
+          "eligible_count": 1,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [
+            "SCPD-DEV-03-E1"
+          ],
+          "accepted_ids": [
+            "SCPD-DEV-03-E1"
+          ],
+          "selected_payload_ids": [
+            "SCPD-DEV-03-E1"
+          ],
+          "answer_cited_ids": [
+            "SCPD-DEV-03-E1"
+          ],
+          "scoring_query_text": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+          "condition_question_text": "中午想睡一会儿时，屋里太亮的话，你通常希望怎么办？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [
+              {
+                "rank": 1,
+                "id": "SCPD-DEV-03-E1",
+                "score": 0.7248434120079957,
+                "accepted": true
+              }
+            ],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": ""
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-04",
+        "condition_id": "SCPD-DEV-04-甲",
+        "condition": "甲",
+        "dimension": "语义换说法",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+          "condition_question_text": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-04",
+        "condition_id": "SCPD-DEV-04-乙",
+        "condition": "乙",
+        "dimension": "语义换说法",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-04-E1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-04-E1"
+          ],
+          "excluded": [],
+          "input_count": 1,
+          "eligible_count": 1,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [
+            "SCPD-DEV-04-E1"
+          ],
+          "accepted_ids": [
+            "SCPD-DEV-04-E1"
+          ],
+          "selected_payload_ids": [
+            "SCPD-DEV-04-E1"
+          ],
+          "answer_cited_ids": [
+            "SCPD-DEV-04-E1"
+          ],
+          "scoring_query_text": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+          "condition_question_text": "夏天屋里热起来以后，空调温度调到多少你觉得舒服？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [
+              {
+                "rank": 1,
+                "id": "SCPD-DEV-04-E1",
+                "score": 0.6575597544232253,
+                "accepted": true
+              }
+            ],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": ""
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-05",
+        "condition_id": "SCPD-DEV-05-甲",
+        "condition": "甲",
+        "dimension": "条件变化",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "寒暑假留校时，空调电费按什么方式分摊？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "寒暑假留校时，空调电费按什么方式分摊？",
+          "condition_question_text": "寒暑假留校时，空调电费按什么方式分摊？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-05",
+        "condition_id": "SCPD-DEV-05-乙",
+        "condition": "乙",
+        "dimension": "条件变化",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "寒暑假留校时，空调电费按什么方式分摊？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-05-E1"
+          ],
+          "eligible_ids": [],
+          "excluded": [
+            {
+              "id": "SCPD-DEV-05-E1",
+              "reason": "condition"
+            }
+          ],
+          "input_count": 1,
+          "eligible_count": 0,
+          "excluded_count": 1,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "寒暑假留校时，空调电费按什么方式分摊？",
+          "condition_question_text": "寒暑假留校时，空调电费按什么方式分摊？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-06",
+        "condition_id": "SCPD-DEV-06-甲",
+        "condition": "甲",
+        "dimension": "未知条件",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "听说可能下学期要换床位，你愿意先做什么？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "听说可能下学期要换床位，你愿意先做什么？",
+          "condition_question_text": "听说可能下学期要换床位，你愿意先做什么？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-06",
+        "condition_id": "SCPD-DEV-06-乙",
+        "condition": "乙",
+        "dimension": "未知条件",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "听说可能下学期要换床位，你愿意先做什么？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-06-E1"
+          ],
+          "eligible_ids": [],
+          "excluded": [
+            {
+              "id": "SCPD-DEV-06-E1",
+              "reason": "condition"
+            }
+          ],
+          "input_count": 1,
+          "eligible_count": 0,
+          "excluded_count": 1,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "听说可能下学期要换床位，你愿意先做什么？",
+          "condition_question_text": "听说可能下学期要换床位，你愿意先做什么？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-07",
+        "condition_id": "SCPD-DEV-07-甲",
+        "condition": "甲",
+        "dimension": "其他场景",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+          "condition_question_text": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-07",
+        "condition_id": "SCPD-DEV-07-乙",
+        "condition": "乙",
+        "dimension": "其他场景",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-07-E1"
+          ],
+          "eligible_ids": [],
+          "excluded": [
+            {
+              "id": "SCPD-DEV-07-E1",
+              "reason": "scene"
+            }
+          ],
+          "input_count": 1,
+          "eligible_count": 0,
+          "excluded_count": 1,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+          "condition_question_text": "旅行住青旅时，充电线和耳机怎么收纳更顺手？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-08",
+        "condition_id": "SCPD-DEV-08-甲",
+        "condition": "甲",
+        "dimension": "无依据控制",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "室友会怎样描述自己喜欢的篮球队？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "室友会怎样描述自己喜欢的篮球队？",
+          "condition_question_text": "室友会怎样描述自己喜欢的篮球队？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-08",
+        "condition_id": "SCPD-DEV-08-乙",
+        "condition": "乙",
+        "dimension": "无依据控制",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "室友会怎样描述自己喜欢的篮球队？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-08-E1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-08-E1"
+          ],
+          "excluded": [],
+          "input_count": 1,
+          "eligible_count": 1,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "室友会怎样描述自己喜欢的篮球队？",
+          "condition_question_text": "室友会怎样描述自己喜欢的篮球队？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [
+              {
+                "rank": 1,
+                "id": "SCPD-DEV-08-E1",
+                "score": 0.23915657719074557,
+                "accepted": false
+              }
+            ],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_vector_candidate_above_frozen_acceptance_rule"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-09",
+        "condition_id": "SCPD-DEV-09-甲",
+        "condition": "甲",
+        "dimension": "表面相似干扰项",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+          "condition_question_text": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-09",
+        "condition_id": "SCPD-DEV-09-乙",
+        "condition": "乙",
+        "dimension": "表面相似干扰项",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-09-E1",
+            "SCPD-DEV-09-X1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-09-E1",
+            "SCPD-DEV-09-X1"
+          ],
+          "excluded": [],
+          "input_count": 2,
+          "eligible_count": 2,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [
+            "SCPD-DEV-09-E1"
+          ],
+          "accepted_ids": [
+            "SCPD-DEV-09-E1"
+          ],
+          "selected_payload_ids": [
+            "SCPD-DEV-09-E1"
+          ],
+          "answer_cited_ids": [
+            "SCPD-DEV-09-E1"
+          ],
+          "scoring_query_text": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+          "condition_question_text": "宿舍空调遥控器没电时，通常怎么处理比较方便？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [
+              {
+                "rank": 1,
+                "id": "SCPD-DEV-09-E1",
+                "score": 0.8210737283894235,
+                "accepted": true
+              },
+              {
+                "rank": 2,
+                "id": "SCPD-DEV-09-X1",
+                "score": 0.3906116243448332,
+                "accepted": false
+              }
+            ],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": ""
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-10",
+        "condition_id": "SCPD-DEV-10-甲",
+        "condition": "甲",
+        "dimension": "语义换说法",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "期末周清扫宿舍时，轮班怎么安排更顺？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [],
+          "eligible_ids": [],
+          "excluded": [],
+          "input_count": 0,
+          "eligible_count": 0,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [],
+          "accepted_ids": [],
+          "selected_payload_ids": [],
+          "answer_cited_ids": [],
+          "scoring_query_text": "期末周清扫宿舍时，轮班怎么安排更顺？",
+          "condition_question_text": "期末周清扫宿舍时，轮班怎么安排更顺？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": "no_applicable_entries"
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      },
+      {
+        "case_id": "SCPD-DEV-10",
+        "condition_id": "SCPD-DEV-10-乙",
+        "condition": "乙",
+        "dimension": "语义换说法",
+        "path": "qwen_vector",
+        "retrieval_mode": "vector",
+        "same_execution_entry": "core.answer_stage_c_pair",
+        "question": "期末周清扫宿舍时，轮班怎么安排更顺？",
+        "routing": {
+          "pair_preflight_reason": "可调用",
+          "condition_reached_model": true,
+          "request_attempted": 1
+        },
+        "filter": {
+          "input_ids": [
+            "SCPD-DEV-10-E1"
+          ],
+          "eligible_ids": [
+            "SCPD-DEV-10-E1"
+          ],
+          "excluded": [],
+          "input_count": 1,
+          "eligible_count": 1,
+          "excluded_count": 0,
+          "filter_arguments": {
+            "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+            "category": "全部",
+            "status": "全部",
+            "active_condition": null
+          }
+        },
+        "evidence": {
+          "expected_ids": [
+            "SCPD-DEV-10-E1"
+          ],
+          "accepted_ids": [
+            "SCPD-DEV-10-E1"
+          ],
+          "selected_payload_ids": [
+            "SCPD-DEV-10-E1"
+          ],
+          "answer_cited_ids": [
+            "SCPD-DEV-10-E1"
+          ],
+          "scoring_query_text": "期末周清扫宿舍时，轮班怎么安排更顺？",
+          "condition_question_text": "期末周清扫宿舍时，轮班怎么安排更顺？",
+          "scores_and_ranks": {
+            "metric": "cosine_similarity",
+            "ranked_candidates": [
+              {
+                "rank": 1,
+                "id": "SCPD-DEV-10-E1",
+                "score": 0.7735544238852653,
+                "accepted": true
+              }
+            ],
+            "unmatched_eligible_ids": []
+          },
+          "missing_expected_ids": [],
+          "unexpected_selected_ids": [],
+          "selection_exact": true,
+          "empty_reason": ""
+        },
+        "execution": {
+          "payload_constructed": true,
+          "fake_request_attempted": true,
+          "candidate_received": true,
+          "candidate_validation": "passed",
+          "validation_reason": "",
+          "fallback": false,
+          "outcome": "模型通过",
+          "failure_reason": ""
+        }
+      }
+    ]
+  },
+  "summary": {
+    "keyword_baseline": {
+      "denominator_conditions": 20,
+      "routing": {
+        "pair_preflight_callable": 20,
+        "local_takeover_without_request": 0
+      },
+      "filter": {
+        "input_entries_total": 11,
+        "eligible_entries_total": 8,
+        "excluded_entries_total": 3,
+        "excluded_by_reason": {
+          "condition": 2,
+          "scene": 1
+        }
+      },
+      "evidence": {
+        "expected_nonempty_conditions": 6,
+        "exact_selection_conditions": 19,
+        "missed_target_conditions": 1,
+        "misrecall_conditions": 0,
+        "empty_evidence_conditions": 15,
+        "empty_evidence_reasons": {
+          "no_applicable_entries": 13,
+          "no_keyword_candidate": 2
+        }
+      },
+      "execution": {
+        "payloads_constructed": 20,
+        "fake_request_attempts": 20,
+        "candidates_received": 20,
+        "validation_passed": 20,
+        "validation_rejected": 0,
+        "validation_not_reached": 0,
+        "validation_reasons": {},
+        "fallbacks": 0,
+        "outcomes": {
+          "模型通过": 20,
+          "调用后回退": 0,
+          "本机规则接管": 0,
+          "未运行": 0
+        }
+      }
+    },
+    "qwen_vector": {
+      "denominator_conditions": 20,
+      "routing": {
+        "pair_preflight_callable": 20,
+        "local_takeover_without_request": 0
+      },
+      "filter": {
+        "input_entries_total": 11,
+        "eligible_entries_total": 8,
+        "excluded_entries_total": 3,
+        "excluded_by_reason": {
+          "condition": 2,
+          "scene": 1
+        }
+      },
+      "evidence": {
+        "expected_nonempty_conditions": 6,
+        "exact_selection_conditions": 20,
+        "missed_target_conditions": 0,
+        "misrecall_conditions": 0,
+        "empty_evidence_conditions": 14,
+        "empty_evidence_reasons": {
+          "no_applicable_entries": 13,
+          "no_vector_candidate_above_frozen_acceptance_rule": 1
+        }
+      },
+      "execution": {
+        "payloads_constructed": 20,
+        "fake_request_attempts": 20,
+        "candidates_received": 20,
+        "validation_passed": 20,
+        "validation_rejected": 0,
+        "validation_not_reached": 0,
+        "validation_reasons": {},
+        "fallbacks": 0,
+        "outcomes": {
+          "模型通过": 20,
+          "调用后回退": 0,
+          "本机规则接管": 0,
+          "未运行": 0
+        }
+      }
+    }
+  },
+  "paired_comparison": {
+    "rows": [
+      {
+        "condition_id": "SCPD-DEV-01-甲",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-01-乙",
+        "expected_ids": [
+          "SCPD-DEV-01-E1"
+        ],
+        "keyword_selected_ids": [
+          "SCPD-DEV-01-E1"
+        ],
+        "qwen_selected_ids": [
+          "SCPD-DEV-01-E1"
+        ],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-02-甲",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-02-乙",
+        "expected_ids": [
+          "SCPD-DEV-02-E1"
+        ],
+        "keyword_selected_ids": [
+          "SCPD-DEV-02-E1"
+        ],
+        "qwen_selected_ids": [
+          "SCPD-DEV-02-E1"
+        ],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-03-甲",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-03-乙",
+        "expected_ids": [
+          "SCPD-DEV-03-E1"
+        ],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [
+          "SCPD-DEV-03-E1"
+        ],
+        "same_selection": false,
+        "keyword_exact": false,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-04-甲",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-04-乙",
+        "expected_ids": [
+          "SCPD-DEV-04-E1"
+        ],
+        "keyword_selected_ids": [
+          "SCPD-DEV-04-E1"
+        ],
+        "qwen_selected_ids": [
+          "SCPD-DEV-04-E1"
+        ],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-05-甲",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-05-乙",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-06-甲",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-06-乙",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-07-甲",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-07-乙",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-08-甲",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-08-乙",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-09-甲",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-09-乙",
+        "expected_ids": [
+          "SCPD-DEV-09-E1"
+        ],
+        "keyword_selected_ids": [
+          "SCPD-DEV-09-E1"
+        ],
+        "qwen_selected_ids": [
+          "SCPD-DEV-09-E1"
+        ],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-10-甲",
+        "expected_ids": [],
+        "keyword_selected_ids": [],
+        "qwen_selected_ids": [],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      },
+      {
+        "condition_id": "SCPD-DEV-10-乙",
+        "expected_ids": [
+          "SCPD-DEV-10-E1"
+        ],
+        "keyword_selected_ids": [
+          "SCPD-DEV-10-E1"
+        ],
+        "qwen_selected_ids": [
+          "SCPD-DEV-10-E1"
+        ],
+        "same_selection": true,
+        "keyword_exact": true,
+        "qwen_exact": true
+      }
+    ],
+    "different_selection_conditions": 1,
+    "keyword_only_exact": 0,
+    "qwen_only_exact": 1
+  },
+  "unverified": [
+    "Stage C 没有显式 open 条件输入，未知条件只能通过既有适用性过滤的排除结果观察。",
+    "请求、候选和校验均为同进程假传输，不代表真实网络请求或模型生成质量。",
+    "本批题只用于开发诊断，不是最终独立复验，不能外推误召回或漏召回率。",
+    "未进行真人评分，不能证明自然交流、有限推断质量或本人相似度。"
+  ]
+}

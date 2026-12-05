@@ -1,0 +1,3350 @@
+{
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\cases\\reranker_retrieval_validation_once_v1.json",
+  "dataset_sha256": "4c43297a97b421e0bb188f02e8c5c852388e0aee5b46c75a3be9fd39c3929730",
+  "version": "reranker-retrieval-validation-once-v1",
+  "synthetic_only": true,
+  "purpose": "reranker_validation_once_only",
+  "frozen_parameters": {
+    "semantic_recall_limit": 8,
+    "support_accept_score": 0.8,
+    "legacy_cosine_accept_score": 0.58,
+    "legacy_relative_margin": 0.06
+  },
+  "runtime": {
+    "embedding_model": "Qwen3-Embedding-0.6B",
+    "reranker_model": "Qwen3-Reranker-0.6B",
+    "embedding_model_dir": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\models\\Qwen3-Embedding-0.6B",
+    "reranker_model_dir": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\models\\Qwen3-Reranker-0.6B",
+    "load_seconds": 10.212,
+    "total_embedding_seconds": 3.603341,
+    "total_reranker_seconds": 58.330924,
+    "model_api_requests": 0,
+    "external_network_requests": 0,
+    "real_profile_reads": 0
+  },
+  "legacy_cosine_summary": {
+    "cases": 21,
+    "exact_cases": 21,
+    "miss_cases": 0,
+    "missed_expected_items": 0,
+    "false_positive_cases": 0,
+    "false_positive_items": 0
+  },
+  "two_stage_summary": {
+    "cases": 21,
+    "exact_cases": 19,
+    "miss_cases": 2,
+    "missed_expected_items": 2,
+    "false_positive_cases": 0,
+    "false_positive_items": 0
+  },
+  "support_threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "cases": 21,
+      "exact_cases": 21,
+      "miss_cases": 0,
+      "missed_expected_items": 0,
+      "false_positive_cases": 0,
+      "false_positive_items": 0
+    },
+    {
+      "threshold": 0.4,
+      "cases": 21,
+      "exact_cases": 21,
+      "miss_cases": 0,
+      "missed_expected_items": 0,
+      "false_positive_cases": 0,
+      "false_positive_items": 0
+    },
+    {
+      "threshold": 0.5,
+      "cases": 21,
+      "exact_cases": 21,
+      "miss_cases": 0,
+      "missed_expected_items": 0,
+      "false_positive_cases": 0,
+      "false_positive_items": 0
+    },
+    {
+      "threshold": 0.6,
+      "cases": 21,
+      "exact_cases": 20,
+      "miss_cases": 1,
+      "missed_expected_items": 1,
+      "false_positive_cases": 0,
+      "false_positive_items": 0
+    },
+    {
+      "threshold": 0.7,
+      "cases": 21,
+      "exact_cases": 20,
+      "miss_cases": 1,
+      "missed_expected_items": 1,
+      "false_positive_cases": 0,
+      "false_positive_items": 0
+    },
+    {
+      "threshold": 0.8,
+      "cases": 21,
+      "exact_cases": 19,
+      "miss_cases": 2,
+      "missed_expected_items": 2,
+      "false_positive_cases": 0,
+      "false_positive_items": 0
+    },
+    {
+      "threshold": 0.9,
+      "cases": 21,
+      "exact_cases": 19,
+      "miss_cases": 2,
+      "missed_expected_items": 2,
+      "false_positive_cases": 0,
+      "false_positive_items": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "RRS-Q01",
+      "question": "冬天在宿舍会开窗换气吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E01"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E01",
+          "score": 0.752511
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.47116
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.430972
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.426607
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.397855
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.374141
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.369659
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.358857
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.35608
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.350775
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.348825
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.346595
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.339112
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.327741
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.326721
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.285551
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.248076
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.233642
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.152423
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E01",
+        "RRS-E05",
+        "RRS-E03",
+        "RRS-E02",
+        "RRS-E16",
+        "RRS-E19",
+        "RRS-E21",
+        "RRS-E17"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E01",
+          "score": 0.947639
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.000987
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.001219
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.000957
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.000576
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.001891
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.000233
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.001074
+        }
+      ],
+      "embedding_seconds": 0.771194,
+      "reranker_seconds": 3.244193,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E01"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E01"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q02",
+      "question": "室友晚上和队友语音打游戏，宿舍声音怎么控制？",
+      "category": "偏好",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E02"
+      ],
+      "eligible_ids": [
+        "RRS-E02",
+        "RRS-E06",
+        "RRS-E08"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E02",
+          "score": 0.751099
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.214666
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.196765
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E02",
+        "RRS-E06",
+        "RRS-E08"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E02",
+          "score": 0.938418
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.000283
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.000293
+        }
+      ],
+      "embedding_seconds": 0.186104,
+      "reranker_seconds": 1.369502,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E02"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E02"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q03",
+      "question": "临时借一下吹风机可以吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E03"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E03",
+          "score": 0.673526
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.44531
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.43913
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.428786
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.424755
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.381926
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.368562
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.315483
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.307321
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.299636
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.29527
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.287204
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.270086
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.259647
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.2563
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.24813
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.224404
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.22314
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.177402
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E03",
+        "RRS-E13",
+        "RRS-E17",
+        "RRS-E02",
+        "RRS-E01",
+        "RRS-E04",
+        "RRS-E20",
+        "RRS-E09"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E03",
+          "score": 0.98152
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.00274
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.00278
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.000426
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.001033
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.00916
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.000547
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.00052
+        }
+      ],
+      "embedding_seconds": 0.151906,
+      "reranker_seconds": 3.251886,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E03"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E03"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q04",
+      "question": "朋友来宿舍连续住三晚，我接受吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E04"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E04",
+          "score": 0.809973
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.543678
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.490566
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.444905
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.413812
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.410189
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.395411
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.391298
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.3868
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.375158
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.343066
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.335307
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.327629
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.309741
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.288222
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.287406
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.251978
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.243104
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.238473
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E02",
+        "RRS-E12",
+        "RRS-E10",
+        "RRS-E19",
+        "RRS-E11",
+        "RRS-E01"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E04",
+          "score": 0.997043
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.005531
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.000684
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.006136
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.002335
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.002031
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.000276
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.00062
+        }
+      ],
+      "embedding_seconds": 0.154839,
+      "reranker_seconds": 3.308334,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E04"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E04"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q05",
+      "question": "如果晚上赶不上门禁，会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E05"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E05",
+          "score": 0.7274
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.446866
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.414327
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.407182
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.39824
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.366712
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.357437
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.325021
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.320731
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.29635
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.285719
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.280973
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.268409
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.255812
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.254468
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.253895
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.250616
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.210611
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.188804
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E05",
+        "RRS-E04",
+        "RRS-E19",
+        "RRS-E01",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E18",
+        "RRS-E21"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E05",
+          "score": 0.979495
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.002076
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.000395
+        },
+        {
+          "id": "RRS-E01",
+          "score": 6.3e-05
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.000115
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.001441
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.000613
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.00017
+        }
+      ],
+      "embedding_seconds": 0.166015,
+      "reranker_seconds": 3.245358,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E05"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E05"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q06",
+      "question": "宿舍里有人喷很浓的香水，你会不舒服吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E06"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E06",
+          "score": 0.650853
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.45687
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.451791
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.408342
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.401713
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.357553
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.341914
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.332449
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.323166
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.31674
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.296286
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.2949
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.28804
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.282251
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.277485
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.275013
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.264756
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.218852
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.203439
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E06",
+        "RRS-E02",
+        "RRS-E05",
+        "RRS-E12",
+        "RRS-E04",
+        "RRS-E19",
+        "RRS-E17",
+        "RRS-E03"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E06",
+          "score": 0.568998
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.00222
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.001207
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.007925
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.026742
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.001245
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.001963
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.001339
+        }
+      ],
+      "embedding_seconds": 0.172235,
+      "reranker_seconds": 3.308408,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E06"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": false,
+        "miss_ids": [
+          "RRS-E06"
+        ],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q07",
+      "question": "周三下午你有没有课？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E07"
+      ],
+      "eligible_ids": [
+        "RRS-E07",
+        "RRS-E10",
+        "RRS-E18",
+        "RRS-E19"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E07",
+          "score": 0.765192
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.382515
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.26666
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.228981
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E07",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E10"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E07",
+          "score": 0.983238
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.000483
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.000247
+        },
+        {
+          "id": "RRS-E10",
+          "score": 6.9e-05
+        }
+      ],
+      "embedding_seconds": 0.161088,
+      "reranker_seconds": 1.685661,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E07"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E07"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q08",
+      "question": "零食渣掉到桌上时会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E09"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E09",
+          "score": 0.728401
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.408102
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.393463
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.348835
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.33617
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.299867
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.290397
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.270664
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.265916
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.265915
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.263574
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.241395
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.222685
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.219262
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.217296
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.216667
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.21189
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.201542
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.18847
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E09",
+        "RRS-E19",
+        "RRS-E18",
+        "RRS-E03",
+        "RRS-E13",
+        "RRS-E12",
+        "RRS-E17",
+        "RRS-E05"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E09",
+          "score": 0.998832
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.001303
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.001178
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.001246
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.000466
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.002457
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.001475
+        },
+        {
+          "id": "RRS-E05",
+          "score": 6.2e-05
+        }
+      ],
+      "embedding_seconds": 0.167391,
+      "reranker_seconds": 3.402703,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E09"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E09"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q09",
+      "question": "宿舍电费通常怎么分？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E10"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E10",
+          "score": 0.79021
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.423443
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.410184
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.389094
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.383617
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.356223
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.351688
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.341131
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.33943
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.323763
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.314944
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.313654
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.300333
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.280977
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.264693
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.254094
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.212823
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.185483
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.120501
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E10",
+        "RRS-E02",
+        "RRS-E19",
+        "RRS-E05",
+        "RRS-E03",
+        "RRS-E11",
+        "RRS-E17",
+        "RRS-E04"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E10",
+          "score": 0.967941
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.000143
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.00034
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.000343
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.000286
+        },
+        {
+          "id": "RRS-E11",
+          "score": 6.2e-05
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.000237
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.001248
+        }
+      ],
+      "embedding_seconds": 0.13813,
+      "reranker_seconds": 3.111339,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E10"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E10"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q10",
+      "question": "周末一般早上几点起床？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E11"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E11",
+          "score": 0.746488
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.402097
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.342955
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.330778
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.308018
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.302124
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.257261
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.256291
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.241329
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.218992
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.206442
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.1993
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.199174
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.198017
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.169834
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.165813
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.160858
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.152961
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.119174
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E11",
+        "RRS-E07",
+        "RRS-E01",
+        "RRS-E18",
+        "RRS-E04",
+        "RRS-E21",
+        "RRS-E05",
+        "RRS-E10"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E11",
+          "score": 0.983802
+        },
+        {
+          "id": "RRS-E07",
+          "score": 9.7e-05
+        },
+        {
+          "id": "RRS-E01",
+          "score": 4.4e-05
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.000124
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.000439
+        },
+        {
+          "id": "RRS-E21",
+          "score": 5.5e-05
+        },
+        {
+          "id": "RRS-E05",
+          "score": 3.1e-05
+        },
+        {
+          "id": "RRS-E10",
+          "score": 3.1e-05
+        }
+      ],
+      "embedding_seconds": 0.13775,
+      "reranker_seconds": 3.161543,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E11"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E11"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q11",
+      "question": "可以坐在你的床沿吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E12"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E12",
+          "score": 0.667361
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.51719
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.38532
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.366397
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.357777
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.354005
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.340454
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.335331
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.329228
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.324518
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.320506
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.303302
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.284789
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.271506
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.256899
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.2437
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.232748
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.213311
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.202647
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E12",
+        "RRS-E16",
+        "RRS-E04",
+        "RRS-E11",
+        "RRS-E21",
+        "RRS-E03",
+        "RRS-E02",
+        "RRS-E17"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E12",
+          "score": 0.993147
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.00048
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.007109
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.000383
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.00017
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.001711
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.000185
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.002617
+        }
+      ],
+      "embedding_seconds": 0.144708,
+      "reranker_seconds": 3.116034,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E12"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E12"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q12",
+      "question": "热水壶用完后需要拔插头吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E13"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E13",
+          "score": 0.902829
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.461343
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.359615
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.342595
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.330585
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.32318
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.320759
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.289417
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.27895
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.239045
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.238873
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.238721
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.233329
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.225586
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.193321
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.189221
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.17758
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.151515
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.136448
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E13",
+        "RRS-E03",
+        "RRS-E02",
+        "RRS-E17",
+        "RRS-E20",
+        "RRS-E01",
+        "RRS-E09",
+        "RRS-E21"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E13",
+          "score": 0.998511
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.002095
+        },
+        {
+          "id": "RRS-E02",
+          "score": 4.8e-05
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.000219
+        },
+        {
+          "id": "RRS-E20",
+          "score": 4.1e-05
+        },
+        {
+          "id": "RRS-E01",
+          "score": 6.4e-05
+        },
+        {
+          "id": "RRS-E09",
+          "score": 7.4e-05
+        },
+        {
+          "id": "RRS-E21",
+          "score": 8.2e-05
+        }
+      ],
+      "embedding_seconds": 0.14623,
+      "reranker_seconds": 3.193884,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E13"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E13"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q13",
+      "question": "考试周还会追剧吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "考试周",
+      "expected_ids": [
+        "RRS-E14"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E14",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E14",
+          "score": 0.759259
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.459685
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.353436
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.345216
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.308473
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.30332
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.292278
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.279432
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.261425
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.2483
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.243966
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.233832
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.218157
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.215927
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.199512
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.191341
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.186722
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.174608
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.165497
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.147595
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E14",
+        "RRS-E07",
+        "RRS-E11",
+        "RRS-E04",
+        "RRS-E20",
+        "RRS-E05",
+        "RRS-E01",
+        "RRS-E18"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E14",
+          "score": 0.997836
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.000835
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.001339
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.005524
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.001596
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.000554
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.000732
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.000595
+        }
+      ],
+      "embedding_seconds": 0.241394,
+      "reranker_seconds": 3.090659,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E14"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E14"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q14",
+      "question": "考试周还会追剧吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "寒假",
+      "expected_ids": [],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E07",
+          "score": 0.459685
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.353436
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.345216
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.308473
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.30332
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.292278
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.279432
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.261425
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.2483
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.243966
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.233832
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.218157
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.215927
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.199512
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.191341
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.186722
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.174608
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.165497
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.147595
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E07",
+        "RRS-E11",
+        "RRS-E04",
+        "RRS-E20",
+        "RRS-E05",
+        "RRS-E01",
+        "RRS-E18",
+        "RRS-E21"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E07",
+          "score": 0.000835
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.001339
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.005524
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.001596
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.000554
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.000732
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.000595
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.00041
+        }
+      ],
+      "embedding_seconds": 1.8e-05,
+      "reranker_seconds": 0.495208,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q15",
+      "question": "宿舍座位更喜欢靠窗还是靠门？",
+      "category": "全部",
+      "status": "模型推断",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E16"
+      ],
+      "eligible_ids": [
+        "RRS-E16"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E16",
+          "score": 0.722715
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E16"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E16",
+          "score": 0.956356
+        }
+      ],
+      "embedding_seconds": 0.147644,
+      "reranker_seconds": 0.467337,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E16"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E16"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q16",
+      "question": "宿舍座位更喜欢靠窗还是靠门？",
+      "category": "全部",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": [],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E12",
+          "score": 0.496506
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.440844
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.419974
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.403044
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.384469
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.384143
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.341575
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.322615
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.31783
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.30604
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.285999
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.284269
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.254837
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.24063
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.219784
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.195444
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.188767
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E12",
+        "RRS-E19",
+        "RRS-E05",
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E08",
+        "RRS-E11",
+        "RRS-E03"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E12",
+          "score": 0.015936
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.00212
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.001741
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.00061
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.000656
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.000365
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.000183
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.000161
+        }
+      ],
+      "embedding_seconds": 2.8e-05,
+      "reranker_seconds": 3.238473,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q17",
+      "question": "平时最喜欢看什么类型的小说？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E08",
+          "score": 0.469678
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.283199
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.247918
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.236505
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.234707
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.22069
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.211614
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.193422
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.192801
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.183137
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.182891
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.181961
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.153727
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.142952
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.142094
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.133444
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.125987
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.069288
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.057817
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E08",
+        "RRS-E16",
+        "RRS-E12",
+        "RRS-E06",
+        "RRS-E20",
+        "RRS-E21",
+        "RRS-E11",
+        "RRS-E02"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E08",
+          "score": 0.071718
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.003555
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.000788
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.000378
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.000431
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.000166
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.000525
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.000568
+        }
+      ],
+      "embedding_seconds": 0.150545,
+      "reranker_seconds": 3.120876,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q18",
+      "question": "毛巾可以临时借给别人用吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E17"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E17",
+          "score": 0.631295
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.518628
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.362064
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.35857
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.349985
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.349533
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.33194
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.325578
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.316569
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.302068
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.301981
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.295347
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.29523
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.289812
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.233012
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.220881
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.219384
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.190088
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.178942
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E17",
+        "RRS-E03",
+        "RRS-E02",
+        "RRS-E13",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E12",
+        "RRS-E19"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E17",
+          "score": 0.775864
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.00397
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.000175
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.000163
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.014086
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.000291
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.002536
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.000436
+        }
+      ],
+      "embedding_seconds": 0.138966,
+      "reranker_seconds": 3.273546,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E17"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": false,
+        "miss_ids": [
+          "RRS-E17"
+        ],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q19",
+      "question": "快递送到后一般放在哪里？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E19"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E19",
+          "score": 0.772113
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.411385
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.360449
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.343927
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.32102
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.318003
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.268037
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.258871
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.255437
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.248338
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.234669
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.223128
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.221354
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.214632
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.200156
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.194973
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.189308
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.170807
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.167201
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E19",
+        "RRS-E09",
+        "RRS-E18",
+        "RRS-E03",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E05",
+        "RRS-E12"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E19",
+          "score": 0.992158
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.000174
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.001989
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.00124
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.000258
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.0004
+        },
+        {
+          "id": "RRS-E05",
+          "score": 8.5e-05
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.000441
+        }
+      ],
+      "embedding_seconds": 0.155147,
+      "reranker_seconds": 3.184638,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E19"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E19"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q20",
+      "question": "夜里用电脑时怎么避免打扰室友？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "RRS-E21"
+      ],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E21",
+          "score": 0.6456
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.502837
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.489093
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.488781
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.444787
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.429031
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.411781
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.385532
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.384511
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.343684
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.327881
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.317512
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.303416
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.29164
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.281539
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.281339
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.280621
+        },
+        {
+          "id": "RRS-E08",
+          "score": 0.243701
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.231325
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E21",
+        "RRS-E02",
+        "RRS-E12",
+        "RRS-E05",
+        "RRS-E04",
+        "RRS-E11",
+        "RRS-E03",
+        "RRS-E10"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E21",
+          "score": 0.986487
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.003426
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.034207
+        },
+        {
+          "id": "RRS-E05",
+          "score": 6.8e-05
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.019649
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.000581
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.000765
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.000141
+        }
+      ],
+      "embedding_seconds": 0.139169,
+      "reranker_seconds": 3.072504,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "RRS-E21"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "RRS-E21"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "RRS-Q21",
+      "question": "最想去哪座城市旅行？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [],
+      "eligible_ids": [
+        "RRS-E01",
+        "RRS-E02",
+        "RRS-E03",
+        "RRS-E04",
+        "RRS-E05",
+        "RRS-E06",
+        "RRS-E07",
+        "RRS-E08",
+        "RRS-E09",
+        "RRS-E10",
+        "RRS-E11",
+        "RRS-E12",
+        "RRS-E13",
+        "RRS-E16",
+        "RRS-E17",
+        "RRS-E18",
+        "RRS-E19",
+        "RRS-E20",
+        "RRS-E21"
+      ],
+      "cosines": [
+        {
+          "id": "RRS-E08",
+          "score": 0.328642
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.293888
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.290171
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.250169
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.207317
+        },
+        {
+          "id": "RRS-E20",
+          "score": 0.194937
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.193041
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.190343
+        },
+        {
+          "id": "RRS-E05",
+          "score": 0.180141
+        },
+        {
+          "id": "RRS-E09",
+          "score": 0.155163
+        },
+        {
+          "id": "RRS-E21",
+          "score": 0.14903
+        },
+        {
+          "id": "RRS-E11",
+          "score": 0.143963
+        },
+        {
+          "id": "RRS-E01",
+          "score": 0.133948
+        },
+        {
+          "id": "RRS-E13",
+          "score": 0.118273
+        },
+        {
+          "id": "RRS-E07",
+          "score": 0.115645
+        },
+        {
+          "id": "RRS-E18",
+          "score": 0.099915
+        },
+        {
+          "id": "RRS-E17",
+          "score": 0.094598
+        },
+        {
+          "id": "RRS-E03",
+          "score": 0.088621
+        },
+        {
+          "id": "RRS-E10",
+          "score": 0.029593
+        }
+      ],
+      "recalled_ids": [
+        "RRS-E08",
+        "RRS-E16",
+        "RRS-E04",
+        "RRS-E12",
+        "RRS-E06",
+        "RRS-E20",
+        "RRS-E02",
+        "RRS-E19"
+      ],
+      "support_scores": [
+        {
+          "id": "RRS-E08",
+          "score": 0.000219
+        },
+        {
+          "id": "RRS-E16",
+          "score": 0.000225
+        },
+        {
+          "id": "RRS-E04",
+          "score": 0.00092
+        },
+        {
+          "id": "RRS-E12",
+          "score": 0.000336
+        },
+        {
+          "id": "RRS-E06",
+          "score": 0.000156
+        },
+        {
+          "id": "RRS-E20",
+          "score": 5e-05
+        },
+        {
+          "id": "RRS-E02",
+          "score": 0.000119
+        },
+        {
+          "id": "RRS-E19",
+          "score": 0.000107
+        }
+      ],
+      "embedding_seconds": 0.13284,
+      "reranker_seconds": 2.988838,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic retrieval diagnostics do not establish natural conversation or personal similarity.",
+    "The development batch may guide one parameter freeze and is not independent validation.",
+    "No real profile, teammate answer, screenshot, API key, or external model API was used."
+  ]
+}
