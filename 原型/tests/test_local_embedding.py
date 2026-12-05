@@ -14,7 +14,7 @@ from local_embedding import (
     missing_model_files,
 )
 from profile_fields import SCENE, Entry, timestamp
-from retrieval import VectorRetrievalUnavailable, _support_queries, search_entries
+from retrieval import VectorRetrievalUnavailable, search_entries
 
 
 def entry(
@@ -235,7 +235,7 @@ class RetrievalWithEmbeddingsTests(unittest.TestCase):
 
         self.assertEqual([item.id for item, _score in results], [first.id, second.id])
 
-    def test_full_question_relative_margin_rejects_weaker_related_item(self):
+    def test_support_acceptance_does_not_depend_on_relative_margin(self):
         expected = entry("P-1", "对花粉过敏，不希望桌上长期摆鲜花")
         related = entry("P-2", "临时拿公共插排前会先在宿舍群里说明")
 
@@ -254,9 +254,11 @@ class RetrievalWithEmbeddingsTests(unittest.TestCase):
             vector_provider=Provider(),
         )
 
-        self.assertEqual([item.id for item, _score in results], [expected.id])
+        self.assertEqual(
+            [item.id for item, _score in results], [expected.id, related.id],
+        )
 
-    def test_category_instance_question_can_use_a_decisive_embedding_lead(self):
+    def test_high_embedding_similarity_cannot_bypass_low_support(self):
         sport = entry("P-1", "周末通常去体育馆打羽毛球")
 
         class Provider:
@@ -273,32 +275,9 @@ class RetrievalWithEmbeddingsTests(unittest.TestCase):
             [sport], "你平时喜欢什么运动？", vector_provider=Provider(),
         )
 
-        self.assertEqual([item.id for item, _score in results], [sport.id])
-
-    def test_category_instance_fallback_requires_a_large_embedding_gap(self):
-        sport = entry("P-1", "周末通常去体育馆打羽毛球")
-        nearby = entry("P-2", "周末经常去体育馆看比赛")
-
-        class Provider:
-            def embed_query(self, _text):
-                return [1.0, 0.0]
-
-            def embed_documents(self, _texts):
-                return [
-                    [0.58, math.sqrt(1 - 0.58 ** 2)],
-                    [0.50, math.sqrt(1 - 0.50 ** 2)],
-                ]
-
-            def score_support(self, _question, documents):
-                return [0.04 for _document in documents]
-
-        results = search_entries(
-            [sport, nearby], "你平时喜欢什么运动？", vector_provider=Provider(),
-        )
-
         self.assertEqual(results, [])
 
-    def test_category_instance_fallback_does_not_trigger_for_time_questions(self):
+    def test_high_cosine_cannot_bypass_low_support(self):
         schedule = entry("P-1", "平时十二点睡觉")
 
         class Provider:
@@ -317,12 +296,12 @@ class RetrievalWithEmbeddingsTests(unittest.TestCase):
 
         self.assertEqual(results, [])
 
-    def test_multi_facet_question_uses_the_best_content_clause_score(self):
+    def test_multi_facet_question_uses_one_complete_question_score(self):
         door = entry("P-1", "入睡后很怕反复开关门的声音")
         video = entry("P-2", "晚上十一点后不在宿舍视频通话")
         unrelated = entry("P-3", "周末喜欢打羽毛球")
 
-        class FacetProvider:
+        class FullQuestionProvider:
             def __init__(self):
                 self.questions = []
 
@@ -334,19 +313,14 @@ class RetrievalWithEmbeddingsTests(unittest.TestCase):
 
             def score_support(self, question, documents):
                 self.questions.append(question)
-                if "应该怎么协调" in question:
-                    return [0.03 for _document in documents]
-                scores = []
-                for document in documents:
-                    if "开关门" in question and "开关门" in document:
-                        scores.append(0.94)
-                    elif "视频" in question and "视频" in document:
-                        scores.append(0.91)
-                    else:
-                        scores.append(0.03)
-                return scores
+                return [
+                    0.94 if "开关门" in document
+                    else 0.91 if "视频" in document
+                    else 0.03
+                    for document in documents
+                ]
 
-        provider = FacetProvider()
+        provider = FullQuestionProvider()
         results = search_entries(
             [door, video, unrelated],
             "夜里既要减少开关门的声音，又不想听见室友视频聊天，应该怎么协调？",
@@ -354,24 +328,9 @@ class RetrievalWithEmbeddingsTests(unittest.TestCase):
         )
 
         self.assertEqual([item.id for item, _score in results], [door.id, video.id])
-        self.assertIn("夜里既要减少开关门的声音", provider.questions)
-        self.assertIn("不想听见室友视频聊天", provider.questions)
-        self.assertNotIn("应该怎么协调", provider.questions)
-
-    def test_support_query_facets_exclude_generic_question_tails(self):
         self.assertEqual(
-            _support_queries(
-                "夜里既要减少开关门的声音，又不想听见室友视频聊天，应该怎么协调？"
-            ),
-            (
-                "夜里既要减少开关门的声音，又不想听见室友视频聊天，应该怎么协调？",
-                "夜里既要减少开关门的声音",
-                "不想听见室友视频聊天",
-            ),
-        )
-        self.assertEqual(
-            _support_queries("如果晚上很晚才回寝室，要提前做什么？"),
-            ("如果晚上很晚才回寝室，要提前做什么？",),
+            provider.questions,
+            ["夜里既要减少开关门的声音，又不想听见室友视频聊天，应该怎么协调？"],
         )
 
     def test_keyword_mode_is_explicit_and_independent(self):

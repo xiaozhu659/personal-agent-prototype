@@ -531,6 +531,9 @@ class StageCLiveRunSafetyTests(unittest.TestCase):
         self.assertEqual(sum(row.get("event") == "attempt" for row in records), 4)
         self.assertEqual(len({row["request_id"] for row in records if row.get("event") == "attempt"}), 4)
         self.assertEqual(sum(row.get("event") == "settled" for row in records), 4)
+        results = [row for row in records if row.get("event") == "condition_result"]
+        self.assertEqual(len(results), 4)
+        self.assertTrue(all(row["validation_code"] for row in results))
         self.assertTrue(all(row["condition_mapping"] == {"甲": "K", "乙": "R"}
                             for row in records if "condition_mapping" in row))
         self.assertTrue(all(row["system_fingerprint"] in {
@@ -575,6 +578,9 @@ class StageCLiveRunSafetyTests(unittest.TestCase):
         self.assertEqual(summary.ledger_status, "ready")
         results = [row for row in records if row.get("event") == "condition_result"]
         self.assertEqual([row["result_status"] for row in results], [MODEL_PASSED, MODEL_FALLBACK])
+        self.assertEqual(results[0]["validation_code"], "MODEL_PASSED")
+        self.assertTrue(results[1]["validation_code"])
+        self.assertNotEqual(results[1]["validation_code"], "MODEL_PASSED")
         self.assertIn("调用后回退", shown)
         self.assertNotIn("本人喜欢打篮球", shown)
         self.assertTrue(all(call["status"] == "settled" for call in ledger["calls"]))
@@ -604,6 +610,9 @@ class StageCLiveRunSafetyTests(unittest.TestCase):
         self.assertEqual(ledger["calls"][0]["candidate_status"], "invalid")
         self.assertEqual(
             ledger["calls"][0]["error_code"], "CANDIDATE_STRUCTURE_INVALID"
+        )
+        self.assertEqual(
+            results[0]["validation_code"], "CANDIDATE_STRUCTURE_INVALID",
         )
 
     def test_first_runtime_failure_stops_before_same_pair_or_next_question(self):

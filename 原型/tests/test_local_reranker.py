@@ -33,8 +33,9 @@ class LocalRerankerProviderTests(unittest.TestCase):
         pair = format_pair("是否接受临时留宿？", "没有确认过是否接受临时留宿。")
 
         self.assertIn(f"<Instruct>: {SUPPORT_INSTRUCTION}", pair)
-        self.assertIn("may paraphrase", SUPPORT_INSTRUCTION)
-        self.assertIn("concrete example or subtype", SUPPORT_INSTRUCTION)
+        self.assertIn("directly answers", SUPPORT_INSTRUCTION)
+        self.assertIn("nearby topic", SUPPORT_INSTRUCTION)
+        self.assertIn("does not resolve the exact question", SUPPORT_INSTRUCTION)
         self.assertIn("<Query>: 是否接受临时留宿？", pair)
         self.assertIn("<Document>: 没有确认过是否接受临时留宿。", pair)
 

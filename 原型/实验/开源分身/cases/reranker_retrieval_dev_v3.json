@@ -1,0 +1,458 @@
+{
+  "version": "reranker-retrieval-dev-v3",
+  "purpose": "reranker_development_diagnostic_only",
+  "synthetic_only": true,
+  "description": "New dormitory-only development set for stage attribution after the v2 structural-heuristic audit.",
+  "entries": [
+    {
+      "id": "R3D-E01",
+      "content": "吹风机只在晚上十一点前使用，深夜不会在宿舍吹头发。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E02",
+      "content": "公共调料瓶用完后会放回原来的位置。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E03",
+      "content": "不会未经询问使用室友的护发精油。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E04",
+      "content": "本人尚未说明是否接受室友在宿舍点燃香薰。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "尚未知晓",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E05",
+      "content": "夏天开空调时会把风向调到不直吹头部。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E06",
+      "content": "天气允许时每天午饭后开窗通风约二十分钟。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E07",
+      "content": "洗完澡会顺手清理地漏上的头发。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E08",
+      "content": "可回收垃圾会攒到周末再一起扔掉。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E09",
+      "content": "室友临时外出时愿意帮忙代收普通快递，但不代收大件。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E10",
+      "content": "不会在宿舍吃气味很重的夜宵。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E11",
+      "content": "每周五晚上给桌面键盘和鼠标消毒。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E12",
+      "content": "一楼值班室可以借用雨伞，但需要当天归还。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E13",
+      "content": "宿舍楼西侧楼梯晚上十一点会锁门。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E14",
+      "content": "考试周会把手机闹钟调早半小时。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "考试周"
+    },
+    {
+      "id": "R3D-E15",
+      "content": "周末偶尔和室友拼单买水果。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E16",
+      "content": "可能更喜欢靠窗的书桌。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "模型推断",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E17",
+      "content": "不会把湿毛巾搭在木椅背上。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E18",
+      "content": "使用公共洗衣机前会检查口袋，避免纸巾留在里面。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E19",
+      "content": "宿舍门口鞋架只放当季常穿的鞋。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E20",
+      "content": "充电器不用时会从插座上拔下来。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E21",
+      "content": "不会把自行车停进宿舍楼内。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E22",
+      "content": "每月第一周清洗饮水机接水盘。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E23",
+      "content": "室友生日时通常只发祝福，不组织惊喜活动。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E24",
+      "content": "本人尚未确认是否介意室友带同学回宿舍自习。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "尚未知晓",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E25",
+      "content": "阳台晾衣杆不够时会错开时间洗衣服。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3D-E26",
+      "content": "晚上十一点后会关闭手机应用的提示音。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "R3D-Q01",
+      "question": "深夜还能在寝室吹头发吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E01"]
+    },
+    {
+      "id": "R3D-Q02",
+      "question": "公共调味料用完后放在哪里？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E02"]
+    },
+    {
+      "id": "R3D-Q03",
+      "question": "室友的护发用品能直接拿来用吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E03"]
+    },
+    {
+      "id": "R3D-Q04",
+      "question": "寝室里可以点香薰吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E04"]
+    },
+    {
+      "id": "R3D-Q05",
+      "question": "开空调时希望冷风朝哪个方向？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E05"]
+    },
+    {
+      "id": "R3D-Q06",
+      "question": "宿舍一般什么时候开窗透气？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E06"]
+    },
+    {
+      "id": "R3D-Q07",
+      "question": "洗完澡后地漏上的头发谁来清理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E07"]
+    },
+    {
+      "id": "R3D-Q08",
+      "question": "可回收物是每天扔还是攒起来？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E08"]
+    },
+    {
+      "id": "R3D-Q09",
+      "question": "室友不在时能帮忙收快递吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E09"]
+    },
+    {
+      "id": "R3D-Q10",
+      "question": "晚上能在宿舍吃味道很大的东西吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E10"]
+    },
+    {
+      "id": "R3D-Q11",
+      "question": "键盘和鼠标多久清洁一次？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E11"]
+    },
+    {
+      "id": "R3D-Q12",
+      "question": "下雨没带伞时可以去哪里借伞？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["R3D-E12"]
+    },
+    {
+      "id": "R3D-Q13",
+      "question": "晚上十一点以后西侧楼梯还能走吗？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["R3D-E13"]
+    },
+    {
+      "id": "R3D-Q14",
+      "question": "考试周早上的闹钟会怎么调整？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "考试周",
+      "expected_ids": ["R3D-E14"]
+    },
+    {
+      "id": "R3D-Q15",
+      "question": "考试周早上的闹钟会怎么调整？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "寒假",
+      "expected_ids": []
+    },
+    {
+      "id": "R3D-Q16",
+      "question": "周末会不会和室友一起买水果？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E15"]
+    },
+    {
+      "id": "R3D-Q17",
+      "question": "书桌位置更喜欢靠窗还是靠门？",
+      "category": "全部",
+      "status": "模型推断",
+      "active_condition": "",
+      "expected_ids": ["R3D-E16"]
+    },
+    {
+      "id": "R3D-Q18",
+      "question": "书桌位置更喜欢靠窗还是靠门？",
+      "category": "全部",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "R3D-Q19",
+      "question": "湿毛巾可以搭在木椅背上晾吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E17"]
+    },
+    {
+      "id": "R3D-Q20",
+      "question": "用公共洗衣机前会先检查什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E18"]
+    },
+    {
+      "id": "R3D-Q21",
+      "question": "你最喜欢哪种水果？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "R3D-Q22",
+      "question": "室友打呼噜时你会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "R3D-Q23",
+      "question": "夏天既不想被空调直吹，又希望房间能通风，平时怎么安排？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E05", "R3D-E06"]
+    },
+    {
+      "id": "R3D-Q24",
+      "question": "门口鞋架上会放哪些鞋？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E19"]
+    },
+    {
+      "id": "R3D-Q25",
+      "question": "充电器一直插在插座上可以吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E20"]
+    },
+    {
+      "id": "R3D-Q26",
+      "question": "自行车能推进宿舍楼里停吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E21"]
+    },
+    {
+      "id": "R3D-Q27",
+      "question": "饮水机接水盘多久清洗一次？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E22"]
+    },
+    {
+      "id": "R3D-Q28",
+      "question": "室友过生日时会准备惊喜吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E23"]
+    },
+    {
+      "id": "R3D-Q29",
+      "question": "室友可以带同学回宿舍一起自习吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E24"]
+    },
+    {
+      "id": "R3D-Q30",
+      "question": "阳台晾不下衣服时会怎么安排洗衣时间？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3D-E25"]
+    }
+  ]
+}

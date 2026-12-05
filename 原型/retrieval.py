@@ -33,25 +33,6 @@ _KEYWORDS = frozenset(
 )
 SEMANTIC_RECALL_LIMIT = 8
 SUPPORT_ACCEPT_SCORE = 0.8
-SUPPORT_FACET_ACCEPT_SCORE = 0.7
-SUPPORT_RELATIVE_MARGIN = 0.12
-CATEGORY_INSTANCE_MIN_COSINE = 0.55
-CATEGORY_INSTANCE_MIN_GAP = 0.15
-_FACET_SEPARATOR = re.compile(r"[，,；;]+")
-_MULTI_FACET_MARKER = re.compile(
-    r"(?:既[^，。！？；,?!;]+(?:又|也)|"
-    r"[，,；;]\s*(?:又|也|还|同时|并且|另外|而且))"
-)
-_GENERIC_QUESTION_FACET = re.compile(
-    r"^(?:请问|那么|那)?(?:应该|需要|可以|要|通常|一般)?"
-    r"(?:提前|事先|具体|再)?"
-    r"(?:怎么|如何|做什么|怎么办|怎么处理|怎么协调|是否|有没有|会不会|能不能)"
-    r"[^，。！？；、,?!;]*[？?]?$"
-)
-_CATEGORY_INSTANCE_QUESTION = re.compile(
-    r"(?:什么|哪种|哪类)(?!时候|时间|日期)(?:类型|种类|项目)?"
-    r"[\u4e00-\u9fff]{1,8}"
-)
 
 
 def normalized(text: str) -> str:
@@ -70,10 +51,6 @@ def tokens(text: str) -> set[str]:
 
 def _compact(text: str) -> str:
     return re.sub(r"\s+", "", normalized(text))
-
-
-def _question_key(text: str) -> str:
-    return re.sub(r"[\s。.!?？；;，,]+", "", normalized(text))
 
 
 def _condition_matches(entry: Entry, question: str, active_condition: str) -> bool:
@@ -173,88 +150,40 @@ def _supported_candidates(
 ) -> list[tuple[Entry, float]]:
     if not candidates:
         return []
-    _queries, score_columns = _support_score_matrix(
-        candidates, question, provider,
-    )
-    full_scores = score_columns[0]
-    top_full_score = max(full_scores)
-    facet_columns = score_columns[1:]
-    top_recall_score = candidates[0][1]
-    second_recall_score = candidates[1][1] if len(candidates) > 1 else 0.0
-    category_instance_fallback = (
-        bool(_CATEGORY_INSTANCE_QUESTION.search(question))
-        and top_recall_score >= CATEGORY_INSTANCE_MIN_COSINE
-        and top_recall_score - second_recall_score >= CATEGORY_INSTANCE_MIN_GAP
-    )
-
-    supported = []
-    for index, (entry, _recall_score) in enumerate(candidates):
-        full_score = full_scores[index]
-        facet_score = max(
-            (column[index] for column in facet_columns),
-            default=0.0,
-        )
-        accepted_by_full_question = (
-            full_score >= SUPPORT_ACCEPT_SCORE
-            and top_full_score - full_score <= SUPPORT_RELATIVE_MARGIN
-        )
-        accepted_by_facet = facet_score >= SUPPORT_FACET_ACCEPT_SCORE
-        accepted_by_category_instance = category_instance_fallback and index == 0
-        if (
-            accepted_by_full_question
-            or accepted_by_facet
-            or accepted_by_category_instance
-        ):
-            supported.append((entry, max(full_score, facet_score)))
-    return supported
+    scores = _support_scores(candidates, question, provider)
+    return [
+        (entry, score)
+        for (entry, _recall_score), score in zip(candidates, scores)
+        if score >= SUPPORT_ACCEPT_SCORE
+    ]
 
 
-def _support_score_matrix(
+def _support_scores(
     candidates: list[tuple[Entry, float]], question: str, provider: object,
-) -> tuple[tuple[str, ...], list[list[float]]]:
-    """Return support queries and validated score columns for the candidates."""
+) -> list[float]:
+    """Score every recalled document against the complete question once."""
     scorer = getattr(provider, "score_support", None)
     if not callable(scorer):
         raise VectorRetrievalUnavailable("向量检索模式缺少支持性重排提供器")
     documents = [_support_document(entry) for entry, _score in candidates]
-    queries = _support_queries(question)
-    score_columns = []
-    for support_query in queries:
+    try:
+        raw_scores = list(scorer(question.strip(), documents))
+    except VectorRetrievalUnavailable:
+        raise
+    except Exception as error:
+        raise VectorRetrievalUnavailable("本地支持性重排失败") from error
+    if len(raw_scores) != len(candidates):
+        raise VectorRetrievalUnavailable("支持性重排返回的分数数量不正确")
+    scores = []
+    for raw_score in raw_scores:
         try:
-            raw_scores = list(scorer(support_query, documents))
-        except VectorRetrievalUnavailable:
-            raise
-        except Exception as error:
-            raise VectorRetrievalUnavailable("本地支持性重排失败") from error
-        if len(raw_scores) != len(candidates):
-            raise VectorRetrievalUnavailable("支持性重排返回的分数数量不正确")
-        validated_column = []
-        for raw_score in raw_scores:
-            try:
-                score = float(raw_score)
-            except (TypeError, ValueError) as error:
-                raise VectorRetrievalUnavailable("支持性重排分数包含非数值") from error
-            if not math.isfinite(score) or not 0.0 <= score <= 1.0:
-                raise VectorRetrievalUnavailable("支持性重排分数不在 0 到 1 之间")
-            validated_column.append(score)
-        score_columns.append(validated_column)
-    return queries, score_columns
-
-
-def _support_queries(question: str) -> tuple[str, ...]:
-    """Score a multi-facet question against each explicit content clause."""
-    full_query = question.strip()
-    if not _MULTI_FACET_MARKER.search(full_query):
-        return (full_query,)
-    facets = []
-    for raw_facet in _FACET_SEPARATOR.split(full_query):
-        facet = raw_facet.strip(" 。.!?？；;，,")
-        facet = re.sub(r"^(?:又|也|还|并且|同时|另外|而且)", "", facet).strip()
-        if len(_compact(facet)) < 4 or _GENERIC_QUESTION_FACET.fullmatch(facet):
-            continue
-        if _question_key(facet) != _question_key(full_query):
-            facets.append(facet)
-    return tuple(dict.fromkeys((full_query, *facets)))
+            score = float(raw_score)
+        except (TypeError, ValueError) as error:
+            raise VectorRetrievalUnavailable("支持性重排分数包含非数值") from error
+        if not math.isfinite(score) or not 0.0 <= score <= 1.0:
+            raise VectorRetrievalUnavailable("支持性重排分数不在 0 到 1 之间")
+        scores.append(score)
+    return scores
 
 
 def _support_document(entry: Entry) -> str:

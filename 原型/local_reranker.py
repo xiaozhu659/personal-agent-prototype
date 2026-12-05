@@ -23,12 +23,12 @@ DEFAULT_MAX_LENGTH = 1024
 DEFAULT_BATCH_SIZE = 2
 DEFAULT_CACHE_SIZE = 2048
 SUPPORT_INSTRUCTION = (
-    "Decide if the Document provides enough information to directly answer at "
-    "least one part of the Query. A direct answer may paraphrase the Query or "
-    "give a concrete example or subtype of a requested category. The Document "
-    "must state a relevant fact, preference, boundary, habitual action, time, "
-    "place, or explicit unknown status. Merely sharing a topic or describing a "
-    "neighboring circumstance is not enough."
+    "Decide whether the Document directly answers the user's specific Query "
+    "from the profile owner's perspective. The Document must provide the "
+    "requested choice, boundary, action, time, place, quantity, reason, or "
+    "arrangement, rather than merely sharing a nearby topic, concern, object, "
+    "or room. A general statement that does not resolve the exact question is "
+    "not enough."
 )
 CLAIM_SUPPORT_INSTRUCTION = (
     "Decide whether the Document supports every material element of the Claim. "

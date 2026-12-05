@@ -1,0 +1,150 @@
+{
+  "scope": "real_profile_pilot_metadata_only",
+  "run_log": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\real_profile_pilot_runs.jsonl",
+  "ledger": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\real_profile_pilot_budget_ledger.json",
+  "event_counts": {
+    "attempt": 37,
+    "candidate_invalid": 4,
+    "candidate_valid": 33,
+    "condition_result": 36,
+    "run_stopped": 3,
+    "settled": 37
+  },
+  "result_count": 36,
+  "attempt_event_count": 37,
+  "ledger_call_count": 37,
+  "ledger_status": {
+    "settled": 37
+  },
+  "ledger_candidate_status": {
+    "invalid": 4,
+    "valid": 33
+  },
+  "ledger_error_code": {
+    "": 33,
+    "CANDIDATE_STRUCTURE_INVALID": 4
+  },
+  "result_status": {
+    "本机规则接管": 2,
+    "调用后回退": 34
+  },
+  "candidate_status": {
+    "invalid": 1,
+    "unparsed": 2,
+    "valid": 33
+  },
+  "reason_code": {
+    "LOCAL_RULE_TAKEOVER": 2,
+    "MODEL_VALIDATION_FALLBACK": 34
+  },
+  "rendering_source": {
+    "本机规则或模板": 36
+  },
+  "validation_code": {
+    "LEGACY_VALIDATION_CODE_MISSING": 36
+  },
+  "legacy_validation_code_missing": true,
+  "evidence_presence": {
+    "without_evidence": 30,
+    "with_evidence": 6
+  },
+  "request_reconciliation": {
+    "ledger_calls_without_result": 3,
+    "results_without_ledger_call": 0
+  },
+  "by_question": {
+    "P01": {
+      "conditions": 12,
+      "result_status": {
+        "调用后回退": 12
+      },
+      "candidate_status": {
+        "valid": 12
+      },
+      "validation_code": {
+        "LEGACY_VALIDATION_CODE_MISSING": 12
+      },
+      "evidence_presence": {
+        "without_evidence": 12,
+        "with_evidence": 0
+      },
+      "displayed": 12
+    },
+    "P02": {
+      "conditions": 6,
+      "result_status": {
+        "调用后回退": 6
+      },
+      "candidate_status": {
+        "valid": 6
+      },
+      "validation_code": {
+        "LEGACY_VALIDATION_CODE_MISSING": 6
+      },
+      "evidence_presence": {
+        "without_evidence": 3,
+        "with_evidence": 3
+      },
+      "displayed": 6
+    },
+    "P03": {
+      "conditions": 6,
+      "result_status": {
+        "调用后回退": 6
+      },
+      "candidate_status": {
+        "invalid": 1,
+        "valid": 5
+      },
+      "validation_code": {
+        "LEGACY_VALIDATION_CODE_MISSING": 6
+      },
+      "evidence_presence": {
+        "without_evidence": 6,
+        "with_evidence": 0
+      },
+      "displayed": 6
+    },
+    "P04": {
+      "conditions": 6,
+      "result_status": {
+        "调用后回退": 6
+      },
+      "candidate_status": {
+        "valid": 6
+      },
+      "validation_code": {
+        "LEGACY_VALIDATION_CODE_MISSING": 6
+      },
+      "evidence_presence": {
+        "without_evidence": 3,
+        "with_evidence": 3
+      },
+      "displayed": 6
+    },
+    "P05": {
+      "conditions": 6,
+      "result_status": {
+        "本机规则接管": 2,
+        "调用后回退": 4
+      },
+      "candidate_status": {
+        "unparsed": 2,
+        "valid": 4
+      },
+      "validation_code": {
+        "LEGACY_VALIDATION_CODE_MISSING": 6
+      },
+      "evidence_presence": {
+        "without_evidence": 6,
+        "with_evidence": 0
+      },
+      "displayed": 6
+    }
+  },
+  "limitations": [
+    "Missing validation_code in a legacy log cannot identify the precise validator that caused fallback.",
+    "This tool never reads answer text, candidate text, profile text, holdout answers, or scores.",
+    "Metadata attribution does not establish answer quality or personal similarity."
+  ]
+}

@@ -23,15 +23,18 @@ sys.path.insert(0, str(PROTOTYPE))
 from local_reranker import load_local_retrieval_provider
 from profile_fields import SCENE, Entry
 from retrieval import (
-    SEMANTIC_RECALL_LIMIT, SUPPORT_ACCEPT_SCORE, SUPPORT_FACET_ACCEPT_SCORE,
-    SUPPORT_RELATIVE_MARGIN, _cosine, _eligible_entries, _support_score_matrix,
-    search_entries,
+    SEMANTIC_RECALL_LIMIT, SUPPORT_ACCEPT_SCORE, _cosine, _eligible_entries,
+    _support_scores, search_entries,
 )
 
 
 LEGACY_ACCEPT_SCORE = 0.58
 LEGACY_RELATIVE_MARGIN = 0.06
 THRESHOLD_SWEEP = (0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9)
+PRODUCTION_FILES = {
+    "retrieval.py": PROTOTYPE / "retrieval.py",
+    "local_reranker.py": PROTOTYPE / "local_reranker.py",
+}
 
 
 def _sha256(path: Path) -> str:
@@ -40,6 +43,64 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _freeze_payload() -> dict:
+    return {
+        "date": "2026-12-05",
+        "scope": "dormitory_retrieval_stage_attribution",
+        "production_files": {
+            name: _sha256(path.resolve()).upper()
+            for name, path in PRODUCTION_FILES.items()
+        },
+        "diagnostic_script": _sha256(Path(__file__).resolve()).upper(),
+        "parameters": {
+            "semantic_recall_limit": SEMANTIC_RECALL_LIMIT,
+            "support_accept_score": SUPPORT_ACCEPT_SCORE,
+        },
+        "rule": (
+            "Production retrieval and this diagnostic script are frozen after "
+            "v3 development diagnosis; the fresh validation runs once and its "
+            "result is not used to change thresholds, prompts, or rules."
+        ),
+    }
+
+
+def _verify_freeze(path: Path) -> dict:
+    frozen = json.loads(path.read_text(encoding="utf-8"))
+    expected = frozen.get("production_files")
+    if not isinstance(expected, dict):
+        raise ValueError("freeze file has no production file hashes")
+    current = {
+        name: _sha256(file_path.resolve()).upper()
+        for name, file_path in PRODUCTION_FILES.items()
+    }
+    if expected != current:
+        raise ValueError("production retrieval hashes differ from the freeze file")
+    if frozen.get("diagnostic_script") != _sha256(Path(__file__).resolve()).upper():
+        raise ValueError("diagnostic script differs from the freeze file")
+    if frozen.get("parameters") != {
+        "semantic_recall_limit": SEMANTIC_RECALL_LIMIT,
+        "support_accept_score": SUPPORT_ACCEPT_SCORE,
+    }:
+        raise ValueError("retrieval parameters differ from the freeze file")
+    return frozen
+
+
+def _claim_one_shot_marker(output: Path, dataset_sha256: str) -> Path:
+    marker = Path(str(output) + ".started")
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with marker.open("x", encoding="utf-8") as handle:
+            json.dump({
+                "date": "2026-12-05",
+                "dataset_sha256": dataset_sha256.upper(),
+                "diagnostic_script_sha256": _sha256(Path(__file__).resolve()).upper(),
+            }, handle, ensure_ascii=False, indent=2)
+            handle.write("\n")
+    except FileExistsError as error:
+        raise ValueError("one-shot validation marker already exists") from error
+    return marker
 
 
 @contextmanager
@@ -94,6 +155,7 @@ def _load_dataset(path: Path) -> dict:
         "reranker_development_diagnostic_only",
         "reranker_validation_once_only",
         "reranker_validation_once_v2_only",
+        "reranker_validation_once_v3_only",
     ):
         raise ValueError("dataset purpose is invalid")
     entries = data.get("entries")
@@ -205,22 +267,11 @@ def _run_case(entries: list[Entry], case: dict, provider) -> dict:
     recalled = cosine_rows[:SEMANTIC_RECALL_LIMIT]
 
     rerank_started = time.perf_counter()
-    support_queries, support_columns = _support_score_matrix(
-        recalled, case["question"], provider,
-    )
+    support_values = _support_scores(recalled, case["question"], provider)
     reranker_seconds = time.perf_counter() - rerank_started
-    full_support = support_columns[0]
-    effective_support = [
-        max(column[index] for column in support_columns)
-        for index in range(len(recalled))
-    ]
     support_scores = {
         entry.id: float(score)
-        for (entry, _cosine_score), score in zip(recalled, full_support)
-    }
-    effective_support_scores = {
-        entry.id: float(score)
-        for (entry, _cosine_score), score in zip(recalled, effective_support)
+        for (entry, _cosine_score), score in zip(recalled, support_values)
     }
 
     combined = search_entries(
@@ -268,10 +319,6 @@ def _run_case(entries: list[Entry], case: dict, provider) -> dict:
                 round(support_scores[entry_id], 6)
                 if entry_id in support_scores else None
             ),
-            "effective_support_score": (
-                round(effective_support_scores[entry_id], 6)
-                if entry_id in effective_support_scores else None
-            ),
         })
     return {
         "id": case["id"],
@@ -293,14 +340,6 @@ def _run_case(entries: list[Entry], case: dict, provider) -> dict:
             {"id": entry.id, "score": round(support_scores[entry.id], 6)}
             for entry, _score in recalled
         ],
-        "effective_support_scores": [
-            {
-                "id": entry.id,
-                "score": round(effective_support_scores[entry.id], 6),
-            }
-            for entry, _score in recalled
-        ],
-        "support_queries": list(support_queries),
         "embedding_seconds": round(embedding_seconds, 6),
         "reranker_seconds": round(reranker_seconds, 6),
         "legacy_cosine_outcome": _outcome(expected_ids, _legacy_accept(cosine_rows)),
@@ -317,10 +356,45 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path)
     parser.add_argument("--embedding-model-dir", type=Path)
     parser.add_argument("--reranker-model-dir", type=Path)
+    parser.add_argument(
+        "--write-freeze", type=Path,
+        help="write the production-file freeze and exit without loading models",
+    )
+    parser.add_argument(
+        "--freeze-file", type=Path,
+        help="verify production files against this freeze before running",
+    )
+    parser.add_argument(
+        "--one-shot", action="store_true",
+        help="run a frozen fresh-validation dataset once and write a start marker",
+    )
     args = parser.parse_args(argv)
+
+    if args.write_freeze:
+        target = args.write_freeze.expanduser().resolve()
+        target.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with target.open("x", encoding="utf-8") as handle:
+                json.dump(_freeze_payload(), handle, ensure_ascii=False, indent=2)
+                handle.write("\n")
+        except FileExistsError as error:
+            raise ValueError("freeze file already exists") from error
+        print(f"freeze={target}")
+        return 0
 
     dataset_path = args.dataset.expanduser().resolve()
     data = _load_dataset(dataset_path)
+    dataset_hash = _sha256(dataset_path)
+    frozen = _verify_freeze(args.freeze_file) if args.freeze_file else None
+    marker = None
+    if args.one_shot:
+        if args.output is None or frozen is None:
+            raise ValueError("--one-shot requires --output and --freeze-file")
+        if data["purpose"] != "reranker_validation_once_v3_only":
+            raise ValueError("--one-shot requires a v3 fresh-validation dataset")
+        marker = _claim_one_shot_marker(
+            args.output.expanduser().resolve(), dataset_hash,
+        )
     entries = [_entry(row) for row in data["entries"]]
 
     load_started = time.perf_counter()
@@ -334,35 +408,39 @@ def main(argv: list[str] | None = None) -> int:
         rows = [_run_case(entries, case, provider) for case in data["cases"]]
 
     sweep = []
-    for threshold in THRESHOLD_SWEEP:
-        outcomes = []
-        for row in rows:
-            expected = set(row["expected_ids"])
-            actual = {
-                score["id"] for score in row["effective_support_scores"]
-                if score["score"] >= threshold
-            }
-            outcomes.append({
-                "exact": actual == expected,
-                "miss_ids": sorted(expected - actual),
-                "false_positive_ids": sorted(actual - expected),
+    if not args.one_shot:
+        for threshold in THRESHOLD_SWEEP:
+            outcomes = []
+            for row in rows:
+                expected = set(row["expected_ids"])
+                actual = {
+                    score["id"] for score in row["support_scores"]
+                    if score["score"] >= threshold
+                }
+                outcomes.append({
+                    "exact": actual == expected,
+                    "miss_ids": sorted(expected - actual),
+                    "false_positive_ids": sorted(actual - expected),
+                })
+            sweep.append({
+                "threshold": threshold,
+                **_summarize(
+                    [{"outcome": outcome} for outcome in outcomes], "outcome",
+                ),
             })
-        sweep.append({
-            "threshold": threshold,
-            **_summarize([{"outcome": outcome} for outcome in outcomes], "outcome"),
-        })
 
     report = {
         "dataset": str(dataset_path),
-        "dataset_sha256": _sha256(dataset_path),
+        "dataset_sha256": dataset_hash.upper(),
         "version": data["version"],
         "synthetic_only": True,
         "purpose": data["purpose"],
+        "one_shot": args.one_shot,
+        "one_shot_marker": str(marker) if marker is not None else "",
+        "freeze": frozen,
         "frozen_parameters": {
             "semantic_recall_limit": SEMANTIC_RECALL_LIMIT,
             "support_accept_score": SUPPORT_ACCEPT_SCORE,
-            "support_facet_accept_score": SUPPORT_FACET_ACCEPT_SCORE,
-            "support_relative_margin": SUPPORT_RELATIVE_MARGIN,
             "legacy_cosine_accept_score": LEGACY_ACCEPT_SCORE,
             "legacy_relative_margin": LEGACY_RELATIVE_MARGIN,
         },
@@ -390,6 +468,7 @@ def main(argv: list[str] | None = None) -> int:
         "limitations": [
             "Synthetic retrieval diagnostics do not establish natural conversation or personal similarity.",
             "The development batch may guide one parameter freeze and is not independent validation.",
+            "Fresh-validation results are reported once and are not used to change production rules.",
             "No real profile, teammate answer, screenshot, API key, or external model API was used.",
         ],
     }

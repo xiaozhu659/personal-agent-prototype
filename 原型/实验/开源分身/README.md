@@ -54,7 +54,8 @@ $env:TRANSFORMERS_OFFLINE = '1'
 已有结果不得用于继续调阈值、改指令或重复重跑；通用改进冻结后应另建从未参与调试的新题
 复验。该 v1 验证集在本轮没有重跑。
 
-`cases/reranker_retrieval_dev_v2.json` 是 v0.2 分阶段漏召回修复使用的新开发集。
+以下 v2 记录只保留为历史证据，不代表当前生产实现。`cases/reranker_retrieval_dev_v2.json`
+是 v0.2 分阶段漏召回修复使用的新开发集。
 基线诊断中 30 条预期证据全部进入嵌入 Top 8，7 条未通过支持性重排；修复后冻结结果保存在
 `diagnostics/reranker_retrieval_dev_v2_frozen.json`，33/33 题完全一致。冻结记录
 `diagnostics/retrieval_freeze_dev_v2.json` 保存了参数、规则和生产代码哈希，并明确记录
@@ -66,3 +67,15 @@ $env:TRANSFORMERS_OFFLINE = '1'
 另有 1 条误接纳。该验证集已经用于复验，不得再用于调阈值、改指令或补题面规则后重跑。
 本冻结版本结论为“部分通过”，完整记录见
 `交付/阶段C-Qwen分阶段漏召回修复与全新复验交付说明-v0.2.md`。
+
+当前生产检索以 v3 诊断为准。`cases/reranker_retrieval_dev_v3.json` 共 30 题；删除按问句
+结构触发的分面、类别兜底和相对分差后，结果为 `29/30`，嵌入 Top 8 漏项为 `0`、支持性
+重排漏项为 `2`、误接纳为 `0`。删除结构分支前后都是 `29/30`，变化是生产路径不再按题面
+表面结构切换接受策略。诊断见 `diagnostics/reranker_retrieval_dev_v3_before.json` 与
+`diagnostics/reranker_retrieval_dev_v3_after.json`。
+
+开发完成后冻结生产文件，记录见 `diagnostics/retrieval_freeze_dev_v3.json`。
+`cases/reranker_retrieval_validation_fresh_v3.json` 随后只运行一次，结果保存在
+`diagnostics/reranker_retrieval_validation_fresh_v3_once.json`：30 题中 `28/30` 完全
+一致，嵌入 Top 8 漏项为 `0`，支持性重排漏接纳 `1`、误接纳 `1`。该一次性题集已经退役，
+不得重跑，也不得据此修改阈值、提示词、别名或规则。当前检索泛化验收仍未通过。

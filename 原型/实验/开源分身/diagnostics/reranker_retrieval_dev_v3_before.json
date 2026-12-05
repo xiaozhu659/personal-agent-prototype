@@ -1,0 +1,7047 @@
+{
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\cases\\reranker_retrieval_dev_v3.json",
+  "dataset_sha256": "012f98218fe9255162fffd0a37a242ce55737aeb03f6b89febefce371cdb9367",
+  "version": "reranker-retrieval-dev-v3",
+  "synthetic_only": true,
+  "purpose": "reranker_development_diagnostic_only",
+  "frozen_parameters": {
+    "semantic_recall_limit": 8,
+    "support_accept_score": 0.8,
+    "support_facet_accept_score": 0.7,
+    "support_relative_margin": 0.12,
+    "legacy_cosine_accept_score": 0.58,
+    "legacy_relative_margin": 0.06
+  },
+  "runtime": {
+    "embedding_model": "Qwen3-Embedding-0.6B",
+    "reranker_model": "Qwen3-Reranker-0.6B",
+    "embedding_model_dir": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\models\\Qwen3-Embedding-0.6B",
+    "reranker_model_dir": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\models\\Qwen3-Reranker-0.6B",
+    "load_seconds": 9.448,
+    "total_embedding_seconds": 3.839838,
+    "total_reranker_seconds": 75.493512,
+    "model_api_requests": 0,
+    "external_network_requests": 0,
+    "real_profile_reads": 0
+  },
+  "legacy_cosine_summary": {
+    "cases": 30,
+    "exact_cases": 30,
+    "miss_cases": 0,
+    "missed_expected_items": 0,
+    "false_positive_cases": 0,
+    "false_positive_items": 0
+  },
+  "two_stage_summary": {
+    "cases": 30,
+    "exact_cases": 29,
+    "miss_cases": 1,
+    "missed_expected_items": 1,
+    "false_positive_cases": 0,
+    "false_positive_items": 0
+  },
+  "miss_stage_summary": {
+    "expected_items": 27,
+    "accepted_expected_items": 26,
+    "missed_at_embedding_recall": 0,
+    "missed_at_support_rerank": 1
+  },
+  "support_threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "cases": 30,
+      "exact_cases": 25,
+      "miss_cases": 0,
+      "missed_expected_items": 0,
+      "false_positive_cases": 5,
+      "false_positive_items": 8
+    },
+    {
+      "threshold": 0.4,
+      "cases": 30,
+      "exact_cases": 26,
+      "miss_cases": 0,
+      "missed_expected_items": 0,
+      "false_positive_cases": 4,
+      "false_positive_items": 7
+    },
+    {
+      "threshold": 0.5,
+      "cases": 30,
+      "exact_cases": 26,
+      "miss_cases": 0,
+      "missed_expected_items": 0,
+      "false_positive_cases": 4,
+      "false_positive_items": 5
+    },
+    {
+      "threshold": 0.6,
+      "cases": 30,
+      "exact_cases": 25,
+      "miss_cases": 1,
+      "missed_expected_items": 1,
+      "false_positive_cases": 4,
+      "false_positive_items": 5
+    },
+    {
+      "threshold": 0.7,
+      "cases": 30,
+      "exact_cases": 26,
+      "miss_cases": 1,
+      "missed_expected_items": 1,
+      "false_positive_cases": 3,
+      "false_positive_items": 4
+    },
+    {
+      "threshold": 0.8,
+      "cases": 30,
+      "exact_cases": 28,
+      "miss_cases": 1,
+      "missed_expected_items": 1,
+      "false_positive_cases": 1,
+      "false_positive_items": 1
+    },
+    {
+      "threshold": 0.9,
+      "cases": 30,
+      "exact_cases": 29,
+      "miss_cases": 1,
+      "missed_expected_items": 1,
+      "false_positive_cases": 0,
+      "false_positive_items": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "R3D-Q01",
+      "question": "深夜还能在寝室吹头发吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E01"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E01",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.814011,
+          "support_score": 0.999496,
+          "effective_support_score": 0.999496
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E01",
+          "score": 0.814011
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.612312
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.606973
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.579444
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.542886
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.492622
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.463147
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.450702
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.449673
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.447716
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.440277
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.401423
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.393224
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.343636
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.337953
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.32026
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.318114
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.317178
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.31165
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.310015
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.300538
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.285719
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.267877
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.260395
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.240735
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E01",
+        "R3D-E04",
+        "R3D-E10",
+        "R3D-E03",
+        "R3D-E24",
+        "R3D-E07",
+        "R3D-E13",
+        "R3D-E12"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E01",
+          "score": 0.999496
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.494151
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.084043
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.774491
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.285017
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.001471
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.016418
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000274
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E01",
+          "score": 0.999496
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.494151
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.084043
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.774491
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.285017
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.001471
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.016418
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000274
+        }
+      ],
+      "support_queries": [
+        "深夜还能在寝室吹头发吗？"
+      ],
+      "embedding_seconds": 1.031594,
+      "reranker_seconds": 2.587,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E01"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E01"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q02",
+      "question": "公共调味料用完后放在哪里？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E02"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E02",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.739915,
+          "support_score": 0.997931,
+          "effective_support_score": 0.997931
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E02",
+          "score": 0.739915
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.461541
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.39535
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.367077
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.347769
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.341476
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.34092
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.332987
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.331017
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.329406
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.319898
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.299381
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.278188
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.272062
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.262545
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.261747
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.26074
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.241018
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.231997
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.227607
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.21745
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.207685
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.205262
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.195609
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.165487
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E02",
+        "R3D-E18",
+        "R3D-E08",
+        "R3D-E10",
+        "R3D-E19",
+        "R3D-E06",
+        "R3D-E20",
+        "R3D-E12"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E02",
+          "score": 0.997931
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.000333
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.002685
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.001332
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.000602
+        },
+        {
+          "id": "R3D-E06",
+          "score": 4.9e-05
+        },
+        {
+          "id": "R3D-E20",
+          "score": 3.2e-05
+        },
+        {
+          "id": "R3D-E12",
+          "score": 6.6e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E02",
+          "score": 0.997931
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.000333
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.002685
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.001332
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.000602
+        },
+        {
+          "id": "R3D-E06",
+          "score": 4.9e-05
+        },
+        {
+          "id": "R3D-E20",
+          "score": 3.2e-05
+        },
+        {
+          "id": "R3D-E12",
+          "score": 6.6e-05
+        }
+      ],
+      "support_queries": [
+        "公共调味料用完后放在哪里？"
+      ],
+      "embedding_seconds": 0.100017,
+      "reranker_seconds": 2.545272,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E02"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E02"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q03",
+      "question": "室友的护发用品能直接拿来用吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E03"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E03",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.736993,
+          "support_score": 0.992008,
+          "effective_support_score": 0.992008
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E03",
+          "score": 0.736993
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.553802
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.524592
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.51228
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.470564
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.452891
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.452495
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.411985
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.399514
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.385502
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.381297
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.378543
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.34295
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.338395
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.338311
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.337792
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.334935
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.33286
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.326177
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.290569
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.272301
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.260061
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.252196
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.220165
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.183056
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E03",
+        "R3D-E01",
+        "R3D-E04",
+        "R3D-E07",
+        "R3D-E17",
+        "R3D-E12",
+        "R3D-E24",
+        "R3D-E15"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E03",
+          "score": 0.992008
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.057241
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.049469
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.001499
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.004864
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.00041
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.059308
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.001833
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E03",
+          "score": 0.992008
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.057241
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.049469
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.001499
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.004864
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.00041
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.059308
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.001833
+        }
+      ],
+      "support_queries": [
+        "室友的护发用品能直接拿来用吗？"
+      ],
+      "embedding_seconds": 0.104589,
+      "reranker_seconds": 2.493744,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E03"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E03"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q04",
+      "question": "寝室里可以点香薰吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E04"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E04",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.787597,
+          "support_score": 0.997457,
+          "effective_support_score": 0.997457
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E04",
+          "score": 0.787597
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.554318
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.527157
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.51646
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.489272
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.377042
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.352117
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.350215
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.344621
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.343527
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.326248
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.3139
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.287577
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.284808
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.279044
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.278729
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.275097
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.274407
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.260938
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.257795
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.224355
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.220632
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.21964
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.169924
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.169539
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E04",
+        "R3D-E10",
+        "R3D-E03",
+        "R3D-E01",
+        "R3D-E24",
+        "R3D-E12",
+        "R3D-E16",
+        "R3D-E15"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E04",
+          "score": 0.997457
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.784115
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.037993
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.006664
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.475992
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000211
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.000184
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.000529
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E04",
+          "score": 0.997457
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.784115
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.037993
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.006664
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.475992
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000211
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.000184
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.000529
+        }
+      ],
+      "support_queries": [
+        "寝室里可以点香薰吗？"
+      ],
+      "embedding_seconds": 0.102198,
+      "reranker_seconds": 2.463243,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E04"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E04"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q05",
+      "question": "开空调时希望冷风朝哪个方向？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E05"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E05",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.745704,
+          "support_score": 0.988573,
+          "effective_support_score": 0.988573
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E05",
+          "score": 0.745704
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.492439
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.449728
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.387993
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.378323
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.306526
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.303114
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.302559
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.290812
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.279503
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.277444
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.271922
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.271111
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.265458
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.264286
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.23908
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.230196
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.227825
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.225832
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.22293
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.218927
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.217946
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.211441
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.210499
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.145923
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E16",
+        "R3D-E01",
+        "R3D-E25",
+        "R3D-E17",
+        "R3D-E12",
+        "R3D-E02"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E05",
+          "score": 0.988573
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.000244
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.000144
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000447
+        },
+        {
+          "id": "R3D-E25",
+          "score": 3e-05
+        },
+        {
+          "id": "R3D-E17",
+          "score": 7.2e-05
+        },
+        {
+          "id": "R3D-E12",
+          "score": 3.5e-05
+        },
+        {
+          "id": "R3D-E02",
+          "score": 3.9e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E05",
+          "score": 0.988573
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.000244
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.000144
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000447
+        },
+        {
+          "id": "R3D-E25",
+          "score": 3e-05
+        },
+        {
+          "id": "R3D-E17",
+          "score": 7.2e-05
+        },
+        {
+          "id": "R3D-E12",
+          "score": 3.5e-05
+        },
+        {
+          "id": "R3D-E02",
+          "score": 3.9e-05
+        }
+      ],
+      "support_queries": [
+        "开空调时希望冷风朝哪个方向？"
+      ],
+      "embedding_seconds": 0.100365,
+      "reranker_seconds": 2.446321,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E05"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E05"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q06",
+      "question": "宿舍一般什么时候开窗透气？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E06"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E06",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.689723,
+          "support_score": 0.936841,
+          "effective_support_score": 0.936841
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E06",
+          "score": 0.689723
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.52039
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.48865
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.481782
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.465883
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.465324
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.457164
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.434034
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.398043
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.382814
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.373163
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.36646
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.356982
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.351378
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.348369
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.338269
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.33622
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.334478
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.323953
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.309224
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.297041
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.279307
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.271192
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.265089
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.254924
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E06",
+        "R3D-E01",
+        "R3D-E13",
+        "R3D-E24",
+        "R3D-E12",
+        "R3D-E04",
+        "R3D-E10",
+        "R3D-E05"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E06",
+          "score": 0.936841
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.004999
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.148308
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.008532
+        },
+        {
+          "id": "R3D-E12",
+          "score": 8.8e-05
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.002469
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.009537
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.000233
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E06",
+          "score": 0.936841
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.004999
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.148308
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.008532
+        },
+        {
+          "id": "R3D-E12",
+          "score": 8.8e-05
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.002469
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.009537
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.000233
+        }
+      ],
+      "support_queries": [
+        "宿舍一般什么时候开窗透气？"
+      ],
+      "embedding_seconds": 0.103458,
+      "reranker_seconds": 2.495966,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E06"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E06"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q07",
+      "question": "洗完澡后地漏上的头发谁来清理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E07"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E07",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.857475,
+          "support_score": 0.993829,
+          "effective_support_score": 0.993829
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E07",
+          "score": 0.857475
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.491964
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.446462
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.403881
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.376791
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.366498
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.364514
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.36379
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.356436
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.353586
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.351537
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.341479
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.323604
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.319782
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.312349
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.29655
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.271228
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.268389
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.258348
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.24062
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.227404
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.225552
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.218311
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.188674
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.148187
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E07",
+        "R3D-E22",
+        "R3D-E18",
+        "R3D-E01",
+        "R3D-E03",
+        "R3D-E12",
+        "R3D-E08",
+        "R3D-E11"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E07",
+          "score": 0.993829
+        },
+        {
+          "id": "R3D-E22",
+          "score": 9.7e-05
+        },
+        {
+          "id": "R3D-E18",
+          "score": 2.8e-05
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.003572
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.005574
+        },
+        {
+          "id": "R3D-E12",
+          "score": 4e-05
+        },
+        {
+          "id": "R3D-E08",
+          "score": 5.3e-05
+        },
+        {
+          "id": "R3D-E11",
+          "score": 3e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E07",
+          "score": 0.993829
+        },
+        {
+          "id": "R3D-E22",
+          "score": 9.7e-05
+        },
+        {
+          "id": "R3D-E18",
+          "score": 2.8e-05
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.003572
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.005574
+        },
+        {
+          "id": "R3D-E12",
+          "score": 4e-05
+        },
+        {
+          "id": "R3D-E08",
+          "score": 5.3e-05
+        },
+        {
+          "id": "R3D-E11",
+          "score": 3e-05
+        }
+      ],
+      "support_queries": [
+        "洗完澡后地漏上的头发谁来清理？"
+      ],
+      "embedding_seconds": 0.096687,
+      "reranker_seconds": 2.561855,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E07"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E07"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q08",
+      "question": "可回收物是每天扔还是攒起来？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E08"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E08",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.769112,
+          "support_score": 0.958355,
+          "effective_support_score": 0.958355
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E08",
+          "score": 0.769112
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.402743
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.374417
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.374013
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.355631
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.355263
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.354764
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.350554
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.326533
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.321117
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.317987
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.317565
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.307845
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.301864
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.299389
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.285496
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.272742
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.271404
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.266591
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.25687
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.253918
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.210777
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.207889
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.203202
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.199967
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E08",
+        "R3D-E02",
+        "R3D-E22",
+        "R3D-E06",
+        "R3D-E18",
+        "R3D-E09",
+        "R3D-E25",
+        "R3D-E01"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E08",
+          "score": 0.958355
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.000264
+        },
+        {
+          "id": "R3D-E22",
+          "score": 5.3e-05
+        },
+        {
+          "id": "R3D-E06",
+          "score": 5.8e-05
+        },
+        {
+          "id": "R3D-E18",
+          "score": 4e-05
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.001264
+        },
+        {
+          "id": "R3D-E25",
+          "score": 5.9e-05
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000181
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E08",
+          "score": 0.958355
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.000264
+        },
+        {
+          "id": "R3D-E22",
+          "score": 5.3e-05
+        },
+        {
+          "id": "R3D-E06",
+          "score": 5.8e-05
+        },
+        {
+          "id": "R3D-E18",
+          "score": 4e-05
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.001264
+        },
+        {
+          "id": "R3D-E25",
+          "score": 5.9e-05
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000181
+        }
+      ],
+      "support_queries": [
+        "可回收物是每天扔还是攒起来？"
+      ],
+      "embedding_seconds": 0.102717,
+      "reranker_seconds": 2.532292,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E08"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E08"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q09",
+      "question": "室友不在时能帮忙收快递吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E09"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E09",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.730933,
+          "support_score": 0.998126,
+          "effective_support_score": 0.998126
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E09",
+          "score": 0.730933
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.466921
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.462421
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.458631
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.456553
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.427922
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.401629
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.399484
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.378566
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.371524
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.36786
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.347443
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.34356
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.329312
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.321309
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.292151
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.288316
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.279106
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.273485
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.257945
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.246548
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.24025
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.218339
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.217507
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.19666
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E09",
+        "R3D-E24",
+        "R3D-E15",
+        "R3D-E04",
+        "R3D-E12",
+        "R3D-E03",
+        "R3D-E08",
+        "R3D-E10"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E09",
+          "score": 0.998126
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.008034
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.000968
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.015388
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000336
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.005344
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.000147
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.001278
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E09",
+          "score": 0.998126
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.008034
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.000968
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.015388
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000336
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.005344
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.000147
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.001278
+        }
+      ],
+      "support_queries": [
+        "室友不在时能帮忙收快递吗？"
+      ],
+      "embedding_seconds": 0.100103,
+      "reranker_seconds": 2.485188,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E09"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E09"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q10",
+      "question": "晚上能在宿舍吃味道很大的东西吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E10"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E10",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.866046,
+          "support_score": 0.998502,
+          "effective_support_score": 0.998502
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E10",
+          "score": 0.866046
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.570089
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.553724
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.540966
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.496252
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.489209
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.436917
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.421225
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.419903
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.365047
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.3512
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.342336
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.340464
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.340207
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.334642
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.326719
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.30839
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.304354
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.301244
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.295667
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.274551
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.263654
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.261063
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.241232
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.236523
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E10",
+        "R3D-E04",
+        "R3D-E01",
+        "R3D-E24",
+        "R3D-E15",
+        "R3D-E13",
+        "R3D-E21",
+        "R3D-E06"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E10",
+          "score": 0.998502
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.816248
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.048417
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.768865
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.002793
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.017015
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.015934
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.002156
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E10",
+          "score": 0.998502
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.816248
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.048417
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.768865
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.002793
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.017015
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.015934
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.002156
+        }
+      ],
+      "support_queries": [
+        "晚上能在宿舍吃味道很大的东西吗？"
+      ],
+      "embedding_seconds": 0.102223,
+      "reranker_seconds": 2.546468,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E10"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E10"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q11",
+      "question": "键盘和鼠标多久清洁一次？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E11"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E11",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.738387,
+          "support_score": 0.991446,
+          "effective_support_score": 0.991446
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E11",
+          "score": 0.738387
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.439201
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.323807
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.323751
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.320545
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.298488
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.276047
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.241504
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.236794
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.233259
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.231777
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.224614
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.224364
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.21337
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.212074
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.209693
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.197671
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.197366
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.186957
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.18078
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.179079
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.153709
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.146797
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.128572
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.111962
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E11",
+        "R3D-E22",
+        "R3D-E18",
+        "R3D-E06",
+        "R3D-E20",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E02"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E11",
+          "score": 0.991446
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.000242
+        },
+        {
+          "id": "R3D-E18",
+          "score": 2e-05
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.00017
+        },
+        {
+          "id": "R3D-E20",
+          "score": 2.4e-05
+        },
+        {
+          "id": "R3D-E07",
+          "score": 4e-05
+        },
+        {
+          "id": "R3D-E08",
+          "score": 7.2e-05
+        },
+        {
+          "id": "R3D-E02",
+          "score": 8.1e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E11",
+          "score": 0.991446
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.000242
+        },
+        {
+          "id": "R3D-E18",
+          "score": 2e-05
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.00017
+        },
+        {
+          "id": "R3D-E20",
+          "score": 2.4e-05
+        },
+        {
+          "id": "R3D-E07",
+          "score": 4e-05
+        },
+        {
+          "id": "R3D-E08",
+          "score": 7.2e-05
+        },
+        {
+          "id": "R3D-E02",
+          "score": 8.1e-05
+        }
+      ],
+      "support_queries": [
+        "键盘和鼠标多久清洁一次？"
+      ],
+      "embedding_seconds": 0.096227,
+      "reranker_seconds": 2.481526,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E11"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E11"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q12",
+      "question": "下雨没带伞时可以去哪里借伞？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E12"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E12",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.660803,
+          "support_score": 0.970068,
+          "effective_support_score": 0.970068
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E12",
+        "R3D-E13"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E12",
+          "score": 0.660803
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.275725
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E12",
+        "R3D-E13"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E12",
+          "score": 0.970068
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.000245
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E12",
+          "score": 0.970068
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.000245
+        }
+      ],
+      "support_queries": [
+        "下雨没带伞时可以去哪里借伞？"
+      ],
+      "embedding_seconds": 0.100806,
+      "reranker_seconds": 0.611614,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E12"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E12"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q13",
+      "question": "晚上十一点以后西侧楼梯还能走吗？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E13"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E13",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.753959,
+          "support_score": 0.998569,
+          "effective_support_score": 0.998569
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E12",
+        "R3D-E13"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E13",
+          "score": 0.753959
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.448483
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E13",
+        "R3D-E12"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E13",
+          "score": 0.998569
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000219
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E13",
+          "score": 0.998569
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000219
+        }
+      ],
+      "support_queries": [
+        "晚上十一点以后西侧楼梯还能走吗？"
+      ],
+      "embedding_seconds": 0.097364,
+      "reranker_seconds": 0.638313,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E13"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E13"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q14",
+      "question": "考试周早上的闹钟会怎么调整？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "考试周",
+      "expected_ids": [
+        "R3D-E14"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E14",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.792102,
+          "support_score": 0.997264,
+          "effective_support_score": 0.997264
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E14",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E14",
+          "score": 0.792102
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.404887
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.396436
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.380647
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.368485
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.359997
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.35983
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.356151
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.355042
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.341935
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.319226
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.3159
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.314788
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.31066
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.307448
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.287564
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.263137
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.249797
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.247024
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.24156
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.239104
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.220418
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.218585
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.216996
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.197172
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.180289
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E14",
+        "R3D-E26",
+        "R3D-E01",
+        "R3D-E06",
+        "R3D-E13",
+        "R3D-E24",
+        "R3D-E10",
+        "R3D-E11"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E14",
+          "score": 0.997264
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.006782
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.002951
+        },
+        {
+          "id": "R3D-E06",
+          "score": 9.8e-05
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.000556
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.011628
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.003835
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.000752
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E14",
+          "score": 0.997264
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.006782
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.002951
+        },
+        {
+          "id": "R3D-E06",
+          "score": 9.8e-05
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.000556
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.011628
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.003835
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.000752
+        }
+      ],
+      "support_queries": [
+        "考试周早上的闹钟会怎么调整？"
+      ],
+      "embedding_seconds": 0.17401,
+      "reranker_seconds": 2.557066,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E14"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E14"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q15",
+      "question": "考试周早上的闹钟会怎么调整？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "寒假",
+      "expected_ids": [],
+      "expected_diagnostics": [],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E26",
+          "score": 0.404887
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.396436
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.380647
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.368485
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.359997
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.35983
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.356151
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.355042
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.341935
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.319226
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.3159
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.314788
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.31066
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.307448
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.287564
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.263137
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.249797
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.247024
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.24156
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.239104
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.220418
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.218585
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.216996
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.197172
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.180289
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E26",
+        "R3D-E01",
+        "R3D-E06",
+        "R3D-E13",
+        "R3D-E24",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E05"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E26",
+          "score": 0.006782
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.002951
+        },
+        {
+          "id": "R3D-E06",
+          "score": 9.8e-05
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.000556
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.011628
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.003835
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.000752
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.000247
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E26",
+          "score": 0.006782
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.002951
+        },
+        {
+          "id": "R3D-E06",
+          "score": 9.8e-05
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.000556
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.011628
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.003835
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.000752
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.000247
+        }
+      ],
+      "support_queries": [
+        "考试周早上的闹钟会怎么调整？"
+      ],
+      "embedding_seconds": 1.9e-05,
+      "reranker_seconds": 0.38804,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q16",
+      "question": "周末会不会和室友一起买水果？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E15"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E15",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.81086,
+          "support_score": 0.996929,
+          "effective_support_score": 0.996929
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E15",
+          "score": 0.81086
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.493083
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.488526
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.460453
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.427959
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.409989
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.409131
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.396156
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.393569
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.390056
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.364993
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.352904
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.346745
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.324005
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.319069
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.310168
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.30637
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.30367
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.273217
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.268073
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.263829
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.2565
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.248469
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.235722
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.230755
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E15",
+        "R3D-E10",
+        "R3D-E24",
+        "R3D-E08",
+        "R3D-E01",
+        "R3D-E23",
+        "R3D-E04",
+        "R3D-E09"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E15",
+          "score": 0.996929
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.000965
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.010845
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.001405
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000143
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.000932
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.004675
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.007444
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E15",
+          "score": 0.996929
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.000965
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.010845
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.001405
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000143
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.000932
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.004675
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.007444
+        }
+      ],
+      "support_queries": [
+        "周末会不会和室友一起买水果？"
+      ],
+      "embedding_seconds": 0.102231,
+      "reranker_seconds": 2.532981,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E15"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E15"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q17",
+      "question": "书桌位置更喜欢靠窗还是靠门？",
+      "category": "全部",
+      "status": "模型推断",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E16"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E16",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.825809,
+          "support_score": 0.999123,
+          "effective_support_score": 0.999123
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E16"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E16",
+          "score": 0.825809
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E16"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E16",
+          "score": 0.999123
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E16",
+          "score": 0.999123
+        }
+      ],
+      "support_queries": [
+        "书桌位置更喜欢靠窗还是靠门？"
+      ],
+      "embedding_seconds": 0.101934,
+      "reranker_seconds": 0.368986,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E16"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E16"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q18",
+      "question": "书桌位置更喜欢靠窗还是靠门？",
+      "category": "全部",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": [],
+      "expected_diagnostics": [],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E06",
+          "score": 0.381522
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.348347
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.339779
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.336728
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.321949
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.307615
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.289203
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.287904
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.280223
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.277613
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.272602
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.272438
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.235874
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.230007
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.220081
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.20447
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.200443
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.198394
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.190444
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.181131
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.149333
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.143755
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E06",
+        "R3D-E25",
+        "R3D-E17",
+        "R3D-E05",
+        "R3D-E19",
+        "R3D-E13",
+        "R3D-E02",
+        "R3D-E10"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E06",
+          "score": 0.000986
+        },
+        {
+          "id": "R3D-E25",
+          "score": 6.2e-05
+        },
+        {
+          "id": "R3D-E17",
+          "score": 3.7e-05
+        },
+        {
+          "id": "R3D-E05",
+          "score": 4.8e-05
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.000311
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.000157
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.000104
+        },
+        {
+          "id": "R3D-E10",
+          "score": 8.7e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E06",
+          "score": 0.000986
+        },
+        {
+          "id": "R3D-E25",
+          "score": 6.2e-05
+        },
+        {
+          "id": "R3D-E17",
+          "score": 3.7e-05
+        },
+        {
+          "id": "R3D-E05",
+          "score": 4.8e-05
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.000311
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.000157
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.000104
+        },
+        {
+          "id": "R3D-E10",
+          "score": 8.7e-05
+        }
+      ],
+      "support_queries": [
+        "书桌位置更喜欢靠窗还是靠门？"
+      ],
+      "embedding_seconds": 1.8e-05,
+      "reranker_seconds": 2.523372,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q19",
+      "question": "湿毛巾可以搭在木椅背上晾吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E17"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E17",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.876173,
+          "support_score": 0.996624,
+          "effective_support_score": 0.996624
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E17",
+          "score": 0.876173
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.463434
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.432764
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.42562
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.424203
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.401893
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.362604
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.359823
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.353495
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.347232
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.341184
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.327451
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.315344
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.310929
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.30288
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.298272
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.290935
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.290222
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.280129
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.265922
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.257598
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.25582
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.252661
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.223308
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.138382
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E17",
+        "R3D-E25",
+        "R3D-E18",
+        "R3D-E12",
+        "R3D-E07",
+        "R3D-E16",
+        "R3D-E01",
+        "R3D-E02"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E17",
+          "score": 0.996624
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.000748
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.000138
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000215
+        },
+        {
+          "id": "R3D-E07",
+          "score": 4.2e-05
+        },
+        {
+          "id": "R3D-E16",
+          "score": 7.3e-05
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000176
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.0003
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E17",
+          "score": 0.996624
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.000748
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.000138
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000215
+        },
+        {
+          "id": "R3D-E07",
+          "score": 4.2e-05
+        },
+        {
+          "id": "R3D-E16",
+          "score": 7.3e-05
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000176
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.0003
+        }
+      ],
+      "support_queries": [
+        "湿毛巾可以搭在木椅背上晾吗？"
+      ],
+      "embedding_seconds": 0.104289,
+      "reranker_seconds": 2.538824,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E17"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E17"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q20",
+      "question": "用公共洗衣机前会先检查什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E18"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E18",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.814961,
+          "support_score": 0.999058,
+          "effective_support_score": 0.999058
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E18",
+          "score": 0.814961
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.529987
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.409521
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.367749
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.358486
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.35324
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.325752
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.323285
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.319736
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.300305
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.296917
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.292924
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.277038
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.261169
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.255831
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.249188
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.247295
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.231841
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.226426
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.215719
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.210768
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.19366
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.184286
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.149717
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.133287
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E18",
+        "R3D-E22",
+        "R3D-E07",
+        "R3D-E25",
+        "R3D-E02",
+        "R3D-E17",
+        "R3D-E03",
+        "R3D-E08"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E18",
+          "score": 0.999058
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.001008
+        },
+        {
+          "id": "R3D-E07",
+          "score": 3.6e-05
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.000706
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.001571
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.000177
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.000131
+        },
+        {
+          "id": "R3D-E08",
+          "score": 4.8e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E18",
+          "score": 0.999058
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.001008
+        },
+        {
+          "id": "R3D-E07",
+          "score": 3.6e-05
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.000706
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.001571
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.000177
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.000131
+        },
+        {
+          "id": "R3D-E08",
+          "score": 4.8e-05
+        }
+      ],
+      "support_queries": [
+        "用公共洗衣机前会先检查什么？"
+      ],
+      "embedding_seconds": 0.104235,
+      "reranker_seconds": 2.48343,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E18"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E18"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q21",
+      "question": "你最喜欢哪种水果？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [],
+      "expected_diagnostics": [],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E15",
+          "score": 0.496194
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.336281
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.2734
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.265887
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.253208
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.240276
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.231953
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.206229
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.204059
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.200516
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.19543
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.191479
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.175747
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.175289
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.173225
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.170621
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.170293
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.167958
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.163495
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.156585
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.147859
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.146201
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.126772
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.12049
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.109571
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E10",
+        "R3D-E06",
+        "R3D-E05",
+        "R3D-E25",
+        "R3D-E23",
+        "R3D-E17"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E15",
+          "score": 0.387038
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.00019
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.000415
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.000113
+        },
+        {
+          "id": "R3D-E05",
+          "score": 6.9e-05
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.000123
+        },
+        {
+          "id": "R3D-E23",
+          "score": 7.1e-05
+        },
+        {
+          "id": "R3D-E17",
+          "score": 6.5e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E15",
+          "score": 0.387038
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.00019
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.000415
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.000113
+        },
+        {
+          "id": "R3D-E05",
+          "score": 6.9e-05
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.000123
+        },
+        {
+          "id": "R3D-E23",
+          "score": 7.1e-05
+        },
+        {
+          "id": "R3D-E17",
+          "score": 6.5e-05
+        }
+      ],
+      "support_queries": [
+        "你最喜欢哪种水果？"
+      ],
+      "embedding_seconds": 0.093167,
+      "reranker_seconds": 2.509583,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q22",
+      "question": "室友打呼噜时你会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [],
+      "expected_diagnostics": [],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E04",
+          "score": 0.570388
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.512054
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.500769
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.49202
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.467583
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.410514
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.380702
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.373262
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.362022
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.346705
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.339236
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.334826
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.333326
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.332168
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.328527
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.328143
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.290324
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.257227
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.255886
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.246389
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.243612
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.241087
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.240398
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.236464
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.223329
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E04",
+        "R3D-E03",
+        "R3D-E10",
+        "R3D-E24",
+        "R3D-E01",
+        "R3D-E15",
+        "R3D-E05",
+        "R3D-E07"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E04",
+          "score": 0.024802
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.011158
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.011184
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.012539
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000525
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.000427
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.000156
+        },
+        {
+          "id": "R3D-E07",
+          "score": 8.7e-05
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E04",
+          "score": 0.024802
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.011158
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.011184
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.012539
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000525
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.000427
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.000156
+        },
+        {
+          "id": "R3D-E07",
+          "score": 8.7e-05
+        }
+      ],
+      "support_queries": [
+        "室友打呼噜时你会怎么处理？"
+      ],
+      "embedding_seconds": 0.105793,
+      "reranker_seconds": 2.570792,
+      "legacy_cosine_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q23",
+      "question": "夏天既不想被空调直吹，又希望房间能通风，平时怎么安排？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E05",
+        "R3D-E06"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E05",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.68781,
+          "support_score": 0.955486,
+          "effective_support_score": 0.995665
+        },
+        {
+          "id": "R3D-E06",
+          "stage": "support_rerank",
+          "recall_rank": 2,
+          "cosine": 0.643451,
+          "support_score": 0.54453,
+          "effective_support_score": 0.54453
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [
+        "R3D-E06"
+      ],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E05",
+          "score": 0.68781
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.643451
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.504502
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.447646
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.442667
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.44214
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.431796
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.419648
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.418152
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.394381
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.379839
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.360045
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.35556
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.347885
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.338694
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.331286
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.329847
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.318666
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.310371
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.307439
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.292953
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.287104
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.286921
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.265432
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.252412
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E01",
+        "R3D-E25",
+        "R3D-E04",
+        "R3D-E16",
+        "R3D-E12",
+        "R3D-E17"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E05",
+          "score": 0.955486
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.54453
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.001182
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.000146
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.003359
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.000288
+        },
+        {
+          "id": "R3D-E12",
+          "score": 6.8e-05
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.000961
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E05",
+          "score": 0.995665
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.54453
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.028994
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.002697
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.009646
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.003996
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000345
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.006499
+        }
+      ],
+      "support_queries": [
+        "夏天既不想被空调直吹，又希望房间能通风，平时怎么安排？",
+        "夏天既不想被空调直吹",
+        "希望房间能通风",
+        "平时怎么安排"
+      ],
+      "embedding_seconds": 0.108415,
+      "reranker_seconds": 10.256388,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E05",
+          "R3D-E06"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E05"
+        ],
+        "exact": false,
+        "miss_ids": [
+          "R3D-E06"
+        ],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q24",
+      "question": "门口鞋架上会放哪些鞋？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E19"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E19",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.799231,
+          "support_score": 0.998892,
+          "effective_support_score": 0.998892
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E19",
+          "score": 0.799231
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.389863
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.379717
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.366661
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.365062
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.361277
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.301325
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.29584
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.277918
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.270186
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.261512
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.251602
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.250679
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.241318
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.240906
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.236822
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.235852
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.235483
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.230443
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.22945
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.212572
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.211493
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.211254
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.211002
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.157532
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E19",
+        "R3D-E21",
+        "R3D-E12",
+        "R3D-E25",
+        "R3D-E13",
+        "R3D-E02",
+        "R3D-E17",
+        "R3D-E09"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E19",
+          "score": 0.998892
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.000176
+        },
+        {
+          "id": "R3D-E12",
+          "score": 1.9e-05
+        },
+        {
+          "id": "R3D-E25",
+          "score": 5.4e-05
+        },
+        {
+          "id": "R3D-E13",
+          "score": 2.1e-05
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.00026
+        },
+        {
+          "id": "R3D-E17",
+          "score": 9e-05
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.000308
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E19",
+          "score": 0.998892
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.000176
+        },
+        {
+          "id": "R3D-E12",
+          "score": 1.9e-05
+        },
+        {
+          "id": "R3D-E25",
+          "score": 5.4e-05
+        },
+        {
+          "id": "R3D-E13",
+          "score": 2.1e-05
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.00026
+        },
+        {
+          "id": "R3D-E17",
+          "score": 9e-05
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.000308
+        }
+      ],
+      "support_queries": [
+        "门口鞋架上会放哪些鞋？"
+      ],
+      "embedding_seconds": 0.10291,
+      "reranker_seconds": 2.529548,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E19"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E19"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q25",
+      "question": "充电器一直插在插座上可以吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E20"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E20",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.726537,
+          "support_score": 0.98421,
+          "effective_support_score": 0.98421
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E20",
+          "score": 0.726537
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.379395
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.360469
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.350113
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.345753
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.342836
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.325651
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.301146
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.299804
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.296381
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.29435
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.292915
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.286254
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.265339
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.264541
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.261821
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.259024
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.252899
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.247969
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.234045
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.229762
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.223757
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.201298
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.189797
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.182924
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E20",
+        "R3D-E02",
+        "R3D-E01",
+        "R3D-E25",
+        "R3D-E04",
+        "R3D-E03",
+        "R3D-E18",
+        "R3D-E21"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E20",
+          "score": 0.98421
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.000212
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000343
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.00012
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.00096
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.000661
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.00014
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.001608
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E20",
+          "score": 0.98421
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.000212
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000343
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.00012
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.00096
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.000661
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.00014
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.001608
+        }
+      ],
+      "support_queries": [
+        "充电器一直插在插座上可以吗？"
+      ],
+      "embedding_seconds": 0.094156,
+      "reranker_seconds": 2.561767,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E20"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E20"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q26",
+      "question": "自行车能推进宿舍楼里停吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E21"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E21",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.832883,
+          "support_score": 0.997084,
+          "effective_support_score": 0.997084
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E21",
+          "score": 0.832883
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.470939
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.427781
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.427139
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.405854
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.404562
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.378059
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.374609
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.374208
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.346384
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.343882
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.333662
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.318448
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.317935
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.289634
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.28573
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.283109
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.281116
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.274813
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.254312
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.252968
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.243228
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.241264
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.218633
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.193735
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E21",
+        "R3D-E19",
+        "R3D-E01",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E24",
+        "R3D-E10",
+        "R3D-E25"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E21",
+          "score": 0.997084
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.009637
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.00231
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000421
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.62018
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.097684
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.012541
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.000223
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E21",
+          "score": 0.997084
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.009637
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.00231
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000421
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.62018
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.097684
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.012541
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.000223
+        }
+      ],
+      "support_queries": [
+        "自行车能推进宿舍楼里停吗？"
+      ],
+      "embedding_seconds": 0.103521,
+      "reranker_seconds": 2.557694,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E21"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E21"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q27",
+      "question": "饮水机接水盘多久清洗一次？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E22"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E22",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.81284,
+          "support_score": 0.99795,
+          "effective_support_score": 0.99795
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E22",
+          "score": 0.81284
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.48635
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.448001
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.433694
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.404803
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.365405
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.334806
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.329351
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.3244
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.293905
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.283948
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.258872
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.242245
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.236887
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.226997
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.218489
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.217883
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.194475
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.183998
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.166119
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.165507
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.164689
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.161621
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.142356
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.131944
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E22",
+        "R3D-E18",
+        "R3D-E11",
+        "R3D-E07",
+        "R3D-E02",
+        "R3D-E08",
+        "R3D-E17",
+        "R3D-E25"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E22",
+          "score": 0.99795
+        },
+        {
+          "id": "R3D-E18",
+          "score": 2.4e-05
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.000143
+        },
+        {
+          "id": "R3D-E07",
+          "score": 7.8e-05
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.0001
+        },
+        {
+          "id": "R3D-E08",
+          "score": 3.4e-05
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.000185
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.000119
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E22",
+          "score": 0.99795
+        },
+        {
+          "id": "R3D-E18",
+          "score": 2.4e-05
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.000143
+        },
+        {
+          "id": "R3D-E07",
+          "score": 7.8e-05
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.0001
+        },
+        {
+          "id": "R3D-E08",
+          "score": 3.4e-05
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.000185
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.000119
+        }
+      ],
+      "support_queries": [
+        "饮水机接水盘多久清洗一次？"
+      ],
+      "embedding_seconds": 0.103292,
+      "reranker_seconds": 2.548371,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E22"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E22"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q28",
+      "question": "室友过生日时会准备惊喜吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E23"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E23",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.745463,
+          "support_score": 0.996893,
+          "effective_support_score": 0.996893
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E23",
+          "score": 0.745463
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.531889
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.486555
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.456299
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.413215
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.378802
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.37694
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.346513
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.308687
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.291511
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.288094
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.28117
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.271672
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.267341
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.259887
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.247318
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.245149
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.236596
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.233496
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.232157
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.231487
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.220185
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.218086
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.204798
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.202457
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E23",
+        "R3D-E15",
+        "R3D-E04",
+        "R3D-E24",
+        "R3D-E10",
+        "R3D-E03",
+        "R3D-E09",
+        "R3D-E01"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E23",
+          "score": 0.996893
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.006776
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.004384
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.002859
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.000683
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.00171
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.007771
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000124
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E23",
+          "score": 0.996893
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.006776
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.004384
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.002859
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.000683
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.00171
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.007771
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000124
+        }
+      ],
+      "support_queries": [
+        "室友过生日时会准备惊喜吗？"
+      ],
+      "embedding_seconds": 0.092478,
+      "reranker_seconds": 2.546402,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E23"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E23"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q29",
+      "question": "室友可以带同学回宿舍一起自习吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E24"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E24",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.803001,
+          "support_score": 0.998302,
+          "effective_support_score": 0.998302
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E24",
+          "score": 0.803001
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.559847
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.525338
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.490737
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.459093
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.44394
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.441706
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.438256
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.406035
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.363294
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.334108
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.320758
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.319535
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.318745
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.307578
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.289897
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.278007
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.272779
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.266668
+        },
+        {
+          "id": "R3D-E25",
+          "score": 0.245572
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.238455
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.188382
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.183746
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.183021
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.180346
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E24",
+        "R3D-E04",
+        "R3D-E10",
+        "R3D-E01",
+        "R3D-E15",
+        "R3D-E21",
+        "R3D-E12",
+        "R3D-E03"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E24",
+          "score": 0.998302
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.096026
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.004234
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000921
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.000601
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.006408
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000262
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.005841
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E24",
+          "score": 0.998302
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.096026
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.004234
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.000921
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.000601
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.006408
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.000262
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.005841
+        }
+      ],
+      "support_queries": [
+        "室友可以带同学回宿舍一起自习吗？"
+      ],
+      "embedding_seconds": 0.106324,
+      "reranker_seconds": 2.55511,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E24"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E24"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    },
+    {
+      "id": "R3D-Q30",
+      "question": "阳台晾不下衣服时会怎么安排洗衣时间？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [
+        "R3D-E25"
+      ],
+      "expected_diagnostics": [
+        {
+          "id": "R3D-E25",
+          "stage": "accepted",
+          "recall_rank": 1,
+          "cosine": 0.757693,
+          "support_score": 0.997804,
+          "effective_support_score": 0.997804
+        }
+      ],
+      "missed_at_embedding_recall": [],
+      "missed_at_support_rerank": [],
+      "eligible_ids": [
+        "R3D-E01",
+        "R3D-E02",
+        "R3D-E03",
+        "R3D-E04",
+        "R3D-E05",
+        "R3D-E06",
+        "R3D-E07",
+        "R3D-E08",
+        "R3D-E09",
+        "R3D-E10",
+        "R3D-E11",
+        "R3D-E12",
+        "R3D-E13",
+        "R3D-E15",
+        "R3D-E16",
+        "R3D-E17",
+        "R3D-E18",
+        "R3D-E19",
+        "R3D-E20",
+        "R3D-E21",
+        "R3D-E22",
+        "R3D-E23",
+        "R3D-E24",
+        "R3D-E25",
+        "R3D-E26"
+      ],
+      "cosines": [
+        {
+          "id": "R3D-E25",
+          "score": 0.757693
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.453801
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.447015
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.440677
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.427854
+        },
+        {
+          "id": "R3D-E12",
+          "score": 0.411659
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.407245
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.396037
+        },
+        {
+          "id": "R3D-E22",
+          "score": 0.365464
+        },
+        {
+          "id": "R3D-E21",
+          "score": 0.364054
+        },
+        {
+          "id": "R3D-E19",
+          "score": 0.357786
+        },
+        {
+          "id": "R3D-E15",
+          "score": 0.349842
+        },
+        {
+          "id": "R3D-E20",
+          "score": 0.349282
+        },
+        {
+          "id": "R3D-E05",
+          "score": 0.347133
+        },
+        {
+          "id": "R3D-E16",
+          "score": 0.342299
+        },
+        {
+          "id": "R3D-E09",
+          "score": 0.338859
+        },
+        {
+          "id": "R3D-E13",
+          "score": 0.30639
+        },
+        {
+          "id": "R3D-E03",
+          "score": 0.302383
+        },
+        {
+          "id": "R3D-E02",
+          "score": 0.28506
+        },
+        {
+          "id": "R3D-E24",
+          "score": 0.276367
+        },
+        {
+          "id": "R3D-E10",
+          "score": 0.272117
+        },
+        {
+          "id": "R3D-E04",
+          "score": 0.261698
+        },
+        {
+          "id": "R3D-E26",
+          "score": 0.247758
+        },
+        {
+          "id": "R3D-E11",
+          "score": 0.243376
+        },
+        {
+          "id": "R3D-E23",
+          "score": 0.240607
+        }
+      ],
+      "recalled_ids": [
+        "R3D-E25",
+        "R3D-E18",
+        "R3D-E01",
+        "R3D-E08",
+        "R3D-E06",
+        "R3D-E12",
+        "R3D-E07",
+        "R3D-E17"
+      ],
+      "support_scores": [
+        {
+          "id": "R3D-E25",
+          "score": 0.997804
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.000234
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.001592
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.000128
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.00031
+        },
+        {
+          "id": "R3D-E12",
+          "score": 5.5e-05
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.000231
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.002564
+        }
+      ],
+      "effective_support_scores": [
+        {
+          "id": "R3D-E25",
+          "score": 0.997804
+        },
+        {
+          "id": "R3D-E18",
+          "score": 0.000234
+        },
+        {
+          "id": "R3D-E01",
+          "score": 0.001592
+        },
+        {
+          "id": "R3D-E08",
+          "score": 0.000128
+        },
+        {
+          "id": "R3D-E06",
+          "score": 0.00031
+        },
+        {
+          "id": "R3D-E12",
+          "score": 5.5e-05
+        },
+        {
+          "id": "R3D-E07",
+          "score": 0.000231
+        },
+        {
+          "id": "R3D-E17",
+          "score": 0.002564
+        }
+      ],
+      "support_queries": [
+        "阳台晾不下衣服时会怎么安排洗衣时间？"
+      ],
+      "embedding_seconds": 0.104698,
+      "reranker_seconds": 2.576356,
+      "legacy_cosine_outcome": {
+        "returned_ids": [
+          "R3D-E25"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      },
+      "two_stage_outcome": {
+        "returned_ids": [
+          "R3D-E25"
+        ],
+        "exact": true,
+        "miss_ids": [],
+        "false_positive_ids": []
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic retrieval diagnostics do not establish natural conversation or personal similarity.",
+    "The development batch may guide one parameter freeze and is not independent validation.",
+    "No real profile, teammate answer, screenshot, API key, or external model API was used."
+  ]
+}

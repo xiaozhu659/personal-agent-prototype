@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-05",
+  "scope": "dormitory_retrieval_stage_attribution",
+  "production_files": {
+    "retrieval.py": "C44829A2D580484A91159946E7752543AABFCDEEBB02EA5D9B6BC7BB1FD663FB",
+    "local_reranker.py": "C241560BEA130D34D0FAE90617A4E1F7667B0963C3CA9AACB91FD7167F767816"
+  },
+  "diagnostic_script": "87ED53E27D3825EF1BF449070DECC0CEA3DFE16B642748B26B8F345F8833307C",
+  "parameters": {
+    "semantic_recall_limit": 8,
+    "support_accept_score": 0.8
+  },
+  "rule": "Production retrieval and this diagnostic script are frozen after v3 development diagnosis; the fresh validation runs once and its result is not used to change thresholds, prompts, or rules."
+}

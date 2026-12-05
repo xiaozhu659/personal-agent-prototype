@@ -487,7 +487,8 @@ def _metadata(answer, model_meta: dict, question_id: str,
         "failure_code": model_meta.get("failure_code", ""),
         "retrieved": [{"id": item.id, "status": item.status} for item in answer.evidence],
         "result_status": status, "rendering_source": rendering,
-        "reason_code": reason_code, "validation_code": answer.outcome.code,
+        "reason_code": reason_code,
+        "validation_code": answer.outcome.code or reason_code,
         "displayed": True,
     })
 

@@ -1,0 +1,458 @@
+{
+  "version": "reranker-retrieval-validation-fresh-v3",
+  "purpose": "reranker_validation_once_v3_only",
+  "synthetic_only": true,
+  "description": "Frozen one-shot validation set created after the v3 development freeze; it must not be used for tuning or rerun.",
+  "entries": [
+    {
+      "id": "R3F-E01",
+      "content": "用完公共拖把后会清洗并放回阳台。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E02",
+      "content": "睡觉时不会一直戴降噪耳机，担心听不到手机闹钟。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E03",
+      "content": "本人尚未确认是否接受室友把宠物龟放在公共区域。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "尚未知晓",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E04",
+      "content": "冬天开空调制热时希望温度不超过二十二摄氏度。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E05",
+      "content": "每周一早上把宿舍公共垃圾袋换新。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E06",
+      "content": "洗发水可以临时借用一次，但使用前需要先问。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E07",
+      "content": "不会把宿舍门锁密码告诉没有住宿权限的同学。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E08",
+      "content": "考试周晚上通常去图书馆学习到闭馆。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "考试周"
+    },
+    {
+      "id": "R3F-E09",
+      "content": "可能更喜欢进门右侧的靠墙书桌。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "模型推断",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E10",
+      "content": "不会把外卖汤汁直接倒进洗手池。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E11",
+      "content": "给手机充电时会把手机放在桌上，不放在床上。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E12",
+      "content": "宿舍楼公共微波炉放在二楼活动室。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E13",
+      "content": "使用公共微波炉后会擦净内壁。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E14",
+      "content": "室友午睡时会关掉机械键盘的声音。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E15",
+      "content": "买咖啡时偶尔会帮室友带一杯。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E16",
+      "content": "发现公共纸巾快用完时会提前在宿舍群说明。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E17",
+      "content": "雨天回宿舍会先在门口把湿鞋换成室内拖鞋。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E18",
+      "content": "不会在宿舍室内拍球。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E19",
+      "content": "每月清洗一次宿舍电热水壶。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E20",
+      "content": "室友帮忙取外卖前会把取件码发给对方。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E21",
+      "content": "不会把空外卖盒堆在洗手台上。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E22",
+      "content": "室友学习时会把游戏声音完全关闭。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E23",
+      "content": "上床前会把拖鞋在床边摆整齐。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E24",
+      "content": "每周六上午清洗床单。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E25",
+      "content": "吹头发时会关上宿舍门，避免走廊有人经过。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "R3F-E26",
+      "content": "雨伞晾干后会收进自己的储物柜。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "R3F-Q01",
+      "question": "公共拖把用完后要怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E01"]
+    },
+    {
+      "id": "R3F-Q02",
+      "question": "睡觉时会戴降噪耳机吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E02"]
+    },
+    {
+      "id": "R3F-Q03",
+      "question": "能把宠物龟放在宿舍公共区域吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E03"]
+    },
+    {
+      "id": "R3F-Q04",
+      "question": "冬天空调制热一般开多少度？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E04"]
+    },
+    {
+      "id": "R3F-Q05",
+      "question": "宿舍公共垃圾袋什么时候换？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E05"]
+    },
+    {
+      "id": "R3F-Q06",
+      "question": "洗发水可以随便借给室友吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E06"]
+    },
+    {
+      "id": "R3F-Q07",
+      "question": "能把宿舍门锁密码发给来玩的同学吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E07"]
+    },
+    {
+      "id": "R3F-Q08",
+      "question": "考试周晚上一般在哪里复习？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "考试周",
+      "expected_ids": ["R3F-E08"]
+    },
+    {
+      "id": "R3F-Q09",
+      "question": "考试周晚上一般在哪里复习？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "暑假",
+      "expected_ids": []
+    },
+    {
+      "id": "R3F-Q10",
+      "question": "更喜欢进门右侧还是左侧的书桌？",
+      "category": "全部",
+      "status": "模型推断",
+      "active_condition": "",
+      "expected_ids": ["R3F-E09"]
+    },
+    {
+      "id": "R3F-Q11",
+      "question": "更喜欢进门右侧还是左侧的书桌？",
+      "category": "全部",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": []
+    },
+    {
+      "id": "R3F-Q12",
+      "question": "外卖汤汁可以直接倒进洗手池吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E10"]
+    },
+    {
+      "id": "R3F-Q13",
+      "question": "手机充电时会放在哪里？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E11"]
+    },
+    {
+      "id": "R3F-Q14",
+      "question": "公共微波炉在宿舍楼哪一层？",
+      "category": "事实",
+      "status": "用户确认",
+      "active_condition": "",
+      "expected_ids": ["R3F-E12"]
+    },
+    {
+      "id": "R3F-Q15",
+      "question": "用完公共微波炉后要做什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E13"]
+    },
+    {
+      "id": "R3F-Q16",
+      "question": "室友午睡时还会用机械键盘吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E14"]
+    },
+    {
+      "id": "R3F-Q17",
+      "question": "买咖啡时会帮室友带吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E15"]
+    },
+    {
+      "id": "R3F-Q18",
+      "question": "公共纸巾快用完时怎么提醒大家？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E16"]
+    },
+    {
+      "id": "R3F-Q19",
+      "question": "雨天湿鞋会穿进宿舍里面吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E17"]
+    },
+    {
+      "id": "R3F-Q20",
+      "question": "可以在宿舍室内拍球吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E18"]
+    },
+    {
+      "id": "R3F-Q21",
+      "question": "电热水壶多久清洗一次？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E19"]
+    },
+    {
+      "id": "R3F-Q22",
+      "question": "室友帮忙拿外卖前需要给他什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E20"]
+    },
+    {
+      "id": "R3F-Q23",
+      "question": "空外卖盒可以放在洗手台上吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E21"]
+    },
+    {
+      "id": "R3F-Q24",
+      "question": "室友学习时游戏声音怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E22"]
+    },
+    {
+      "id": "R3F-Q25",
+      "question": "上床前拖鞋会怎么摆放？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E23"]
+    },
+    {
+      "id": "R3F-Q26",
+      "question": "床单一般哪天清洗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E24"]
+    },
+    {
+      "id": "R3F-Q27",
+      "question": "吹头发时会注意宿舍门吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E25"]
+    },
+    {
+      "id": "R3F-Q28",
+      "question": "雨伞晾干后放在哪里？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E26"]
+    },
+    {
+      "id": "R3F-Q29",
+      "question": "睡前通常会做哪些整理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["R3F-E11", "R3F-E23"]
+    },
+    {
+      "id": "R3F-Q30",
+      "question": "你平时最喜欢听什么音乐？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": []
+    }
+  ]
+}
