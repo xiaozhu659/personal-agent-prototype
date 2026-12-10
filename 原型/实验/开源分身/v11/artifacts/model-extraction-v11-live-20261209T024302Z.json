@@ -1,0 +1,784 @@
+{
+  "api_key_recorded": false,
+  "automatic_retry": false,
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v11\\cases\\model_extraction_fresh_v11_once.json",
+  "dataset_sha256": "AF653B2C4B9B83E5450CC96EF72A99A9DBEF4870B6184E5E6D6FED3ABEB25386",
+  "error_code": "CANDIDATE_STRUCTURE_INVALID",
+  "error_type": "ClientError",
+  "extracted_facts": {
+    "V11F-Q01": [
+      {
+        "clock_minutes": 1438,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "23:58，宿舍大灯仍亮着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V11F-Q02": [
+      {
+        "clock_minutes": 12,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "00:12，主照明没有关",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V11F-Q03": [
+      {
+        "clock_minutes": 419,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "06:59，宿舍顶灯开着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V11F-Q04": [
+      {
+        "clock_minutes": 422,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "07:02，宿舍顶灯亮着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V11F-Q05": [
+      {
+        "clock_minutes": 480,
+        "kind": "ventilation",
+        "object": "open",
+        "polarity": true,
+        "predicate": "window_open",
+        "quantity": null,
+        "source_span": "08:00，窗扇敞开",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V11F-Q06": [
+      {
+        "clock_minutes": 1050,
+        "kind": "ventilation",
+        "object": "open",
+        "polarity": true,
+        "predicate": "window_open",
+        "quantity": null,
+        "source_span": "17:30，窗户开着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V11F-Q07": [
+      {
+        "clock_minutes": 1100,
+        "kind": "ventilation",
+        "object": "open",
+        "polarity": true,
+        "predicate": "window_open",
+        "quantity": null,
+        "source_span": "18:20，窗户打开着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ]
+  },
+  "failed_at": "2026-12-09T02:43:58+00:00",
+  "format": "v11-model-extraction-time-window-run-v1",
+  "raw_model_response_recorded": false,
+  "requests": [
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:43:28+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V11F-Q01",
+      "completion_tokens": 168,
+      "failure_code": "",
+      "prompt_tokens": 1648,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:43:26+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 84,
+          "failure_code": "",
+          "prompt_tokens": 710,
+          "request_id": "aadaf2842b764da3932dc3a59328062a",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033474",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:43:28+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 84,
+          "failure_code": "",
+          "prompt_tokens": 938,
+          "request_id": "75e58c3d0ad54b1ebc4d4c0f719fee73",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033474",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "75e58c3d0ad54b1ebc4d4c0f719fee73",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033474",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:43:32+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V11F-Q02",
+      "completion_tokens": 162,
+      "failure_code": "",
+      "prompt_tokens": 1641,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:43:30+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 708,
+          "request_id": "55a9297f4d654c43b332f654061ed1ee",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033420",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:43:32+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 933,
+          "request_id": "979d0c8636814b539099ea7168aeb3f7",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033420",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "979d0c8636814b539099ea7168aeb3f7",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033420",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:43:36+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V11F-Q03",
+      "completion_tokens": 162,
+      "failure_code": "",
+      "prompt_tokens": 1639,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:43:35+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 707,
+          "request_id": "1a0b10c1561c4460ab2821e3ec7d4974",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033420",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:43:36+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 932,
+          "request_id": "413b56bf18394089aad2ad91fb1a5abe",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033420",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "413b56bf18394089aad2ad91fb1a5abe",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033420",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:43:41+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V11F-Q04",
+      "completion_tokens": 160,
+      "failure_code": "",
+      "prompt_tokens": 1642,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:43:38+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 78,
+          "failure_code": "",
+          "prompt_tokens": 708,
+          "request_id": "d7124d68d0444b96beeb9143e43476ce",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033366",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:43:41+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 934,
+          "request_id": "086ac36fd7254c84aa51fae556a3a24d",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033366",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "086ac36fd7254c84aa51fae556a3a24d",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033366",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:43:45+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V11F-Q05",
+      "completion_tokens": 158,
+      "failure_code": "",
+      "prompt_tokens": 1635,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:43:43+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 706,
+          "request_id": "5abe4b66a22f439dbea12646e15b0255",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033438",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:43:45+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 929,
+          "request_id": "e06c4490b4814985b6b8fb81520c8cf4",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033438",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "e06c4490b4814985b6b8fb81520c8cf4",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033438",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:43:47+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V11F-Q06",
+      "completion_tokens": 158,
+      "failure_code": "",
+      "prompt_tokens": 1635,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:43:46+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 706,
+          "request_id": "553064a82ff7462d941ab447821591c6",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033456",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:43:47+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 929,
+          "request_id": "200a456d46234d1a9d4ff336b55e060a",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033456",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "200a456d46234d1a9d4ff336b55e060a",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033456",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:43:52+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V11F-Q07",
+      "completion_tokens": 160,
+      "failure_code": "",
+      "prompt_tokens": 1634,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:43:51+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 80,
+          "failure_code": "",
+          "prompt_tokens": 705,
+          "request_id": "b399431a077740ff94246598798f85ef",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033474",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:43:52+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 80,
+          "failure_code": "",
+          "prompt_tokens": 929,
+          "request_id": "319ef23371c8468fadb618b0d087eb19",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033474",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "319ef23371c8468fadb618b0d087eb19",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033474",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 1,
+      "at": "2026-12-09T02:43:54+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 0,
+        "audit_requests": 0,
+        "content_character_count": 283,
+        "expected_template_count": 1,
+        "facts_count": 0,
+        "facts_field_present": true,
+        "finish_reason": "stop",
+        "initial_not_observed": 0,
+        "invalid_result_position": 0,
+        "json_contract": "invalid",
+        "json_parse": "valid",
+        "missing_required_fields": [],
+        "request_diagnostics": [
+          {
+            "content_character_count": 283,
+            "expected_template_count": 1,
+            "facts_field_present": true,
+            "finish_reason": "stop",
+            "invalid_result_position": 0,
+            "json_parse": "valid",
+            "missing_required_fields": [],
+            "result_field_count": 3,
+            "result_field_names": [
+              "facts",
+              "observed",
+              "template_index"
+            ],
+            "result_type": "object",
+            "template_result_count": 1,
+            "top_level_type": "object",
+            "unexpected_field_count": 0
+          }
+        ],
+        "result_field_count": 3,
+        "result_field_names": [
+          "facts",
+          "observed",
+          "template_index"
+        ],
+        "result_type": "object",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 1,
+          "observed": 0,
+          "returned": 1
+        },
+        "template_result_count": 1,
+        "top_level_type": "object",
+        "unexpected_field_count": 0
+      },
+      "candidate_status": "invalid",
+      "case_id": "V11F-Q08",
+      "completion_tokens": 87,
+      "failure_code": "CANDIDATE_STRUCTURE_INVALID",
+      "prompt_tokens": 708,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:43:54+00:00",
+          "candidate_diagnostic": {
+            "content_character_count": 283,
+            "expected_template_count": 1,
+            "facts_field_present": true,
+            "finish_reason": "stop",
+            "invalid_result_position": 0,
+            "json_parse": "valid",
+            "missing_required_fields": [],
+            "result_field_count": 3,
+            "result_field_names": [
+              "facts",
+              "observed",
+              "template_index"
+            ],
+            "result_type": "object",
+            "template_result_count": 1,
+            "top_level_type": "object",
+            "unexpected_field_count": 0
+          },
+          "candidate_status": "invalid",
+          "completion_tokens": 87,
+          "failure_code": "CANDIDATE_STRUCTURE_INVALID",
+          "prompt_tokens": 708,
+          "request_id": "eda064254b5d4950ba46237f3b96097f",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033486",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "eda064254b5d4950ba46237f3b96097f",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033486",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 1
+    }
+  ],
+  "status": "failed_closed",
+  "synthetic_only": true
+}

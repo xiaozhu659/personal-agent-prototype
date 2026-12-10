@@ -19,7 +19,10 @@ sys.path.insert(0, str(PROTOTYPE))
 
 from client import PilotDeepSeekClient, default_ledger_path, read_legacy_spent
 from core import MODEL_FALLBACK, MODEL_NOT_RUN, MODEL_PASSED, LOCAL_TAKEOVER
-from deepseek_client import BUDGET_CNY, POLICY_FINGERPRINT
+from deepseek_client import (
+    BUDGET_CNY, DOCUMENTED_VERSION_MAPPING, INPUT_USD_PER_MILLION, MODEL,
+    OUTPUT_USD_PER_MILLION, POLICY_FINGERPRINT, USD_TO_CNY_CEILING,
+)
 from generate import generate_answer
 from profile_fields import SCENE
 from redlines import RedlineViolation
@@ -92,9 +95,14 @@ def _resolve_mode(value: str | None, *, live: bool) -> str:
 
 
 def _live_summary(base_spent: str) -> None:
-    print("模型：deepseek-flash（文档映射 DeepSeek-V4.1-Flash-1017）")
+    conservative_input = INPUT_USD_PER_MILLION * USD_TO_CNY_CEILING
+    conservative_output = OUTPUT_USD_PER_MILLION * USD_TO_CNY_CEILING
+    print(f"模型：{MODEL}（文档映射 {DOCUMENTED_VERSION_MAPPING}）")
     print("输出上限：每次 800 token；最多 10 次；累计硬上限：人民币 100 元。")
-    print("保守估价：输入/输出每百万 token 分别按 3/12 元计算，另乘 2 倍预留。")
+    print(
+        "保守估价：输入/输出每百万 token 分别按 "
+        f"{conservative_input}/{conservative_output} 元计算，另乘 2 倍预留。"
+    )
     print(f"旧台账只读累计：人民币 {base_spent} 元；新路径使用独立台账。")
     print("仅发送 synthetic_only 新题集及合成依据；API 专属留存、删除和改进退出范围仍未明确。")
 

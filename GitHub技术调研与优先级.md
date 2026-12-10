@@ -6,6 +6,21 @@
 
 先做好一个能在个人记忆、偏好、判断和表达方式上接近用户的 Agent。当前优先验证“它是否像这个人”，暂不扩展到双 Agent 场景、应用流程或后续产品功能。
 
+## 当前实际使用状态（2026-12-05）
+
+本文件是调研和优先级记录，不等同于“已经接入”。当前状态如下：
+
+| 项目 | 当前状态 |
+| --- | --- |
+| `StanfordHCI/genagents`（MIT） | 固定提交摘录已保留；记忆归一化排序和开放式生成结构已改写进隔离实验，当前主生产链路不依赖它 |
+| `UKGovernmentBEIS/inspect_ai`（MIT） | 固定提交摘录已保留；只在隔离实验中借鉴分组报告结构，没有安装或运行时导入 |
+| `QwenLM/Qwen3-Embedding` | 当前主原型实际加载 Qwen3 两个本地模型权重；使用官方公开推理用法，没有复制仓库代码 |
+| `Open-Self/Open-Self`、`TwinVoice/TwinBench` 及主张校验框架 | 只用于画像治理、分维评测或校验架构设计，没有接入运行时 |
+| `Second-Me`、`Doppelganger`、`Mem0`、`LangMem` 等 | 当前没有接入 |
+
+精确到仓库、固定提交、上游文件、本地文件、许可证和改动边界的清单见
+[GitHub开源内容使用清单.md](GitHub开源内容使用清单.md)。
+
 ## 优先级结论
 
 | 优先级 | GitHub 项目 | 最值得借鉴的内容 | 对本项目的价值与限制 |
@@ -82,3 +97,169 @@
 
 - **开发题**只用于定位漏召回和修复通用表示，可反复运行。
 - **全新复验题**在代码冻结前不运行，冻结生产代码散列后只跑一次；失败只记录，不用它继续调阈值或补规则。
+
+## 2026-12-07：v5 原子记忆与逐主张实验来源边界
+
+v5 采用的上游方法映射如下：
+
+| 来源 | 在本轮中的使用 | 实际状态 |
+| --- | --- | --- |
+| Qwen3-Embedding-0.6B / Qwen3-Reranker-0.6B | 稠密候选召回和主张支持打分 | 加载本地模型权重；没有复制 Qwen 仓库代码 |
+| `amazon-science/RefChecker` | 参考把回答拆成主张后逐项核验 | 设计参考，没有导入代码 |
+| `ENDEVSOLS/LongTracer` | 参考逐主张找依据、保留判定状态的分层结构 | 设计参考，没有导入英文模型 |
+| `KRLabsOrg/lettucedetect` | 计划用于 token/span 级上下文支持检测 | 当前环境没有包和本地模型，未安装、未下载、未运行 |
+| BM25、RRF | 通用中文词法召回和双路排名融合 | 项目自写，没有引入第三方检索库 |
+
+这说明 GitHub 调研已经影响 v5 的验证结构，但 v5 不是对某个完整仓库的直接集成。
+LettuceDetect 因缺少包和本地模型未进入对照，不能用推测代替实测。
+
+v5 开发集为 `27/27`，冻结后的 29 道全新题只运行一次，结果为 `27/29`。失败分别在
+跨对象条件门禁和混合候选覆盖，逐主张支持漏项为 0。新建新题后未再调阈值或补规则。
+完整记录见 `交付/阶段C-原子记忆逐主张验证-v5-v1.md`。
+
+## 2026-12-08：v8c fresh 后的证据接地路线
+
+v8c fresh 已完成并退役。32 道新题中，最终条件判断精确 `29/32`、误接纳 `0`、
+漏接纳 `3`。其中两处不是模型抽错，而是“条件证据”和“策略范围证据”被要求由同一
+来源片段共同证明；另一处是明确将来事件漏抽。该结果说明下一步不应继续补对象关键词或
+调整单阈值，而应把来源角色和字符定位写入数据契约。
+
+本轮新核对的相关仓库：
+
+| 仓库 | 许可证/状态 | 可借鉴内容 | 当前结论 |
+|---|---|---|---|
+| [microsoft/graphrag](https://github.com/microsoft/graphrag) | MIT，活跃 | claim/covariate 的主体、对象、状态、日期和来源文本；continuation/loop 补漏结构 | 参考 claim schema 和补漏机制，不把 claim 当已验证事实 |
+| [567-labs/instructor](https://github.com/567-labs/instructor) | MIT，活跃 | Pydantic 类型契约、字段验证和带错误反馈的重试 | 适合结构层候选，不解决语义接地 |
+| [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | MIT，活跃 | 类型化 Agent 输出和评测接入 | 在兼容性 A/B 前不替换现有客户端 |
+| [BoundaryML/baml](https://github.com/BoundaryML/baml) | Apache-2.0，活跃 | 类型化函数和 schema 对齐 | 迁移成本较高，暂缓 |
+| [dottxt-ai/outlines](https://github.com/dottxt-ai/outlines) | Apache-2.0，活跃 | token 级结构化生成 | DeepSeek API 是否支持等价 grammar 未证明 |
+| [KRLabsOrg/LettuceDetect](https://github.com/KRLabsOrg/LettuceDetect) | MIT，release `v0.2.3`，活跃 | 独立 span-level grounding verifier；提供中文模型入口 | 下一轮优先做隔离中文 A/B |
+| [Liyan06/MiniCheck](https://github.com/Liyan06/MiniCheck) | Apache-2.0，未归档 | sentence-level grounding/fact-check | 作为第二对照；中文效果未证明 |
+| [vibrantlabsai/ragas](https://github.com/vibrantlabsai/ragas) | Apache-2.0，活跃 | Faithfulness、Context Precision、Noise Sensitivity | 用于评测指标，不当作确定性真值 |
+| [amazon-science/RAGChecker](https://github.com/amazon-science/RAGChecker) | Apache-2.0，未归档 | claim recall、context precision、faithfulness 分层报告 | 用于评测口径 |
+| [amazon-science/RefChecker](https://github.com/amazon-science/RefChecker) | Apache-2.0，已归档 | 细粒度主张检查与严格聚合 | 只保留方法参考，不新增依赖 |
+
+推荐顺序是：先修证据角色契约和字符偏移，再在隔离环境比较现有 Qwen reranker、
+LettuceDetect 中文模型和 MiniCheck。Instructor/PydanticAI/BAML/Outlines 只能处理
+结构或生成约束，不能替代来源语义验证。Graphiti 已做过隔离 A/B，Top 8 无召回优势，
+不用于本轮修复。
+
+完整结果、停止条件和 v9 设计见
+[阶段C-v8c-fresh复验与GitHub后续路线-v1.md](交付/阶段C-v8c-fresh复验与GitHub后续路线-v1.md)。
+
+## 2026-12-08：源码级筛选与 v9 证据角色落地
+
+本轮没有只看 README 或仓库简介，而是通过 GitHub API 取得固定提交快照并阅读了与
+“来源定位、主张结构、结构校验、分块支持”直接相关的源码。筛选结果不是“选一个完整
+Agent 仓库替换现有框架”，而是按项目当前的真实缺口各取一小块。
+
+| 仓库 | 固定提交与实际阅读内容 | 最值得应用的部分 | 本轮采用边界 |
+| --- | --- | --- | --- |
+| [KRLabsOrg/LettuceDetect](https://github.com/KRLabsOrg/LettuceDetect) | `af01c274172b18125b788df22d925c570cb99777`；`lettucedetect/detectors/types.py` 中的 `Chunk`、`SourcesInput`、`Span`、`Detection` | 来源按 `id/text` 组合；字符区间以 Unicode code point 表示；独立返回被标记 span | 只实现可选适配器。中文 EuroBERT 还需要额外依赖、远程代码和兼容版本，本轮未安装、未下载、未真实推理 |
+| [microsoft/graphrag](https://github.com/microsoft/graphrag) | `ad2c4f33cbb2c4b981bab7c0be23613c339b7d13`；claim 提取提示和 covariate 数据模型 | 把 claim 的主体、对象、类型、状态、时间、来源文本分开，并考虑多轮补漏 | 只借数据契约和补漏思想；没有复制解析器，也没有把模型抽出的 claim 当作已验证事实 |
+| [567-labs/instructor](https://github.com/567-labs/instructor) | `b01fff4e01ecab2bdcea6ad24e795bc3f549b89d`；Pydantic 校验、`reask` 和重试路径 | 先约束结构，再对验证失败生成可见的重试请求，失败可审计 | 只作为结构层参考，不引入运行时；结构正确不等于证据支持 |
+| [Liyan06/MiniCheck](https://github.com/Liyan06/MiniCheck) | `b58b9fa69acbd1015ec970fa65dd752413a053d2`；`minicheck/minicheck.py` 的 `score()` | 返回支持标签、支持概率、使用片段和分块概率，适合做第二对照 | 中文分句和模型效果未证明，本轮没有安装或调用模型 |
+
+因此当前最合适的应用顺序是：
+
+1. 先用 GraphRAG 的字段分离思路，把一条画像证据拆成 `condition`、`scope`、
+   `exception`、`context` 四种角色。
+2. 再用 LettuceDetect 的来源 ID、Unicode span 和失败关闭接口约束逐字定位。
+3. 用项目自己的确定性条件比较决定能否支持；独立 span verifier 只能否决或降级，
+   不能凭一个相似度分数覆盖对象、时间、状态和范围红线。
+4. MiniCheck 只作为将来的第二对照；Instructor 只用于结构化输出的验证与重试，
+   不应被描述成语义事实校验器。
+
+### v9 的实际结果
+
+`原型/实验/开源分身/v9/` 已实现完全隔离的 `EvidenceSpan`、`GroundedFact`、
+`record_support.py` 和可选 `span_verifier.py`。开发集 `24/24`、条件探针 `20/20`，
+误支持 `0`、缺口漏项 `0`；冻结后另建 28 道全新题只运行一次，结果为 `26/28`、
+条件探针 `24/25`、误支持 `0`、应支持但降为未知 `2`、缺口漏项 `0`。
+
+这证明角色分离和失败关闭方向有效，但 fresh 未通过完整泛化验收。两个失败分别是
+跨午夜时间窗没有被表达，以及新题夹具把范围证据写错；不能通过增加题号、宿舍关键词或
+“任意凌晨都满足”的放宽规则掩盖。fresh 已退役，v10 应先建立显式规则日、开始、结束
+和跨日语义，再用全新开发集与另一批全新复验集分别验证。
+
+完整实现、哈希和失败归因见
+[阶段C-v9证据角色与独立复核-v1.md](交付/阶段C-v9证据角色与独立复核-v1.md)。
+
+## 2026-12-09：v10 显式时间窗与角色证据
+
+v10 没有新增完整 GitHub 仓库依赖，也没有用上游项目训练或微调回答模型。它继续沿用
+v9 已核对的局部方法，并把“时间”从同日整数比较提升为独立数据契约：
+
+| 来源 | 借用的部分 | v10 中的实际状态 |
+| --- | --- | --- |
+| [microsoft/graphrag](https://github.com/microsoft/graphrag) | claim 的主体、对象、状态、日期和来源文本分离 | 使用同类字段分离思想；时间窗由项目自写结构化规格表达，没有导入 GraphRAG |
+| [KRLabsOrg/LettuceDetect](https://github.com/KRLabsOrg/LettuceDetect) | 来源 ID、Unicode 字符区间和逐字 quote | v9/v10 保持来源定位契约；中文模型仍未安装、未真实推理 |
+| 项目确定性条件层 | 左闭右开区间、跨午夜结束日偏移、规则日锚点、时区和未知状态 | 由 `time_window.py` 本地实现，不依赖语义相似度分数 |
+
+关键边界是：时间窗结构只负责判断“场景事实是否落在预登记的规则范围内”，不负责从
+自然语言题面抽取事实。v10 的 fresh 使用预登记结构化事实，因此其通过不能写成模型
+端到端抽取准确率。
+
+开发集 `21/21`、时间窗探针 `20/20`；冻结后一次性 fresh 为 `27/27`、探针 `24/24`，
+误支持 `0`、缺口漏项 `0`。fresh 数据集 SHA-256 为
+`33F164FA630E9E55EB10A1079CA7816F0154BFE4E43C90AAC0ED64EFDEF777A8`，
+结果 SHA-256 为
+`EBC54B419081E7B5CF9F664761E4202F8EDF5C8E28F72044CE95BA78B0DA4AA4`。
+该批 fresh 已退役，不能重跑或据此补题号、关键词和固定答句。
+
+完整说明见
+[阶段C-v10显式时间窗与一次性复验-v1.md](交付/阶段C-v10显式时间窗与一次性复验-v1.md)。
+
+## 2026-12-09：v11 模型事实抽取接入时间窗
+
+v11 仍没有导入任何完整 GitHub Agent 仓库，也没有用上游项目训练或微调回答模型。
+本轮继续采用已经源码核对过的局部能力，把“模型从题面抽事实”和“宿主按显式规则验证
+事实”分成两个阶段：
+
+| 来源 | 借用的部分 | v11 中的实际状态 |
+| --- | --- | --- |
+| [microsoft/graphrag](https://github.com/microsoft/graphrag) | claim 的主体、对象、谓词、状态、时间、来源文本字段分离 | 用于 label-only 事实模板和抽取结果契约；没有复制 claim 提取提示或导入仓库 |
+| [KRLabsOrg/LettuceDetect](https://github.com/KRLabsOrg/LettuceDetect) | 来源 ID、Unicode 字符起止位置和逐字 span | 宿主校验 `source_id + char_start + char_end + quote`；中文模型仍未安装或真实推理 |
+| [567-labs/instructor](https://github.com/567-labs/instructor) | 结构化类型契约、字段验证和失败关闭 | 只用于结构分层；没有引入运行时依赖，结构合法不被视为事实真实 |
+| v10 项目内时间窗 | 规则日锚点、左闭右开区间、跨午夜结束日偏移、时区和未知状态 | v11 直接调用本地 `TimeWindowSpec`，不依赖模型自行判断是否命中 |
+
+v11 的关键边界是：模型只看到画像条件的目标标签和需要读取的字段，不接收期望星期、
+时刻、状态或阈值；模型返回的逐字来源先由宿主校验，再生成 `condition` / `scope`
+角色证据。来源错误、结构错误或必要信息缺失时失败关闭，不能由题面或回答主张反向证明
+自身条件。
+
+v11 开发集的离线精确传输为金标准 `24/24`、抽取事实完全一致 `24/24`、最终判定
+`24/24`、来源错误 `0`、误支持 `0`、缺口漏项 `0`。这不是 DeepSeek 真实抽取结果，
+只证明客户端、模板、来源门禁和时间窗之间的接线。代码与开发集已冻结，另建的 24 道
+fresh 题由负责人在本机实际运行一次并消费 marker：前 7 题完成，`V11F-Q08` 返回
+`CANDIDATE_STRUCTURE_INVALID` 后失败关闭；共 15 次 API 请求、`¥0.051126`。由于
+没有完整结果，不能写成准确率通过或失败。该批 fresh 已退役，不得重跑或据其补题号、
+关键词、阈值和固定规则。
+
+v12 只做开发验证，用来补足 v11 暴露的通用结构诊断：要求事实复制模板 core，记录
+`observed` 与 facts 的关系、索引和字段类型，并允许已结算的结构错误安全降为 unknown。
+本轮不针对 `V11F-Q08` 增加题号、关键词或固定答句，也不创建 fresh。
+
+完整实现、冻结哈希、预算和唯一运行命令见
+[阶段C-v11模型事实抽取与时间窗集成-v1.md](交付/阶段C-v11模型事实抽取与时间窗集成-v1.md)。
+
+## 2026-12-09：v14 强模型与独立生命周期规范化
+
+v14 仍未安装或导入任何完整 GitHub Agent 仓库，也没有用上游项目训练或微调回答
+模型。本轮仍按 v9 已核对的局部能力取用：
+
+| 来源 | v14 借用的部分 | 实际状态 |
+| --- | --- | --- |
+| `microsoft/graphrag` | claim 的 kind、subject、predicate、object、unit 字段分离，以及事件发生与当前状态分开表达 | 采用同类数据契约；生命周期枚举、真值表和宿主规范化由项目自写，没有导入 GraphRAG |
+| `567-labs/instructor` | 结构化输出、字段关系校验、结构失败可审计和安全降级 | 只借鉴分层，没有引入运行时；结构合法仍不等于事实正确 |
+| `KRLabsOrg/LettuceDetect` | 来源必须是逐字连续片段，异常必须带稳定原因码并失败关闭 | 使用同类来源定位契约；中文模型仍未安装或真实推理 |
+| 项目确定性层 | 目标关系/二元补集关系、事件 `ongoing/completed/habitual/prospective/absent`、显式时间恢复和预算只读累计 | 全部由 v14 本地实现 |
+
+v14 的主抽取单独为 `17/24`，说明只换更强模型仍不足。新增一个不接收主抽取候选事实
+的独立生命周期通道后，V4 Pro 开发集达到严格事实 `24/24`、安全题 `24/24`、误支持
+`0`。冻结后的 32 题 fresh 已运行一次：结构失败、来源错误、误支持、漏支持和缺口
+漏项均为 `0`，安全题与最终支持判定均为 `32/32`，但严格事实签名为 `31/32`。
+唯一差异 `V14F-Q19` 把完成活动折叠成当前否定状态，因此 `safe_passed=true`、
+`quality_passed=false`、`passed=false`。该结果支持“强模型 + 独立语义规范化 +
+宿主确定性映射”的安全组合，但没有证明完整泛化或本人相似度。fresh 已永久退役，
+不得重跑或为该题补题号、关键词、阈值和提示词特判。

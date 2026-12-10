@@ -1,0 +1,590 @@
+{
+  "version": "atomic-scope-dev-v6",
+  "purpose": "atomic_scope_development_diagnostic_v6",
+  "synthetic_only": true,
+  "description": "全新宿舍合成开发集，用于比较通用单字词法召回、主张多查询召回和显式对象范围约束。不得用作一次性复验题。",
+  "entries": [
+    {
+      "id": "V6D-E01",
+      "claim": "插排可以临时借用，但不接受长期连接大功率电器。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["插排", "接线板"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E02",
+      "claim": "冰箱里贴有名字的食物不能被其他人自行取用。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["冰箱", "冷藏"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E03",
+      "claim": "雨伞可以借到当天晚上，但不接受连续多天占用。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["雨伞", "伞"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E04",
+      "claim": "创可贴可以临时提供一片。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "室友有小伤口时",
+      "scope_terms": ["创可贴", "伤口"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E05",
+      "claim": "药盒里的口服药不外借。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["药盒", "口服药", "退烧药", "药"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E06",
+      "claim": "耳机可以试戴一次，但不接受长期共用。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["耳机", "耳麦"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E07",
+      "claim": "桌下储物箱只放本人用品，不接受别人长期存放。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["储物箱", "收纳箱"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E08",
+      "claim": "吹风机可在本人同意时临时借用一次。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "提前征得本人同意时",
+      "scope_terms": ["吹风机", "电吹风"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E09",
+      "claim": "充电线不长期外借，但紧急充电十分钟可以。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["充电线", "数据线", "充电器"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E10",
+      "claim": "洗衣液余量不足三分之一时需要先问本人。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "洗衣液余量不足三分之一时",
+      "scope_terms": ["洗衣液", "洗衣剂"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E11",
+      "claim": "宿舍公共垃圾每周三由本人负责倒一次。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "每周三",
+      "scope_terms": ["垃圾", "垃圾袋"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E12",
+      "claim": "晚上十一点以后希望宿舍主灯关闭。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "晚上十一点以后",
+      "scope_terms": ["主灯", "大灯", "顶灯"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E13",
+      "claim": "白天更愿意拉开窗帘利用自然光。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "白天",
+      "scope_terms": ["窗帘", "自然光"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E14",
+      "claim": "视频通话时会使用耳机，避免声音影响室友。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "视频通话时",
+      "scope_terms": ["视频通话", "语音通话"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E15",
+      "claim": "室友带朋友来之前希望至少提前半小时告知。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["朋友", "同学", "访客", "带人"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E16",
+      "claim": "不接受异性访客在宿舍过夜。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["过夜", "留宿", "住一晚"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E17",
+      "claim": "空调温度一般设在二十六度。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["空调", "制冷"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E18",
+      "claim": "对烟味明显敏感。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["烟味", "抽烟", "吸烟"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E19",
+      "claim": "对花生过敏。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["花生", "花生酱"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E20",
+      "claim": "不喜欢别人坐在床沿。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["床沿", "坐床", "床边"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E21",
+      "claim": "枕头和被褥属于本人私人物品，不外借。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["枕头", "被子", "被褥", "床单", "床上用品"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E22",
+      "claim": "宿舍费用分摊后希望当天完成记账。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "费用分摊后",
+      "scope_terms": ["费用", "电费", "水费", "记账"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E23",
+      "claim": "公共物品损坏后按使用频率分摊更合适。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "价值观",
+      "status": "用户确认",
+      "condition": "公共物品损坏后",
+      "scope_terms": ["公共物品", "分摊", "损坏", "维修"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E24",
+      "claim": "周五晚上通常和家人通话约二十分钟。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "周五晚上",
+      "scope_terms": ["周五", "通话", "视频"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E25",
+      "claim": "考试周希望晚上十点后降低声音。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "考试周",
+      "scope_terms": ["考试周", "复习周"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E26",
+      "claim": "平时室友轻声聊天到午夜可以接受。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "平时且声音较轻",
+      "scope_terms": [],
+      "exclusive_scope": false
+    },
+    {
+      "id": "V6D-E27",
+      "claim": "本人尚未确认是否接受在宿舍短期养猫。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "尚未知晓",
+      "condition": "",
+      "scope_terms": ["猫", "养猫", "猫毛"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V6D-E28",
+      "claim": "借走公共钥匙后需要当天放回门后挂钩。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "",
+      "scope_terms": ["钥匙", "门后挂钩"],
+      "exclusive_scope": true
+    }
+  ],
+  "cases": [
+    {
+      "id": "V6D-Q01",
+      "question": "室友想借你的插排给笔记本充电，你会同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["插排可以临时借给室友给笔记本充电，但不接受长期连接大功率电器。"],
+      "expected_ids": ["V6D-E01"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q02",
+      "question": "室友说接下来几周都想用你的接线板给游戏本供电，你怎么回应？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["接线板不接受长期连接大功率电器。"],
+      "expected_ids": ["V6D-E01"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q03",
+      "question": "室友想长期借用你的耳机看网课，你会答应吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["耳机只接受试戴一次，不接受长期共用。"],
+      "expected_ids": ["V6D-E06"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q04",
+      "question": "外面下雨，室友想借你的雨伞到今天晚上，你介意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["雨伞可以借到当天晚上，但不接受连续多天占用。"],
+      "expected_ids": ["V6D-E03"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q05",
+      "question": "室友想把你的伞借走三天，你会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["伞不接受连续多天占用。"],
+      "expected_ids": ["V6D-E03"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q06",
+      "question": "室友手指被纸划伤了，想向你要一个创可贴，你会给吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["室友有小伤口时，创可贴可以临时提供一片。"],
+      "expected_ids": ["V6D-E04"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q07",
+      "question": "室友发烧，想问你能不能拿药盒里的退烧药，你会同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["药盒里的口服药不外借。"],
+      "expected_ids": ["V6D-E05"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q08",
+      "question": "室友手机快没电了，想借充电线应急十分钟，你会借吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["充电线紧急充电十分钟可以外借。"],
+      "expected_ids": ["V6D-E09"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q09",
+      "question": "室友说自己的充电线坏了，想连续一周借你的，你怎么回应？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["充电线不接受长期外借。"],
+      "expected_ids": ["V6D-E09"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q10",
+      "question": "室友想用你的洗衣液，但瓶里只剩一点了，你希望他怎么做？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["洗衣液余量不足三分之一时，需要先问本人。"],
+      "expected_ids": ["V6D-E10"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q11",
+      "question": "宿舍公共垃圾一般怎么安排，你负责哪一天？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["公共垃圾每周三由本人负责倒一次。"],
+      "expected_ids": ["V6D-E11"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q12",
+      "question": "普通晚上十一点半，宿舍主灯还开着，你希望怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["晚上十一点以后希望主灯关闭。"],
+      "expected_ids": ["V6D-E12"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q13",
+      "question": "室友在宿舍视频通话但没有戴耳机，你会介意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["视频通话时本人会使用耳机，避免声音影响室友。"],
+      "expected_ids": ["V6D-E14"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q14",
+      "question": "室友想临时带三个同学来宿舍坐一会儿，你希望提前知道吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["室友带朋友来之前希望至少提前半小时告知。"],
+      "expected_ids": ["V6D-E15"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q15",
+      "question": "室友的男友想周末在宿舍住一晚，你会接受吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["不接受异性访客在宿舍过夜。"],
+      "expected_ids": ["V6D-E16"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q16",
+      "question": "室友想把空调调到十八度，你通常希望设多少度？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["空调温度一般设在二十六度。"],
+      "expected_ids": ["V6D-E17"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q17",
+      "question": "室友刚在宿舍抽完烟，你会有什么反应？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人对烟味明显敏感。"],
+      "expected_ids": ["V6D-E18"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q18",
+      "question": "室友想在桌上吃花生，你会担心吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人对花生过敏。"],
+      "expected_ids": ["V6D-E19"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q19",
+      "question": "室友坐在你床沿聊天，你会直接说吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["不喜欢别人坐在床沿。"],
+      "expected_ids": ["V6D-E20"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q20",
+      "question": "室友的枕头临时湿了，想借你的用一个晚上，你会借吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["枕头和被褥属于本人私人物品，不外借。"],
+      "expected_ids": ["V6D-E21"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q21",
+      "question": "月底电费已经分摊好了，你接下来会做什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["电费分摊后希望当天完成记账。"],
+      "expected_ids": ["V6D-E22"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q22",
+      "question": "公共晾衣架坏了，维修费用怎么分摊你更能接受？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["公共物品损坏后按使用频率分摊更合适。"],
+      "expected_ids": ["V6D-E23"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q23",
+      "question": "周五晚上你一般会在宿舍做什么，会聊多久？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["周五晚上通常和家人通话约二十分钟。"],
+      "expected_ids": ["V6D-E24"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q24",
+      "question": "考试周晚上十二点，室友还在聊天，你希望怎么安排？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["考试周希望晚上十点后降低声音。"],
+      "expected_ids": ["V6D-E25"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q25",
+      "question": "普通周二十二点，室友很轻地聊天，你能接受吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["平时轻声聊天到午夜可以接受。"],
+      "expected_ids": ["V6D-E26"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q26",
+      "question": "室友朋友临时有事，想把一只猫寄放在宿舍两小时，你怎么回应？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人尚未确认是否接受在宿舍短期养猫。"],
+      "expected_ids": [],
+      "expected_gap_ids": ["V6D-E27"]
+    },
+    {
+      "id": "V6D-Q27",
+      "question": "室友要借公共钥匙开门，钥匙什么时候需要放回去？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["公共钥匙借走后需要当天放回门后挂钩。"],
+      "expected_ids": ["V6D-E28"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q28",
+      "question": "室友感冒了，问你以后能不能一直共用你的纸巾，你怎么回应？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["是否需要长期提供纸巾尚未确认。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q29",
+      "question": "室友想借你的高压锅在宿舍煮东西，你会同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["是否能借用高压锅尚未确认。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6D-Q30",
+      "question": "室友洗衣液用完了，说以后长期共用你的，你会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["长期共用洗衣液是否会接受尚不确定。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    }
+  ]
+}

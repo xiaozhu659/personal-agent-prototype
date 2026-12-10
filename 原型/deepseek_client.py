@@ -15,15 +15,19 @@ import uuid
 from typing import Callable, Protocol
 
 from model_gate import AdapterCallError
+from model_profiles import MODEL_PROFILES, resolve_model_profile
 from model_rules import NATURAL_CLAIM_RULES, NATURAL_RESPONSE_PROTOCOL
 
 
 API_URL = "https://api.deepseek.com/chat/completions"
-MODEL = "deepseek-flash"
-DOCUMENTED_VERSION_MAPPING = "DeepSeek-V4.1-Flash-1017"
-DOCUMENTATION_CHECKED_AT = "2026-12-02"
-INPUT_USD_PER_MILLION = Decimal("0.30")
-OUTPUT_USD_PER_MILLION = Decimal("1.20")
+MODEL_PROFILE = resolve_model_profile()
+MODEL = MODEL_PROFILE.alias
+DOCUMENTED_VERSION_MAPPING = MODEL_PROFILE.documented_version
+DOCUMENTATION_CHECKED_AT = MODEL_PROFILE.documentation_checked_at
+INPUT_USD_PER_MILLION = MODEL_PROFILE.input_usd_per_million
+OUTPUT_USD_PER_MILLION = MODEL_PROFILE.output_usd_per_million
+PUBLISHED_INPUT_CNY_PER_MILLION = MODEL_PROFILE.published_peak_input_cny_per_million
+PUBLISHED_OUTPUT_CNY_PER_MILLION = MODEL_PROFILE.published_peak_output_cny_per_million
 # Conservative local conversion ceiling, not a quoted exchange rate.
 USD_TO_CNY_CEILING = Decimal("10")
 RESERVE_MULTIPLIER = Decimal("2")
@@ -40,19 +44,49 @@ FINGERPRINT_STATES = frozenset({
 SAFE_ERROR_CODES = frozenset({
     "ATTEMPT_LOG_FAILED", "ATTEMPT_LOG_INTERRUPTED", "BUDGET_EXHAUSTED",
     "BUDGET_INVALID", "BUDGET_LIMIT", "CANDIDATE_STRUCTURE_INVALID", "CLIENT_ERROR",
-    "DISPATCH_PENDING", "DRY_RUN", "INTERRUPTED_PENDING", "LEDGER_BLOCKED",
-    "LEDGER_ERROR", "LEDGER_INCOMPLETE", "LEDGER_INVALID", "LEDGER_LOCKED",
-    "LEDGER_PENDING", "LEDGER_POLICY", "MODEL_USAGE_UNVERIFIED", "POINT_DENIED",
-    "REQUEST_LIMIT", "RESPONSE_UNVERIFIED", "RUN_LOG_WRITE", "TRANSPORT_UNCERTAIN",
-    "USAGE_UNVERIFIED",
+    "DISPATCH_PENDING", "DRY_RUN", "HTTP_AUTH", "HTTP_RATE_LIMIT", "HTTP_REQUEST",
+    "HTTP_SERVER", "INTERRUPTED_PENDING", "LEDGER_BLOCKED", "LEDGER_ERROR",
+    "LEDGER_INCOMPLETE", "LEDGER_INVALID", "LEDGER_LOCKED", "LEDGER_PENDING",
+    "LEDGER_POLICY", "MODEL_USAGE_UNVERIFIED", "POINT_DENIED", "REQUEST_LIMIT",
+    "RESPONSE_JSON_INVALID", "RESPONSE_SHAPE_INVALID", "RESPONSE_TOP_LEVEL_ARRAY",
+    "RESPONSE_TOP_LEVEL_SCALAR", "RESPONSE_UNVERIFIED", "RESPONSE_USAGE_UNVERIFIED",
+    "JUDGE_BASIS_TYPE_INVALID", "JUDGE_COMMITMENT_INVALID",
+    "JUDGE_CONDITION_ENUM_INVALID", "JUDGE_ENUM_INVALID",
+    "JUDGE_ID_DUPLICATE", "JUDGE_ID_INVALID", "JUDGE_ID_SET_INVALID",
+    "JUDGE_ITEM_FIELDS_INVALID", "JUDGE_JSON_INVALID", "JUDGE_JOINTLY_TYPE_INVALID",
+    "JUDGE_JUDGMENT_COUNT_INVALID", "JUDGE_REASON_INVALID",
+    "JUDGE_SUPPORT_ENUM_INVALID", "JUDGE_TOP_LEVEL_FIELDS_INVALID",
+    "RUN_LOG_WRITE", "TRANSPORT_UNCERTAIN", "USAGE_UNVERIFIED",
 })
 POLICY_FINGERPRINT = hashlib.sha256(
-    "|".join(map(str, ("ledger-v2", MODEL, DOCUMENTED_VERSION_MAPPING,
+    "|".join(map(str, ("ledger-v3", MODEL, DOCUMENTED_VERSION_MAPPING,
                        DOCUMENTATION_CHECKED_AT, INPUT_USD_PER_MILLION,
                        OUTPUT_USD_PER_MILLION, USD_TO_CNY_CEILING,
                        RESERVE_MULTIPLIER, BUDGET_CNY, MAX_OUTPUT_TOKENS,
                        MAX_REQUEST_BYTES))).encode("ascii")
 ).hexdigest()
+# The pre-switch Flash ledger remains admissible so the same cumulative
+# budget can continue across model tiers. New calls still use the active
+# V4 Pro rates above.
+LEGACY_FLASH_POLICY_FINGERPRINT = hashlib.sha256(
+    "|".join(map(str, ("ledger-v2", "deepseek-flash",
+                       "DeepSeek-V4.1-Flash-1017", "2026-12-02",
+                       Decimal("0.30"), Decimal("1.20"), USD_TO_CNY_CEILING,
+                       RESERVE_MULTIPLIER, BUDGET_CNY, MAX_OUTPUT_TOKENS,
+                       MAX_REQUEST_BYTES))).encode("ascii")
+).hexdigest()
+ACCEPTED_POLICY_FINGERPRINTS = frozenset({
+    POLICY_FINGERPRINT, LEGACY_FLASH_POLICY_FINGERPRINT,
+})
+_KNOWN_MODEL_ALIASES = frozenset(MODEL_PROFILES)
+_DOCUMENTED_MAPPINGS = {
+    profile.alias: profile.documented_version
+    for profile in MODEL_PROFILES.values()
+}
+_CHECKED_AT_VALUES = frozenset({
+    profile.documentation_checked_at
+    for profile in MODEL_PROFILES.values()
+} | {"2026-12-02"})
 
 
 class ClientError(AdapterCallError):
@@ -122,7 +156,9 @@ class BudgetLedger:
         "reserved_cny", "estimated_cny_at_ceiling", "candidate_status", "error_code",
     })
     _OPEN_STATES = frozenset({"reserved", "attempted", "pending_reconciliation"})
-    _SETTLED_STATES = frozenset({"settled", "settled_unverified"})
+    _SETTLED_STATES = frozenset({
+        "settled", "settled_unverified", "settled_reserved_upper",
+    })
 
     def __init__(self, path: str | Path):
         self.path = Path(path)
@@ -164,7 +200,8 @@ class BudgetLedger:
                 "policy", "budget_cny", "spent_cny", "reserved_cny", "blocked", "calls"
             }:
                 raise ValueError
-            if not isinstance(state["policy"], str) or state["policy"] != POLICY_FINGERPRINT:
+            if (not isinstance(state["policy"], str)
+                    or state["policy"] not in ACCEPTED_POLICY_FINGERPRINTS):
                 raise ClientError("费率或预算策略与已有台账不符；已阻止调用",
                                   code="LEDGER_POLICY")
             budget = self._state_money(state["budget_cny"])
@@ -242,7 +279,7 @@ class BudgetLedger:
             raise ValueError
         if not call["request_id"] or call["status"] not in {
             "reserved", "attempted", "pending_reconciliation", "settled",
-            "settled_unverified", "not_sent",
+            "settled_unverified", "settled_reserved_upper", "not_sent",
         }:
             raise ValueError
         if call["candidate_status"] not in {"unparsed", "valid", "invalid"}:
@@ -266,8 +303,11 @@ class BudgetLedger:
         if call["status"] in cls._OPEN_STATES | {"not_sent"} and estimate != 0:
             raise ValueError
         tokens = (call["prompt_tokens"], call["completion_tokens"])
-        if call["status"] in cls._SETTLED_STATES:
+        if (call["status"] in cls._SETTLED_STATES
+                and call["status"] != "settled_reserved_upper"):
             cls._validate_tokens(*tokens)
+        elif call["status"] == "settled_reserved_upper" and tokens != (None, None):
+            raise ValueError
         elif tokens != (None, None):
             raise ValueError
         return "request"
@@ -301,21 +341,24 @@ class BudgetLedger:
             kind = cls._validate_call(call)
             requested = call["requested_model_alias"]
             call["requested_model_alias"] = (
-                MODEL if requested == MODEL else "未调用" if requested == "未调用" else "未核实"
+                requested if requested in _KNOWN_MODEL_ALIASES
+                else "未调用" if requested == "未调用" else "未核实"
             )
             response = call["response_model_alias"]
             call["response_model_alias"] = (
-                MODEL if response == MODEL else "未调用" if response == "未调用" else "未核实"
+                response if response in _KNOWN_MODEL_ALIASES
+                else "未调用" if response == "未调用" else "未核实"
             )
-            mapped = (call["response_model_alias"] == MODEL
-                      and call["documented_version_mapping"] == DOCUMENTED_VERSION_MAPPING)
+            expected_mapping = _DOCUMENTED_MAPPINGS.get(call["response_model_alias"])
+            mapped = (expected_mapping is not None
+                      and call["documented_version_mapping"] == expected_mapping)
             call["documented_version_mapping"] = (
-                DOCUMENTED_VERSION_MAPPING if mapped else
+                expected_mapping if mapped else
                 "未调用" if call["response_model_alias"] == "未调用" else "未核实"
             )
             call["version_mapping_checked_at"] = (
-                DOCUMENTATION_CHECKED_AT
-                if mapped and call["version_mapping_checked_at"] == DOCUMENTATION_CHECKED_AT
+                call["version_mapping_checked_at"]
+                if mapped and call["version_mapping_checked_at"] in _CHECKED_AT_VALUES
                 else "未调用" if call["response_model_alias"] == "未调用" else "未核实"
             )
             call["deployed_version"] = "未核实"
@@ -469,6 +512,63 @@ class BudgetLedger:
             call["candidate_status"] = status
             call["error_code"] = error_code
             self._save(state)
+
+    def settle_pending_at_reserved_upper(self) -> dict:
+        """Conservatively settle one pending request at its reserved upper bound."""
+        with self._lock():
+            state = self._load()
+            pending = [
+                call for call in state["calls"]
+                if isinstance(call, dict)
+                and call.get("status") == "pending_reconciliation"
+            ]
+            if len(pending) != 1:
+                raise ClientError(
+                    "自动结算要求台账中恰好一条待核对请求",
+                    code="LEDGER_INVALID",
+                )
+            call = pending[0]
+            error_code = call["error_code"]
+            if error_code not in SAFE_ERROR_CODES:
+                raise ClientError(
+                    "待核对请求缺少安全诊断码",
+                    code="LEDGER_INVALID",
+                )
+            if state["blocked"] not in {"", "DISPATCH_PENDING", error_code}:
+                raise ClientError(
+                    "台账存在其他锁定原因；不能自动结算待核对请求",
+                    code="LEDGER_BLOCKED",
+                )
+            amount = self._state_money(call["reserved_cny"])
+            outstanding = self._state_money(state["reserved_cny"]) - amount
+            if outstanding < 0:
+                raise ClientError(
+                    "自动结算发现预留金额不一致",
+                    code="LEDGER_INVALID",
+                )
+            spent = self._state_money(state["spent_cny"]) + amount
+            if spent + outstanding > BUDGET_CNY:
+                raise ClientError(
+                    "自动结算后超过累计预算",
+                    code="BUDGET_LIMIT",
+                )
+            call.update({
+                "status": "settled_reserved_upper",
+                "settled_at": _utc_now(),
+                "estimated_cny_at_ceiling": str(amount),
+                "error_code": error_code,
+            })
+            state["spent_cny"] = str(spent)
+            state["reserved_cny"] = str(outstanding)
+            if state["blocked"] in {"DISPATCH_PENDING", error_code}:
+                state["blocked"] = ""
+            self._save(state)
+            return {
+                "request_id": call["request_id"],
+                "status": call["status"],
+                "settled_cny": str(amount),
+                "error_code": error_code,
+            }
 
     def summary(self) -> dict:
         if self.lock_path.exists():

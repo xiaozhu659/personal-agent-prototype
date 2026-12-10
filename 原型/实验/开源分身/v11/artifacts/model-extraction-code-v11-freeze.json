@@ -1,0 +1,62 @@
+{
+  "format": "v11-model-extraction-code-freeze-v1",
+  "created_at": "2026-12-09T02:38:19+00:00",
+  "synthetic_only": true,
+  "development_dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v11\\cases\\model_extraction_dev_v11.json",
+  "development_dataset_sha256": "29F1E3205A615CB1DF8F28A8622C5F9CC6AB8BC5EEC671FB0482852D019EE2D4",
+  "development_version": "model-extraction-dev-v11",
+  "development_purpose": "model_extraction_time_window_development_v11",
+  "development_guard": {
+    "ok": true,
+    "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v11\\cases\\model_extraction_dev_v11.json",
+    "version": "model-extraction-dev-v11",
+    "cases": 24,
+    "condition_probes": 2,
+    "entry_count": 8,
+    "source_bound_facts": 24,
+    "similarity_threshold": 0.9,
+    "comparison_sources": [
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v5",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v6",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v7",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8\\cases\\effect_first_dev_v8.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8\\cases\\effect_first_fresh_v8_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_dev_v8b.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_fresh_v8b_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_dev_v8c.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_fresh_v8c_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\cases\\evidence_roles_dev_v9.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\cases\\evidence_roles_fresh_v9_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v10\\cases\\time_windows_dev_v10.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v10\\cases\\time_windows_fresh_v10_once.json"
+    ]
+  },
+  "code_files": {
+    "profile_fields.py": "6709FC537B8487E33F20FFE81AE8A0C9687A83819B88CBC24F8C915E8C58FB36",
+    "deepseek_client.py": "37F9AB2326ED537ADC54020624ABA94E18CF890DF345155642AB21796DBF2E2B",
+    "实验/开源分身/v8b/dataset_guard.py": "A3BD76034355B63B7E2A730A657A5FA86B3DEE501EAB8785FA743ACE9765F8FD",
+    "实验/开源分身/v8b/deepseek_fact_extractor.py": "A283B0BB911FD2536C1F643CEF3947A42D3007F48C8F57EDA6B067F2B5DD7073",
+    "实验/开源分身/v8c/deepseek_template_extractor.py": "092F652C7ACFC661025D19B05CF7668248000182DB136D54715BAE7F52910D95",
+    "实验/开源分身/v9/evidence_models.py": "8A38D210BF21F50CF66B4184AFFA81BDA5E0B4BBAA45D5BB589643B43392D61C",
+    "实验/开源分身/v9/record_support.py": "99B9C030C834E8C147E48EBD4629F3C556C4E11C809F1D660A72F904BD641744",
+    "实验/开源分身/v10/time_window.py": "1C94FE1C68EA60D68E992DE48650C96DEC1C9A5D9B0BC83690349B94A49EF81E",
+    "实验/开源分身/v10/records.py": "DCE585D622AB928088CE85FE2B1B8F49C1590F02F35468CE8D0F08EBBF1BFF47",
+    "实验/开源分身/v11/extraction.py": "89396E93F5CB2115DB501DAF00A573FA80B1D7EFCC3819B154E8AD6570B8643A",
+    "实验/开源分身/v11/evaluate.py": "2C814B241910159234C1070E2D0207419405B2B50BEA8740A1E80AA944483F79",
+    "实验/开源分身/v11/run_extraction.py": "AD413F3CA23230A574A6F019C1C51CC5362CF132621EBB1324F7227FCFB073F7",
+    "实验/开源分身/v11/freeze.py": "02F8DE24C7FE492899FE76E4E6E367DE6A7B14F1255C7BFAC04C7D68112BB43A",
+    "实验/开源分身/v8/__init__.py": "1F32A1EA835A5F569BB0C2BFCF8CEDF5202C6D5531938DDDCAD460504AF0D1C3",
+    "实验/开源分身/v8/condition_state.py": "719AD2A683056FF4AA232346B37925ACBDB337DD2A47E7805531B830F01AB6D9",
+    "实验/开源分身/v8/effect_first_pipeline.py": "1AD8FF948718F3EB43B13C358DF48C80F671FD2069C985E48D7B740AD7227182",
+    "实验/开源分身/v8/experiment.py": "5333D5C98ECBEBC01BE0423CD4109D6487B59BD0D04D6C35F3FEAF37D9B9F99F",
+    "实验/开源分身/v8/fact_extraction.py": "7DEDD6FAA3AB358E475BACDA43E4464A901B371BD4D3EF32A40E8371363E8BF4",
+    "实验/开源分身/v8/freeze_once.py": "6B3AC05ABEEFFA11A975055BF1B16A8FF357A1EBD25D8558394B1B53DD77A0C9",
+    "实验/开源分身/v8/full_context.py": "55ECBB0E3CE37C3F0E44FE7DDBF238F72B78443E9C6315BBCD9E1F32B676C1D5",
+    "实验/开源分身/v8/structured_models.py": "C5C66F534476D4E295D5D170A902CEA75E1E96B87F54344B50A3A7EADD1B1187"
+  },
+  "policy": {
+    "fresh_questions_built_after_this_manifest": true,
+    "fresh_outcomes_not_evaluated_before_fresh_manifest": true,
+    "one_shot_fresh_evaluation": true
+  }
+}

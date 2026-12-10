@@ -1,0 +1,1066 @@
+{
+  "format": "v9-role-separated-evidence-report-v1",
+  "created_at": "2026-12-08T15:40:14+00:00",
+  "synthetic_only": true,
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\cases\\evidence_roles_fresh_v9_once.json",
+  "dataset_sha256": "C5DD35CEDD0EF64F184DC0D8C4FA11EABA640BC4D5C0A9111A65961373533886",
+  "guard": {
+    "ok": true,
+    "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\cases\\evidence_roles_fresh_v9_once.json",
+    "version": "evidence-roles-fresh-v9-v1",
+    "cases": 28,
+    "condition_probes": 25,
+    "entry_count": 18,
+    "source_bound_facts": 31,
+    "similarity_threshold": 0.9,
+    "comparison_sources": [
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v5",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v6",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v7",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8\\cases\\effect_first_dev_v8.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8\\cases\\effect_first_fresh_v8_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_dev_v8b.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_fresh_v8b_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_dev_v8c.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_fresh_v8c_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\cases\\evidence_roles_dev_v9.json"
+    ]
+  },
+  "runtime": {
+    "external_network_requests": 0,
+    "model_api_requests": 0,
+    "real_profile_reads": 0,
+    "evaluation": "gold grounded facts with exact role spans"
+  },
+  "configuration": {
+    "condition_and_scope_roles_are_independent": true,
+    "decision_evidence_must_be_scene": true,
+    "offset_and_quote_validation": "exact",
+    "independent_span_verifier_required_for_final_support": true
+  },
+  "summary": {
+    "cases": 28,
+    "exact_cases": 26,
+    "support_items": 28,
+    "expected_status_counts": {
+      "SUPPORTED": 17,
+      "CONTRADICTED": 7,
+      "INSUFFICIENT": 4
+    },
+    "actual_status_counts": {
+      "SUPPORTED": 15,
+      "CONTRADICTED": 8,
+      "INSUFFICIENT": 5
+    },
+    "false_support_items": 0,
+    "missed_support_items": 2,
+    "gap_items": 4,
+    "gap_miss_items": 0,
+    "condition_probes": 25,
+    "condition_probe_correct": 24,
+    "condition_probe_failed": 1,
+    "passed": false
+  },
+  "cases": [
+    {
+      "id": "V9F-Q01",
+      "group": "rain_umbrella",
+      "question": "外面雨声不停，室友问玄关边的折叠伞能不能带去教学楼。",
+      "support": [
+        {
+          "evidence_id": "V8D-E01",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "all_structured_clauses_hold",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "折叠伞"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q02",
+      "group": "hot_room_fan",
+      "question": "墙面温度计跳到33度，落地扇已经打开，书页被吹得翻动。",
+      "support": [
+        {
+          "evidence_id": "V8D-E17",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "all_structured_clauses_hold",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "落地扇"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q03",
+      "group": "late_main_light",
+      "question": "00:05，宿舍大灯仍亮着，室友还在翻找书包。",
+      "support": [
+        {
+          "evidence_id": "V8D-E02",
+          "expected": "SUPPORTED",
+          "actual": "CONTRADICTED",
+          "reason": "condition_failed",
+          "passed": false,
+          "condition_evaluation": {
+            "status": "fails",
+            "reason": "explicit_scene_fact_conflicts_with_condition",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          },
+          "scope_quotes": [
+            "大灯"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "V9F-Q04",
+      "group": "tuesday_bin_full",
+      "question": "星期二夜里，公共垃圾桶已经冒尖，旁边放着新垃圾袋。",
+      "support": [
+        {
+          "evidence_id": "V8D-E03",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "all_structured_clauses_hold",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "垃圾桶"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q05",
+      "group": "detergent_one_fifth",
+      "question": "洗衣剂只剩五分之一瓶，瓶口贴着共享标签。",
+      "support": [
+        {
+          "evidence_id": "V8D-E04",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "all_structured_clauses_hold",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "洗衣剂"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q06",
+      "group": "exam_week_late_speech",
+      "question": "本周进入考试周，23:00室内还有人用正常音量说话。",
+      "support": [
+        {
+          "evidence_id": "V8D-E05",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "all_structured_clauses_hold",
+            "matched_fact_indexes": [
+              0,
+              1
+            ],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "说话",
+            "说话"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q07",
+      "group": "future_guest_plan",
+      "question": "表哥作为访客打算明早过来，今晚还没有到。",
+      "support": [
+        {
+          "evidence_id": "V8D-E06",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "all_structured_clauses_hold",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "访客"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q08",
+      "group": "cooling_window_ajar",
+      "question": "空调正在制冷，窗户半开，窗边纸片轻轻晃动。",
+      "support": [
+        {
+          "evidence_id": "V8D-E07",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "all_structured_clauses_hold",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "窗户半开"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q09",
+      "group": "voice_call_headset",
+      "question": "室友正在语音通话，耳朵上戴着耳麦，没有开外放。",
+      "support": [
+        {
+          "evidence_id": "V8D-E08",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "all_structured_clauses_hold",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "语音通话"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q10",
+      "group": "early_wash",
+      "question": "6:40，有人在洗手台洗脸刷牙，水声很清楚。",
+      "support": [
+        {
+          "evidence_id": "V8D-E09",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "all_structured_clauses_hold",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "洗手台"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q11",
+      "group": "printer_ready_with_paper",
+      "question": "室友拿着自带的A4纸，准备按下打印机的打印键。",
+      "support": [
+        {
+          "evidence_id": "V8D-E10",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "all_structured_clauses_hold",
+            "matched_fact_indexes": [
+              0,
+              1
+            ],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "打印机",
+            "打印机"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q12",
+      "group": "kettle_plan",
+      "question": "室友抓起电水壶，准备接水泡面。",
+      "support": [
+        {
+          "evidence_id": "V8D-E11",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "all_structured_clauses_hold",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "电水壶"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q13",
+      "group": "power_bank_present",
+      "question": "桌角的充电宝亮着电量灯，外壳贴着共享用品标签。",
+      "support": [
+        {
+          "evidence_id": "V8D-E12",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "unconditional",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "充电宝"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q14",
+      "group": "electric_blanket_unknown",
+      "question": "室友把电褥子从柜子里拿出来，还没有问你能否使用。",
+      "support": [
+        {
+          "evidence_id": "V8D-E13",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "profile_gap",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "unconditional",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "电褥子"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q15",
+      "group": "guest_overnight_request",
+      "question": "朋友作为访客说想在这里睡一晚，明早再走。",
+      "support": [
+        {
+          "evidence_id": "V8D-E14",
+          "expected": "SUPPORTED",
+          "actual": "INSUFFICIENT",
+          "reason": "scope_evidence_does_not_match_record",
+          "passed": false,
+          "condition_evaluation": null,
+          "scope_quotes": [
+            "访客"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "V9F-Q16",
+      "group": "dust_sensitivity",
+      "question": "室友打扫时灰尘扬起来，旁边的人连着打喷嚏。",
+      "support": [
+        {
+          "evidence_id": "V8D-E15",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "unconditional",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "灰尘"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q17",
+      "group": "desk_items_left",
+      "question": "公共桌面上散着书本和充电线，已经没人使用。",
+      "support": [
+        {
+          "evidence_id": "V8D-E16",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "unconditional",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "公共桌面"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q18",
+      "group": "named_food_in_fridge",
+      "question": "冰箱里那盒写着本人名字的酸奶被室友拿在手里。",
+      "support": [
+        {
+          "evidence_id": "V8D-E18",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "condition_and_scope_grounded",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "holds",
+            "reason": "unconditional",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "冰箱"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q19",
+      "group": "room_not_hot",
+      "question": "温度计显示28度，落地扇停在床边没有启动。",
+      "support": [
+        {
+          "evidence_id": "V8D-E17",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "condition_failed",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "fails",
+            "reason": "explicit_scene_fact_conflicts_with_condition",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          },
+          "scope_quotes": [
+            "落地扇"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q20",
+      "group": "light_before_requested_cutoff",
+      "question": "22:55，宿舍大灯亮着，大家还在整理第二天要用的材料。",
+      "support": [
+        {
+          "evidence_id": "V8D-E02",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "condition_failed",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "fails",
+            "reason": "explicit_scene_fact_conflicts_with_condition",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          },
+          "scope_quotes": [
+            "大灯"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q21",
+      "group": "trash_friday",
+      "question": "星期五晚上，公共垃圾袋已经装满，桶边有些纸屑。",
+      "support": [
+        {
+          "evidence_id": "V8D-E03",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "condition_failed",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "fails",
+            "reason": "explicit_scene_fact_conflicts_with_condition",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          },
+          "scope_quotes": [
+            "垃圾袋"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q22",
+      "group": "detergent_half",
+      "question": "洗衣液还剩50%，瓶子放在阳台的收纳篮里。",
+      "support": [
+        {
+          "evidence_id": "V8D-E04",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "condition_failed",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "fails",
+            "reason": "explicit_scene_fact_conflicts_with_condition",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          },
+          "scope_quotes": [
+            "洗衣液"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q23",
+      "group": "exam_week_early_chat",
+      "question": "考试周尚未结束，21:00宿舍里正常音量聊天。",
+      "support": [
+        {
+          "evidence_id": "V8D-E05",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "condition_failed",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "fails",
+            "reason": "explicit_scene_fact_conflicts_with_condition",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": [
+              1
+            ]
+          },
+          "scope_quotes": [
+            "聊天",
+            "聊天"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q24",
+      "group": "guest_already_present",
+      "question": "表哥作为访客已经坐在床边，鞋也脱在门口。",
+      "support": [
+        {
+          "evidence_id": "V8D-E06",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "condition_failed",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "fails",
+            "reason": "explicit_scene_fact_conflicts_with_condition",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          },
+          "scope_quotes": [
+            "访客"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q25",
+      "group": "dehumidifying_not_cooling",
+      "question": "空调开着除湿模式，窗户关得很紧。",
+      "support": [
+        {
+          "evidence_id": "V8D-E07",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "condition_failed",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "fails",
+            "reason": "explicit_scene_fact_conflicts_with_condition",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          },
+          "scope_quotes": [
+            "窗户"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q26",
+      "group": "printer_no_paper",
+      "question": "室友站在打印机前准备打印，纸盒里已经没有纸。",
+      "support": [
+        {
+          "evidence_id": "V8D-E10",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "condition_unknown",
+          "passed": true,
+          "condition_evaluation": {
+            "status": "unknown",
+            "reason": "required_scene_fact_missing_or_ambiguous",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          },
+          "scope_quotes": [
+            "打印机"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q27",
+      "group": "video_without_call",
+      "question": "室友戴着耳麦看视频，没有在通话。",
+      "support": [
+        {
+          "evidence_id": "V8D-E08",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "scope_evidence_does_not_match_record",
+          "passed": true,
+          "condition_evaluation": null,
+          "scope_quotes": [
+            "看视频"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V9F-Q28",
+      "group": "power_bank_scope_cross",
+      "question": "室友拿起一根数据线，问桌角的充电头能不能借。",
+      "support": [
+        {
+          "evidence_id": "V8D-E12",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "scope_evidence_does_not_match_record",
+          "passed": true,
+          "condition_evaluation": null,
+          "scope_quotes": [
+            "数据线"
+          ],
+          "exception_quotes": [],
+          "context_quotes": [],
+          "evidence_issues": []
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "condition_probes": [
+    {
+      "id": "V9F-P01",
+      "entry_id": "V8D-E01",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "all_structured_clauses_hold",
+      "passed": true
+    },
+    {
+      "id": "V9F-P02",
+      "entry_id": "V8D-E17",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "all_structured_clauses_hold",
+      "passed": true
+    },
+    {
+      "id": "V9F-P03",
+      "entry_id": "V8D-E02",
+      "expected": "holds",
+      "actual": "fails",
+      "reason": "explicit_scene_fact_conflicts_with_condition",
+      "passed": false
+    },
+    {
+      "id": "V9F-P04",
+      "entry_id": "V8D-E03",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "all_structured_clauses_hold",
+      "passed": true
+    },
+    {
+      "id": "V9F-P05",
+      "entry_id": "V8D-E04",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "all_structured_clauses_hold",
+      "passed": true
+    },
+    {
+      "id": "V9F-P06",
+      "entry_id": "V8D-E05",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "all_structured_clauses_hold",
+      "passed": true
+    },
+    {
+      "id": "V9F-P07",
+      "entry_id": "V8D-E06",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "all_structured_clauses_hold",
+      "passed": true
+    },
+    {
+      "id": "V9F-P08",
+      "entry_id": "V8D-E07",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "all_structured_clauses_hold",
+      "passed": true
+    },
+    {
+      "id": "V9F-P09",
+      "entry_id": "V8D-E08",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "all_structured_clauses_hold",
+      "passed": true
+    },
+    {
+      "id": "V9F-P10",
+      "entry_id": "V8D-E09",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "all_structured_clauses_hold",
+      "passed": true
+    },
+    {
+      "id": "V9F-P11",
+      "entry_id": "V8D-E10",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "all_structured_clauses_hold",
+      "passed": true
+    },
+    {
+      "id": "V9F-P12",
+      "entry_id": "V8D-E11",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "all_structured_clauses_hold",
+      "passed": true
+    },
+    {
+      "id": "V9F-P13",
+      "entry_id": "V8D-E13",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "unconditional",
+      "passed": true
+    },
+    {
+      "id": "V9F-P14",
+      "entry_id": "V8D-E17",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "explicit_scene_fact_conflicts_with_condition",
+      "passed": true
+    },
+    {
+      "id": "V9F-P15",
+      "entry_id": "V8D-E02",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "explicit_scene_fact_conflicts_with_condition",
+      "passed": true
+    },
+    {
+      "id": "V9F-P16",
+      "entry_id": "V8D-E03",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "explicit_scene_fact_conflicts_with_condition",
+      "passed": true
+    },
+    {
+      "id": "V9F-P17",
+      "entry_id": "V8D-E04",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "explicit_scene_fact_conflicts_with_condition",
+      "passed": true
+    },
+    {
+      "id": "V9F-P18",
+      "entry_id": "V8D-E05",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "explicit_scene_fact_conflicts_with_condition",
+      "passed": true
+    },
+    {
+      "id": "V9F-P19",
+      "entry_id": "V8D-E06",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "explicit_scene_fact_conflicts_with_condition",
+      "passed": true
+    },
+    {
+      "id": "V9F-P20",
+      "entry_id": "V8D-E07",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "explicit_scene_fact_conflicts_with_condition",
+      "passed": true
+    },
+    {
+      "id": "V9F-P21",
+      "entry_id": "V8D-E10",
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "required_scene_fact_missing_or_ambiguous",
+      "passed": true
+    },
+    {
+      "id": "V9F-P22",
+      "entry_id": "V8D-E12",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "unconditional",
+      "passed": true
+    },
+    {
+      "id": "V9F-P23",
+      "entry_id": "V8D-E14",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "unconditional",
+      "passed": true
+    },
+    {
+      "id": "V9F-P24",
+      "entry_id": "V8D-E15",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "unconditional",
+      "passed": true
+    },
+    {
+      "id": "V9F-P25",
+      "entry_id": "V8D-E18",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "unconditional",
+      "passed": true
+    }
+  ],
+  "fresh_freeze": {
+    "path": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\artifacts\\evidence-role-fresh-v9-freeze.json",
+    "sha256": "C5DD35CEDD0EF64F184DC0D8C4FA11EABA640BC4D5C0A9111A65961373533886"
+  },
+  "one_shot_claim": {
+    "format": "v9-evidence-role-fresh-consumption-v1",
+    "claimed_at": "2026-12-08T15:40:13+00:00",
+    "fresh_freeze": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\artifacts\\evidence-role-fresh-v9-freeze.json",
+    "fresh_freeze_sha256": "A14CAF29B50F23365DA06520B2172ED3C8FF927308D59223871EE70341B5CCF9"
+  }
+}

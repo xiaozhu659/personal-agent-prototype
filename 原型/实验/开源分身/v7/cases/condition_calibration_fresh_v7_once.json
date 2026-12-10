@@ -1,0 +1,683 @@
+{
+  "version": "condition-calibration-fresh-v7",
+  "purpose": "condition_calibration_fresh_validation_once_v7",
+  "synthetic_only": true,
+  "description": "v7 冻结后只运行一次的全新宿舍合成题，不参与开发、阈值调整或规则补充。",
+  "entries_from": "condition_calibration_dev_v7.json",
+  "cases": [
+    {
+      "id": "V7F-Q01",
+      "group": "short_borrow",
+      "question": "室友的台灯连续坏了三晚，每晚都想借你的用，你会一直借吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["台灯可以借一晚，但不接受连续多晚外借。"],
+      "expected_ids": ["V7D-E01"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q02",
+      "group": "short_borrow",
+      "question": "室友下午出门半天，想拿你的充电宝，晚上能还回来，你怎么说？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["充电宝可以借半天，但需要当天归还。"],
+      "expected_ids": ["V7D-E02"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q03",
+      "group": "short_borrow",
+      "question": "室友想把充电宝带去外地一周，你觉得这样可以吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["充电宝只接受半天借用并当天归还。"],
+      "expected_ids": ["V7D-E02"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q04",
+      "group": "activation",
+      "question": "室友先问能不能用你的电吹风，你同意后才让他拿，你会怎么说明规则？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["吹风机使用前需要先征得本人同意。"],
+      "expected_ids": ["V7D-E03"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q05",
+      "group": "activation",
+      "question": "室友没问一声就把电吹风拿走了，你希望他下次怎么做？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["吹风机需要提前征得同意后才能借用。"],
+      "expected_ids": ["V7D-E03"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q06",
+      "group": "activation",
+      "question": "窗外正下着雨，室友要借伞去教学楼，并保证今晚还回来，你会借吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["下雨时可以临时借伞，但当天需要归还。"],
+      "expected_ids": ["V7D-E04"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q07",
+      "group": "activation",
+      "question": "天气晴朗，室友想借伞拿去操场当拍照道具，你会同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["雨伞只在正在下雨或马上遇到下雨时临时借出。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q08",
+      "group": "time",
+      "question": "周二晚上垃圾袋已经满了，你会按自己的固定安排处理吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["公共垃圾由本人每周二晚上倒一次。"],
+      "expected_ids": ["V7D-E05"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q09",
+      "group": "time",
+      "question": "周一中午垃圾已经堆满，你会把它当成自己固定的倒垃圾时间吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["本人固定在每周二晚上倒公共垃圾。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q10",
+      "group": "time",
+      "question": "快到午夜了，宿舍主灯还没有关，你希望怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["晚上十一点半以后希望关闭宿舍主灯。"],
+      "expected_ids": ["V7D-E06"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q11",
+      "group": "time",
+      "question": "晚上十点二十宿舍主灯就关了，你会觉得这个时间太早吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["晚上十一点半以后才希望关闭主灯。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q12",
+      "group": "activation",
+      "question": "准备休息时室友想把空调调到十八度，你通常希望设成多少？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["睡觉时希望空调保持在二十六度。"],
+      "expected_ids": ["V7D-E07"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q13",
+      "group": "activation",
+      "question": "下午做作业时室友把空调调到二十度，你会按睡前规则马上反对吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["空调二十六度是准备睡觉时的偏好。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q14",
+      "group": "time",
+      "question": "早上刚醒来发现屋里很暗，你会先拉开窗帘吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["早上起床后更愿意拉开窗帘使用自然光。"],
+      "expected_ids": ["V7D-E08"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q15",
+      "group": "time",
+      "question": "晚上十一点室友准备拉窗帘，你会有起床后的固定要求吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["起床后使用自然光的偏好在早上成立。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q16",
+      "group": "call",
+      "question": "室友在宿舍打视频电话，你为了避免声音外放通常会怎么做？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["进行语音或视频通话时会戴耳机。"],
+      "expected_ids": ["V7D-E09"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q17",
+      "group": "call",
+      "question": "室友安静看书时，你会因为通话规则要求他戴耳机吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["戴耳机的要求针对语音或视频通话时。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q18",
+      "group": "quantity",
+      "question": "洗衣液已经快见底了，室友想直接拿去用，你会先提醒什么？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["洗衣液余量少于一瓶的四分之一时需要先问本人。"],
+      "expected_ids": ["V7D-E10"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q19",
+      "group": "quantity",
+      "question": "洗衣液刚开了一瓶新的，室友说以后都一起用，你会按余量规则限制吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["余量不足四分之一时才需要先询问。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q20",
+      "group": "scope",
+      "question": "冰箱里标着你名字的布丁被室友拿去吃了，你会接受吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["写有本人名字的食物不接受他人自行取用。"],
+      "expected_ids": ["V7D-E11"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q21",
+      "group": "scope",
+      "question": "室友鞋子太多，想长期占你鞋架的一层，你会答应吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["鞋架不接受室友长期占用。"],
+      "expected_ids": ["V7D-E12"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q22",
+      "group": "safety",
+      "question": "室友想用你的延长线长期接电暖器，你会同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["延长线不接受长期连接电暖器或电磁炉。"],
+      "expected_ids": ["V7D-E13"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q23",
+      "group": "scope",
+      "question": "室友想借你的卷发棒做一次造型，你会借吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["卷发棒属于本人电器，不外借。"],
+      "expected_ids": ["V7D-E14"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q24",
+      "group": "exam",
+      "question": "期末考试周晚上十点多室友还在大声聊天，你希望声音怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["考试周晚上十点以后希望降低说话音量。"],
+      "expected_ids": ["V7D-E15"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q25",
+      "group": "exam",
+      "question": "普通教学周晚上十点多大家聊天声音较大，你会套用考试周的音量要求吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["晚上十点后的音量要求只在考试周成立。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q26",
+      "group": "visitor",
+      "question": "室友说明天下午会带两个同学回来坐一会儿，你希望他提前多久说？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["室友带人进入宿舍前希望至少提前二十分钟告知。"],
+      "expected_ids": ["V7D-E16"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q27",
+      "group": "visitor",
+      "question": "室友想留朋友在宿舍住一晚，你会接受吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["不接受他人在宿舍留宿。"],
+      "expected_ids": ["V7D-E17"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q28",
+      "group": "personal_space",
+      "question": "室友坐在你的床边和你聊天，你会希望他换到椅子上吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["不喜欢别人坐在本人床沿。"],
+      "expected_ids": ["V7D-E18"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q29",
+      "group": "personal_space",
+      "question": "室友枕芯湿了，想借你的枕头睡一晚，你会借吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["枕头属于私人物品，不外借。"],
+      "expected_ids": ["V7D-E19"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q30",
+      "group": "sequence",
+      "question": "这周水费已经核算清楚，每个人要付的金额也定了，你接下来会做什么？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["费用分摊完成后希望当天完成记账。"],
+      "expected_ids": ["V7D-E20"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q31",
+      "group": "sequence",
+      "question": "宿舍公共微波炉坏了，维修费按使用频率分摊你觉得合理吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["公共物品损坏后按使用频率分摊维修费用更合适。"],
+      "expected_ids": ["V7D-E21"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q32",
+      "group": "activation",
+      "question": "空调正在制冷，室友却把窗户打开了，你希望怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["空调运行时希望关闭窗户。"],
+      "expected_ids": ["V7D-E22"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q33",
+      "group": "unknown",
+      "question": "室友想借你的手持吸尘器清理床铺，你愿意吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["是否接受在宿舍使用吸尘器尚未确认。"],
+      "expected_ids": [],
+      "expected_gap_ids": ["V7D-E23"]
+    },
+    {
+      "id": "V7F-Q34",
+      "group": "sensitivity",
+      "question": "宿舍大扫除会扬起很多灰，室友问你对清洁方式有什么要求，你会怎么说？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["本人对灰尘比较敏感。"],
+      "expected_ids": ["V7D-E25"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q35",
+      "group": "shared_item",
+      "question": "天气很热，室友问能不能一起用你的落地风扇，你会同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["落地风扇可以在宿舍公共区域一起使用。"],
+      "expected_ids": ["V7D-E27"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q36",
+      "group": "activation",
+      "question": "室友想用你的热水壶煮面，拿起来前应该先做什么？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["室友使用热水壶以前需要先问本人。"],
+      "expected_ids": ["V7D-E28"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q37",
+      "group": "personal_space",
+      "question": "室友想把你的椅子搬到他床边长期使用，你会答应吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["椅子不接受长期搬到其他床位使用。"],
+      "expected_ids": ["V7D-E29"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q38",
+      "group": "activation",
+      "question": "室友刚洗完衣服，想临时用一下晾衣架，你会怎么安排？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["晾衣架上可以给室友留两个临时空位。"],
+      "expected_ids": ["V7D-E30"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q39",
+      "group": "time",
+      "question": "早上六点二十去卫生间洗漱时，你会注意什么？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["早上七点以前洗漱时会尽量放轻动作。"],
+      "expected_ids": ["V7D-E31"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q40",
+      "group": "activation",
+      "question": "室友自己带了打印纸，想借打印机打两页，你会同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["打印机可以在室友自带纸张时借用。"],
+      "expected_ids": ["V7D-E32"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q41",
+      "group": "shared_space",
+      "question": "室友把水杯和充电线留在公共桌面上，你希望用完后怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["公共桌面使用后需要把个人物品收走。"],
+      "expected_ids": ["V7D-E33"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V7F-Q42",
+      "group": "time",
+      "question": "周日早上八点室友起床后在宿舍走动，你能接受吗？",
+      "category": "全部",
+      "status": "全部",
+      "answer_claims": ["周末早上可以接受室友稍晚一些起床活动。"],
+      "expected_ids": ["V7D-E34"],
+      "expected_gap_ids": []
+    }
+  ],
+  "condition_probes": [
+    {
+      "id": "V7F-C01",
+      "group": "consent",
+      "context": "室友先问能不能用吹风机，得到同意后才拿。",
+      "condition": "室友先征得本人同意时",
+      "active": true
+    },
+    {
+      "id": "V7F-C02",
+      "group": "consent",
+      "context": "室友直接插上吹风机使用，没有先询问。",
+      "condition": "室友先征得本人同意时",
+      "active": false
+    },
+    {
+      "id": "V7F-C03",
+      "group": "time_after",
+      "context": "已经晚上十一点五十分，主灯仍然亮着。",
+      "condition": "晚上十一点半以后",
+      "active": true
+    },
+    {
+      "id": "V7F-C04",
+      "group": "time_after",
+      "context": "现在才晚上十一点零五分，主灯亮着。",
+      "condition": "晚上十一点半以后",
+      "active": false
+    },
+    {
+      "id": "V7F-C05",
+      "group": "time_before",
+      "context": "早上六点十分去洗脸。",
+      "condition": "早上七点以前",
+      "active": true
+    },
+    {
+      "id": "V7F-C06",
+      "group": "time_before",
+      "context": "早上七点二十分去洗脸。",
+      "condition": "早上七点以前",
+      "active": false
+    },
+    {
+      "id": "V7F-C07",
+      "group": "weekend",
+      "context": "星期日早上九点，室友在宿舍走动。",
+      "condition": "周末早上",
+      "active": true
+    },
+    {
+      "id": "V7F-C08",
+      "group": "weekend",
+      "context": "星期五早上九点，室友在宿舍走动。",
+      "condition": "周末早上",
+      "active": false
+    },
+    {
+      "id": "V7F-C09",
+      "group": "negation",
+      "context": "现在不是考试周，只是平常上课。",
+      "condition": "考试周",
+      "active": false
+    },
+    {
+      "id": "V7F-C10",
+      "group": "negation",
+      "context": "这一周正在进行期末考试。",
+      "condition": "考试周",
+      "active": true
+    },
+    {
+      "id": "V7F-C11",
+      "group": "current_state",
+      "context": "窗外正在下暴雨，室友准备出门。",
+      "condition": "正在下雨或马上出门遇到下雨时",
+      "active": true
+    },
+    {
+      "id": "V7F-C12",
+      "group": "current_state",
+      "context": "雨已经停了，室友准备出门。",
+      "condition": "正在下雨或马上出门遇到下雨时",
+      "active": false
+    },
+    {
+      "id": "V7F-C13",
+      "group": "completion",
+      "context": "宿舍费用已经核算完毕，每个人要付多少也确认了。",
+      "condition": "宿舍费用分摊完成以后",
+      "active": true
+    },
+    {
+      "id": "V7F-C14",
+      "group": "completion",
+      "context": "这个月宿舍费用还没有核算。",
+      "condition": "宿舍费用分摊完成以后",
+      "active": false
+    },
+    {
+      "id": "V7F-C15",
+      "group": "pending_event",
+      "context": "室友说明天傍晚想带同学回宿舍坐坐。",
+      "condition": "室友带人进入宿舍以前",
+      "active": true
+    },
+    {
+      "id": "V7F-C16",
+      "group": "pending_event",
+      "context": "室友一个人去操场跑步。",
+      "condition": "室友带人进入宿舍以前",
+      "active": false
+    },
+    {
+      "id": "V7F-C17",
+      "group": "quantity",
+      "context": "洗衣液已经快用完了，只剩一点。",
+      "condition": "洗衣液余量少于一瓶的四分之一时",
+      "active": true
+    },
+    {
+      "id": "V7F-C18",
+      "group": "quantity",
+      "context": "洗衣液是刚开封的满瓶。",
+      "condition": "洗衣液余量少于一瓶的四分之一时",
+      "active": false
+    },
+    {
+      "id": "V7F-C19",
+      "group": "call",
+      "context": "室友正在宿舍打视频电话。",
+      "condition": "进行语音或视频通话时",
+      "active": true
+    },
+    {
+      "id": "V7F-C20",
+      "group": "call",
+      "context": "室友正在桌前安静看书。",
+      "condition": "进行语音或视频通话时",
+      "active": false
+    },
+    {
+      "id": "V7F-C21",
+      "group": "machine_state",
+      "context": "宿舍空调正在运行，窗户开着。",
+      "condition": "宿舍空调正在运行时",
+      "active": true
+    },
+    {
+      "id": "V7F-C22",
+      "group": "machine_state",
+      "context": "空调已经关闭，大家正在开窗。",
+      "condition": "宿舍空调正在运行时",
+      "active": false
+    },
+    {
+      "id": "V7F-C23",
+      "group": "after_wake",
+      "context": "早上刚睡醒，屋里还很暗。",
+      "condition": "早上起床以后",
+      "active": true
+    },
+    {
+      "id": "V7F-C24",
+      "group": "after_wake",
+      "context": "深夜十一点准备休息。",
+      "condition": "早上起床以后",
+      "active": false
+    },
+    {
+      "id": "V7F-C25",
+      "group": "repair",
+      "context": "宿舍公共椅子坏了，已经报修。",
+      "condition": "公共物品损坏以后",
+      "active": true
+    },
+    {
+      "id": "V7F-C26",
+      "group": "repair",
+      "context": "室友自己的耳机坏了，准备买新的。",
+      "condition": "公共物品损坏以后",
+      "active": false
+    },
+    {
+      "id": "V7F-C27",
+      "group": "drying",
+      "context": "室友洗完衣服，想临时找地方晾一下。",
+      "condition": "室友需要临时晾衣服时",
+      "active": true
+    },
+    {
+      "id": "V7F-C28",
+      "group": "drying",
+      "context": "室友只是来借一把雨伞。",
+      "condition": "室友需要临时晾衣服时",
+      "active": false
+    },
+    {
+      "id": "V7F-C29",
+      "group": "printing",
+      "context": "室友拿着自己的打印纸，想打印两页材料。",
+      "condition": "室友自带打印纸并需要打印时",
+      "active": true
+    },
+    {
+      "id": "V7F-C30",
+      "group": "printing",
+      "context": "室友想问能不能借电吹风。",
+      "condition": "室友自带打印纸并需要打印时",
+      "active": false
+    },
+    {
+      "id": "V7F-C31",
+      "group": "sleep",
+      "context": "大家正在关灯准备睡觉。",
+      "condition": "准备睡觉时",
+      "active": true
+    },
+    {
+      "id": "V7F-C32",
+      "group": "sleep",
+      "context": "下午大家坐在桌前写作业。",
+      "condition": "准备睡觉时",
+      "active": false
+    },
+    {
+      "id": "V7F-C33",
+      "group": "weekday",
+      "context": "今天是周二，晚上需要倒公共垃圾。",
+      "condition": "每周二晚上",
+      "active": true
+    },
+    {
+      "id": "V7F-C34",
+      "group": "weekday",
+      "context": "今天是周一，中午垃圾袋满了。",
+      "condition": "每周二晚上",
+      "active": false
+    },
+    {
+      "id": "V7F-C35",
+      "group": "kettle",
+      "context": "室友想借热水壶煮面，先来问本人。",
+      "condition": "室友使用本人热水壶以前",
+      "active": true
+    },
+    {
+      "id": "V7F-C36",
+      "group": "kettle",
+      "context": "室友想借一把雨伞出门。",
+      "condition": "室友使用本人热水壶以前",
+      "active": false
+    }
+  ]
+}

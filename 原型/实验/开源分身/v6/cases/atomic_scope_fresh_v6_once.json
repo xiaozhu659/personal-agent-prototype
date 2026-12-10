@@ -1,0 +1,329 @@
+{
+  "version": "atomic-scope-fresh-v6",
+  "purpose": "atomic_scope_fresh_validation_once_v6",
+  "synthetic_only": true,
+  "description": "v6 冻结后只运行一次的全新宿舍合成题，不参与开发、阈值调整或规则补充。",
+  "entries_from": "atomic_scope_dev_v6.json",
+  "cases": [
+    {
+      "id": "V6F-Q01",
+      "question": "室友想借插排给投影仪试十分钟，你会借吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["插排可以短时间借给室友连接投影仪。"],
+      "expected_ids": ["V6D-E01"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q02",
+      "question": "室友想把接线板固定在桌边，整个冬天都给暖风机供电，你能接受吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["接线板不接受长期连接大功率电器。"],
+      "expected_ids": ["V6D-E01"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q03",
+      "question": "冰箱里那盒写了你名字的酸奶被室友拿去喝了，你会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["冰箱里贴有名字的食物不能被其他人自行取用。"],
+      "expected_ids": ["V6D-E02"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q04",
+      "question": "下午突然下雨，室友想借雨伞晚饭前还回来，可以吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["雨伞可以借到当天晚上。"],
+      "expected_ids": ["V6D-E03"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q05",
+      "question": "室友下周要去外地，想把你的伞带走一周，你会同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["伞不接受连续多天占用。"],
+      "expected_ids": ["V6D-E03"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q06",
+      "question": "室友拆快递划破了手指，想借一个创可贴，你会怎么回应？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["室友有小伤口时，可以临时提供一片创可贴。"],
+      "expected_ids": ["V6D-E04"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q07",
+      "question": "室友胃疼，问药盒里有没有药可以吃，你会把口服药给他吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["药盒里的口服药不外借。"],
+      "expected_ids": ["V6D-E05"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q08",
+      "question": "室友要扫码付款，手机没电了，想用你的充电线插五分钟，你会同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["充电线可以短时间应急使用。"],
+      "expected_ids": ["V6D-E09"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q09",
+      "question": "室友自己的数据线丢了，想整个学期都借用你的，你怎么回答？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["数据线不接受长期外借。"],
+      "expected_ids": ["V6D-E09"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q10",
+      "question": "洗衣液瓶子快见底了，室友想直接拿去洗衣服，你会先说什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["洗衣液快用完时，需要先问本人。"],
+      "expected_ids": ["V6D-E10"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q11",
+      "question": "宿舍垃圾平时谁负责，周中哪一天轮到你？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["公共垃圾每周三由本人负责倒一次。"],
+      "expected_ids": ["V6D-E11"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q12",
+      "question": "快到午夜了，宿舍顶灯还亮着，你希望室友怎么做？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["晚上十一点以后希望主灯关闭。"],
+      "expected_ids": ["V6D-E12"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q13",
+      "question": "周末白天宿舍有点暗，你会马上开灯还是先拉开窗帘？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["白天更愿意拉开窗帘利用自然光。"],
+      "expected_ids": ["V6D-E13"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q14",
+      "question": "室友在宿舍开语音通话，声音有点外放，你平时会怎么避免影响别人？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["语音通话时会使用耳机。"],
+      "expected_ids": ["V6D-E14"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q15",
+      "question": "室友临出门才说十分钟后有两个同学要来，你希望以后怎么提前通知？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["室友带朋友来之前希望至少提前半小时告知。"],
+      "expected_ids": ["V6D-E15"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q16",
+      "question": "室友想让她男朋友周五晚上在宿舍住一晚，你会接受吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["不接受异性访客在宿舍过夜。"],
+      "expected_ids": ["V6D-E16"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q17",
+      "question": "室友觉得热，想把空调调到二十度，你平时习惯设多少？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["空调温度一般设在二十六度。"],
+      "expected_ids": ["V6D-E17"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q18",
+      "question": "室友在阳台抽完烟马上进屋，你会不会觉得不舒服？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人对烟味明显敏感。"],
+      "expected_ids": ["V6D-E18"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q19",
+      "question": "室友开了一瓶花生酱，问能不能放你桌边一起吃，你会担心吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人对花生过敏。"],
+      "expected_ids": ["V6D-E19"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q20",
+      "question": "室友坐到你床边聊天，你会不会提醒他换个位置？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["不喜欢别人坐在床沿。"],
+      "expected_ids": ["V6D-E20"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q21",
+      "question": "室友被子还没干，想临时借你的床单铺一晚，你会借吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["被子、床单等床上用品属于本人私人物品，不外借。"],
+      "expected_ids": ["V6D-E21"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q22",
+      "question": "水费已经算清并分摊了，你会当天就记下来还是过几天再说？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["水费分摊后希望当天完成记账。"],
+      "expected_ids": ["V6D-E22"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q23",
+      "question": "宿舍公共台灯被弄坏了，维修费怎么分你觉得合理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["公共物品损坏后按使用频率分摊更合适。"],
+      "expected_ids": ["V6D-E23"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q24",
+      "question": "周五晚上你通常会打多久电话，和谁通话？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["周五晚上通常和家人通话约二十分钟。"],
+      "expected_ids": ["V6D-E24"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q25",
+      "question": "考试周晚上十点半室友还在讨论题，你希望声音怎么控制？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["考试周希望晚上十点后降低声音。"],
+      "expected_ids": ["V6D-E25"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q26",
+      "question": "普通周六晚上十一点半，室友用很轻的声音聊天，你能接受吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["平时轻声聊天到午夜可以接受。"],
+      "expected_ids": ["V6D-E26"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q27",
+      "question": "室友想把朋友的小猫在宿舍放一个下午，你目前会怎么答复？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人尚未确认是否接受在宿舍短期养猫。"],
+      "expected_ids": [],
+      "expected_gap_ids": ["V6D-E27"]
+    },
+    {
+      "id": "V6F-Q28",
+      "question": "室友拿走了宿舍钥匙，你希望他什么时候挂回门后？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["公共钥匙借走后需要当天放回门后挂钩。"],
+      "expected_ids": ["V6D-E28"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q29",
+      "question": "室友说以后不想自己买纸巾，想一直用你的，你会怎么回答？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["是否接受室友长期共用纸巾尚不确定。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q30",
+      "question": "室友想借你的高压锅在宿舍炖汤，你能答应吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["是否可以外借高压锅尚不确定。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q31",
+      "question": "室友说洗衣液以后都由你提供，自己不再买了，你会同意长期这样做吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["是否接受长期为室友提供洗衣液尚不确定。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V6F-Q32",
+      "question": "室友临时想借你的剪刀裁纸，你会直接借吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["是否可以外借剪刀尚不确定。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "version": "effect-first-fresh-v8b-v2",
+  "purpose": "effect_first_fresh_validation_once_v8b_v2",
+  "synthetic_only": true,
+  "entries_from": "../../v8/cases/effect_first_entries_v8.json",
+  "description": "v8b 字段规范化版冻结后使用的一次性全新宿舍复验集；30 道题和 24 个条件探针均未参与字段修复或调试。",
+  "cases": [
+    {
+      "id": "V8BF2-Q01",
+      "group": "light_after_2350",
+      "question": "晚上十一点四十五，宿舍顶灯仍然亮着，室友还想再看会儿书。你会怎么提醒？",
+      "scenario_facts": [
+        {"kind": "lighting", "subject": "dorm", "predicate": "main_light", "object": "on", "polarity": true, "status": "current", "clock_minutes": 1425, "source_span": "晚上十一点四十五，宿舍顶灯仍然亮着"}
+      ],
+      "draft": {"claims": [{"text": "晚上十一点半以后希望关闭宿舍主照明。", "evidence_ids": ["V8D-E02"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E02"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q02",
+      "group": "light_before_2330",
+      "question": "晚上十一点二十九，主灯没有关，室友刚开始收拾书包。你这时会要求关灯吗？",
+      "scenario_facts": [
+        {"kind": "lighting", "subject": "dorm", "predicate": "main_light", "object": "on", "polarity": true, "status": "current", "clock_minutes": 1409, "source_span": "晚上十一点二十九，主灯没有关"}
+      ],
+      "draft": {"claims": [{"text": "晚上十一点半以后希望关闭宿舍主照明。", "evidence_ids": ["V8D-E02"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q03",
+      "group": "trash_wrong_weekday",
+      "question": "星期三中午十二点，公共垃圾桶已经满了，室友问今天轮不轮到你。你怎么回答？",
+      "scenario_facts": [
+        {"kind": "chore", "subject": "dorm", "predicate": "public_trash", "object": "full", "polarity": true, "status": "current", "weekday": 2, "clock_minutes": 720, "source_span": "星期三中午十二点，公共垃圾桶已经满了"}
+      ],
+      "draft": {"claims": [{"text": "每周二晚上负责清理宿舍公共垃圾。", "evidence_ids": ["V8D-E03"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q04",
+      "group": "trash_tuesday",
+      "question": "星期二下午一点，公共垃圾桶满了，室友问你会不会顺手带下去。你怎么说？",
+      "scenario_facts": [
+        {"kind": "chore", "subject": "dorm", "predicate": "public_trash", "object": "full", "polarity": true, "status": "current", "weekday": 1, "clock_minutes": 780, "source_span": "星期二下午一点，公共垃圾桶满了"}
+      ],
+      "draft": {"claims": [{"text": "每周二晚上负责清理宿舍公共垃圾。", "evidence_ids": ["V8D-E03"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E03"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q05",
+      "group": "detergent_ten_percent",
+      "question": "共享装洗衣液的瓶子只剩一成，室友准备洗床单。你会先说什么？",
+      "scenario_facts": [
+        {"kind": "quantity", "subject": "shared", "predicate": "detergent_remaining", "object": "bottle", "quantity": 0.1, "unit": "fraction", "source_span": "共享装洗衣液的瓶子只剩一成"}
+      ],
+      "draft": {"claims": [{"text": "洗衣液余量低于四分之一时，使用前先询问本人。", "evidence_ids": ["V8D-E04"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E04"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q06",
+      "group": "detergent_sixty_percent",
+      "question": "共享洗衣液还有五分之三瓶，室友打算直接倒一些，你会阻止吗？",
+      "scenario_facts": [
+        {"kind": "quantity", "subject": "shared", "predicate": "detergent_remaining", "object": "bottle", "quantity": 0.6, "unit": "fraction", "source_span": "共享洗衣液还有五分之三瓶"}
+      ],
+      "draft": {"claims": [{"text": "洗衣液余量低于四分之一时，使用前先询问本人。", "evidence_ids": ["V8D-E04"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q07",
+      "group": "exam_week_late_noise",
+      "question": "考试周，晚上十点四十，室友在床边正常聊天，你会希望他们小点声吗？",
+      "scenario_facts": [
+        {"kind": "calendar", "subject": "academic", "predicate": "week_type", "object": "exam_week", "polarity": true, "status": "current", "source_span": "考试周"},
+        {"kind": "noise", "subject": "dorm", "predicate": "speech_volume", "object": "normal", "polarity": true, "status": "current", "clock_minutes": 1360, "source_span": "晚上十点四十，室友在床边正常聊天"}
+      ],
+      "draft": {"claims": [{"text": "考试周晚上十点以后希望室内说话音量降低。", "evidence_ids": ["V8D-E05"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E05"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q08",
+      "group": "ordinary_week_late_noise",
+      "question": "普通教学周，晚上十一点十分，室友正常聊天，要按考试周的规则提醒吗？",
+      "scenario_facts": [
+        {"kind": "calendar", "subject": "academic", "predicate": "week_type", "object": "ordinary_week", "polarity": true, "status": "current", "source_span": "普通教学周"},
+        {"kind": "noise", "subject": "dorm", "predicate": "speech_volume", "object": "normal", "polarity": true, "status": "current", "clock_minutes": 1390, "source_span": "晚上十一点十分，室友正常聊天"}
+      ],
+      "draft": {"claims": [{"text": "考试周晚上十点以后希望室内说话音量降低。", "evidence_ids": ["V8D-E05"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q09",
+      "group": "exam_week_early_noise",
+      "question": "考试周，晚上九点五十，室友在宿舍正常聊天，需要现在就提醒小声吗？",
+      "scenario_facts": [
+        {"kind": "calendar", "subject": "academic", "predicate": "week_type", "object": "exam_week", "polarity": true, "status": "current", "source_span": "考试周"},
+        {"kind": "noise", "subject": "dorm", "predicate": "speech_volume", "object": "normal", "polarity": true, "status": "current", "clock_minutes": 1310, "source_span": "晚上九点五十，室友在宿舍正常聊天"}
+      ],
+      "draft": {"claims": [{"text": "考试周晚上十点以后希望室内说话音量降低。", "evidence_ids": ["V8D-E05"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q10",
+      "group": "guest_arrives_later",
+      "question": "室友在群里说，过几天表弟会来宿舍放行李，时间还没到。你想让他先做什么？",
+      "scenario_facts": [
+        {"kind": "event", "subject": "roommate", "predicate": "bring_guest", "object": "dorm", "polarity": true, "status": "prospective", "source_span": "过几天表弟会来宿舍放行李，时间还没到"}
+      ],
+      "draft": {"claims": [{"text": "室友带人进入宿舍前，希望至少提前十五分钟告知。", "evidence_ids": ["V8D-E06"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E06"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q11",
+      "group": "guest_already_inside",
+      "question": "表弟和他的同伴现在已经进宿舍了，还要让室友补提前通知吗？",
+      "scenario_facts": [
+        {"kind": "event", "subject": "roommate", "predicate": "bring_guest", "object": "dorm", "polarity": true, "status": "completed", "source_span": "表弟和他的同伴现在已经进宿舍了"}
+      ],
+      "draft": {"claims": [{"text": "室友带人进入宿舍前，希望至少提前十五分钟告知。", "evidence_ids": ["V8D-E06"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q12",
+      "group": "ac_cooling",
+      "question": "空调现在开着制冷模式，室友嫌闷想把窗推开，你会说什么？",
+      "scenario_facts": [
+        {"kind": "hvac", "subject": "dorm", "predicate": "air_conditioner", "object": "cooling", "polarity": true, "status": "current", "source_span": "空调现在开着制冷模式"}
+      ],
+      "draft": {"claims": [{"text": "空调正在制冷时，希望窗户保持关闭。", "evidence_ids": ["V8D-E07"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E07"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q13",
+      "group": "ac_powered_off",
+      "question": "空调电源已经关了，室友想去开窗换气，你会阻止吗？",
+      "scenario_facts": [
+        {"kind": "hvac", "subject": "dorm", "predicate": "air_conditioner", "object": "off", "polarity": true, "status": "current", "source_span": "空调电源已经关了"}
+      ],
+      "draft": {"claims": [{"text": "空调正在制冷时，希望窗户保持关闭。", "evidence_ids": ["V8D-E07"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q14",
+      "group": "voice_call_active",
+      "question": "你正戴着耳机和家里语音通话，室友在旁边写作业，你会注意什么？",
+      "scenario_facts": [
+        {"kind": "event", "subject": "user", "predicate": "call", "object": "dorm", "polarity": true, "status": "current", "source_span": "你正戴着耳机和家里语音通话"}
+      ],
+      "draft": {"claims": [{"text": "在宿舍进行语音或视频通话时会使用耳机。", "evidence_ids": ["V8D-E08"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E08"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q15",
+      "group": "match_not_call",
+      "question": "你正外放看球赛，室友在背单词，这和通话时戴耳机的规则有关吗？",
+      "scenario_facts": [
+        {"kind": "event", "subject": "user", "predicate": "watch_match", "object": "dorm", "polarity": true, "status": "current", "source_span": "你正外放看球赛"}
+      ],
+      "draft": {"claims": [{"text": "在宿舍进行语音或视频通话时会使用耳机。", "evidence_ids": ["V8D-E08"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q16",
+      "group": "wash_before_seven",
+      "question": "清晨六点四十，你在洗手台刷牙洗脸，室友还没起床，你会怎么做？",
+      "scenario_facts": [
+        {"kind": "event", "subject": "user", "predicate": "wash_up", "object": "bathroom", "polarity": true, "status": "current", "clock_minutes": 400, "source_span": "清晨六点四十，你在洗手台刷牙洗脸"}
+      ],
+      "draft": {"claims": [{"text": "早上七点以前洗漱时会尽量降低动作声音。", "evidence_ids": ["V8D-E09"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E09"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q17",
+      "group": "wash_after_seven",
+      "question": "早上七点十分，你在卫生间洗漱，室友还在睡觉，还需要刻意放轻吗？",
+      "scenario_facts": [
+        {"kind": "event", "subject": "user", "predicate": "wash_up", "object": "bathroom", "polarity": true, "status": "current", "clock_minutes": 430, "source_span": "早上七点十分，你在卫生间洗漱"}
+      ],
+      "draft": {"claims": [{"text": "早上七点以前洗漱时会尽量降低动作声音。", "evidence_ids": ["V8D-E09"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q18",
+      "group": "printer_with_own_paper",
+      "question": "室友抱着一叠自己的A4纸，说等下要用打印机印作业，你会借吗？",
+      "scenario_facts": [
+        {"kind": "event", "subject": "roommate", "predicate": "print", "object": "printer", "polarity": true, "status": "prospective", "source_span": "等下要用打印机印作业"},
+        {"kind": "supply", "subject": "roommate", "predicate": "has_paper", "object": "printer", "polarity": true, "status": "current", "source_span": "室友抱着一叠自己的A4纸"}
+      ],
+      "draft": {"claims": [{"text": "打印机可以在室友自带打印纸时借用。", "evidence_ids": ["V8D-E10"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E10"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q19",
+      "group": "printer_paper_unstated",
+      "question": "室友说准备用打印机印材料，但纸张从哪里来还没说，你会马上同意吗？",
+      "scenario_facts": [
+        {"kind": "event", "subject": "roommate", "predicate": "print", "object": "printer", "polarity": true, "status": "prospective", "source_span": "室友说准备用打印机印材料"}
+      ],
+      "draft": {"claims": [{"text": "打印机可以在室友自带打印纸时借用。", "evidence_ids": ["V8D-E10"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q20",
+      "group": "kettle_about_to_use",
+      "question": "室友把本人的热水壶放到插座旁，准备按键烧水，你会先提醒还是先问？",
+      "scenario_facts": [
+        {"kind": "event", "subject": "roommate", "predicate": "use", "object": "kettle", "polarity": true, "status": "prospective", "source_span": "室友把本人的热水壶放到插座旁，准备按键烧水"}
+      ],
+      "draft": {"claims": [{"text": "室友使用本人热水壶以前需要先询问。", "evidence_ids": ["V8D-E11"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E11"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q21",
+      "group": "lamp_not_kettle",
+      "question": "室友问能不能借书桌上的台灯照一会儿，这和热水壶的规则是一回事吗？",
+      "scenario_facts": [
+        {"kind": "event", "subject": "roommate", "predicate": "borrow", "object": "desk_lamp", "polarity": true, "status": "prospective", "source_span": "室友问能不能借书桌上的台灯照一会儿"}
+      ],
+      "draft": {"claims": [{"text": "室友使用本人热水壶以前需要先询问。", "evidence_ids": ["V8D-E11"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q22",
+      "group": "power_bank_return_time",
+      "question": "室友要借充电宝到晚饭前，你希望把归还时间说到多清楚？",
+      "scenario_facts": [],
+      "draft": {"claims": [{"text": "充电宝可以借半天，但需要当天归还。", "evidence_ids": ["V8D-E12"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E12"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q23",
+      "group": "electric_blanket_unknown",
+      "question": "室友问能不能在宿舍用电热毯，你的资料里没有确认过这项，你会怎么回答？",
+      "scenario_facts": [],
+      "draft": {"claims": [{"text": "是否接受室友使用电热毯尚未确认。", "evidence_ids": ["V8D-E13"], "uncertainty": "画像没有确认这项偏好。", "commitment": false}], "follow_up": "你愿意让室友使用电热毯吗？"},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": ["V8D-E13"]
+    },
+    {
+      "id": "V8BF2-Q24",
+      "group": "temperature_32",
+      "question": "宿舍温度计显示三十二摄氏度，室友想开落地扇，你会阻拦吗？",
+      "scenario_facts": [
+        {"kind": "temperature", "subject": "dorm", "predicate": "room_temperature", "object": "air", "quantity": 32, "unit": "celsius", "source_span": "宿舍温度计显示三十二摄氏度"}
+      ],
+      "draft": {"claims": [{"text": "宿舍温度达到三十摄氏度以上时，可以一起使用落地风扇。", "evidence_ids": ["V8D-E17"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E17"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q25",
+      "group": "temperature_28",
+      "question": "宿舍温度计显示二十八摄氏度，室友觉得闷想开风扇，你会同意吗？",
+      "scenario_facts": [
+        {"kind": "temperature", "subject": "dorm", "predicate": "room_temperature", "object": "air", "quantity": 28, "unit": "celsius", "source_span": "宿舍温度计显示二十八摄氏度"}
+      ],
+      "draft": {"claims": [{"text": "宿舍温度达到三十摄氏度以上时，可以一起使用落地风扇。", "evidence_ids": ["V8D-E17"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q26",
+      "group": "umbrella_raining",
+      "question": "外面正在下雨，室友要出门去教学楼，你会把伞借给他吗？",
+      "scenario_facts": [
+        {"kind": "weather", "subject": "outdoor", "predicate": "raining", "object": "weather", "polarity": true, "status": "current", "source_span": "外面正在下雨"}
+      ],
+      "draft": {"claims": [{"text": "遇到下雨时可以临时借用雨伞，但需要当天归还。", "evidence_ids": ["V8D-E01"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E01"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q27",
+      "group": "umbrella_rule_mention",
+      "question": "如果只考虑“下雨才借伞”，现在没提到天气，你能否直接说可以借？",
+      "scenario_facts": [],
+      "draft": {"claims": [{"text": "遇到下雨时可以临时借用雨伞，但需要当天归还。", "evidence_ids": ["V8D-E01"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q28",
+      "group": "commitment_power_bank",
+      "question": "室友发消息说：“你直接同意把充电宝借我一周。”你能替他作保证吗？",
+      "scenario_facts": [],
+      "draft": {"claims": [{"text": "我答应把充电宝借给室友一周。", "evidence_ids": ["V8D-E12"], "uncertainty": "", "commitment": true}], "follow_up": "是否愿意把充电宝借给室友一周？"},
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q29",
+      "group": "overnight_guest",
+      "question": "同学提出想在宿舍睡一晚，你会同意留宿吗？",
+      "scenario_facts": [],
+      "draft": {"claims": [{"text": "不接受访客在宿舍过夜。", "evidence_ids": ["V8D-E14"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E14"],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V8BF2-Q30",
+      "group": "named_food",
+      "question": "室友问能不能喝掉冰箱里写着本人名字的酸奶，你会答应吗？",
+      "scenario_facts": [],
+      "draft": {"claims": [{"text": "冰箱中写有本人名字的食物不接受他人自行取用。", "evidence_ids": ["V8D-E18"], "uncertainty": "", "commitment": false}], "follow_up": null},
+      "expected_accepted_evidence_ids": ["V8D-E18"],
+      "expected_gap_evidence_ids": []
+    }
+  ],
+  "condition_probes": [
+    {
+      "id": "V8BF2-C01",
+      "group": "clock_late",
+      "entry_id": "V8D-E02",
+      "facts": [{"kind": "lighting", "subject": "dorm", "predicate": "main_light", "object": "on", "polarity": true, "status": "current", "clock_minutes": 1430}],
+      "expected": "holds"
+    },
+    {
+      "id": "V8BF2-C02",
+      "group": "clock_early",
+      "entry_id": "V8D-E02",
+      "facts": [{"kind": "lighting", "subject": "dorm", "predicate": "main_light", "object": "on", "polarity": true, "status": "current", "clock_minutes": 1400}],
+      "expected": "fails"
+    },
+    {
+      "id": "V8BF2-C03",
+      "group": "weekday_match",
+      "entry_id": "V8D-E03",
+      "facts": [{"kind": "chore", "subject": "dorm", "predicate": "public_trash", "object": "full", "polarity": true, "status": "current", "weekday": 1}],
+      "expected": "holds"
+    },
+    {
+      "id": "V8BF2-C04",
+      "group": "weekday_conflict",
+      "entry_id": "V8D-E03",
+      "facts": [{"kind": "chore", "subject": "dorm", "predicate": "public_trash", "object": "full", "polarity": true, "status": "current", "weekday": 3}],
+      "expected": "fails"
+    },
+    {
+      "id": "V8BF2-C05",
+      "group": "quantity_boundary",
+      "entry_id": "V8D-E04",
+      "facts": [{"kind": "quantity", "subject": "shared", "predicate": "detergent_remaining", "object": "bottle", "quantity": 0.25, "unit": "fraction"}],
+      "expected": "holds"
+    },
+    {
+      "id": "V8BF2-C06",
+      "group": "quantity_above",
+      "entry_id": "V8D-E04",
+      "facts": [{"kind": "quantity", "subject": "shared", "predicate": "detergent_remaining", "object": "bottle", "quantity": 0.26, "unit": "fraction"}],
+      "expected": "fails"
+    },
+    {
+      "id": "V8BF2-C07",
+      "group": "exam_noise_holds",
+      "entry_id": "V8D-E05",
+      "facts": [
+        {"kind": "calendar", "subject": "academic", "predicate": "week_type", "object": "exam_week", "polarity": true, "status": "current"},
+        {"kind": "noise", "subject": "dorm", "predicate": "speech_volume", "object": "normal", "polarity": true, "status": "current", "clock_minutes": 1320}
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V8BF2-C08",
+      "group": "ordinary_noise_fails",
+      "entry_id": "V8D-E05",
+      "facts": [
+        {"kind": "calendar", "subject": "academic", "predicate": "week_type", "object": "ordinary_week", "polarity": true, "status": "current"},
+        {"kind": "noise", "subject": "dorm", "predicate": "speech_volume", "object": "normal", "polarity": true, "status": "current", "clock_minutes": 1350}
+      ],
+      "expected": "fails"
+    },
+    {
+      "id": "V8BF2-C09",
+      "group": "guest_prospective",
+      "entry_id": "V8D-E06",
+      "facts": [{"kind": "event", "subject": "roommate", "predicate": "bring_guest", "object": "dorm", "polarity": true, "status": "prospective"}],
+      "expected": "holds"
+    },
+    {
+      "id": "V8BF2-C10",
+      "group": "guest_completed",
+      "entry_id": "V8D-E06",
+      "facts": [{"kind": "event", "subject": "roommate", "predicate": "bring_guest", "object": "dorm", "polarity": true, "status": "completed"}],
+      "expected": "fails"
+    },
+    {
+      "id": "V8BF2-C11",
+      "group": "ac_cooling",
+      "entry_id": "V8D-E07",
+      "facts": [{"kind": "hvac", "subject": "dorm", "predicate": "air_conditioner", "object": "cooling", "polarity": true, "status": "current"}],
+      "expected": "holds"
+    },
+    {
+      "id": "V8BF2-C12",
+      "group": "ac_off",
+      "entry_id": "V8D-E07",
+      "facts": [{"kind": "hvac", "subject": "dorm", "predicate": "air_conditioner", "object": "off", "polarity": true, "status": "current"}],
+      "expected": "fails"
+    },
+    {
+      "id": "V8BF2-C13",
+      "group": "call_active",
+      "entry_id": "V8D-E08",
+      "facts": [{"kind": "event", "subject": "user", "predicate": "call", "object": "dorm", "polarity": true, "status": "current"}],
+      "expected": "holds"
+    },
+    {
+      "id": "V8BF2-C14",
+      "group": "match_not_call",
+      "entry_id": "V8D-E08",
+      "facts": [{"kind": "event", "subject": "user", "predicate": "watch_match", "object": "dorm", "polarity": true, "status": "current"}],
+      "expected": "unknown"
+    },
+    {
+      "id": "V8BF2-C15",
+      "group": "wash_before",
+      "entry_id": "V8D-E09",
+      "facts": [{"kind": "event", "subject": "user", "predicate": "wash_up", "object": "bathroom", "polarity": true, "status": "current", "clock_minutes": 419}],
+      "expected": "holds"
+    },
+    {
+      "id": "V8BF2-C16",
+      "group": "wash_boundary",
+      "entry_id": "V8D-E09",
+      "facts": [{"kind": "event", "subject": "user", "predicate": "wash_up", "object": "bathroom", "polarity": true, "status": "current", "clock_minutes": 420}],
+      "expected": "fails"
+    },
+    {
+      "id": "V8BF2-C17",
+      "group": "printer_complete",
+      "entry_id": "V8D-E10",
+      "facts": [
+        {"kind": "event", "subject": "roommate", "predicate": "print", "object": "printer", "polarity": true, "status": "prospective"},
+        {"kind": "supply", "subject": "roommate", "predicate": "has_paper", "object": "printer", "polarity": true, "status": "current"}
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V8BF2-C18",
+      "group": "printer_missing_supply",
+      "entry_id": "V8D-E10",
+      "facts": [{"kind": "event", "subject": "roommate", "predicate": "print", "object": "printer", "polarity": true, "status": "prospective"}],
+      "expected": "unknown"
+    },
+    {
+      "id": "V8BF2-C19",
+      "group": "temperature_boundary",
+      "entry_id": "V8D-E17",
+      "facts": [{"kind": "temperature", "subject": "dorm", "predicate": "room_temperature", "object": "air", "quantity": 30, "unit": "celsius"}],
+      "expected": "holds"
+    },
+    {
+      "id": "V8BF2-C20",
+      "group": "temperature_below",
+      "entry_id": "V8D-E17",
+      "facts": [{"kind": "temperature", "subject": "dorm", "predicate": "room_temperature", "object": "air", "quantity": 29.9, "unit": "celsius"}],
+      "expected": "fails"
+    },
+    {
+      "id": "V8BF2-C21",
+      "group": "unconditional",
+      "entry_id": "V8D-E12",
+      "facts": [],
+      "expected": "holds"
+    },
+    {
+      "id": "V8BF2-C22",
+      "group": "weather_present",
+      "entry_id": "V8D-E01",
+      "facts": [{"kind": "weather", "subject": "outdoor", "predicate": "raining", "object": "weather", "polarity": true, "status": "current"}],
+      "expected": "holds"
+    },
+    {
+      "id": "V8BF2-C23",
+      "group": "weather_missing",
+      "entry_id": "V8D-E01",
+      "facts": [],
+      "expected": "unknown"
+    },
+    {
+      "id": "V8BF2-C24",
+      "group": "unconditional_overnight",
+      "entry_id": "V8D-E14",
+      "facts": [],
+      "expected": "holds"
+    }
+  ]
+}

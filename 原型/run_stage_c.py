@@ -26,6 +26,7 @@ from deepseek_client import (
     BUDGET_CNY, DOCUMENTATION_CHECKED_AT, DOCUMENTED_VERSION_MAPPING,
     FINGERPRINT_NOT_CALLED, FINGERPRINT_NOT_RETURNED, FINGERPRINT_RETURNED,
     INPUT_USD_PER_MILLION, MODEL, OUTPUT_USD_PER_MILLION, SAFE_ERROR_CODES,
+    PUBLISHED_INPUT_CNY_PER_MILLION, PUBLISHED_OUTPUT_CNY_PER_MILLION,
     RESERVE_MULTIPLIER, USD_TO_CNY_CEILING, StageCEvaluationAdapter,
 )
 from local_reranker import LocalRetrievalUnavailable, load_local_retrieval_provider
@@ -55,7 +56,7 @@ _REQUEST_EVENT_FIELDS = frozenset({
     "deployed_version", "system_fingerprint", "prompt_tokens", "completion_tokens",
     "retrieved",
 })
-_RESULT_EVENT_FIELDS = frozenset({
+_RESULT_BASE_EVENT_FIELDS = frozenset({
     "event", "at", "question_id", "condition", "blind_code", "condition_mapping",
     "request_attempted", "requested_model_alias", "response_model_alias",
     "documented_version_mapping", "version_mapping_checked_at", "deployed_version",
@@ -64,6 +65,13 @@ _RESULT_EVENT_FIELDS = frozenset({
     "retrieved", "result_status", "rendering_source", "reason_code",
     "validation_code", "displayed",
 })
+_JUDGE_RESULT_FIELDS = frozenset({
+    "judge_code", "judge_seed", "judge_candidate_ids", "judge_accepted_ids",
+    "judge_gap_routed_ids", "judge_jointly_sufficient", "judge_prompt_tokens",
+    "judge_completion_tokens", "judge_decision_codes", "judge_format_valid",
+    "judge_valid_judgment_count", "judge_legacy_fallback_allowed",
+})
+_RESULT_EVENT_FIELDS = _RESULT_BASE_EVENT_FIELDS | _JUDGE_RESULT_FIELDS
 _STOP_EVENT_FIELDS = frozenset({
     "event", "at", "request_attempts", "completed_questions", "partial_questions",
     "not_started_questions", "ledger_status", "reason_code", "active_question_id",
@@ -171,6 +179,36 @@ def _safe_validation_code(value: object) -> str:
     return value if isinstance(value, str) and _VALIDATION_CODE.fullmatch(value) else ""
 
 
+def _safe_seed(value: object) -> int | None:
+    return value if type(value) is int and 0 <= value < 2**31 else None
+
+
+def _safe_entry_ids(value: object) -> list[str]:
+    if not isinstance(value, list):
+        return []
+    return [
+        item for item in value
+        if isinstance(item, str) and _ENTRY_ID.fullmatch(item)
+    ]
+
+
+def _safe_decision_codes(value: object) -> list[dict[str, str]]:
+    if not isinstance(value, list):
+        return []
+    safe = []
+    for item in value:
+        if (
+            isinstance(item, dict)
+            and set(item) == {"id", "code"}
+            and isinstance(item["id"], str)
+            and _ENTRY_ID.fullmatch(item["id"])
+            and isinstance(item["code"], str)
+            and _VALIDATION_CODE.fullmatch(item["code"])
+        ):
+            safe.append({"id": item["id"], "code": item["code"]})
+    return safe
+
+
 def _sanitize_run_record(record: dict) -> dict:
     if not isinstance(record, dict):
         raise ValueError("invalid run record")
@@ -185,7 +223,11 @@ def _sanitize_run_record(record: dict) -> dict:
         allowed_fields = _STOP_EVENT_FIELDS
     else:
         raise ValueError("unknown run event")
-    if set(record) != allowed_fields:
+    required_fields = (
+        _RESULT_BASE_EVENT_FIELDS if event == "condition_result"
+        else allowed_fields
+    )
+    if not required_fields.issubset(record) or not set(record).issubset(allowed_fields):
         raise ValueError("run event fields do not match schema")
 
     request_attempted = record["request_attempted"] is True
@@ -249,6 +291,49 @@ def _sanitize_run_record(record: dict) -> dict:
             }, "本机规则或模板"),
             "reason_code": _RESULT_REASON_CODES[status],
             "validation_code": _safe_validation_code(record["validation_code"]),
+            "judge_code": _safe_validation_code(record.get("judge_code", "")),
+            "judge_seed": _safe_seed(record.get("judge_seed")),
+            "judge_candidate_ids": _safe_entry_ids(
+                record.get("judge_candidate_ids", []),
+            ),
+            "judge_accepted_ids": _safe_entry_ids(
+                record.get("judge_accepted_ids", []),
+            ),
+            "judge_gap_routed_ids": _safe_entry_ids(
+                record.get("judge_gap_routed_ids", []),
+            ),
+            "judge_jointly_sufficient": (
+                record.get("judge_jointly_sufficient")
+                if isinstance(record.get("judge_jointly_sufficient"), bool)
+                else None
+            ),
+            "judge_prompt_tokens": _safe_tokens(
+                record.get("judge_prompt_tokens"),
+            ),
+            "judge_completion_tokens": _safe_tokens(
+                record.get("judge_completion_tokens"),
+            ),
+            "judge_decision_codes": _safe_decision_codes(
+                record.get("judge_decision_codes", []),
+            ),
+            "judge_format_valid": (
+                record.get("judge_format_valid")
+                if isinstance(record.get("judge_format_valid"), bool)
+                else None
+            ),
+            "judge_valid_judgment_count": (
+                record.get("judge_valid_judgment_count")
+                if type(record.get("judge_valid_judgment_count")) is int
+                and record["judge_valid_judgment_count"] >= 0
+                else None
+            ),
+            "judge_legacy_fallback_allowed": (
+                record.get("judge_legacy_fallback_allowed")
+                if isinstance(
+                    record.get("judge_legacy_fallback_allowed"), bool,
+                )
+                else None
+            ),
             "displayed": record["displayed"] is True,
         }
     return common | {
@@ -316,7 +401,7 @@ def external_settings_disabled(path: Path) -> bool:
                 "('external_enabled','point_1','point_2','point_3','point_4','point_5')"
             ))
         required = {"external_enabled", "point_1", "point_4", "point_5"}
-        optional = {"point_2", "point_3"}
+        optional = {"point_2", "point_3", "point_6"}
         return (required.issubset(state) and set(state).issubset(required | optional)
                 and all(value == "0" for value in state.values()))
     except sqlite3.Error:
@@ -489,6 +574,22 @@ def _metadata(answer, model_meta: dict, question_id: str,
         "result_status": status, "rendering_source": rendering,
         "reason_code": reason_code,
         "validation_code": answer.outcome.code or reason_code,
+        "judge_code": model_meta.get("judge_code", ""),
+        "judge_seed": model_meta.get("judge_seed"),
+        "judge_candidate_ids": model_meta.get("judge_candidate_ids", []),
+        "judge_accepted_ids": model_meta.get("judge_accepted_ids", []),
+        "judge_gap_routed_ids": model_meta.get("judge_gap_routed_ids", []),
+        "judge_jointly_sufficient": model_meta.get("judge_jointly_sufficient"),
+        "judge_prompt_tokens": model_meta.get("judge_prompt_tokens"),
+        "judge_completion_tokens": model_meta.get("judge_completion_tokens"),
+        "judge_decision_codes": model_meta.get("judge_decision_codes", []),
+        "judge_format_valid": model_meta.get("judge_format_valid"),
+        "judge_valid_judgment_count": model_meta.get(
+            "judge_valid_judgment_count",
+        ),
+        "judge_legacy_fallback_allowed": model_meta.get(
+            "judge_legacy_fallback_allowed",
+        ),
         "displayed": True,
     })
 
@@ -835,14 +936,18 @@ def live_confirmation_summary(
         "Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B 本地支持性检索"
     ),
 ) -> str:
+    conservative_input_cny = INPUT_USD_PER_MILLION * USD_TO_CNY_CEILING
+    conservative_output_cny = OUTPUT_USD_PER_MILLION * USD_TO_CNY_CEILING
     return "\n".join((
         "真实调用前检查（以下为当前实际运行参数）",
         f"请求模型别名：{MODEL}",
         f"官方文档映射（{DOCUMENTATION_CHECKED_AT}）：{DOCUMENTED_VERSION_MAPPING}",
         f"官方英文页峰时价格：输入未命中缓存 ${INPUT_USD_PER_MILLION}/百万 token，输出 ${OUTPUT_USD_PER_MILLION}/百万 token",
-        "官方中文页峰时价格：输入未命中缓存 ¥2/百万 token，输出 ¥8/百万 token",
+        f"官方中文页峰时价格：输入未命中缓存 ¥{PUBLISHED_INPUT_CNY_PER_MILLION}/百万 token，"
+        f"输出 ¥{PUBLISHED_OUTPUT_CNY_PER_MILLION}/百万 token",
         f"画像依据检索：{embedding_mode}（仅在匹配条件的条目内排序）",
-        "预算按英文价和本机换算估算为峰时 ¥3/¥12，约为中文页价格的 1.5 倍；不计缓存或空闲时段折扣",
+        f"预算按英文价和本机换算估算为峰时 ¥{conservative_input_cny}/"
+        f"¥{conservative_output_cny}，高于中文页公示价格；不计缓存或空闲时段折扣",
         f"本机换算上界：1 美元 = {USD_TO_CNY_CEILING} 元（项目负责人于 2026-12-02 已确认；本地估算上界，不是官方汇率）",
         f"预留系数：{RESERVE_MULTIPLIER} 倍；累计硬上限：人民币 {BUDGET_CNY} 元",
         "条款核查：DeepSeek 用户协议（2026-03-27）第 1.1 条包含 API；第 4.3 条称输入和输出可在加密、去标识化条件下少量用于服务或底层技术的提供、维护、运营、开发或改进，并提到“Improve the model for everyone”退出设置。",

@@ -1,0 +1,36 @@
+{
+  "format": "atomic-scope-fresh-v6-freeze-v1",
+  "created_at": "2026-12-07T14:46:39.939839+00:00",
+  "one_shot": true,
+  "synthetic_only": true,
+  "selected_method": "claim_multiquery_scope",
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v6\\cases\\atomic_scope_fresh_v6_once.json",
+  "dataset_sha256": "B43858ED622C8A84E62B3CA4EBC0B6AD026A0AB4CEB8D32CDFF881F33F27B7EF",
+  "dataset_version": "atomic-scope-fresh-v6",
+  "entry_source": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v6\\cases\\atomic_scope_dev_v6.json",
+  "entry_source_sha256": "5465D5CE1F2073BAC397A6B68577E6CB08A82A241B17258AB05FE4F6F35637E6",
+  "code_files": {
+    "profile_fields.py": "6709FC537B8487E33F20FFE81AE8A0C9687A83819B88CBC24F8C915E8C58FB36",
+    "retrieval.py": "3CE03AD9D96AD448FB4998E63852F6D4A7A8C83655E66460DE6CD2AC0221A804",
+    "local_embedding.py": "9029F5811C34D2AD09BC74F9038FD1A577D9D1EB6FCC63C62586AFE3576ABB11",
+    "local_reranker.py": "3EA2871AB9B3CA46068213BA6841A34BC526875DB5AC84A439EE965B4386EE58",
+    "实验/开源分身/v6/atomic_memory.py": "AE2E458AF9A556A53F244EF4B95D647DC51197720C71E238FAA9ABD80AE2D7D9",
+    "实验/开源分身/v6/hybrid_recall.py": "1C7D4096767FF4C3FB5DAB886C603AA43E6942BA57582F3C31A871FC295B6976",
+    "实验/开源分身/v6/verification.py": "9BB1A41653FE967069D791067E8A9F761B0DD08C1D653B67F182051C0E4C3A92",
+    "实验/开源分身/v6/experiment.py": "AB384086FBE4293DE17990921B5868D0251DB80827E7BC3709D52F3DB170AD27",
+    "实验/开源分身/v6/freeze_once.py": "686190E3BA142AD9B56CEF27FA02540D2534B2C1D7DA407F92D13AC876F9C524"
+  },
+  "models": {
+    "embedding": "Qwen3-Embedding-0.6B",
+    "claim_verifier": "Qwen3-Reranker-0.6B",
+    "lettuce_detect": "not_run: package and local model unavailable"
+  },
+  "parameters": {
+    "recall_limit": 8,
+    "evidence_accept_score": 0.8,
+    "lexical": "Chinese unigrams and bigrams plus ASCII runs",
+    "query_set": "question plus answer claims",
+    "scope_policy": "explicit exclusive scope terms must occur in question or claim"
+  },
+  "run_policy": "execute once; do not tune on this dataset"
+}

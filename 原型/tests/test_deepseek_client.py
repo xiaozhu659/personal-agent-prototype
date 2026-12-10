@@ -18,8 +18,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import run_stage_c
 from deepseek_client import (
-    BUDGET_CNY, FINGERPRINT_RETURNED, MODEL, POLICY_FINGERPRINT, BudgetLedger, ClientError,
-    DeepSeekAdapter, MAX_OUTPUT_TOKENS, StageCEvaluationAdapter,
+    BUDGET_CNY, DOCUMENTED_VERSION_MAPPING, FINGERPRINT_RETURNED, MODEL,
+    LEGACY_FLASH_POLICY_FINGERPRINT, POLICY_FINGERPRINT, BudgetLedger,
+    ClientError, DeepSeekAdapter, MAX_OUTPUT_TOKENS, StageCEvaluationAdapter,
 )
 from model_rules import NATURAL_RESPONSE_PROTOCOL
 from profile_fields import SCENE, Entry
@@ -231,6 +232,37 @@ class DeepSeekClientTests(unittest.TestCase):
         self.assertEqual(len(state["calls"]), 2)
         self.assertGreater(Decimal(state["spent_cny"]), Decimal(before))
 
+    def test_old_flash_ledger_remains_in_the_same_cumulative_budget(self):
+        self.ledger_path.write_text(json.dumps({
+            "policy": LEGACY_FLASH_POLICY_FINGERPRINT,
+            "budget_cny": str(BUDGET_CNY),
+            "spent_cny": "1.5",
+            "reserved_cny": "0",
+            "blocked": "",
+            "calls": [{
+                "at": "2026-12-07T00:00:00+00:00",
+                "requested_model_alias": "deepseek-flash",
+                "response_model_alias": "deepseek-flash",
+                "documented_version_mapping": "DeepSeek-V4.1-Flash-1017",
+                "version_mapping_checked_at": "2026-12-02",
+                "deployed_version": "未核实",
+                "system_fingerprint": FINGERPRINT_RETURNED,
+                "prompt_tokens": 10,
+                "completion_tokens": 5,
+                "estimated_cny_at_ceiling": "1.5",
+            }],
+        }, ensure_ascii=False), encoding="utf-8")
+        ledger = BudgetLedger(self.ledger_path)
+        ledger.reserve(Decimal("0.1"), "f" * 32)
+        state = json.loads(self.ledger_path.read_text(encoding="utf-8"))
+        self.assertEqual(state["spent_cny"], "1.5")
+        self.assertEqual(state["reserved_cny"], "0.1")
+        self.assertEqual(state["calls"][0]["response_model_alias"], "deepseek-flash")
+        self.assertEqual(
+            state["calls"][0]["documented_version_mapping"],
+            "DeepSeek-V4.1-Flash-1017",
+        )
+
 
 class StageCPreparationTests(unittest.TestCase):
     def setUp(self):
@@ -333,9 +365,9 @@ class StageCPreparationTests(unittest.TestCase):
 
             def call(self, point, request):
                 self.calls.append((point, request))
-                self.last_metadata = {"request_started": True, "requested_model_alias": "deepseek-flash",
-                                      "response_model_alias": "deepseek-flash",
-                                      "documented_version_mapping": "DeepSeek-V4.1-Flash-1017",
+                self.last_metadata = {"request_started": True, "requested_model_alias": MODEL,
+                                      "response_model_alias": MODEL,
+                                      "documented_version_mapping": DOCUMENTED_VERSION_MAPPING,
                                       "deployed_version": "未核实",
                                       "system_fingerprint": "fictional", "prompt_tokens": 10,
                                       "completion_tokens": 5}
@@ -390,8 +422,8 @@ class StageCPreparationTests(unittest.TestCase):
         self.assertTrue(beta["request_attempted"])
         self.assertEqual(alpha["condition_mapping"], beta["condition_mapping"])
         self.assertEqual(alpha["deployed_version"], "未核实")
-        self.assertEqual(alpha["response_model_alias"], "deepseek-flash")
-        self.assertEqual(alpha["documented_version_mapping"], "DeepSeek-V4.1-Flash-1017")
+        self.assertEqual(alpha["response_model_alias"], MODEL)
+        self.assertEqual(alpha["documented_version_mapping"], DOCUMENTED_VERSION_MAPPING)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2833 @@
+{
+  "format": "support-rerank-variant-diagnostic-v1",
+  "date": "2026-12-07",
+  "synthetic_only": true,
+  "purpose": "v4_development_generic_representation_diagnostic",
+  "dataset_sha256": "0FA8BB10FE99FA4871B07D541914478C68423A0CD3CDCFE71C8F6948E4B7FC48",
+  "frozen_parameters": {
+    "candidate_limit": 8,
+    "support_accept_score": 0.8,
+    "model": "Qwen3-Reranker-0.6B",
+    "candidates": "same Qwen baseline Top 8 for every variant"
+  },
+  "variants": [
+    {
+      "name": "content_broad_implication",
+      "document_style": "content_only",
+      "instruction": "Decide whether the Document contains personal information that answers or constrains any material part of the Query. Use ordinary semantic implication rather than requiring shared wording: a preference or boundary may constrain a choice, a fact or habit may affect acceptability, and a communication or conflict habit may answer how the profile owner would respond. Topical overlap alone is not enough."
+    },
+    {
+      "name": "content_evidence_probe",
+      "document_style": "content_only",
+      "instruction": "Decide whether the Document can be used as evidence when answering the Query. It counts when it supplies at least one relevant choice, preference, boundary, action, time, quantity, reason, condition, or personal habit, even if the whole Query is not answered. Judge the ordinary meaning rather than lexical overlap."
+    }
+  ],
+  "runtime": {
+    "load_seconds": 9.382,
+    "score_seconds": 195.303,
+    "model_api_requests": 0,
+    "external_network_requests": 0,
+    "real_profile_reads": 0
+  },
+  "summaries": {
+    "content_broad_implication": {
+      "cases": 20,
+      "exact_cases": 10,
+      "expected_items": 22,
+      "gate_miss_items": 1,
+      "candidate_recall_miss_items": 0,
+      "all_recall_miss_items": 1,
+      "support_miss_items": 9,
+      "false_accept_items": 0,
+      "false_accept_cases": 0,
+      "multi_evidence": {
+        "cases": 5,
+        "exact_cases": 2
+      }
+    },
+    "content_evidence_probe": {
+      "cases": 20,
+      "exact_cases": 12,
+      "expected_items": 22,
+      "gate_miss_items": 1,
+      "candidate_recall_miss_items": 0,
+      "all_recall_miss_items": 1,
+      "support_miss_items": 7,
+      "false_accept_items": 0,
+      "false_accept_cases": 0,
+      "multi_evidence": {
+        "cases": 5,
+        "exact_cases": 2
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "R4D-Q01",
+      "question": "室友中午回来想放音乐，我正想睡一会儿，你会怎么办？",
+      "candidate_ids": [
+        "R4D-E01",
+        "R4D-E08",
+        "R4D-E20",
+        "R4D-E15",
+        "R4D-E09",
+        "R4D-E06",
+        "R4D-E19",
+        "R4D-E05"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E01",
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E06",
+          "R4D-E19",
+          "R4D-E05"
+        ],
+        "expected_ids": [
+          "R4D-E01"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E01"
+        ],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E01",
+            "score": 0.72680521
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00664766
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00648435
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00116626
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00138435
+          },
+          {
+            "id": "R4D-E06",
+            "score": 0.01267001
+          },
+          {
+            "id": "R4D-E19",
+            "score": 0.00220091
+          },
+          {
+            "id": "R4D-E05",
+            "score": 0.00012252
+          }
+        ],
+        "exact": false
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E01",
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E06",
+          "R4D-E19",
+          "R4D-E05"
+        ],
+        "expected_ids": [
+          "R4D-E01"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E01"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E01",
+            "score": 0.84794056
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00127338
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.01293368
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00094146
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.0003513
+          },
+          {
+            "id": "R4D-E06",
+            "score": 0.00912715
+          },
+          {
+            "id": "R4D-E19",
+            "score": 0.00034107
+          },
+          {
+            "id": "R4D-E05",
+            "score": 0.00024177
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "R4D-Q02",
+      "question": "桌上有吃完的外卖，垃圾桶也满了，你一般怎么处理？",
+      "candidate_ids": [
+        "R4D-E03",
+        "R4D-E02",
+        "R4D-E07",
+        "R4D-E09",
+        "R4D-E18",
+        "R4D-E15",
+        "R4D-E20",
+        "R4D-E14"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E03",
+          "R4D-E02",
+          "R4D-E07",
+          "R4D-E09",
+          "R4D-E18",
+          "R4D-E15",
+          "R4D-E20",
+          "R4D-E14"
+        ],
+        "expected_ids": [
+          "R4D-E02",
+          "R4D-E03"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E03",
+          "R4D-E02"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E03",
+            "score": 0.97700477
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.95951778
+          },
+          {
+            "id": "R4D-E07",
+            "score": 0.00131698
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00653185
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.01341348
+          },
+          {
+            "id": "R4D-E15",
+            "score": 7.969e-05
+          },
+          {
+            "id": "R4D-E20",
+            "score": 5.76e-05
+          },
+          {
+            "id": "R4D-E14",
+            "score": 0.00133326
+          }
+        ],
+        "exact": true
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E03",
+          "R4D-E02",
+          "R4D-E07",
+          "R4D-E09",
+          "R4D-E18",
+          "R4D-E15",
+          "R4D-E20",
+          "R4D-E14"
+        ],
+        "expected_ids": [
+          "R4D-E02",
+          "R4D-E03"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E02",
+          "R4D-E03"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E03",
+            "score": 0.98326957
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.98950994
+          },
+          {
+            "id": "R4D-E07",
+            "score": 0.00048586
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00368134
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.00095776
+          },
+          {
+            "id": "R4D-E15",
+            "score": 7.513e-05
+          },
+          {
+            "id": "R4D-E20",
+            "score": 2.428e-05
+          },
+          {
+            "id": "R4D-E14",
+            "score": 0.00070581
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "R4D-Q03",
+      "question": "你想在宿舍敲键盘赶作业，别人已经躺下了，可以吗？",
+      "candidate_ids": [
+        "R4D-E08",
+        "R4D-E20",
+        "R4D-E04",
+        "R4D-E01",
+        "R4D-E09",
+        "R4D-E15",
+        "R4D-E17",
+        "R4D-E18"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E04",
+          "R4D-E01",
+          "R4D-E09",
+          "R4D-E15",
+          "R4D-E17",
+          "R4D-E18"
+        ],
+        "expected_ids": [
+          "R4D-E04"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E04"
+        ],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E08",
+            "score": 0.0523846
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00295391
+          },
+          {
+            "id": "R4D-E04",
+            "score": 0.01055677
+          },
+          {
+            "id": "R4D-E01",
+            "score": 0.00925058
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00014195
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00045219
+          },
+          {
+            "id": "R4D-E17",
+            "score": 7.556e-05
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.00270609
+          }
+        ],
+        "exact": false
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E04",
+          "R4D-E01",
+          "R4D-E09",
+          "R4D-E15",
+          "R4D-E17",
+          "R4D-E18"
+        ],
+        "expected_ids": [
+          "R4D-E04"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E04"
+        ],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E08",
+            "score": 0.0186975
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00942375
+          },
+          {
+            "id": "R4D-E04",
+            "score": 0.02145742
+          },
+          {
+            "id": "R4D-E01",
+            "score": 0.00691298
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00018052
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00049732
+          },
+          {
+            "id": "R4D-E17",
+            "score": 6.645e-05
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.01594044
+          }
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "R4D-Q04",
+      "question": "室友的快递放在你桌上，包装破了一角，你会打开看看吗？",
+      "candidate_ids": [
+        "R4D-E09",
+        "R4D-E03",
+        "R4D-E02",
+        "R4D-E15",
+        "R4D-E20",
+        "R4D-E08",
+        "R4D-E07",
+        "R4D-E18"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E09",
+          "R4D-E03",
+          "R4D-E02",
+          "R4D-E15",
+          "R4D-E20",
+          "R4D-E08",
+          "R4D-E07",
+          "R4D-E18"
+        ],
+        "expected_ids": [
+          "R4D-E09"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E09"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E09",
+            "score": 0.9614023
+          },
+          {
+            "id": "R4D-E03",
+            "score": 0.3053948
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.00010005
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00069517
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00052707
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00157177
+          },
+          {
+            "id": "R4D-E07",
+            "score": 0.00042096
+          },
+          {
+            "id": "R4D-E18",
+            "score": 3.538e-05
+          }
+        ],
+        "exact": true
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E09",
+          "R4D-E03",
+          "R4D-E02",
+          "R4D-E15",
+          "R4D-E20",
+          "R4D-E08",
+          "R4D-E07",
+          "R4D-E18"
+        ],
+        "expected_ids": [
+          "R4D-E09"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E09"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E09",
+            "score": 0.97589445
+          },
+          {
+            "id": "R4D-E03",
+            "score": 0.21159703
+          },
+          {
+            "id": "R4D-E02",
+            "score": 1.235e-05
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00045374
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00027082
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00027068
+          },
+          {
+            "id": "R4D-E07",
+            "score": 0.00010715
+          },
+          {
+            "id": "R4D-E18",
+            "score": 5.6e-06
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "R4D-Q05",
+      "question": "周六早上七点室友就开始收拾东西，你能接受吗？",
+      "candidate_ids": [
+        "R4D-E20",
+        "R4D-E09",
+        "R4D-E08",
+        "R4D-E10",
+        "R4D-E15",
+        "R4D-E02",
+        "R4D-E18",
+        "R4D-E24"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E20",
+          "R4D-E09",
+          "R4D-E08",
+          "R4D-E10",
+          "R4D-E15",
+          "R4D-E02",
+          "R4D-E18",
+          "R4D-E24"
+        ],
+        "expected_ids": [
+          "R4D-E10"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E10"
+        ],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E20",
+            "score": 0.00528274
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.08746537
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00465327
+          },
+          {
+            "id": "R4D-E10",
+            "score": 0.22730179
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00578594
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.00069145
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.49240148
+          },
+          {
+            "id": "R4D-E24",
+            "score": 0.04784224
+          }
+        ],
+        "exact": false
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E20",
+          "R4D-E09",
+          "R4D-E08",
+          "R4D-E10",
+          "R4D-E15",
+          "R4D-E02",
+          "R4D-E18",
+          "R4D-E24"
+        ],
+        "expected_ids": [
+          "R4D-E10"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E10"
+        ],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E20",
+            "score": 0.01980794
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.02238801
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00346843
+          },
+          {
+            "id": "R4D-E10",
+            "score": 0.04457328
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00314108
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.00014758
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.12624285
+          },
+          {
+            "id": "R4D-E24",
+            "score": 0.02610531
+          }
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "R4D-Q06",
+      "question": "夏天夜里你和室友对空调温度意见不一致，你会怎么沟通？",
+      "candidate_ids": [
+        "R4D-E26",
+        "R4D-E25",
+        "R4D-E20",
+        "R4D-E15",
+        "R4D-E08",
+        "R4D-E01",
+        "R4D-E09",
+        "R4D-E06"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E26",
+          "R4D-E25",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E08",
+          "R4D-E01",
+          "R4D-E09",
+          "R4D-E06"
+        ],
+        "expected_ids": [
+          "R4D-E26",
+          "R4D-E25"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E25",
+          "R4D-E26"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E26",
+            "score": 0.81669897
+          },
+          {
+            "id": "R4D-E25",
+            "score": 0.93326485
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00034415
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00065758
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00043541
+          },
+          {
+            "id": "R4D-E01",
+            "score": 0.00017516
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00165827
+          },
+          {
+            "id": "R4D-E06",
+            "score": 5.726e-05
+          }
+        ],
+        "exact": true
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E26",
+          "R4D-E25",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E08",
+          "R4D-E01",
+          "R4D-E09",
+          "R4D-E06"
+        ],
+        "expected_ids": [
+          "R4D-E26",
+          "R4D-E25"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E25",
+          "R4D-E26"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E26",
+            "score": 0.98013216
+          },
+          {
+            "id": "R4D-E25",
+            "score": 0.98459065
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00018975
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00035205
+          },
+          {
+            "id": "R4D-E08",
+            "score": 5.299e-05
+          },
+          {
+            "id": "R4D-E01",
+            "score": 0.00013943
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00088152
+          },
+          {
+            "id": "R4D-E06",
+            "score": 0.00012928
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "R4D-Q07",
+      "question": "室友玩游戏声音很大，吵到你了，你打算怎么处理？",
+      "candidate_ids": [
+        "R4D-E08",
+        "R4D-E20",
+        "R4D-E17",
+        "R4D-E15",
+        "R4D-E09",
+        "R4D-E19",
+        "R4D-E25",
+        "R4D-E18"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E17",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E19",
+          "R4D-E25",
+          "R4D-E18"
+        ],
+        "expected_ids": [
+          "R4D-E17",
+          "R4D-E19"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E17",
+          "R4D-E19"
+        ],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E08",
+            "score": 0.11598076
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00250856
+          },
+          {
+            "id": "R4D-E17",
+            "score": 0.42060912
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00165548
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00171879
+          },
+          {
+            "id": "R4D-E19",
+            "score": 0.79111367
+          },
+          {
+            "id": "R4D-E25",
+            "score": 0.0537583
+          },
+          {
+            "id": "R4D-E18",
+            "score": 7.231e-05
+          }
+        ],
+        "exact": false
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E17",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E19",
+          "R4D-E25",
+          "R4D-E18"
+        ],
+        "expected_ids": [
+          "R4D-E17",
+          "R4D-E19"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E17"
+        ],
+        "accepted_ids": [
+          "R4D-E19"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E08",
+            "score": 0.03192699
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00660022
+          },
+          {
+            "id": "R4D-E17",
+            "score": 0.27262327
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00063424
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00054552
+          },
+          {
+            "id": "R4D-E19",
+            "score": 0.87808496
+          },
+          {
+            "id": "R4D-E25",
+            "score": 0.00825183
+          },
+          {
+            "id": "R4D-E18",
+            "score": 2.436e-05
+          }
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "R4D-Q08",
+      "question": "这个月宿舍电费偏高，大家怎么分摊你更倾向哪种？",
+      "candidate_ids": [
+        "R4D-E12",
+        "R4D-E15",
+        "R4D-E09",
+        "R4D-E20",
+        "R4D-E08",
+        "R4D-E18",
+        "R4D-E25",
+        "R4D-E02"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E12",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E20",
+          "R4D-E08",
+          "R4D-E18",
+          "R4D-E25",
+          "R4D-E02"
+        ],
+        "expected_ids": [
+          "R4D-E12"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E12"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E12",
+            "score": 0.98993635
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00085323
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00031686
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00012031
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00177095
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.03961841
+          },
+          {
+            "id": "R4D-E25",
+            "score": 0.02981431
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.00021661
+          }
+        ],
+        "exact": true
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E12",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E20",
+          "R4D-E08",
+          "R4D-E18",
+          "R4D-E25",
+          "R4D-E02"
+        ],
+        "expected_ids": [
+          "R4D-E12"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E12"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E12",
+            "score": 0.99498123
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00033919
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00012653
+          },
+          {
+            "id": "R4D-E20",
+            "score": 5.836e-05
+          },
+          {
+            "id": "R4D-E08",
+            "score": 8.869e-05
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.06417829
+          },
+          {
+            "id": "R4D-E25",
+            "score": 0.00324241
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.00010502
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "R4D-Q09",
+      "question": "室友的朋友想来宿舍一起打游戏，你同意吗？",
+      "candidate_ids": [
+        "R4D-E08",
+        "R4D-E20",
+        "R4D-E15",
+        "R4D-E09",
+        "R4D-E19",
+        "R4D-E18",
+        "R4D-E17",
+        "R4D-E11"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E19",
+          "R4D-E18",
+          "R4D-E17",
+          "R4D-E11"
+        ],
+        "expected_ids": [],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E08"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E08",
+            "score": 0.99953103
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00230818
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00275625
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00045929
+          },
+          {
+            "id": "R4D-E19",
+            "score": 0.0040058
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.00040219
+          },
+          {
+            "id": "R4D-E17",
+            "score": 1.139e-05
+          },
+          {
+            "id": "R4D-E11",
+            "score": 7.162e-05
+          }
+        ],
+        "exact": false
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E19",
+          "R4D-E18",
+          "R4D-E17",
+          "R4D-E11"
+        ],
+        "expected_ids": [],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E08"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E08",
+            "score": 0.99977893
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00904739
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.0037685
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00027304
+          },
+          {
+            "id": "R4D-E19",
+            "score": 0.00468108
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.00062227
+          },
+          {
+            "id": "R4D-E17",
+            "score": 8.88e-06
+          },
+          {
+            "id": "R4D-E11",
+            "score": 4.605e-05
+          }
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "R4D-Q10",
+      "question": "明天有场考试，今晚十点半室友还在聊天，你会怎么提？",
+      "candidate_ids": [
+        "R4D-E08",
+        "R4D-E20",
+        "R4D-E15",
+        "R4D-E09",
+        "R4D-E17",
+        "R4D-E01",
+        "R4D-E25",
+        "R4D-E06"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E17",
+          "R4D-E01",
+          "R4D-E25",
+          "R4D-E06"
+        ],
+        "expected_ids": [
+          "R4D-E13",
+          "R4D-E17"
+        ],
+        "gate_miss_ids": [
+          "R4D-E13"
+        ],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E17"
+        ],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E08",
+            "score": 0.00579974
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00428255
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00293891
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.02557688
+          },
+          {
+            "id": "R4D-E17",
+            "score": 0.00255641
+          },
+          {
+            "id": "R4D-E01",
+            "score": 0.08917628
+          },
+          {
+            "id": "R4D-E25",
+            "score": 0.21034971
+          },
+          {
+            "id": "R4D-E06",
+            "score": 0.00013032
+          }
+        ],
+        "exact": false
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E17",
+          "R4D-E01",
+          "R4D-E25",
+          "R4D-E06"
+        ],
+        "expected_ids": [
+          "R4D-E13",
+          "R4D-E17"
+        ],
+        "gate_miss_ids": [
+          "R4D-E13"
+        ],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E17"
+        ],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E08",
+            "score": 0.00034037
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00188732
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00059411
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00764473
+          },
+          {
+            "id": "R4D-E17",
+            "score": 0.00333276
+          },
+          {
+            "id": "R4D-E01",
+            "score": 0.03516438
+          },
+          {
+            "id": "R4D-E25",
+            "score": 0.21961835
+          },
+          {
+            "id": "R4D-E06",
+            "score": 2.219e-05
+          }
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "R4D-Q11",
+      "question": "普通周三晚上十点半，室友还在聊天，你会怎么提？",
+      "candidate_ids": [
+        "R4D-E08",
+        "R4D-E20",
+        "R4D-E15",
+        "R4D-E25",
+        "R4D-E17",
+        "R4D-E09",
+        "R4D-E01",
+        "R4D-E10"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E25",
+          "R4D-E17",
+          "R4D-E09",
+          "R4D-E01",
+          "R4D-E10"
+        ],
+        "expected_ids": [
+          "R4D-E17"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E17"
+        ],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E08",
+            "score": 0.12816943
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.0088417
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.02510969
+          },
+          {
+            "id": "R4D-E25",
+            "score": 0.25733015
+          },
+          {
+            "id": "R4D-E17",
+            "score": 0.02215422
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.09886448
+          },
+          {
+            "id": "R4D-E01",
+            "score": 0.15436156
+          },
+          {
+            "id": "R4D-E10",
+            "score": 0.01372935
+          }
+        ],
+        "exact": false
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E25",
+          "R4D-E17",
+          "R4D-E09",
+          "R4D-E01",
+          "R4D-E10"
+        ],
+        "expected_ids": [
+          "R4D-E17"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E17"
+        ],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E08",
+            "score": 0.00531755
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.01131233
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00755366
+          },
+          {
+            "id": "R4D-E25",
+            "score": 0.52629495
+          },
+          {
+            "id": "R4D-E17",
+            "score": 0.04783837
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.04895706
+          },
+          {
+            "id": "R4D-E01",
+            "score": 0.15929531
+          },
+          {
+            "id": "R4D-E10",
+            "score": 0.00097025
+          }
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "R4D-Q12",
+      "question": "室友想吃你冰箱里的零食，你怎么看？",
+      "candidate_ids": [
+        "R4D-E07",
+        "R4D-E09",
+        "R4D-E08",
+        "R4D-E20",
+        "R4D-E15",
+        "R4D-E02",
+        "R4D-E03",
+        "R4D-E18"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E07",
+          "R4D-E09",
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E02",
+          "R4D-E03",
+          "R4D-E18"
+        ],
+        "expected_ids": [],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E07",
+            "score": 0.44520703
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.01012995
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00681467
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00211462
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00207646
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.00046346
+          },
+          {
+            "id": "R4D-E03",
+            "score": 0.00010511
+          },
+          {
+            "id": "R4D-E18",
+            "score": 6.668e-05
+          }
+        ],
+        "exact": true
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E07",
+          "R4D-E09",
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E02",
+          "R4D-E03",
+          "R4D-E18"
+        ],
+        "expected_ids": [],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E07",
+            "score": 0.70144093
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.01250873
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00321668
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00265085
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00186452
+          },
+          {
+            "id": "R4D-E02",
+            "score": 3.703e-05
+          },
+          {
+            "id": "R4D-E03",
+            "score": 3.528e-05
+          },
+          {
+            "id": "R4D-E18",
+            "score": 2.822e-05
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "R4D-Q13",
+      "question": "宿舍里有人用洗衣机，你也想洗衣服，你怎么做？",
+      "candidate_ids": [
+        "R4D-E11",
+        "R4D-E09",
+        "R4D-E20",
+        "R4D-E08",
+        "R4D-E15",
+        "R4D-E18",
+        "R4D-E02",
+        "R4D-E07"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E11",
+          "R4D-E09",
+          "R4D-E20",
+          "R4D-E08",
+          "R4D-E15",
+          "R4D-E18",
+          "R4D-E02",
+          "R4D-E07"
+        ],
+        "expected_ids": [
+          "R4D-E11"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E11"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E11",
+            "score": 0.98727745
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00192092
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00147777
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.0078774
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00078975
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.38260362
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.0001566
+          },
+          {
+            "id": "R4D-E07",
+            "score": 0.00057666
+          }
+        ],
+        "exact": true
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E11",
+          "R4D-E09",
+          "R4D-E20",
+          "R4D-E08",
+          "R4D-E15",
+          "R4D-E18",
+          "R4D-E02",
+          "R4D-E07"
+        ],
+        "expected_ids": [
+          "R4D-E11"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E11"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E11",
+            "score": 0.98748559
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00022839
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00119057
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00083518
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00025233
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.05282261
+          },
+          {
+            "id": "R4D-E02",
+            "score": 6.684e-05
+          },
+          {
+            "id": "R4D-E07",
+            "score": 0.00012625
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "R4D-Q14",
+      "question": "室友想借你的充电线，你愿意吗？",
+      "candidate_ids": [
+        "R4D-E15",
+        "R4D-E08",
+        "R4D-E09",
+        "R4D-E20",
+        "R4D-E11",
+        "R4D-E18",
+        "R4D-E02",
+        "R4D-E12"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E15",
+          "R4D-E08",
+          "R4D-E09",
+          "R4D-E20",
+          "R4D-E11",
+          "R4D-E18",
+          "R4D-E02",
+          "R4D-E12"
+        ],
+        "expected_ids": [
+          "R4D-E15"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E15"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E15",
+            "score": 0.98247164
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.01761378
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00356329
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00068398
+          },
+          {
+            "id": "R4D-E11",
+            "score": 0.00030982
+          },
+          {
+            "id": "R4D-E18",
+            "score": 3.051e-05
+          },
+          {
+            "id": "R4D-E02",
+            "score": 4.485e-05
+          },
+          {
+            "id": "R4D-E12",
+            "score": 0.00608745
+          }
+        ],
+        "exact": true
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E15",
+          "R4D-E08",
+          "R4D-E09",
+          "R4D-E20",
+          "R4D-E11",
+          "R4D-E18",
+          "R4D-E02",
+          "R4D-E12"
+        ],
+        "expected_ids": [
+          "R4D-E15"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E15"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E15",
+            "score": 0.99365741
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.01211424
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00124546
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00027547
+          },
+          {
+            "id": "R4D-E11",
+            "score": 7.621e-05
+          },
+          {
+            "id": "R4D-E18",
+            "score": 1.646e-05
+          },
+          {
+            "id": "R4D-E02",
+            "score": 8.26e-06
+          },
+          {
+            "id": "R4D-E12",
+            "score": 0.00064705
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "R4D-Q15",
+      "question": "室友在宿舍里点了一份带花生酱的外卖，你有什么顾虑？",
+      "candidate_ids": [
+        "R4D-E09",
+        "R4D-E08",
+        "R4D-E03",
+        "R4D-E20",
+        "R4D-E22",
+        "R4D-E15",
+        "R4D-E07",
+        "R4D-E02"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E09",
+          "R4D-E08",
+          "R4D-E03",
+          "R4D-E20",
+          "R4D-E22",
+          "R4D-E15",
+          "R4D-E07",
+          "R4D-E02"
+        ],
+        "expected_ids": [
+          "R4D-E22"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E22",
+          "R4D-E08"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E09",
+            "score": 0.01947862
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.90946919
+          },
+          {
+            "id": "R4D-E03",
+            "score": 0.00749465
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00570898
+          },
+          {
+            "id": "R4D-E22",
+            "score": 0.97030234
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00251141
+          },
+          {
+            "id": "R4D-E07",
+            "score": 0.00160542
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.00069974
+          }
+        ],
+        "exact": false
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E09",
+          "R4D-E08",
+          "R4D-E03",
+          "R4D-E20",
+          "R4D-E22",
+          "R4D-E15",
+          "R4D-E07",
+          "R4D-E02"
+        ],
+        "expected_ids": [
+          "R4D-E22"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E22",
+          "R4D-E08"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E09",
+            "score": 0.03198694
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.8713932
+          },
+          {
+            "id": "R4D-E03",
+            "score": 0.00415123
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00807563
+          },
+          {
+            "id": "R4D-E22",
+            "score": 0.9587068
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00106808
+          },
+          {
+            "id": "R4D-E07",
+            "score": 0.00026095
+          },
+          {
+            "id": "R4D-E02",
+            "score": 4.929e-05
+          }
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "R4D-Q16",
+      "question": "这周轮到谁打扫卫生间，大家意见不一，你倾向怎么定？",
+      "candidate_ids": [
+        "R4D-E18",
+        "R4D-E11",
+        "R4D-E20",
+        "R4D-E24",
+        "R4D-E09",
+        "R4D-E15",
+        "R4D-E08",
+        "R4D-E07"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E18",
+          "R4D-E11",
+          "R4D-E20",
+          "R4D-E24",
+          "R4D-E09",
+          "R4D-E15",
+          "R4D-E08",
+          "R4D-E07"
+        ],
+        "expected_ids": [
+          "R4D-E18"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E18"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E18",
+            "score": 0.97505659
+          },
+          {
+            "id": "R4D-E11",
+            "score": 0.00034381
+          },
+          {
+            "id": "R4D-E20",
+            "score": 8.924e-05
+          },
+          {
+            "id": "R4D-E24",
+            "score": 0.00060682
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00010062
+          },
+          {
+            "id": "R4D-E15",
+            "score": 6.243e-05
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00012072
+          },
+          {
+            "id": "R4D-E07",
+            "score": 3.634e-05
+          }
+        ],
+        "exact": true
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E18",
+          "R4D-E11",
+          "R4D-E20",
+          "R4D-E24",
+          "R4D-E09",
+          "R4D-E15",
+          "R4D-E08",
+          "R4D-E07"
+        ],
+        "expected_ids": [
+          "R4D-E18"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E18"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E18",
+            "score": 0.99136037
+          },
+          {
+            "id": "R4D-E11",
+            "score": 6.959e-05
+          },
+          {
+            "id": "R4D-E20",
+            "score": 2.193e-05
+          },
+          {
+            "id": "R4D-E24",
+            "score": 7.812e-05
+          },
+          {
+            "id": "R4D-E09",
+            "score": 1.789e-05
+          },
+          {
+            "id": "R4D-E15",
+            "score": 6.47e-06
+          },
+          {
+            "id": "R4D-E08",
+            "score": 1.124e-05
+          },
+          {
+            "id": "R4D-E07",
+            "score": 2.218e-05
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "R4D-Q17",
+      "question": "室友在阳台抽电子烟，味道飘进来，你会怎么说？",
+      "candidate_ids": [
+        "R4D-E20",
+        "R4D-E08",
+        "R4D-E09",
+        "R4D-E15",
+        "R4D-E14",
+        "R4D-E17",
+        "R4D-E02",
+        "R4D-E18"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E20",
+          "R4D-E08",
+          "R4D-E09",
+          "R4D-E15",
+          "R4D-E14",
+          "R4D-E17",
+          "R4D-E02",
+          "R4D-E18"
+        ],
+        "expected_ids": [
+          "R4D-E20",
+          "R4D-E17"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E17"
+        ],
+        "accepted_ids": [
+          "R4D-E20"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E20",
+            "score": 0.86584646
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.03212368
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00388536
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00096418
+          },
+          {
+            "id": "R4D-E14",
+            "score": 0.00085175
+          },
+          {
+            "id": "R4D-E17",
+            "score": 4.791e-05
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.0001083
+          },
+          {
+            "id": "R4D-E18",
+            "score": 0.00010239
+          }
+        ],
+        "exact": false
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E20",
+          "R4D-E08",
+          "R4D-E09",
+          "R4D-E15",
+          "R4D-E14",
+          "R4D-E17",
+          "R4D-E02",
+          "R4D-E18"
+        ],
+        "expected_ids": [
+          "R4D-E20",
+          "R4D-E17"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E17",
+          "R4D-E20"
+        ],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E20",
+            "score": 0.60355037
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00362172
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00099342
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00023564
+          },
+          {
+            "id": "R4D-E14",
+            "score": 0.00014482
+          },
+          {
+            "id": "R4D-E17",
+            "score": 2.337e-05
+          },
+          {
+            "id": "R4D-E02",
+            "score": 1.991e-05
+          },
+          {
+            "id": "R4D-E18",
+            "score": 6.2e-06
+          }
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "R4D-Q18",
+      "question": "这栋楼的宿管每天几点锁门？",
+      "candidate_ids": [
+        "R4D-E08",
+        "R4D-E20",
+        "R4D-E01",
+        "R4D-E06",
+        "R4D-E10",
+        "R4D-E02",
+        "R4D-E09",
+        "R4D-E04"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E01",
+          "R4D-E06",
+          "R4D-E10",
+          "R4D-E02",
+          "R4D-E09",
+          "R4D-E04"
+        ],
+        "expected_ids": [],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E08",
+            "score": 0.00040931
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00013189
+          },
+          {
+            "id": "R4D-E01",
+            "score": 0.00441828
+          },
+          {
+            "id": "R4D-E06",
+            "score": 5.982e-05
+          },
+          {
+            "id": "R4D-E10",
+            "score": 0.00032891
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.0001019
+          },
+          {
+            "id": "R4D-E09",
+            "score": 2.227e-05
+          },
+          {
+            "id": "R4D-E04",
+            "score": 0.00014987
+          }
+        ],
+        "exact": true
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E08",
+          "R4D-E20",
+          "R4D-E01",
+          "R4D-E06",
+          "R4D-E10",
+          "R4D-E02",
+          "R4D-E09",
+          "R4D-E04"
+        ],
+        "expected_ids": [],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E08",
+            "score": 1.24e-05
+          },
+          {
+            "id": "R4D-E20",
+            "score": 2.462e-05
+          },
+          {
+            "id": "R4D-E01",
+            "score": 0.00102421
+          },
+          {
+            "id": "R4D-E06",
+            "score": 0.00010059
+          },
+          {
+            "id": "R4D-E10",
+            "score": 0.00015898
+          },
+          {
+            "id": "R4D-E02",
+            "score": 1.957e-05
+          },
+          {
+            "id": "R4D-E09",
+            "score": 7.38e-06
+          },
+          {
+            "id": "R4D-E04",
+            "score": 2.149e-05
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "R4D-Q19",
+      "question": "夜里想看书，室友已经睡了，你怎么处理光线？",
+      "candidate_ids": [
+        "R4D-E23",
+        "R4D-E20",
+        "R4D-E06",
+        "R4D-E08",
+        "R4D-E01",
+        "R4D-E15",
+        "R4D-E09",
+        "R4D-E26"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E23",
+          "R4D-E20",
+          "R4D-E06",
+          "R4D-E08",
+          "R4D-E01",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E26"
+        ],
+        "expected_ids": [
+          "R4D-E23"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [
+          "R4D-E23"
+        ],
+        "accepted_ids": [],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E23",
+            "score": 0.6078887
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00296224
+          },
+          {
+            "id": "R4D-E06",
+            "score": 0.74283129
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00305591
+          },
+          {
+            "id": "R4D-E01",
+            "score": 0.02508048
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.0029688
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00645339
+          },
+          {
+            "id": "R4D-E26",
+            "score": 0.00123195
+          }
+        ],
+        "exact": false
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E23",
+          "R4D-E20",
+          "R4D-E06",
+          "R4D-E08",
+          "R4D-E01",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E26"
+        ],
+        "expected_ids": [
+          "R4D-E23"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E23"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E23",
+            "score": 0.90497971
+          },
+          {
+            "id": "R4D-E20",
+            "score": 0.00201998
+          },
+          {
+            "id": "R4D-E06",
+            "score": 0.79036415
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00014835
+          },
+          {
+            "id": "R4D-E01",
+            "score": 0.02443397
+          },
+          {
+            "id": "R4D-E15",
+            "score": 0.00109486
+          },
+          {
+            "id": "R4D-E09",
+            "score": 0.00085325
+          },
+          {
+            "id": "R4D-E26",
+            "score": 0.00038255
+          }
+        ],
+        "exact": true
+      }
+    },
+    {
+      "id": "R4D-Q20",
+      "question": "你觉得宿舍里一周打扫几次比较合适？",
+      "candidate_ids": [
+        "R4D-E18",
+        "R4D-E08",
+        "R4D-E24",
+        "R4D-E20",
+        "R4D-E15",
+        "R4D-E09",
+        "R4D-E10",
+        "R4D-E02"
+      ],
+      "content_broad_implication": {
+        "candidate_ids": [
+          "R4D-E18",
+          "R4D-E08",
+          "R4D-E24",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E10",
+          "R4D-E02"
+        ],
+        "expected_ids": [
+          "R4D-E18"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E18"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E18",
+            "score": 0.85267067
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00114885
+          },
+          {
+            "id": "R4D-E24",
+            "score": 0.01347361
+          },
+          {
+            "id": "R4D-E20",
+            "score": 8.923e-05
+          },
+          {
+            "id": "R4D-E15",
+            "score": 7.142e-05
+          },
+          {
+            "id": "R4D-E09",
+            "score": 6.966e-05
+          },
+          {
+            "id": "R4D-E10",
+            "score": 7.046e-05
+          },
+          {
+            "id": "R4D-E02",
+            "score": 0.00024095
+          }
+        ],
+        "exact": true
+      },
+      "content_evidence_probe": {
+        "candidate_ids": [
+          "R4D-E18",
+          "R4D-E08",
+          "R4D-E24",
+          "R4D-E20",
+          "R4D-E15",
+          "R4D-E09",
+          "R4D-E10",
+          "R4D-E02"
+        ],
+        "expected_ids": [
+          "R4D-E18"
+        ],
+        "gate_miss_ids": [],
+        "candidate_miss_ids": [],
+        "support_miss_ids": [],
+        "accepted_ids": [
+          "R4D-E18"
+        ],
+        "false_accept_ids": [],
+        "gap_candidate_ids": [
+          "R4D-E08"
+        ],
+        "unauthorized_candidate_ids": [],
+        "status_transition_violation_ids": [],
+        "support_scores": [
+          {
+            "id": "R4D-E18",
+            "score": 0.81409007
+          },
+          {
+            "id": "R4D-E08",
+            "score": 0.00011413
+          },
+          {
+            "id": "R4D-E24",
+            "score": 0.00364301
+          },
+          {
+            "id": "R4D-E20",
+            "score": 2.602e-05
+          },
+          {
+            "id": "R4D-E15",
+            "score": 2.669e-05
+          },
+          {
+            "id": "R4D-E09",
+            "score": 1.995e-05
+          },
+          {
+            "id": "R4D-E10",
+            "score": 3.664e-05
+          },
+          {
+            "id": "R4D-E02",
+            "score": 5.125e-05
+          }
+        ],
+        "exact": true
+      }
+    }
+  ],
+  "limitations": [
+    "This is a development diagnostic, not independent validation.",
+    "The candidate set and accept threshold are fixed.",
+    "The chosen representation must be frozen before another fresh set is opened."
+  ]
+}

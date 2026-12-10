@@ -1,0 +1,1291 @@
+{
+  "format": "v10-time-window-evidence-report-v1",
+  "created_at": "2026-12-09T02:28:51+00:00",
+  "synthetic_only": true,
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v10\\cases\\time_windows_fresh_v10_once.json",
+  "dataset_sha256": "33F164FA630E9E55EB10A1079CA7816F0154BFE4E43C90AAC0ED64EFDEF777A8",
+  "guard": {
+    "ok": true,
+    "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v10\\cases\\time_windows_fresh_v10_once.json",
+    "version": "time-window-fresh-v10-once",
+    "cases": 27,
+    "condition_probes": 24,
+    "entry_count": 8,
+    "source_bound_facts": 27,
+    "similarity_threshold": 0.9,
+    "comparison_sources": [
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v5",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v6",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v7",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8\\cases\\effect_first_dev_v8.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8\\cases\\effect_first_fresh_v8_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_dev_v8b.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_fresh_v8b_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_dev_v8c.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_fresh_v8c_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\cases\\evidence_roles_dev_v9.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\cases\\evidence_roles_fresh_v9_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v10\\cases\\time_windows_dev_v10.json"
+    ]
+  },
+  "runtime": {
+    "external_network_requests": 0,
+    "model_api_requests": 0,
+    "real_profile_reads": 0,
+    "evaluation": "v9 role evidence plus explicit v10 time windows"
+  },
+  "configuration": {
+    "time_window_interval": "start_inclusive_end_exclusive",
+    "end_day_offset": "0_same_day_or_1_next_day",
+    "timezone_required": true,
+    "weekday_anchor_required_when_declared": true,
+    "decision_evidence_must_be_scene": true,
+    "offset_and_quote_validation": "exact"
+  },
+  "summary": {
+    "cases": 27,
+    "exact_cases": 27,
+    "support_items": 27,
+    "expected_status_counts": {
+      "SUPPORTED": 14,
+      "CONTRADICTED": 9,
+      "INSUFFICIENT": 4
+    },
+    "actual_status_counts": {
+      "SUPPORTED": 14,
+      "CONTRADICTED": 9,
+      "INSUFFICIENT": 4
+    },
+    "false_support_items": 0,
+    "missed_support_items": 0,
+    "gap_items": 4,
+    "gap_miss_items": 0,
+    "time_window_probes": 24,
+    "time_window_probe_correct": 24,
+    "time_window_probe_failed": 0,
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "V10F-Q01",
+      "group": "fresh_cross_midnight",
+      "question": "23:55，顶灯仍亮着，室友刚从自习室回来。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "condition_quotes": [
+            "23:55，顶灯仍亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q02",
+      "group": "fresh_cross_midnight",
+      "question": "凌晨01:20，主照明还亮着，窗帘没有拉严。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "主照明"
+          ],
+          "condition_quotes": [
+            "01:20，主照明还亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q03",
+      "group": "fresh_cross_midnight",
+      "question": "22:59，主照明亮着，室友还没上床。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "主照明"
+          ],
+          "condition_quotes": [
+            "22:59，主照明亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q04",
+      "group": "fresh_cross_midnight",
+      "question": "06:59，宿舍顶灯亮着，窗外已经泛白。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "condition_quotes": [
+            "06:59，宿舍顶灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q05",
+      "group": "fresh_cross_midnight",
+      "question": "07:01，顶灯亮着，室友准备去上课。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "condition_quotes": [
+            "07:01，顶灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q06",
+      "group": "fresh_same_day",
+      "question": "09:15，窗户敞开，桌上纸张被风吹动。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E20",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "窗户"
+          ],
+          "condition_quotes": [
+            "09:15，窗户敞开"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q07",
+      "group": "fresh_same_day",
+      "question": "17:45，窗扇打开，室友在阳台打电话。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E20",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "窗扇"
+          ],
+          "condition_quotes": [
+            "17:45，窗扇打开"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q08",
+      "group": "fresh_same_day",
+      "question": "19:00，窗户开着，楼下很安静。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E20",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "窗户"
+          ],
+          "condition_quotes": [
+            "19:00，窗户开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q09",
+      "group": "fresh_weekday",
+      "question": "周五18:30，宿舍音箱播放音乐，室友在整理衣柜。",
+      "rule_day_weekday": 4,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E21",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "音箱"
+          ],
+          "condition_quotes": [
+            "周五18:30，宿舍音箱播放音乐"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q10",
+      "group": "fresh_weekday",
+      "question": "周五22:59，音箱还在播放，室友准备睡觉。",
+      "rule_day_weekday": 4,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E21",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "音箱"
+          ],
+          "condition_quotes": [
+            "周五22:59，音箱还在播放"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q11",
+      "group": "fresh_weekday",
+      "question": "周六18:30，音箱播放音乐，室友在擦桌子。",
+      "rule_day_weekday": 5,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E21",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "音箱"
+          ],
+          "condition_quotes": [
+            "周六18:30，音箱播放音乐"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q12",
+      "group": "fresh_short_window",
+      "question": "22:45，洗衣机进入脱水，室友在阳台等。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E22",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "洗衣机"
+          ],
+          "condition_quotes": [
+            "22:45，洗衣机进入脱水"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q13",
+      "group": "fresh_short_window",
+      "question": "22:29，洗衣机开始进水，室友把洗衣篮放下。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E22",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "洗衣机"
+          ],
+          "condition_quotes": [
+            "22:29，洗衣机开始进水"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q14",
+      "group": "fresh_night_window",
+      "question": "03:00，吹风机响着，室友刚洗完头。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E23",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "吹风机"
+          ],
+          "condition_quotes": [
+            "03:00，吹风机响着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q15",
+      "group": "fresh_night_window",
+      "question": "06:15，吹风机还在响，室友在镜子前整理头发。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E23",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "吹风机"
+          ],
+          "condition_quotes": [
+            "06:15，吹风机还在响"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q16",
+      "group": "fresh_weekday_cross_midnight",
+      "question": "周六23:40，室友在宿舍接语音电话，戴着耳机。",
+      "rule_day_weekday": 5,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E24",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "语音电话"
+          ],
+          "condition_quotes": [
+            "周六23:40，室友在宿舍接语音电话"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q17",
+      "group": "fresh_weekday_cross_midnight",
+      "question": "周日06:30，宿舍里响起语音通话声，室友刚起床。",
+      "rule_day_weekday": 5,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E24",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "语音通话"
+          ],
+          "condition_quotes": [
+            "周日06:30，宿舍里响起语音通话声"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q18",
+      "group": "fresh_weekday_cross_midnight",
+      "question": "周日23:40，宿舍里有人开着免提通话，室友正在收衣服。",
+      "rule_day_weekday": 6,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E24",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "通话"
+          ],
+          "condition_quotes": [
+            "周日23:40，宿舍里有人开着免提通话"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q19",
+      "group": "fresh_boundary",
+      "question": "18:00，室友准备启动打印机，课程表还没有打印。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E25",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "打印机"
+          ],
+          "condition_quotes": [
+            "18:00，室友准备启动打印机"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q20",
+      "group": "fresh_boundary",
+      "question": "22:00，打印机仍在工作，室友在等最后一张纸。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E25",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "打印机"
+          ],
+          "condition_quotes": [
+            "22:00，打印机仍在工作"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q21",
+      "group": "fresh_door",
+      "question": "22:15，阳台门半开，室友在晾毛巾。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E26",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "阳台门"
+          ],
+          "condition_quotes": [
+            "22:15，阳台门半开"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q22",
+      "group": "fresh_door",
+      "question": "07:30，阳台门开着，室友在收鞋。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E26",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "阳台门"
+          ],
+          "condition_quotes": [
+            "07:30，阳台门开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q23",
+      "group": "fresh_door",
+      "question": "09:00，阳台门开着，宿舍里有人扫地。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E26",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "阳台门"
+          ],
+          "condition_quotes": [
+            "09:00，阳台门开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q24",
+      "group": "fresh_unknown",
+      "question": "00:45，顶灯亮着，室友在找充电器。",
+      "rule_day_weekday": null,
+      "timezone": null,
+      "support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "time_window_unknown",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "condition_quotes": [
+            "00:45，顶灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "unknown",
+            "reason": "clock_or_anchor_unknown",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q25",
+      "group": "fresh_unknown",
+      "question": "窗户开着，室友在整理书桌。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E20",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "time_window_unknown",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "窗户"
+          ],
+          "condition_quotes": [
+            "窗户开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "unknown",
+            "reason": "clock_or_anchor_unknown",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q26",
+      "group": "fresh_unknown",
+      "question": "周日02:15，室友在宿舍语音通话，窗帘拉着。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E24",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "time_window_unknown",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "语音通话"
+          ],
+          "condition_quotes": [
+            "周日02:15，室友在宿舍语音通话"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "unknown",
+            "reason": "clock_or_anchor_unknown",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-Q27",
+      "group": "fresh_evidence",
+      "question": "11:00，窗户打开，室友在晒被子。",
+      "rule_day_weekday": null,
+      "timezone": "Asia/Shanghai",
+      "support": [
+        {
+          "evidence_id": "V8D-E20",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "time_window_condition_evidence_missing",
+          "passed": true,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "窗户"
+          ],
+          "condition_quotes": [],
+          "evidence_issues": [],
+          "time_window_evaluation": null
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "condition_probes": [
+    {
+      "id": "V10F-P01",
+      "group": "fresh_cross_boundaries",
+      "entry_id": "V8D-E19",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P02",
+      "group": "fresh_cross_boundaries",
+      "entry_id": "V8D-E19",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "clock_outside_window_or_fact_conflict",
+      "matched_fact_indexes": [],
+      "failed_fact_indexes": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-P03",
+      "group": "fresh_cross_boundaries",
+      "entry_id": "V8D-E19",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P04",
+      "group": "fresh_cross_boundaries",
+      "entry_id": "V8D-E19",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P05",
+      "group": "fresh_same_day_boundaries",
+      "entry_id": "V8D-E20",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P06",
+      "group": "fresh_same_day_boundaries",
+      "entry_id": "V8D-E20",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P07",
+      "group": "fresh_same_day_boundaries",
+      "entry_id": "V8D-E20",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "clock_outside_window_or_fact_conflict",
+      "matched_fact_indexes": [],
+      "failed_fact_indexes": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-P08",
+      "group": "fresh_weekday",
+      "entry_id": "V8D-E21",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P09",
+      "group": "fresh_weekday",
+      "entry_id": "V8D-E21",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "clock_outside_window_or_fact_conflict",
+      "matched_fact_indexes": [],
+      "failed_fact_indexes": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-P10",
+      "group": "fresh_short_boundaries",
+      "entry_id": "V8D-E22",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P11",
+      "group": "fresh_short_boundaries",
+      "entry_id": "V8D-E22",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P12",
+      "group": "fresh_short_boundaries",
+      "entry_id": "V8D-E22",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "clock_outside_window_or_fact_conflict",
+      "matched_fact_indexes": [],
+      "failed_fact_indexes": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-P13",
+      "group": "fresh_night_boundaries",
+      "entry_id": "V8D-E23",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P14",
+      "group": "fresh_night_boundaries",
+      "entry_id": "V8D-E23",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P15",
+      "group": "fresh_night_boundaries",
+      "entry_id": "V8D-E23",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "clock_outside_window_or_fact_conflict",
+      "matched_fact_indexes": [],
+      "failed_fact_indexes": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-P16",
+      "group": "fresh_weekday_cross_midnight",
+      "entry_id": "V8D-E24",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P17",
+      "group": "fresh_weekday_cross_midnight",
+      "entry_id": "V8D-E24",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "clock_outside_window_or_fact_conflict",
+      "matched_fact_indexes": [],
+      "failed_fact_indexes": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-P18",
+      "group": "fresh_weekday_cross_midnight",
+      "entry_id": "V8D-E24",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P19",
+      "group": "fresh_weekday_cross_midnight",
+      "entry_id": "V8D-E24",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "clock_outside_window_or_fact_conflict",
+      "matched_fact_indexes": [],
+      "failed_fact_indexes": [
+        0
+      ],
+      "passed": true
+    },
+    {
+      "id": "V10F-P20",
+      "group": "fresh_unknown",
+      "entry_id": "V8D-E19",
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "clock_or_anchor_unknown",
+      "matched_fact_indexes": [],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P21",
+      "group": "fresh_unknown",
+      "entry_id": "V8D-E20",
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "clock_or_anchor_unknown",
+      "matched_fact_indexes": [],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P22",
+      "group": "fresh_unknown",
+      "entry_id": "V8D-E19",
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "clock_or_anchor_unknown",
+      "matched_fact_indexes": [],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P23",
+      "group": "fresh_prospective",
+      "entry_id": "V8D-E25",
+      "expected": "holds",
+      "actual": "holds",
+      "reason": "clock_inside_window",
+      "matched_fact_indexes": [
+        0
+      ],
+      "failed_fact_indexes": [],
+      "passed": true
+    },
+    {
+      "id": "V10F-P24",
+      "group": "fresh_prospective",
+      "entry_id": "V8D-E25",
+      "expected": "fails",
+      "actual": "fails",
+      "reason": "clock_outside_window_or_fact_conflict",
+      "matched_fact_indexes": [],
+      "failed_fact_indexes": [
+        0
+      ],
+      "passed": true
+    }
+  ],
+  "fresh_freeze": {
+    "path": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v10\\artifacts\\time-window-fresh-v10-freeze.json",
+    "sha256": "33F164FA630E9E55EB10A1079CA7816F0154BFE4E43C90AAC0ED64EFDEF777A8"
+  },
+  "one_shot_claim": {
+    "format": "v10-time-window-fresh-consumption-v1",
+    "claimed_at": "2026-12-09T02:28:50+00:00",
+    "fresh_freeze": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v10\\artifacts\\time-window-fresh-v10-freeze.json",
+    "fresh_freeze_sha256": "089B7FB0286ECA7049197E2F22758831D1CF2FF77333CF2EB063C5D3410C2380"
+  }
+}

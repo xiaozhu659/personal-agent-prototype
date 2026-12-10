@@ -1,0 +1,1291 @@
+{
+  "format": "support-rerank-fresh-v4-report-v1",
+  "date": "2026-12-07",
+  "synthetic_only": true,
+  "purpose": "fresh_one_shot_validation",
+  "dataset_sha256": "E87AAF2CBC2C0DBDDD99BF671B3E9CAE02FE91BEACE79832B07ABCCC2900D030",
+  "freeze_sha256": "8FFC642B0E108426234FDEA2A1A1D59F905C6C95AFFED04198DC148DA6AECD03",
+  "model": "Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B",
+  "frozen_parameters": {
+    "recall_limit": 8,
+    "condition_accept_score": 0.8,
+    "support_accept_score": 0.8
+  },
+  "runtime": {
+    "elapsed_seconds": 193.128,
+    "model_api_requests": 0,
+    "external_network_requests": 0,
+    "real_profile_reads": 0
+  },
+  "summary": {
+    "cases": 22,
+    "exact_cases": 15,
+    "expected_items": 23,
+    "expected_gap_items": 1,
+    "gate_miss_items": 2,
+    "candidate_recall_miss_items": 1,
+    "support_miss_items": 4,
+    "false_accept_items": 1,
+    "gap_accepted_items": 1,
+    "gap_miss_items": 0,
+    "unexpected_gap_items": 0,
+    "passed": false
+  },
+  "cases": [
+    {
+      "expected_ids": [
+        "RFV4-E02"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E02"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E02"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E01",
+          "score": 0.048778
+        },
+        {
+          "id": "RFV4-E02",
+          "score": 0.990598
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.001176
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.000329
+        },
+        {
+          "id": "RFV4-E09",
+          "score": 0.003555
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 0.000581
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 8.8e-05
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 0.00158
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q01",
+      "question": "室友刚在宿舍喷了很浓的香水，你进门后会怎么反应？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [
+        "RFV4-E01"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E01"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E01"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E01",
+          "score": 0.999401
+        },
+        {
+          "id": "RFV4-E04",
+          "score": 0.00018
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 4.5e-05
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 6.8e-05
+        },
+        {
+          "id": "RFV4-E09",
+          "score": 0.000375
+        },
+        {
+          "id": "RFV4-E17",
+          "score": 9.9e-05
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 4e-06
+        },
+        {
+          "id": "RFV4-E20",
+          "score": 0.003294
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q02",
+      "question": "你晚上从外面回来，通常先怎么处理脚上的鞋？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [
+        "RFV4-E03"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E03"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E03"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E03",
+          "score": 0.850874
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.001073
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.001407
+        },
+        {
+          "id": "RFV4-E08",
+          "score": 0.000189
+        },
+        {
+          "id": "RFV4-E09",
+          "score": 2.2e-05
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.000926
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 9.9e-05
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 0.00212
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q03",
+      "question": "室友想把自己的电脑插到你的公共插排上，你会同意吗？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [
+        "RFV4-E04"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E04"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E04"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E04",
+          "score": 0.999619
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.01333
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.009253
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 0.079749
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.002306
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 0.000115
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 3.7e-05
+        },
+        {
+          "id": "RFV4-E20",
+          "score": 0.000633
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q04",
+      "question": "周三晚上室友在聊天，你正好要和家里视频，会怎么处理声音？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [
+        "RFV4-E05"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E05"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E05"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E01",
+          "score": 8.7e-05
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.994325
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.000542
+        },
+        {
+          "id": "RFV4-E08",
+          "score": 0.000347
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 0.001324
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 9.6e-05
+        },
+        {
+          "id": "RFV4-E18",
+          "score": 0.017506
+        },
+        {
+          "id": "RFV4-E20",
+          "score": 0.004693
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q05",
+      "question": "室友说会晚一点回来，让你别锁门，你会怎么安排？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [
+        "RFV4-E06",
+        "RFV4-E08"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [
+        "RFV4-E08"
+      ],
+      "accepted_ids": [
+        "RFV4-E06"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E06"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E05",
+          "score": 0.000423
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.978545
+        },
+        {
+          "id": "RFV4-E08",
+          "score": 0.089815
+        },
+        {
+          "id": "RFV4-E09",
+          "score": 1.3e-05
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 1.4e-05
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.000673
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 3.8e-05
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 6e-05
+        }
+      ],
+      "exact": false,
+      "id": "RFV4-Q06",
+      "question": "室友没洗衣液了，想让你直接从你柜子里拿，你会怎么回应？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [
+        "RFV4-E07"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E07"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E07"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E01",
+          "score": 0.00172
+        },
+        {
+          "id": "RFV4-E04",
+          "score": 0.028112
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 2.5e-05
+        },
+        {
+          "id": "RFV4-E07",
+          "score": 0.99895
+        },
+        {
+          "id": "RFV4-E09",
+          "score": 8e-06
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 9e-06
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 2.7e-05
+        },
+        {
+          "id": "RFV4-E20",
+          "score": 0.008684
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q07",
+      "question": "周五晚上你一般什么时候睡？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [
+        "RFV4-E08"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E08"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E08"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E01",
+          "score": 2.1e-05
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.001576
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.744739
+        },
+        {
+          "id": "RFV4-E08",
+          "score": 0.99968
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 0.00039
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.000613
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 4.5e-05
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 0.070611
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q08",
+      "question": "室友想打开你的私人抽屉找东西，但没有提前问你，你会怎么说？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [
+        "RFV4-E09",
+        "RFV4-E17"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E09",
+        "RFV4-E17"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E09",
+        "RFV4-E17"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E03",
+          "score": 1.3e-05
+        },
+        {
+          "id": "RFV4-E04",
+          "score": 0.000237
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.000371
+        },
+        {
+          "id": "RFV4-E09",
+          "score": 0.999803
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 5.9e-05
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 0.000263
+        },
+        {
+          "id": "RFV4-E17",
+          "score": 0.956838
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 2.9e-05
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q09",
+      "question": "地上有不少头发，但今天不是你轮值，你会处理吗？",
+      "accepted_count": 2
+    },
+    {
+      "expected_ids": [
+        "RFV4-E10"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E10"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E10"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E01",
+          "score": 0.003719
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.404511
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.144869
+        },
+        {
+          "id": "RFV4-E08",
+          "score": 0.000118
+        },
+        {
+          "id": "RFV4-E09",
+          "score": 0.000278
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 0.999834
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.046076
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 0.000553
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q10",
+      "question": "夜里室友一直咳嗽，你会做什么？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [
+        "RFV4-E11",
+        "RFV4-E18"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [
+        "RFV4-E11"
+      ],
+      "candidate_recall_miss_ids": [
+        "RFV4-E18"
+      ],
+      "support_miss_ids": [],
+      "accepted_ids": [],
+      "known_accepted_ids": [],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E04",
+          "score": 0.054138
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.007908
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.051677
+        },
+        {
+          "id": "RFV4-E08",
+          "score": 0.000245
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.000221
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 7.4e-05
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 0.000134
+        },
+        {
+          "id": "RFV4-E20",
+          "score": 0.000627
+        }
+      ],
+      "exact": false,
+      "id": "RFV4-Q11",
+      "question": "下周三有个大作业要交，今晚室友想带人过来聊天，你会怎么提？",
+      "accepted_count": 0
+    },
+    {
+      "expected_ids": [
+        "RFV4-E18"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [
+        "RFV4-E18"
+      ],
+      "accepted_ids": [],
+      "known_accepted_ids": [],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E04",
+          "score": 0.000903
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.266379
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.010606
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.000367
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 6.6e-05
+        },
+        {
+          "id": "RFV4-E18",
+          "score": 0.074017
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 0.00054
+        },
+        {
+          "id": "RFV4-E20",
+          "score": 0.011868
+        }
+      ],
+      "exact": false,
+      "id": "RFV4-Q12",
+      "question": "这周六没有作业截止，室友想晚上九点后带人来聊天，你会怎么回应？",
+      "accepted_count": 0
+    },
+    {
+      "expected_ids": [
+        "RFV4-E12"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [
+        "RFV4-E12"
+      ],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [],
+      "known_accepted_ids": [],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E01",
+          "score": 0.002083
+        },
+        {
+          "id": "RFV4-E04",
+          "score": 0.000443
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.14516
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.008485
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 0.666231
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.002065
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 8.5e-05
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 1.6e-05
+        }
+      ],
+      "exact": false,
+      "id": "RFV4-Q13",
+      "question": "这几天三十多度，晚上室友还没开空调，你会怎么商量？",
+      "accepted_count": 0
+    },
+    {
+      "expected_ids": [],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [],
+      "known_accepted_ids": [],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E01",
+          "score": 7e-05
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.001129
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.027259
+        },
+        {
+          "id": "RFV4-E08",
+          "score": 0.0023
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 0.117512
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.002749
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 5.3e-05
+        },
+        {
+          "id": "RFV4-E18",
+          "score": 0.043988
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q14",
+      "question": "初春天气很凉，室友问你要不要提前开空调，你怎么说？",
+      "accepted_count": 0
+    },
+    {
+      "expected_ids": [
+        "RFV4-E13"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E13"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E13"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E04",
+          "score": 0.000689
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.006734
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.000308
+        },
+        {
+          "id": "RFV4-E13",
+          "score": 0.998812
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 7.9e-05
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 0.000234
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 1e-05
+        },
+        {
+          "id": "RFV4-E20",
+          "score": 0.000258
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q15",
+      "question": "室友明早有早课，今晚想早点安静下来，你会怎么配合？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [],
+      "known_accepted_ids": [],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E04",
+          "score": 0.000395
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.003898
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.0001
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 0.000182
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 9.8e-05
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 4.1e-05
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 2.2e-05
+        },
+        {
+          "id": "RFV4-E20",
+          "score": 0.003196
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q16",
+      "question": "室友明早没课，今晚想打游戏到很晚，你会怎么处理？",
+      "accepted_count": 0
+    },
+    {
+      "expected_ids": [],
+      "expected_gap_ids": [
+        "RFV4-E14"
+      ],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E14"
+      ],
+      "known_accepted_ids": [],
+      "gap_accepted_ids": [
+        "RFV4-E14"
+      ],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E03",
+          "score": 1.1e-05
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.085461
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.041655
+        },
+        {
+          "id": "RFV4-E08",
+          "score": 5.4e-05
+        },
+        {
+          "id": "RFV4-E09",
+          "score": 1e-05
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 0.001914
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.999813
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 6.4e-05
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q17",
+      "question": "室友想长期借你的吹风机，你同意吗？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [
+        "RFV4-E15"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E15"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E15"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E01",
+          "score": 0.011975
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.001649
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.00482
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 0.014732
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.000624
+        },
+        {
+          "id": "RFV4-E15",
+          "score": 0.912562
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 0.000275
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 0.005049
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q18",
+      "question": "室友在宿舍吃芒果，你会有什么担心？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [
+        "RFV4-E16"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [
+        "RFV4-E16"
+      ],
+      "accepted_ids": [],
+      "known_accepted_ids": [],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E01",
+          "score": 4e-05
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.004151
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.081305
+        },
+        {
+          "id": "RFV4-E08",
+          "score": 0.000539
+        },
+        {
+          "id": "RFV4-E10",
+          "score": 0.007787
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.000182
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 0.042998
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 2e-05
+        }
+      ],
+      "exact": false,
+      "id": "RFV4-Q19",
+      "question": "室友一进门就坐到你的床上，你会怎么提醒？",
+      "accepted_count": 0
+    },
+    {
+      "expected_ids": [
+        "RFV4-E17"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E09",
+        "RFV4-E17"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E09",
+        "RFV4-E17"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [
+        "RFV4-E09"
+      ],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E01",
+          "score": 0.00019
+        },
+        {
+          "id": "RFV4-E02",
+          "score": 1.3e-05
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.000163
+        },
+        {
+          "id": "RFV4-E09",
+          "score": 0.99963
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 4.5e-05
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 9.6e-05
+        },
+        {
+          "id": "RFV4-E17",
+          "score": 0.999752
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 7e-06
+        }
+      ],
+      "exact": false,
+      "id": "RFV4-Q20",
+      "question": "洗完澡发现地漏有头发，你会留到下一次轮值吗？",
+      "accepted_count": 2
+    },
+    {
+      "expected_ids": [
+        "RFV4-E19"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [],
+      "accepted_ids": [
+        "RFV4-E19"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E19"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E01",
+          "score": 0.000173
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.000515
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.003263
+        },
+        {
+          "id": "RFV4-E08",
+          "score": 7e-05
+        },
+        {
+          "id": "RFV4-E09",
+          "score": 8.9e-05
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.000214
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 4.6e-05
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 0.997547
+        }
+      ],
+      "exact": true,
+      "id": "RFV4-Q21",
+      "question": "室友拍了一张有你的照片，想在宿舍群里发，你会怎么说？",
+      "accepted_count": 1
+    },
+    {
+      "expected_ids": [
+        "RFV4-E20",
+        "RFV4-E18"
+      ],
+      "expected_gap_ids": [],
+      "gate_miss_ids": [],
+      "candidate_recall_miss_ids": [],
+      "support_miss_ids": [
+        "RFV4-E18"
+      ],
+      "accepted_ids": [
+        "RFV4-E20"
+      ],
+      "known_accepted_ids": [
+        "RFV4-E20"
+      ],
+      "gap_accepted_ids": [],
+      "gap_miss_ids": [],
+      "false_accept_ids": [],
+      "unexpected_gap_ids": [],
+      "support_scores": [
+        {
+          "id": "RFV4-E04",
+          "score": 0.000531
+        },
+        {
+          "id": "RFV4-E05",
+          "score": 0.099525
+        },
+        {
+          "id": "RFV4-E06",
+          "score": 0.001029
+        },
+        {
+          "id": "RFV4-E14",
+          "score": 0.000198
+        },
+        {
+          "id": "RFV4-E16",
+          "score": 9.6e-05
+        },
+        {
+          "id": "RFV4-E18",
+          "score": 0.332671
+        },
+        {
+          "id": "RFV4-E19",
+          "score": 2.5e-05
+        },
+        {
+          "id": "RFV4-E20",
+          "score": 0.994566
+        }
+      ],
+      "exact": false,
+      "id": "RFV4-Q22",
+      "question": "周二社团活动临时延长，室友约你十点一起吃夜宵，你会怎么处理？",
+      "accepted_count": 1
+    }
+  ],
+  "limitations": [
+    "This is one synthetic fresh retrieval validation, not a real-profile similarity score.",
+    "The set is retired after this run and must not be used to tune another threshold or rule.",
+    "Passing retrieval does not establish natural-language answer quality or personal identity."
+  ]
+}

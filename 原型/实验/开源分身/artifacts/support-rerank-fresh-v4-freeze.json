@@ -1,0 +1,27 @@
+{
+  "format": "support-rerank-fresh-v4-freeze-v1",
+  "created_at": "2026-12-07T13:19:13.721348+00:00",
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\cases\\reranker_retrieval_fresh_v4_once.json",
+  "dataset_sha256": "E87AAF2CBC2C0DBDDD99BF671B3E9CAE02FE91BEACE79832B07ABCCC2900D030",
+  "dataset_version": "reranker-fresh-v4",
+  "synthetic_only": true,
+  "one_shot": true,
+  "production_files": {
+    "retrieval.py": "3CE03AD9D96AD448FB4998E63852F6D4A7A8C83655E66460DE6CD2AC0221A804",
+    "local_reranker.py": "3EA2871AB9B3CA46068213BA6841A34BC526875DB5AC84A439EE965B4386EE58",
+    "local_embedding.py": "9029F5811C34D2AD09BC74F9038FD1A577D9D1EB6FCC63C62586AFE3576ABB11",
+    "profile_fields.py": "6709FC537B8487E33F20FFE81AE8A0C9687A83819B88CBC24F8C915E8C58FB36",
+    "实验/开源分身/support_rerank_fresh_v4_once.py": "9184ED1D7723C154238D2306CE6DC418F195B895A836EC31D9CC31A6E176F751"
+  },
+  "models": {
+    "embedding": "Qwen3-Embedding-0.6B",
+    "support_reranker": "Qwen3-Reranker-0.6B",
+    "condition_instruction": "Decide whether the Query clearly establishes or entails the Condition. The Condition counts only when the Query states it, explicitly implies it, or provides a matching concrete occasion. A related topic, a possible future situation, an unspecified occasion, or a negated condition does not count. Judge the ordinary meaning rather than lexical overlap."
+  },
+  "frozen_parameters": {
+    "recall_limit": 8,
+    "condition_accept_score": 0.8,
+    "support_accept_score": 0.8
+  },
+  "run_policy": "execute once; do not tune on this set"
+}

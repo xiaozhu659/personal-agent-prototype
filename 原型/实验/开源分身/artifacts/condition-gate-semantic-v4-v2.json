@@ -1,0 +1,582 @@
+{
+  "format": "condition-gate-semantic-diagnostic-v1",
+  "date": "2026-12-07",
+  "synthetic_only": true,
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\cases\\reranker_retrieval_dev_v4.json",
+  "model": "Qwen3-Reranker-0.6B",
+  "instruction": "Decide whether the Query clearly establishes or entails the Condition. The Condition counts only when the Query states it, explicitly implies it, or provides a matching concrete occasion. A related topic, a possible future situation, an unspecified occasion, or a negated condition does not count. Judge the ordinary meaning rather than lexical overlap.",
+  "accept_boundary": 0.8,
+  "conditional_entries": [
+    "R4D-E13",
+    "R4D-E21",
+    "R4D-E23"
+  ],
+  "runtime": {
+    "load_seconds": 10.171,
+    "scoring_seconds": 43.65,
+    "model_api_requests": 0,
+    "external_network_requests": 0,
+    "real_profile_reads": 0
+  },
+  "diagnostic": {
+    "positive_pairs": [
+      [
+        "R4D-Q10",
+        "R4D-E13"
+      ],
+      [
+        "R4D-Q19",
+        "R4D-E23"
+      ]
+    ],
+    "false_rejections": [],
+    "false_acceptances": []
+  },
+  "rows": [
+    {
+      "case_id": "R4D-Q01",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 0.00116452,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q01",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 0.00028684,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q01",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.00306572,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q02",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 3.573e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q02",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 4.289e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q02",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 1.971e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q03",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 0.01752518,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q03",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 0.00239617,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q03",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.23251396,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q04",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 0.00020322,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q04",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 7.093e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q04",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 9.909e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q05",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 0.00016844,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q05",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 3.33e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q05",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.00024832,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q06",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 2.546e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q06",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 0.00013898,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q06",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.00036271,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q07",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 3.595e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q07",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 0.00099451,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q07",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.00010197,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q08",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 6.991e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q08",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 7.048e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q08",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 7.965e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q09",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 8.701e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q09",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 3.516e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q09",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.00247541,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q10",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 0.91619509,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": true
+    },
+    {
+      "case_id": "R4D-Q10",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 0.0001633,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q10",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.01791577,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q11",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 0.00108882,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q11",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 0.00048101,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q11",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.01077637,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q12",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 0.00013395,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q12",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 0.00010591,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q12",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.00011096,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q13",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 3.545e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q13",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 0.00010724,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q13",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.00148055,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q14",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 3.867e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q14",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 6.316e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q14",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.0002864,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q15",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 0.00170649,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q15",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 0.00068515,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q15",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.00327193,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q16",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 3.468e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q16",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 4.264e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q16",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 3.428e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q17",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 0.00108799,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q17",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 0.00063739,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q17",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 0.00029053,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q18",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 8.04e-06,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q18",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 6.77e-06,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q18",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 3.329e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q19",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "晚上学习时",
+      "score": 0.00013291,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q19",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "晚上学习时",
+      "score": 0.00015957,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q19",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "晚上学习时",
+      "score": 0.16321334,
+      "accepted_by_active_condition": true,
+      "accepted_at_frozen_boundary": true
+    },
+    {
+      "case_id": "R4D-Q20",
+      "entry_id": "R4D-E13",
+      "condition": "临近考试时",
+      "active_condition": "",
+      "score": 4.483e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q20",
+      "entry_id": "R4D-E21",
+      "condition": "身体不舒服时",
+      "active_condition": "",
+      "score": 7.509e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    },
+    {
+      "case_id": "R4D-Q20",
+      "entry_id": "R4D-E23",
+      "condition": "晚上学习时",
+      "active_condition": "",
+      "score": 5.268e-05,
+      "accepted_by_active_condition": false,
+      "accepted_at_frozen_boundary": false
+    }
+  ],
+  "limitations": [
+    "Development-only diagnostic with synthetic data.",
+    "It evaluates condition applicability, not final evidence support.",
+    "The later fresh set must remain unopened until production is frozen."
+  ]
+}

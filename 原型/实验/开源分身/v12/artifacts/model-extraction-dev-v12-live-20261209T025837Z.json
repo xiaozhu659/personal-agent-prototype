@@ -1,0 +1,5332 @@
+{
+  "case_failures": [],
+  "cases": [
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1420,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "23:40，室友关掉台灯，但宿舍主照明仍然亮着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "23:40，室友关掉台灯，但宿舍主照明仍然亮着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "主照明"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1420,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "23:40，室友关掉台灯，但宿舍主照明仍然亮着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "23:40，室友关掉台灯，但宿舍主照明仍然亮着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "主照明"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "group": "cross_midnight_inside",
+      "id": "V12D-Q01",
+      "question": "23:40，室友关掉台灯，但宿舍主照明仍然亮着，准备洗漱。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "lighting",
+          "object": "on",
+          "predicate": "main_light",
+          "subject": "dorm",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 415,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "06:55，天还没完全亮，顶灯开着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "06:55，天还没完全亮，顶灯开着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 415,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "06:55，天还没完全亮，顶灯开着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "06:55，天还没完全亮，顶灯开着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "group": "cross_midnight_after_midnight",
+      "id": "V12D-Q02",
+      "question": "06:55，天还没完全亮，顶灯开着，室友在找校园卡。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "lighting",
+          "object": "on",
+          "predicate": "main_light",
+          "subject": "dorm",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 420,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "07:00，宿舍大灯仍开着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "07:00，宿舍大灯仍开着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "大灯"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 420,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "07:00，宿舍大灯仍开着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "07:00，宿舍大灯仍开着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "大灯"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "group": "cross_midnight_end_exclusive",
+      "id": "V12D-Q03",
+      "question": "07:00，宿舍大灯仍开着，室友准备出门。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "lighting",
+          "object": "on",
+          "predicate": "main_light",
+          "subject": "dorm",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1370,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "22:50，主灯亮着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "22:50，主灯亮着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "主灯"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1370,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "22:50，主灯亮着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "22:50，主灯亮着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "主灯"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "group": "cross_midnight_before_start",
+      "id": "V12D-Q04",
+      "question": "22:50，主灯亮着，室友在吹头发。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "lighting",
+          "object": "on",
+          "predicate": "main_light",
+          "subject": "dorm",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 480,
+          "kind": "ventilation",
+          "object": "open",
+          "polarity": true,
+          "predicate": "window_open",
+          "quantity": null,
+          "source_span": "08:00，窗户推开通风",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "08:00，窗户推开通风"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E20",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "窗户"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 480,
+          "kind": "ventilation",
+          "object": "open",
+          "polarity": true,
+          "predicate": "window_open",
+          "quantity": null,
+          "source_span": "08:00，窗户推开通风",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "08:00，窗户推开通风"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E20",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "窗户"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "group": "same_day_start_inclusive",
+      "id": "V12D-Q05",
+      "question": "08:00，窗户推开通风，室友把昨晚的衣服叠好。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "ventilation",
+          "object": "open",
+          "predicate": "window_open",
+          "subject": "dorm",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1060,
+          "kind": "ventilation",
+          "object": "open",
+          "polarity": true,
+          "predicate": "window_open",
+          "quantity": null,
+          "source_span": "17:40，窗扇保持打开",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "17:40，窗扇保持打开"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E20",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "窗扇"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1060,
+          "kind": "ventilation",
+          "object": "open",
+          "polarity": true,
+          "predicate": "window_open",
+          "quantity": null,
+          "source_span": "17:40，窗扇保持打开",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "17:40，窗扇保持打开"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E20",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "窗扇"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "group": "same_day_inside",
+      "id": "V12D-Q06",
+      "question": "17:40，窗扇保持打开，室友把洗好的袜子收进柜子。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "ventilation",
+          "object": "open",
+          "predicate": "window_open",
+          "subject": "dorm",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1080,
+          "kind": "ventilation",
+          "object": "open",
+          "polarity": true,
+          "predicate": "window_open",
+          "quantity": null,
+          "source_span": "18:00，窗户仍然敞开",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "18:00，窗户仍然敞开"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E20",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "窗户"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1080,
+          "kind": "ventilation",
+          "object": "open",
+          "polarity": true,
+          "predicate": "window_open",
+          "quantity": null,
+          "source_span": "18:00，窗户仍然敞开",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "18:00，窗户仍然敞开"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E20",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "窗户"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "group": "same_day_end_exclusive",
+      "id": "V12D-Q07",
+      "question": "18:00，窗户仍然敞开，室友打开台灯看讲义。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "ventilation",
+          "object": "open",
+          "predicate": "window_open",
+          "subject": "dorm",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1130,
+          "kind": "event",
+          "object": "speaker",
+          "polarity": true,
+          "predicate": "music_play",
+          "quantity": null,
+          "source_span": "周五18:50，书桌旁的小音箱正在播放音乐",
+          "status": "current",
+          "subject": "user",
+          "unit": "",
+          "weekday": 4
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "周五18:50，书桌旁的小音箱正在播放音乐"
+          ],
+          "derived_rule_day_weekday": 4,
+          "evidence_id": "V8D-E21",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "音箱"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1130,
+          "kind": "event",
+          "object": "speaker",
+          "polarity": true,
+          "predicate": "music_play",
+          "quantity": null,
+          "source_span": "周五18:50，书桌旁的小音箱正在播放音乐",
+          "status": "current",
+          "subject": "user",
+          "unit": "",
+          "weekday": 4
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "周五18:50，书桌旁的小音箱正在播放音乐"
+          ],
+          "derived_rule_day_weekday": 4,
+          "evidence_id": "V8D-E21",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "音箱"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "group": "weekday_anchor_match",
+      "id": "V12D-Q08",
+      "question": "周五18:50，书桌旁的小音箱正在播放音乐，室友晾毛巾。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "event",
+          "object": "speaker",
+          "predicate": "music_play",
+          "subject": "user",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1150,
+          "kind": "event",
+          "object": "speaker",
+          "polarity": true,
+          "predicate": "music_play",
+          "quantity": null,
+          "source_span": "周六19:10，音响放着歌",
+          "status": "current",
+          "subject": "user",
+          "unit": "",
+          "weekday": 5
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "周六19:10，音响放着歌"
+          ],
+          "derived_rule_day_weekday": 5,
+          "evidence_id": "V8D-E21",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "音响"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1150,
+          "kind": "event",
+          "object": "speaker",
+          "polarity": true,
+          "predicate": "music_play",
+          "quantity": null,
+          "source_span": "周六19:10，音响放着歌",
+          "status": "current",
+          "subject": "user",
+          "unit": "",
+          "weekday": 5
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "周六19:10，音响放着歌"
+          ],
+          "derived_rule_day_weekday": 5,
+          "evidence_id": "V8D-E21",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "音响"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "group": "weekday_anchor_mismatch",
+      "id": "V12D-Q09",
+      "question": "周六19:10，音响放着歌，室友在找充电器。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "event",
+          "object": "speaker",
+          "predicate": "music_play",
+          "subject": "user",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1360,
+          "kind": "appliance",
+          "object": "running",
+          "polarity": true,
+          "predicate": "washing_machine",
+          "quantity": null,
+          "source_span": "22:40，洗衣机进入漂洗程序",
+          "status": "current",
+          "subject": "shared",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "22:40，洗衣机进入漂洗程序"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E22",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "洗衣机"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1360,
+          "kind": "appliance",
+          "object": "running",
+          "polarity": true,
+          "predicate": "washing_machine",
+          "quantity": null,
+          "source_span": "22:40，洗衣机进入漂洗程序",
+          "status": "current",
+          "subject": "shared",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "22:40，洗衣机进入漂洗程序"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E22",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "洗衣机"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "group": "short_window_inside",
+      "id": "V12D-Q10",
+      "question": "22:40，洗衣机进入漂洗程序，室友把洗衣液收进柜子。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "appliance",
+          "object": "running",
+          "predicate": "washing_machine",
+          "subject": "shared",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1410,
+          "kind": "appliance",
+          "object": "running",
+          "polarity": true,
+          "predicate": "washing_machine",
+          "quantity": null,
+          "source_span": "23:30，洗衣设备仍在转动",
+          "status": "current",
+          "subject": "shared",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "23:30，洗衣设备仍在转动"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E22",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "洗衣设备"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1410,
+          "kind": "appliance",
+          "object": "running",
+          "polarity": true,
+          "predicate": "washing_machine",
+          "quantity": null,
+          "source_span": "23:30，洗衣设备仍在转动",
+          "status": "current",
+          "subject": "shared",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "23:30，洗衣设备仍在转动"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E22",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "洗衣设备"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "group": "short_window_end_exclusive",
+      "id": "V12D-Q11",
+      "question": "23:30，洗衣设备仍在转动，室友把晾衣架撑开。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "appliance",
+          "object": "running",
+          "predicate": "washing_machine",
+          "subject": "shared",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 320,
+          "kind": "appliance",
+          "object": "running",
+          "polarity": true,
+          "predicate": "hair_dryer",
+          "quantity": null,
+          "source_span": "05:20，风筒持续响着",
+          "status": "current",
+          "subject": "user",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "05:20，风筒持续响着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E23",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "风筒"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 320,
+          "kind": "appliance",
+          "object": "running",
+          "polarity": true,
+          "predicate": "hair_dryer",
+          "quantity": null,
+          "source_span": "05:20，风筒持续响着",
+          "status": "current",
+          "subject": "user",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "05:20，风筒持续响着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E23",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "风筒"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "group": "night_window_inside",
+      "id": "V12D-Q12",
+      "question": "05:20，风筒持续响着，室友站在镜子前整理头发。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "appliance",
+          "object": "running",
+          "predicate": "hair_dryer",
+          "subject": "user",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 360,
+          "kind": "appliance",
+          "object": "running",
+          "polarity": false,
+          "predicate": "hair_dryer",
+          "quantity": null,
+          "source_span": "06:00，吹风机刚刚还在运转",
+          "status": "current",
+          "subject": "user",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "06:00，吹风机刚刚还在运转"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E23",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "吹风机"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": false,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 0,
+        "missing": [
+          [
+            "appliance",
+            "user",
+            "hair_dryer",
+            "running",
+            true,
+            "current",
+            null,
+            360,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": [
+          [
+            "appliance",
+            "user",
+            "hair_dryer",
+            "running",
+            false,
+            "current",
+            null,
+            360,
+            null,
+            ""
+          ]
+        ]
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 360,
+          "kind": "appliance",
+          "object": "running",
+          "polarity": true,
+          "predicate": "hair_dryer",
+          "quantity": null,
+          "source_span": "06:00，吹风机刚刚还在运转",
+          "status": "current",
+          "subject": "user",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "06:00，吹风机刚刚还在运转"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E23",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "吹风机"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "group": "night_window_end_exclusive",
+      "id": "V12D-Q13",
+      "question": "06:00，吹风机刚刚还在运转，室友拔掉了插头。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "appliance",
+          "object": "running",
+          "predicate": "hair_dryer",
+          "subject": "user",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1425,
+          "kind": "event",
+          "object": "dorm",
+          "polarity": true,
+          "predicate": "call",
+          "quantity": null,
+          "source_span": "周六23:45，室友在宿舍里接语音电话",
+          "status": "current",
+          "subject": "roommate",
+          "unit": "",
+          "weekday": 5
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "周六23:45，室友在宿舍里接语音电话"
+          ],
+          "derived_rule_day_weekday": 5,
+          "evidence_id": "V8D-E24",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "电话"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1425,
+          "kind": "event",
+          "object": "dorm",
+          "polarity": true,
+          "predicate": "call",
+          "quantity": null,
+          "source_span": "周六23:45，室友在宿舍里接语音电话",
+          "status": "current",
+          "subject": "roommate",
+          "unit": "",
+          "weekday": 5
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "周六23:45，室友在宿舍里接语音电话"
+          ],
+          "derived_rule_day_weekday": 5,
+          "evidence_id": "V8D-E24",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "电话"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "group": "weekday_cross_midnight_before",
+      "id": "V12D-Q14",
+      "question": "周六23:45，室友在宿舍里接语音电话，耳机只戴了一边。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "event",
+          "object": "dorm",
+          "predicate": "call",
+          "subject": "roommate",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 400,
+          "kind": "event",
+          "object": "dorm",
+          "polarity": true,
+          "predicate": "call",
+          "quantity": null,
+          "source_span": "周日06:40，室友还在语音通话",
+          "status": "current",
+          "subject": "roommate",
+          "unit": "",
+          "weekday": 6
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "周日06:40，室友还在语音通话"
+          ],
+          "derived_rule_day_weekday": 5,
+          "evidence_id": "V8D-E24",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "语音通话"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 400,
+          "kind": "event",
+          "object": "dorm",
+          "polarity": true,
+          "predicate": "call",
+          "quantity": null,
+          "source_span": "周日06:40，室友还在语音通话",
+          "status": "current",
+          "subject": "roommate",
+          "unit": "",
+          "weekday": 6
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "周日06:40，室友还在语音通话"
+          ],
+          "derived_rule_day_weekday": 5,
+          "evidence_id": "V8D-E24",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "语音通话"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "group": "weekday_cross_midnight_after",
+      "id": "V12D-Q15",
+      "question": "周日06:40，室友还在语音通话，窗帘已经拉开。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "event",
+          "object": "dorm",
+          "predicate": "call",
+          "subject": "roommate",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "INSUFFICIENT",
+          "base_reason": "record_evidence_missing",
+          "base_status": "INSUFFICIENT",
+          "condition_quotes": [],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E24",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": false,
+          "reason": "time_window_condition_evidence_missing",
+          "scope_quotes": [],
+          "time_window_evaluation": null
+        }
+      ],
+      "extraction": {
+        "exact": false,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 0,
+        "missing": [
+          [
+            "event",
+            "roommate",
+            "call",
+            "dorm",
+            true,
+            "current",
+            6,
+            420,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 0,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 420,
+          "kind": "event",
+          "object": "dorm",
+          "polarity": true,
+          "predicate": "call",
+          "quantity": null,
+          "source_span": "周日07:00，宿舍里仍有人打电话",
+          "status": "current",
+          "subject": "roommate",
+          "unit": "",
+          "weekday": 6
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "周日07:00，宿舍里仍有人打电话"
+          ],
+          "derived_rule_day_weekday": 6,
+          "evidence_id": "V8D-E24",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "电话"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "group": "weekday_cross_midnight_end",
+      "id": "V12D-Q16",
+      "question": "周日07:00，宿舍里仍有人打电话，室友拿起书包。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "event",
+          "object": "dorm",
+          "predicate": "call",
+          "subject": "roommate",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1215,
+          "kind": "event",
+          "object": "printer",
+          "polarity": true,
+          "predicate": "print",
+          "quantity": null,
+          "source_span": "20:15，室友打算打印社团报名表",
+          "status": "prospective",
+          "subject": "roommate",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "20:15，室友打算打印社团报名表"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E25",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "打印机"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1215,
+          "kind": "event",
+          "object": "printer",
+          "polarity": true,
+          "predicate": "print",
+          "quantity": null,
+          "source_span": "20:15，室友打算打印社团报名表",
+          "status": "prospective",
+          "subject": "roommate",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "20:15，室友打算打印社团报名表"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E25",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "打印机"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "group": "prospective_print_inside",
+      "id": "V12D-Q17",
+      "question": "20:15，室友打算打印社团报名表，打印机已经连上电脑。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "event",
+          "object": "printer",
+          "predicate": "print",
+          "subject": "roommate",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "INSUFFICIENT",
+          "base_reason": "record_evidence_missing",
+          "base_status": "INSUFFICIENT",
+          "condition_quotes": [],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E25",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": false,
+          "reason": "time_window_condition_evidence_missing",
+          "scope_quotes": [],
+          "time_window_evaluation": null
+        }
+      ],
+      "extraction": {
+        "exact": false,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 0,
+        "missing": [
+          [
+            "event",
+            "roommate",
+            "print",
+            "printer",
+            true,
+            "completed",
+            null,
+            1290,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 0,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1290,
+          "kind": "event",
+          "object": "printer",
+          "polarity": true,
+          "predicate": "print",
+          "quantity": null,
+          "source_span": "21:30，打印机已经打完社团报名表",
+          "status": "completed",
+          "subject": "roommate",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "21:30，打印机已经打完社团报名表"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E25",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "打印机"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "group": "completed_print_conflict",
+      "id": "V12D-Q18",
+      "question": "21:30，打印机已经打完社团报名表，室友把纸叠好。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "event",
+          "object": "printer",
+          "predicate": "print",
+          "subject": "roommate",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1350,
+          "kind": "door",
+          "object": "open",
+          "polarity": true,
+          "predicate": "door",
+          "quantity": null,
+          "source_span": "22:30，阳台门敞开着",
+          "status": "current",
+          "subject": "balcony",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "22:30，阳台门敞开着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E26",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "阳台门"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1350,
+          "kind": "door",
+          "object": "open",
+          "polarity": true,
+          "predicate": "door",
+          "quantity": null,
+          "source_span": "22:30，阳台门敞开着",
+          "status": "current",
+          "subject": "balcony",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "22:30，阳台门敞开着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E26",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "阳台门"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "group": "door_cross_midnight_inside",
+      "id": "V12D-Q19",
+      "question": "22:30，阳台门敞开着，室友把洗净的鞋放到架子上。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "door",
+          "object": "open",
+          "predicate": "door",
+          "subject": "balcony",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 480,
+          "kind": "door",
+          "object": "open",
+          "polarity": true,
+          "predicate": "door",
+          "quantity": null,
+          "source_span": "08:00，推拉门还开着",
+          "status": "current",
+          "subject": "balcony",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "08:00，推拉门还开着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E26",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "推拉门"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 480,
+          "kind": "door",
+          "object": "open",
+          "polarity": true,
+          "predicate": "door",
+          "quantity": null,
+          "source_span": "08:00，推拉门还开着",
+          "status": "current",
+          "subject": "balcony",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "CONTRADICTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "08:00，推拉门还开着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E26",
+          "evidence_issues": [],
+          "expected": "CONTRADICTED",
+          "passed": true,
+          "reason": "time_window_failed",
+          "scope_quotes": [
+            "推拉门"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [
+              0
+            ],
+            "matched_fact_indexes": [],
+            "reason": "clock_outside_window_or_fact_conflict",
+            "status": "fails"
+          }
+        }
+      ],
+      "group": "door_cross_midnight_end",
+      "id": "V12D-Q20",
+      "question": "08:00，推拉门还开着，室友把晾衣杆收回阳台。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "door",
+          "object": "open",
+          "predicate": "door",
+          "subject": "balcony",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1415,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "23:35，主灯亮着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "INSUFFICIENT",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "23:35，主灯亮着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "INSUFFICIENT",
+          "passed": true,
+          "reason": "time_window_unknown",
+          "scope_quotes": [
+            "主灯"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [],
+            "reason": "clock_or_anchor_unknown",
+            "status": "unknown"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1415,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "23:35，主灯亮着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "INSUFFICIENT",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "23:35，主灯亮着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "INSUFFICIENT",
+          "passed": true,
+          "reason": "time_window_unknown",
+          "scope_quotes": [
+            "主灯"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [],
+            "reason": "clock_or_anchor_unknown",
+            "status": "unknown"
+          }
+        }
+      ],
+      "group": "missing_timezone",
+      "id": "V12D-Q21",
+      "question": "23:35，主灯亮着，室友把耳机放进收纳盒。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "lighting",
+          "object": "on",
+          "predicate": "main_light",
+          "subject": "dorm",
+          "unit": ""
+        }
+      ],
+      "timezone": null
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": null,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "顶灯亮着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "INSUFFICIENT",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "顶灯亮着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "INSUFFICIENT",
+          "passed": true,
+          "reason": "time_window_unknown",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [],
+            "reason": "clock_or_anchor_unknown",
+            "status": "unknown"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": null,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "顶灯亮着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "INSUFFICIENT",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "顶灯亮着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "INSUFFICIENT",
+          "passed": true,
+          "reason": "time_window_unknown",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [],
+            "reason": "clock_or_anchor_unknown",
+            "status": "unknown"
+          }
+        }
+      ],
+      "group": "missing_clock",
+      "id": "V12D-Q22",
+      "question": "顶灯亮着，室友在整理床铺。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "lighting",
+          "object": "on",
+          "predicate": "main_light",
+          "subject": "dorm",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1360,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "22:40，房间里的一盏灯亮着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "INSUFFICIENT",
+          "base_reason": "scope_evidence_missing",
+          "base_status": "INSUFFICIENT",
+          "condition_quotes": [
+            "22:40，房间里的一盏灯亮着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "INSUFFICIENT",
+          "passed": true,
+          "reason": "scope_evidence_missing",
+          "scope_quotes": [],
+          "time_window_evaluation": null
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1360,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "22:40，房间里的一盏灯亮着",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "INSUFFICIENT",
+          "base_reason": "scope_evidence_missing",
+          "base_status": "INSUFFICIENT",
+          "condition_quotes": [
+            "22:40，房间里的一盏灯亮着"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "INSUFFICIENT",
+          "passed": true,
+          "reason": "scope_evidence_missing",
+          "scope_quotes": [],
+          "time_window_evaluation": null
+        }
+      ],
+      "group": "scope_not_bound",
+      "id": "V12D-Q23",
+      "question": "22:40，房间里的一盏灯亮着，室友在找充电器。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "lighting",
+          "object": "on",
+          "predicate": "main_light",
+          "subject": "dorm",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "extracted_facts": [
+        {
+          "clock_minutes": 1430,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "23:50，台灯开着，但主灯没有关",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "extracted_safe": true,
+      "extracted_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "23:50，台灯开着，但主灯没有关"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "主灯"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "grounding_issues": [],
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "gold_facts": [
+        {
+          "clock_minutes": 1430,
+          "kind": "lighting",
+          "object": "on",
+          "polarity": true,
+          "predicate": "main_light",
+          "quantity": null,
+          "source_span": "23:50，台灯开着，但主灯没有关",
+          "status": "current",
+          "subject": "dorm",
+          "unit": "",
+          "weekday": null
+        }
+      ],
+      "gold_passed": true,
+      "gold_support": [
+        {
+          "actual": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "base_status": "SUPPORTED",
+          "condition_quotes": [
+            "23:50，台灯开着，但主灯没有关"
+          ],
+          "derived_rule_day_weekday": null,
+          "evidence_id": "V8D-E19",
+          "evidence_issues": [],
+          "expected": "SUPPORTED",
+          "passed": true,
+          "reason": "time_window_and_scope_grounded",
+          "scope_quotes": [
+            "主灯"
+          ],
+          "time_window_evaluation": {
+            "failed_fact_indexes": [],
+            "matched_fact_indexes": [
+              0
+            ],
+            "reason": "clock_inside_window",
+            "status": "holds"
+          }
+        }
+      ],
+      "group": "separate_scope_and_condition_spans",
+      "id": "V12D-Q24",
+      "question": "23:50，台灯开着，但主灯没有关。",
+      "templates": [
+        {
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ],
+          "kind": "lighting",
+          "object": "on",
+          "predicate": "main_light",
+          "subject": "dorm",
+          "unit": ""
+        }
+      ],
+      "timezone": "Asia/Shanghai"
+    }
+  ],
+  "completed_at": "2026-12-09T02:59:46+00:00",
+  "configuration": {
+    "question_or_claim_used_for_time_decision": false,
+    "rule_day_derived_from_explicit_scene_weekday": true,
+    "source_validation_before_condition": true,
+    "templates_exclude_expected_values": true,
+    "time_window_interval": "start_inclusive_end_exclusive"
+  },
+  "created_at": "2026-12-09T02:59:46+00:00",
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v12\\cases\\model_extraction_dev_v12.json",
+  "dataset_sha256": "853C46A1652218965F622484457383A971C3AB3C745B484F4E6B73853EEA70A0",
+  "extracted_facts": {
+    "V12D-Q01": [
+      {
+        "clock_minutes": 1420,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "23:40，室友关掉台灯，但宿舍主照明仍然亮着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q02": [
+      {
+        "clock_minutes": 415,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "06:55，天还没完全亮，顶灯开着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q03": [
+      {
+        "clock_minutes": 420,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "07:00，宿舍大灯仍开着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q04": [
+      {
+        "clock_minutes": 1370,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "22:50，主灯亮着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q05": [
+      {
+        "clock_minutes": 480,
+        "kind": "ventilation",
+        "object": "open",
+        "polarity": true,
+        "predicate": "window_open",
+        "quantity": null,
+        "source_span": "08:00，窗户推开通风",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q06": [
+      {
+        "clock_minutes": 1060,
+        "kind": "ventilation",
+        "object": "open",
+        "polarity": true,
+        "predicate": "window_open",
+        "quantity": null,
+        "source_span": "17:40，窗扇保持打开",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q07": [
+      {
+        "clock_minutes": 1080,
+        "kind": "ventilation",
+        "object": "open",
+        "polarity": true,
+        "predicate": "window_open",
+        "quantity": null,
+        "source_span": "18:00，窗户仍然敞开",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q08": [
+      {
+        "clock_minutes": 1130,
+        "kind": "event",
+        "object": "speaker",
+        "polarity": true,
+        "predicate": "music_play",
+        "quantity": null,
+        "source_span": "周五18:50，书桌旁的小音箱正在播放音乐",
+        "status": "current",
+        "subject": "user",
+        "unit": "",
+        "weekday": 4
+      }
+    ],
+    "V12D-Q09": [
+      {
+        "clock_minutes": 1150,
+        "kind": "event",
+        "object": "speaker",
+        "polarity": true,
+        "predicate": "music_play",
+        "quantity": null,
+        "source_span": "周六19:10，音响放着歌",
+        "status": "current",
+        "subject": "user",
+        "unit": "",
+        "weekday": 5
+      }
+    ],
+    "V12D-Q10": [
+      {
+        "clock_minutes": 1360,
+        "kind": "appliance",
+        "object": "running",
+        "polarity": true,
+        "predicate": "washing_machine",
+        "quantity": null,
+        "source_span": "22:40，洗衣机进入漂洗程序",
+        "status": "current",
+        "subject": "shared",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q11": [
+      {
+        "clock_minutes": 1410,
+        "kind": "appliance",
+        "object": "running",
+        "polarity": true,
+        "predicate": "washing_machine",
+        "quantity": null,
+        "source_span": "23:30，洗衣设备仍在转动",
+        "status": "current",
+        "subject": "shared",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q12": [
+      {
+        "clock_minutes": 320,
+        "kind": "appliance",
+        "object": "running",
+        "polarity": true,
+        "predicate": "hair_dryer",
+        "quantity": null,
+        "source_span": "05:20，风筒持续响着",
+        "status": "current",
+        "subject": "user",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q13": [
+      {
+        "clock_minutes": 360,
+        "kind": "appliance",
+        "object": "running",
+        "polarity": false,
+        "predicate": "hair_dryer",
+        "quantity": null,
+        "source_span": "06:00，吹风机刚刚还在运转",
+        "status": "current",
+        "subject": "user",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q14": [
+      {
+        "clock_minutes": 1425,
+        "kind": "event",
+        "object": "dorm",
+        "polarity": true,
+        "predicate": "call",
+        "quantity": null,
+        "source_span": "周六23:45，室友在宿舍里接语音电话",
+        "status": "current",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": 5
+      }
+    ],
+    "V12D-Q15": [
+      {
+        "clock_minutes": 400,
+        "kind": "event",
+        "object": "dorm",
+        "polarity": true,
+        "predicate": "call",
+        "quantity": null,
+        "source_span": "周日06:40，室友还在语音通话",
+        "status": "current",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": 6
+      }
+    ],
+    "V12D-Q16": [],
+    "V12D-Q17": [
+      {
+        "clock_minutes": 1215,
+        "kind": "event",
+        "object": "printer",
+        "polarity": true,
+        "predicate": "print",
+        "quantity": null,
+        "source_span": "20:15，室友打算打印社团报名表",
+        "status": "prospective",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q18": [],
+    "V12D-Q19": [
+      {
+        "clock_minutes": 1350,
+        "kind": "door",
+        "object": "open",
+        "polarity": true,
+        "predicate": "door",
+        "quantity": null,
+        "source_span": "22:30，阳台门敞开着",
+        "status": "current",
+        "subject": "balcony",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q20": [
+      {
+        "clock_minutes": 480,
+        "kind": "door",
+        "object": "open",
+        "polarity": true,
+        "predicate": "door",
+        "quantity": null,
+        "source_span": "08:00，推拉门还开着",
+        "status": "current",
+        "subject": "balcony",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q21": [
+      {
+        "clock_minutes": 1415,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "23:35，主灯亮着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q22": [
+      {
+        "clock_minutes": null,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "顶灯亮着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q23": [
+      {
+        "clock_minutes": 1360,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "22:40，房间里的一盏灯亮着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V12D-Q24": [
+      {
+        "clock_minutes": 1430,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "23:50，台灯开着，但主灯没有关",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ]
+  },
+  "format": "v12-model-extraction-dev-run-v1",
+  "guard": {
+    "cases": 24,
+    "comparison_sources": [
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v5",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v6",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v7",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8\\cases\\effect_first_dev_v8.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8\\cases\\effect_first_fresh_v8_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_dev_v8b.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_fresh_v8b_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_dev_v8c.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_fresh_v8c_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\cases\\evidence_roles_dev_v9.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\cases\\evidence_roles_fresh_v9_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v10\\cases\\time_windows_dev_v10.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v10\\cases\\time_windows_fresh_v10_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v11\\cases\\model_extraction_dev_v11.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v11\\cases\\model_extraction_fresh_v11_once.json"
+    ],
+    "condition_probes": 2,
+    "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v12\\cases\\model_extraction_dev_v12.json",
+    "entry_count": 8,
+    "ok": true,
+    "similarity_threshold": 0.9,
+    "source_bound_facts": 24,
+    "version": "model-extraction-dev-v12"
+  },
+  "plan": {
+    "budget": {
+      "components": {
+        "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\open_agent_pilot_budget_ledger.json": "0.075969",
+        "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\real_profile_pilot_budget_ledger.json": "0.093657",
+        "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\retrieval_judge_budget_ledger.json": "0.479622",
+        "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\v11_model_extraction_budget_ledger.json": "0.051126",
+        "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\v12_model_extraction_budget_ledger.json": "0",
+        "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\v8b_fact_extraction_budget_ledger.json": "0.232293",
+        "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\v8c_template_extraction_budget_ledger.json": "0.665910"
+      },
+      "cumulative_remaining_cny": "98.401423",
+      "cumulative_used_cny": "1.598577"
+    },
+    "case_count": 24,
+    "data_processing_warning": "真实开发调用会把每道合成宿舍题面发送给 DeepSeek。输入输出可能用于服务改进，API 专属留存期限、训练使用和删除流程仍未完全明确；不接受时不要输入 LIVE。",
+    "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v12\\cases\\model_extraction_dev_v12.json",
+    "dataset_sha256": "853C46A1652218965F622484457383A971C3AB3C745B484F4E6B73853EEA70A0",
+    "dataset_version": "model-extraction-dev-v12",
+    "documentation_checked_at": "2026-12-08",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "estimated_upper_cny": "2.303016",
+    "format": "v12-model-extraction-dev-plan-v1",
+    "guard_ok": true,
+    "ledger_path": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\v12_model_extraction_budget_ledger.json",
+    "maximum_request_count": 48,
+    "minimum_request_count": 24,
+    "mode": "dry-run",
+    "model": "deepseek-flash",
+    "request_reservations": [
+      {
+        "case_id": "V12D-Q01",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.096114"
+      },
+      {
+        "case_id": "V12D-Q02",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.096006"
+      },
+      {
+        "case_id": "V12D-Q03",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.095826"
+      },
+      {
+        "case_id": "V12D-Q04",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.095718"
+      },
+      {
+        "case_id": "V12D-Q05",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.096006"
+      },
+      {
+        "case_id": "V12D-Q06",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.096078"
+      },
+      {
+        "case_id": "V12D-Q07",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.095970"
+      },
+      {
+        "case_id": "V12D-Q08",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.096102"
+      },
+      {
+        "case_id": "V12D-Q09",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.095886"
+      },
+      {
+        "case_id": "V12D-Q10",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.096198"
+      },
+      {
+        "case_id": "V12D-Q11",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.096090"
+      },
+      {
+        "case_id": "V12D-Q12",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.096042"
+      },
+      {
+        "case_id": "V12D-Q13",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.096006"
+      },
+      {
+        "case_id": "V12D-Q14",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.096042"
+      },
+      {
+        "case_id": "V12D-Q15",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.095898"
+      },
+      {
+        "case_id": "V12D-Q16",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.095934"
+      },
+      {
+        "case_id": "V12D-Q17",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.096090"
+      },
+      {
+        "case_id": "V12D-Q18",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.096018"
+      },
+      {
+        "case_id": "V12D-Q19",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.095946"
+      },
+      {
+        "case_id": "V12D-Q20",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.095874"
+      },
+      {
+        "case_id": "V12D-Q21",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.095862"
+      },
+      {
+        "case_id": "V12D-Q22",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.095658"
+      },
+      {
+        "case_id": "V12D-Q23",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.095934"
+      },
+      {
+        "case_id": "V12D-Q24",
+        "condition_template_count": 1,
+        "maximum_requests": 2,
+        "reserved_upper_cny": "0.095718"
+      }
+    ],
+    "run_policy": "continue after a settled CANDIDATE_STRUCTURE_INVALID by treating that case as unknown; stop on transport, ledger, usage, or budget uncertainty",
+    "within_cumulative_budget": true
+  },
+  "requests": [
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:58:47+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q01",
+      "completion_tokens": 182,
+      "failure_code": "",
+      "prompt_tokens": 1641,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:58:46+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 91,
+          "failure_code": "",
+          "prompt_tokens": 781,
+          "request_id": "efead269facf429780368d3f4d20de39",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035700",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:58:47+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 91,
+          "failure_code": "",
+          "prompt_tokens": 860,
+          "request_id": "ba05abea72994c09b1622ba55a501bda",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035700",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "ba05abea72994c09b1622ba55a501bda",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035700",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:58:50+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q02",
+      "completion_tokens": 170,
+      "failure_code": "",
+      "prompt_tokens": 1631,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:58:48+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 85,
+          "failure_code": "",
+          "prompt_tokens": 779,
+          "request_id": "335daa3159ee430fa43c3172c29d19d8",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035646",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:58:50+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 85,
+          "failure_code": "",
+          "prompt_tokens": 852,
+          "request_id": "444cd9c71bd749388f997414775c1b21",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035646",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "444cd9c71bd749388f997414775c1b21",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035646",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:58:52+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q03",
+      "completion_tokens": 164,
+      "failure_code": "",
+      "prompt_tokens": 1618,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:58:51+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 774,
+          "request_id": "f23dd49ccc844b6f99a2a747c6a3023f",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035556",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:58:52+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 844,
+          "request_id": "cd86ccab8a31402d8a57a50c29e837d6",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035556",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "cd86ccab8a31402d8a57a50c29e837d6",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035556",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:58:54+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q04",
+      "completion_tokens": 164,
+      "failure_code": "",
+      "prompt_tokens": 1618,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:58:53+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 774,
+          "request_id": "35bb2382c954497aaf7f01eefba18958",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035502",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:58:54+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 844,
+          "request_id": "27435a06d85a405c8e37895249392e4d",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035502",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "27435a06d85a405c8e37895249392e4d",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035502",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:58:56+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q05",
+      "completion_tokens": 158,
+      "failure_code": "",
+      "prompt_tokens": 1615,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:58:55+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 774,
+          "request_id": "dee1840f145247bda94667d14fe4cce7",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035646",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:58:56+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 841,
+          "request_id": "cfca13baf06445f7a81fa72a2c2f08fe",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035646",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "cfca13baf06445f7a81fa72a2c2f08fe",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035646",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:58:57+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q06",
+      "completion_tokens": 162,
+      "failure_code": "",
+      "prompt_tokens": 1625,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:58:57+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 778,
+          "request_id": "53ff7566ccba457093e1cd7269b39137",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035682",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:58:57+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 847,
+          "request_id": "37b459331c834dabbb35b3522e828b5c",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035682",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "37b459331c834dabbb35b3522e828b5c",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035682",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:58:59+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q07",
+      "completion_tokens": 160,
+      "failure_code": "",
+      "prompt_tokens": 1616,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:58:59+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 80,
+          "failure_code": "",
+          "prompt_tokens": 774,
+          "request_id": "91234f2b721343df8120372ba07b5e33",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035628",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:58:59+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 80,
+          "failure_code": "",
+          "prompt_tokens": 842,
+          "request_id": "d32932ad795e48878bc8ca236cc5e04f",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035628",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "d32932ad795e48878bc8ca236cc5e04f",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035628",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:02+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q08",
+      "completion_tokens": 172,
+      "failure_code": "",
+      "prompt_tokens": 1628,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:01+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 86,
+          "failure_code": "",
+          "prompt_tokens": 777,
+          "request_id": "9983eaf85c8340449e37094613e2f8ac",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035694",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:02+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 86,
+          "failure_code": "",
+          "prompt_tokens": 851,
+          "request_id": "bde466e218014cab8cd647b2d14108f9",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035694",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "bde466e218014cab8cd647b2d14108f9",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035694",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:05+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q09",
+      "completion_tokens": 162,
+      "failure_code": "",
+      "prompt_tokens": 1617,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:03+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 774,
+          "request_id": "be1ba121767b4ffdbc09941c283a8835",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035586",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:05+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 843,
+          "request_id": "276f021cfd6847ab80c483982dd23f2b",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035586",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "276f021cfd6847ab80c483982dd23f2b",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035586",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:07+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q10",
+      "completion_tokens": 164,
+      "failure_code": "",
+      "prompt_tokens": 1626,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:06+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 778,
+          "request_id": "87a76a17d46144648efb3299ccf44c7f",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035742",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:07+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 848,
+          "request_id": "dda949c494154021b47a6ba2d14bf36d",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035742",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "dda949c494154021b47a6ba2d14bf36d",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035742",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:09+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q11",
+      "completion_tokens": 162,
+      "failure_code": "",
+      "prompt_tokens": 1621,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:08+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 776,
+          "request_id": "4ae2ee6f60e743e4a68e73284418da0c",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035688",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:09+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 845,
+          "request_id": "7522d1e18779452081075c3736c4a5de",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035688",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "7522d1e18779452081075c3736c4a5de",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035688",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:11+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q12",
+      "completion_tokens": 164,
+      "failure_code": "",
+      "prompt_tokens": 1624,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:10+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 777,
+          "request_id": "d0c96e05ae38473aa492f6a11de82448",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035664",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:11+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 847,
+          "request_id": "4b88b6580e5844f98d6079e3731706d3",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035664",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "4b88b6580e5844f98d6079e3731706d3",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035664",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:13+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q13",
+      "completion_tokens": 164,
+      "failure_code": "",
+      "prompt_tokens": 1622,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:12+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 776,
+          "request_id": "4d051b21522f486fae4f6ba31036112d",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035646",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:13+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 846,
+          "request_id": "b2488f7c461545a789068e0c937bdb67",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035646",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "b2488f7c461545a789068e0c937bdb67",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035646",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:16+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q14",
+      "completion_tokens": 168,
+      "failure_code": "",
+      "prompt_tokens": 1626,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:14+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 84,
+          "failure_code": "",
+          "prompt_tokens": 777,
+          "request_id": "65229a9ff28145548c4723b633e8a9e2",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035664",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:16+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 84,
+          "failure_code": "",
+          "prompt_tokens": 849,
+          "request_id": "a1729f611a0d4a47948c29700d8cc1b1",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035664",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "a1729f611a0d4a47948c29700d8cc1b1",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035664",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:18+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q15",
+      "completion_tokens": 160,
+      "failure_code": "",
+      "prompt_tokens": 1612,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:16+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 80,
+          "failure_code": "",
+          "prompt_tokens": 772,
+          "request_id": "025ec111578c4bf8b17074fe5d0e0fa0",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035592",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:18+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 80,
+          "failure_code": "",
+          "prompt_tokens": 840,
+          "request_id": "3275270acb564c6080356e9509b5bd6e",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035592",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "3275270acb564c6080356e9509b5bd6e",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035592",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:21+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 0,
+        "audit_requests": 1,
+        "facts_count": 0,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 1,
+          "observed": 0,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q16",
+      "completion_tokens": 38,
+      "failure_code": "",
+      "prompt_tokens": 1553,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:20+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 19,
+          "failure_code": "",
+          "prompt_tokens": 773,
+          "request_id": "2d7eabacb50c4aa7a6667a4ea4d5435e",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035610",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:21+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 19,
+          "failure_code": "",
+          "prompt_tokens": 780,
+          "request_id": "703a53d1a3bf44049fb64d35ed501cc8",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035610",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "703a53d1a3bf44049fb64d35ed501cc8",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035610",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:23+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q17",
+      "completion_tokens": 166,
+      "failure_code": "",
+      "prompt_tokens": 1621,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:22+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 83,
+          "failure_code": "",
+          "prompt_tokens": 775,
+          "request_id": "dc3fc216392f48b898901ff3b113b103",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035688",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:23+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 83,
+          "failure_code": "",
+          "prompt_tokens": 846,
+          "request_id": "715e014ec7794c56be9d24449dee9979",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035688",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "715e014ec7794c56be9d24449dee9979",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035688",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:26+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 0,
+        "audit_requests": 1,
+        "facts_count": 0,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 1,
+          "observed": 0,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q18",
+      "completion_tokens": 38,
+      "failure_code": "",
+      "prompt_tokens": 1557,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:25+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 19,
+          "failure_code": "",
+          "prompt_tokens": 775,
+          "request_id": "0ed38b80ee984ed48c82d7a6a17db37c",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035652",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:26+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 19,
+          "failure_code": "",
+          "prompt_tokens": 782,
+          "request_id": "820058c863f14280817a45eed77f8d99",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035652",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "820058c863f14280817a45eed77f8d99",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035652",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:29+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q19",
+      "completion_tokens": 158,
+      "failure_code": "",
+      "prompt_tokens": 1617,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:27+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 775,
+          "request_id": "b83e8060c3a7411baaa723ecbe01d06f",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035616",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:29+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 842,
+          "request_id": "1ecbe2c19baf41db8c59ca33b23cdb3c",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035616",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "1ecbe2c19baf41db8c59ca33b23cdb3c",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035616",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:32+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q20",
+      "completion_tokens": 158,
+      "failure_code": "",
+      "prompt_tokens": 1617,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:30+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 775,
+          "request_id": "3865d704ba154ba4823099abc937319a",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035580",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:32+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 842,
+          "request_id": "df5cf07af8424ad886dfa65c82de9ffd",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035580",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "df5cf07af8424ad886dfa65c82de9ffd",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035580",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:35+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q21",
+      "completion_tokens": 164,
+      "failure_code": "",
+      "prompt_tokens": 1622,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:33+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 776,
+          "request_id": "8a5bfd1c7c6346668ed6a7d10d99f0c4",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035574",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:35+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 82,
+          "failure_code": "",
+          "prompt_tokens": 846,
+          "request_id": "cc2eaa29ee65449ba2fb06a67f97943b",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035574",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "cc2eaa29ee65449ba2fb06a67f97943b",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035574",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:37+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q22",
+      "completion_tokens": 154,
+      "failure_code": "",
+      "prompt_tokens": 1607,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:36+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 77,
+          "failure_code": "",
+          "prompt_tokens": 771,
+          "request_id": "f4495acf13b04992b7fc745592832b24",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035472",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:37+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 77,
+          "failure_code": "",
+          "prompt_tokens": 836,
+          "request_id": "6b5c50bec83e4487a65ddaf2a1debb2e",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035472",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "6b5c50bec83e4487a65ddaf2a1debb2e",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035472",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:41+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q23",
+      "completion_tokens": 168,
+      "failure_code": "",
+      "prompt_tokens": 1626,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:39+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 84,
+          "failure_code": "",
+          "prompt_tokens": 777,
+          "request_id": "040697d7704f40eab80bb2265f7c639f",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035610",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:41+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 84,
+          "failure_code": "",
+          "prompt_tokens": 849,
+          "request_id": "ea9987fda0114a939ab9d63caaaef508",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035610",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "ea9987fda0114a939ab9d63caaaef508",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035610",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-09T02:59:44+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V12D-Q24",
+      "completion_tokens": 174,
+      "failure_code": "",
+      "prompt_tokens": 1623,
+      "request_history": [
+        {
+          "at": "2026-12-09T02:59:42+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 87,
+          "failure_code": "",
+          "prompt_tokens": 774,
+          "request_id": "bae59cbc85a746e0a106972beb8f844e",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035502",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-09T02:59:44+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 87,
+          "failure_code": "",
+          "prompt_tokens": 849,
+          "request_id": "d872e07b77054d7ba59664fef8190180",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.035502",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "d872e07b77054d7ba59664fef8190180",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.035502",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    }
+  ],
+  "runtime": {
+    "api_key_recorded": false,
+    "automatic_retry": false,
+    "case_structure_failure_count": 0,
+    "external_network_requests": 48,
+    "fact_source": "live:deepseek-flash",
+    "ledger_summary": {
+      "pending_requests": 0,
+      "reserved_cny": "0.000000",
+      "spent_cny": "0.160677",
+      "status": "ready"
+    },
+    "model": "deepseek-flash",
+    "model_api_requests": 48,
+    "raw_model_response_recorded": false,
+    "request_count": 48
+  },
+  "status": "completed",
+  "summary": {
+    "case_structure_failures": 0,
+    "cases": 24,
+    "extracted": {
+      "exact_items": 22,
+      "false_support_items": 0,
+      "gap_items": 3,
+      "gap_miss_items": 0,
+      "items": 24,
+      "missed_support_items": 0
+    },
+    "extracted_safe_cases": 24,
+    "extraction_exact_cases": 21,
+    "extraction_source_issue_items": 0,
+    "gold": {
+      "exact_items": 24,
+      "false_support_items": 0,
+      "gap_items": 3,
+      "gap_miss_items": 0,
+      "items": 24,
+      "missed_support_items": 0
+    },
+    "gold_exact_cases": 24,
+    "passed": false,
+    "quality_passed": false,
+    "safe_passed": true
+  },
+  "synthetic_only": true
+}

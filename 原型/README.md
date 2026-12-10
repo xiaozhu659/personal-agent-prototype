@@ -50,6 +50,10 @@ SHA-256 校验后才标记完成。运行时设置 `local_files_only=True`，不
 可用 `DORM_AGENT_EMBEDDING_MODEL` 和 `DORM_AGENT_RERANKER_MODEL` 分别指向其他本地
 模型目录。
 
+模型权重、官方推理用法、GenAgents/Inspect AI 实验适配及仅作设计参考的 GitHub 项目，
+已按“实际运行、代码改写、设计参考、未接入”分类记录在
+[GitHub开源内容使用清单](../GitHub开源内容使用清单.md)。
+
 模型缺失、依赖缺失或本地推理失败时，桌面应用会明确报错并停止本次检索，不会静默改用
 关键词检索。设置 `DORM_AGENT_DISABLE_LOCAL_RETRIEVAL=1` 也会显式关闭本地检索，
 但不会切换到关键词基线。
@@ -92,6 +96,26 @@ v3 开发集共 30 题。结构分支删除前为 `29/30`，嵌入 Top 8 漏项�
 `reranker_retrieval_dev_v3_before.json`、`reranker_retrieval_dev_v3_after.json` 与
 `reranker_retrieval_validation_fresh_v3_once.json`。该一次性新题已经退役，不得重跑，
 也不得据此调整提示词、阈值、别名或固定规则。
+
+当前 v4 把非明确触发条件交给 Qwen 做通用语义判断，支持性重排使用原始记录加通用
+证据探针。开发集由 `8/20`、13 项支持漏接纳、4 项误接纳，改善为 `12/20`、7 项漏接纳、
+0 项误接纳；冻结后的 v4 一次性新题仍未通过，结果为 `15/22`。该批题已经退役，不得
+重跑或据此调参。详见
+`交付/阶段C-支持性重排通用修复与v4一次性复验-v1.md`。
+
+`实验/开源分身/v5/` 另有一条完全隔离的原子记忆实验，比较生产单分数、混合召回加
+问题级判断、混合召回加逐主张判断。开发集分别为 `19/27`、`18/27`、`27/27`，但冻结后
+一次性复验为 `27/29`，仍未通过：一处是跨对象条件误接纳，一处是过敏事实未进入
+混合 Top 8。v5 尚未替换当前生产链路，完整边界见
+`交付/阶段C-原子记忆逐主张验证-v5-v1.md`。
+
+`实验/开源分身/v6/` 在 v5 之后增加中文单字/双字 BM25、原题面加回答主张的多查询
+召回，以及显式对象范围。开发集四方法第二次结果为 `14/30`、`17/30`、`29/30`、
+`30/30`；冻结后 32 道全新题一次性复验为 `29/32`，条件门禁漏项 2、支持性判断
+漏项 1，候选召回漏项和误接纳均为 0。失败分别是支持分 `0.783439` 低于 `0.8`，
+以及两组条件同义表达未被门禁接纳。该一次性题集已经退役，不得重跑或据此调参。
+v6 没有替换当前生产检索，且回答主张由合成题集预登记，不能证明端到端生成或本人
+相似度。完整记录见 `交付/阶段C-原子范围混合召回-v6-v1.md`。
 
 ## 真实画像定性小样
 
@@ -255,7 +279,9 @@ python -B -X utf8 '原型/tests/smoke_ui.py'
 
 实际评测请求限于当次场景、题目、通用规则及最多三条适用依据的编号、状态、内容和条件；不发送来源定位、有效期、历史、整库、访谈、用户答案、盲码或条件映射。日志只保留题号、甲乙条件、盲码映射、模型/版本标记、时间、token usage、检索条目编号/状态/范围摘要和结果状态，不保存请求体、回答原文或 Key。点 1、2、3、5 没有客户端入口。
 
-官方文档（2026-12-02 核对）：[模型与价格（英文）](https://api-docs.deepseek.com/quick_start/pricing)、[模型与价格（中文）](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)、[Chat Completions](https://api-docs.deepseek.com/api/create-chat-completion)、[JSON Output](https://api-docs.deepseek.com/guides/json_mode)、[Thinking Mode](https://api-docs.deepseek.com/guides/thinking_mode)。中英文页面均列出 API 名 `deepseek-flash`、版本 `DeepSeek-V4.1-Flash-1017`。英文页峰时未缓存输入价为每百万 token `$0.30`、输出价 `$1.20`；中文页列出相应峰时价格为 `¥2` 和 `¥8`。项目负责人已确认本机以 `$1 = 10 元` 作为保守换算上界，因此客户端估算价格为 `¥3/¥12`，高于中文页公示价格约 1.5 倍；不计缓存命中或空闲时段折扣。此换算不是官方汇率，2 倍预留及累计 `¥100` 硬上限仍适用。JSON 模式可能返回空内容或截断，客户端仍做本机结构校验：
+官方文档（2026-12-08 核对）：[模型与价格（英文）](https://api-docs.deepseek.com/quick_start/pricing)、[模型与价格（中文）](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)、[Chat Completions](https://api-docs.deepseek.com/api/create-chat-completion)、[JSON Output](https://api-docs.deepseek.com/guides/json_mode)、[Thinking Mode](https://api-docs.deepseek.com/guides/thinking_mode)。默认模型继续使用 `deepseek-flash`，文档版本 `DeepSeek-V4.1-Flash-1017`，英文页峰时未缓存输入/输出价为每百万 token `$0.30/$1.20`，中文页为 `¥2/¥8`。`deepseek-v4-pro` 只保留为显式对照，对应 `DeepSeek-V4-Pro-0813`，峰时价格为 `$1.32/$3.96`（中文页 `¥9/¥27`）。用进程环境变量 `DORM_AGENT_MODEL=deepseek-v4-pro` 可单独选择 V4 Pro；默认配置只在 `原型/model_profiles.py` 中维护，未知模型名失败关闭。
+
+项目负责人已确认本机以 `$1 = 10 元` 作为保守换算上界，因此默认 Flash 的客户端估算价格为峰时 `¥3/¥12`；若显式选择 V4 Pro，则按 `¥13.2/¥39.6` 预留和结算。均不计缓存命中或空闲时段折扣。此换算不是官方汇率，2 倍预留及累计 `¥100` 硬上限仍适用。JSON 模式可能返回空内容或截断，客户端仍做本机结构校验：
 
 ```text
 调用前预留 = 2 × 10 × (请求 UTF-8 字节数 × 0.30 + 256 × 1.20) / 1,000,000 元

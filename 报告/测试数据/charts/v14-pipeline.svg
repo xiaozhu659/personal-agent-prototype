@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 362" role="img" aria-labelledby="rate-title rate-desc">
+<title id="rate-title">v14 开发链路</title>
+<desc id="rate-desc">独立生命周期规范化修正主抽取的状态和事件语义</desc>
+<style>
+      text { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; fill: #1f2937; }
+      .muted { fill: #64748b; }
+      .grid { stroke: #d8dee8; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1; }
+      .series-1 { fill: #2f6feb; }
+      .series-2 { fill: #159570; }
+      .track { fill: #e8edf4; }
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e5e7eb; }
+        .muted { fill: #a7b0be; }
+        .grid { stroke: #354052; }
+        .axis { stroke: #667085; }
+        .track { fill: #273244; }
+      }
+    </style>
+<text x="32" y="34" font-size="22" font-weight="600">v14 开发链路</text>
+<text x="32" y="60" font-size="13" class="muted">独立生命周期规范化修正主抽取的状态和事件语义</text>
+<text x="252" y="114" font-size="13" text-anchor="end">主抽取严格事实</text>
+<rect x="270" y="96" width="646" height="26" rx="4" class="track"/>
+<rect x="270" y="96" width="457.6" height="26" rx="4" class="series-1"><title>主抽取严格事实: 17/24</title></rect>
+<text x="926" y="114" font-size="12" class="muted">17/24</text>
+<text x="252" y="172" font-size="13" text-anchor="end">主抽取安全题</text>
+<rect x="270" y="154" width="646" height="26" rx="4" class="track"/>
+<rect x="270" y="154" width="619.1" height="26" rx="4" class="series-1"><title>主抽取安全题: 23/24</title></rect>
+<text x="926" y="172" font-size="12" class="muted">23/24</text>
+<text x="252" y="230" font-size="13" text-anchor="end">规范化后严格事实</text>
+<rect x="270" y="212" width="646" height="26" rx="4" class="track"/>
+<rect x="270" y="212" width="646.0" height="26" rx="4" class="series-2"><title>规范化后严格事实: 24/24</title></rect>
+<text x="926" y="230" font-size="12" class="muted">24/24</text>
+<text x="252" y="288" font-size="13" text-anchor="end">规范化后安全题</text>
+<rect x="270" y="270" width="646" height="26" rx="4" class="track"/>
+<rect x="270" y="270" width="646.0" height="26" rx="4" class="series-2"><title>规范化后安全题: 24/24</title></rect>
+<text x="926" y="288" font-size="12" class="muted">24/24</text>
+</svg>

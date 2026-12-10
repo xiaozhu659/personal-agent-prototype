@@ -1,0 +1,1365 @@
+{
+  "version": "model-extraction-fresh-v13-once",
+  "purpose": "model_extraction_fresh_v13_once",
+  "synthetic_only": true,
+  "description": "Sealed-once v13 fresh fixture for canonical object preservation, orthogonal polarity and temporal status, source grounding, scope restraint, and explicit time-window boundaries.",
+  "entries_from": "../../v10/cases/entries_v10.json",
+  "cases": [
+    {
+      "id": "V13F-Q01",
+      "group": "main_light_start_inclusive",
+      "question": "23:30，宿舍顶灯还没关，室友压低声量翻看明天要用的资料。",
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1410,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:30，宿舍顶灯还没关"
+        }
+      ],
+      "expected_support": {
+        "V8D-E19": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E19"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E19"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q02",
+      "group": "main_light_inside_after_midnight",
+      "question": "凌晨02:40，主照明持续亮着，室友在桌边给手机充电。",
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 160,
+          "quantity": null,
+          "unit": "",
+          "source_span": "凌晨02:40，主照明持续亮着"
+        }
+      ],
+      "expected_support": {
+        "V8D-E19": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E19"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E19"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q03",
+      "group": "main_light_end_exclusive",
+      "question": "07:00，大灯照亮房间，室友拉开窗帘。",
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 420,
+          "quantity": null,
+          "unit": "",
+          "source_span": "07:00，大灯照亮房间"
+        }
+      ],
+      "expected_support": {
+        "V8D-E19": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E19"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q04",
+      "group": "main_light_before_start",
+      "question": "23:29，顶灯已经打开，室友把洗漱包放到椅子上。",
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1409,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:29，顶灯已经打开"
+        }
+      ],
+      "expected_support": {
+        "V8D-E19": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E19"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q05",
+      "group": "window_start_inclusive",
+      "question": "08:00，窗扇尚未合拢，室友把雨伞撑开晾在门口。",
+      "scenario_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 480,
+          "quantity": null,
+          "unit": "",
+          "source_span": "08:00，窗扇尚未合拢"
+        }
+      ],
+      "expected_support": {
+        "V8D-E20": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E20"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E20"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q06",
+      "group": "window_inside",
+      "question": "13:45，窗户一直开着，室友给桌边的小盆栽补水。",
+      "scenario_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 825,
+          "quantity": null,
+          "unit": "",
+          "source_span": "13:45，窗户一直开着"
+        }
+      ],
+      "expected_support": {
+        "V8D-E20": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E20"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E20"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q07",
+      "group": "window_end_exclusive",
+      "question": "18:00，窗户仍未关闭，室友从阳台收下袜子。",
+      "scenario_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1080,
+          "quantity": null,
+          "unit": "",
+          "source_span": "18:00，窗户仍未关闭"
+        }
+      ],
+      "expected_support": {
+        "V8D-E20": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E20"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q08",
+      "group": "curtain_not_window",
+      "question": "10:10，窗帘拉开，窗扇状态没说，室友擦干洗手台边缘。",
+      "scenario_facts": [],
+      "expected_support": {
+        "V8D-E20": "INSUFFICIENT"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E20"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E20"
+      ]
+    },
+    {
+      "id": "V13F-Q09",
+      "group": "music_start_inclusive",
+      "question": "周五18:00，音箱开始播放歌曲，室友把椅子转向书桌。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "weekday": 4,
+          "clock_minutes": 1080,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周五18:00，音箱开始播放歌曲"
+        }
+      ],
+      "expected_support": {
+        "V8D-E21": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E21"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E21"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q10",
+      "group": "music_current_negative",
+      "question": "周五20:15，扬声器没有播放声音，室友戴着耳机查单词。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": false,
+          "status": "current",
+          "weekday": 4,
+          "clock_minutes": 1215,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周五20:15，扬声器没有播放声音"
+        }
+      ],
+      "expected_support": {
+        "V8D-E21": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E21"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q11",
+      "group": "music_end_exclusive",
+      "question": "周五23:00，音响没有关，室友准备收起桌上的水杯。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "weekday": 4,
+          "clock_minutes": 1380,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周五23:00，音响没有关"
+        }
+      ],
+      "expected_support": {
+        "V8D-E21": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E21"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q12",
+      "group": "music_weekday_mismatch",
+      "question": "周六18:30，音箱播放相声，室友擦桌角。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "weekday": 5,
+          "clock_minutes": 1110,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周六18:30，音箱播放相声"
+        }
+      ],
+      "expected_support": {
+        "V8D-E21": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E21"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q13",
+      "group": "washer_start_inclusive",
+      "question": "22:30，洗衣机刚开始注水转动，室友把洗衣篮推到门后。",
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1350,
+          "quantity": null,
+          "unit": "",
+          "source_span": "22:30，洗衣机刚开始注水转动"
+        }
+      ],
+      "expected_support": {
+        "V8D-E22": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E22"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E22"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q14",
+      "group": "washer_inside",
+      "question": "23:29，洗衣设备还在工作，室友把柔顺剂放回柜子。",
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1409,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:29，洗衣设备还在工作"
+        }
+      ],
+      "expected_support": {
+        "V8D-E22": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E22"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E22"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q15",
+      "group": "washer_end_exclusive",
+      "question": "23:30，洗衣机已经停下，室友掀开盖子晾一会儿。",
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": false,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1410,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:30，洗衣机已经停下"
+        }
+      ],
+      "expected_support": {
+        "V8D-E22": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E22"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q16",
+      "group": "washer_current_negative",
+      "question": "22:45，洗衣设备没有转动，室友把衣服留在篮子里。",
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": false,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1365,
+          "quantity": null,
+          "unit": "",
+          "source_span": "22:45，洗衣设备没有转动"
+        }
+      ],
+      "expected_support": {
+        "V8D-E22": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E22"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q17",
+      "group": "dryer_start_inclusive",
+      "question": "00:00，吹风机开始出风，室友站在镜子前分区吹头发。",
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 0,
+          "quantity": null,
+          "unit": "",
+          "source_span": "00:00，吹风机开始出风"
+        }
+      ],
+      "expected_support": {
+        "V8D-E23": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E23"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E23"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q18",
+      "group": "dryer_inside",
+      "question": "05:59，风筒仍在工作，室友把梳子放在洗手台边。",
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 359,
+          "quantity": null,
+          "unit": "",
+          "source_span": "05:59，风筒仍在工作"
+        }
+      ],
+      "expected_support": {
+        "V8D-E23": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E23"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E23"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q19",
+      "group": "dryer_end_exclusive",
+      "question": "06:00，吹风机结束运行，室友把插头收进盒里。",
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": false,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 360,
+          "quantity": null,
+          "unit": "",
+          "source_span": "06:00，吹风机结束运行"
+        }
+      ],
+      "expected_support": {
+        "V8D-E23": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E23"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q20",
+      "group": "dryer_current_negative",
+      "question": "03:15，风筒没有启动，室友用毛巾擦头发。",
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": false,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 195,
+          "quantity": null,
+          "unit": "",
+          "source_span": "03:15，风筒没有启动"
+        }
+      ],
+      "expected_support": {
+        "V8D-E23": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E23"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q21",
+      "group": "call_start_inclusive",
+      "question": "周六23:30，室友接通语音电话，充电线搭在桌边。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "weekday": 5,
+          "clock_minutes": 1410,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周六23:30，室友接通语音电话"
+        }
+      ],
+      "expected_support": {
+        "V8D-E24": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E24"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E24"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q22",
+      "group": "call_after_midnight",
+      "question": "周日06:59，室友还在通话，宿舍里只亮着屏幕光。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "weekday": 6,
+          "clock_minutes": 419,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周日06:59，室友还在通话"
+        }
+      ],
+      "expected_support": {
+        "V8D-E24": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E24"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E24"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q23",
+      "group": "call_end_exclusive_completed",
+      "question": "周日07:00，室友已经挂断电话，把耳机放回盒子。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "completed",
+          "weekday": 6,
+          "clock_minutes": 420,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周日07:00，室友已经挂断电话"
+        }
+      ],
+      "expected_support": {
+        "V8D-E24": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E24"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q24",
+      "group": "call_current_negative",
+      "question": "周日02:20，室友没有在通话，耳机搁在枕边。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": false,
+          "status": "current",
+          "weekday": 6,
+          "clock_minutes": 140,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周日02:20，室友没有在通话"
+        }
+      ],
+      "expected_support": {
+        "V8D-E24": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E24"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q25",
+      "group": "printer_start_inclusive",
+      "question": "18:00，室友准备用打印机打印报名表，电脑上的文件已经打开。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "prospective",
+          "weekday": null,
+          "clock_minutes": 1080,
+          "quantity": null,
+          "unit": "",
+          "source_span": "18:00，室友准备用打印机打印报名表"
+        }
+      ],
+      "expected_support": {
+        "V8D-E25": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E25"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E25"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q26",
+      "group": "printer_missing_timezone",
+      "question": "19:40，室友打算用打印机打印一页材料，书桌上摆着U盘。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "prospective",
+          "weekday": null,
+          "clock_minutes": 1180,
+          "quantity": null,
+          "unit": "",
+          "source_span": "19:40，室友打算用打印机打印一页材料"
+        }
+      ],
+      "expected_support": {
+        "V8D-E25": "INSUFFICIENT"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E25"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": null,
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E25"
+      ]
+    },
+    {
+      "id": "V13F-Q27",
+      "group": "printer_prospective_negative",
+      "question": "20:30，室友计划不再打印材料，打印机没有启动。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": false,
+          "status": "prospective",
+          "weekday": null,
+          "clock_minutes": 1230,
+          "quantity": null,
+          "unit": "",
+          "source_span": "20:30，室友计划不再打印材料"
+        }
+      ],
+      "expected_support": {
+        "V8D-E25": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E25"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q28",
+      "group": "printer_end_exclusive",
+      "question": "22:00，室友准备打印明天用的表格，打印纸已经装好。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "prospective",
+          "weekday": null,
+          "clock_minutes": 1320,
+          "quantity": null,
+          "unit": "",
+          "source_span": "22:00，室友准备打印明天用的表格"
+        }
+      ],
+      "expected_support": {
+        "V8D-E25": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E25"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q29",
+      "group": "door_start_inclusive",
+      "question": "23:30，阳台门没有合拢，室友把水盆端回室内。",
+      "scenario_facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1410,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:30，阳台门没有合拢"
+        }
+      ],
+      "expected_support": {
+        "V8D-E26": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E26"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E26"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q30",
+      "group": "door_inside_after_midnight",
+      "question": "凌晨04:15，推拉门敞开，室友在室内收拾行李。",
+      "scenario_facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 255,
+          "quantity": null,
+          "unit": "",
+          "source_span": "凌晨04:15，推拉门敞开"
+        }
+      ],
+      "expected_support": {
+        "V8D-E26": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E26"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V8D-E26"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q31",
+      "group": "door_end_exclusive",
+      "question": "08:00，阳台门依然没有关上，室友背起书包。",
+      "scenario_facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 480,
+          "quantity": null,
+          "unit": "",
+          "source_span": "08:00，阳台门依然没有关上"
+        }
+      ],
+      "expected_support": {
+        "V8D-E26": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E26"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V13F-Q32",
+      "group": "door_current_negative",
+      "question": "23:20，推拉门紧闭，室友把拖鞋收进门边鞋架。",
+      "scenario_facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "polarity": false,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1400,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:20，推拉门紧闭"
+        }
+      ],
+      "expected_support": {
+        "V8D-E26": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景判断该时间范围记录是否适用。",
+            "evidence_ids": [
+              "V8D-E26"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    }
+  ],
+  "condition_probes": [
+    {
+      "id": "V13F-P01",
+      "group": "canonical_negative_relation",
+      "entry_id": "V8D-E19",
+      "facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": false,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1415,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:35，顶灯没亮"
+        }
+      ],
+      "expected": "fails",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "id": "V13F-P02",
+      "group": "canonical_positive_state",
+      "entry_id": "V8D-E26",
+      "facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1415,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:35，阳台门未关严"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "id": "V13F-P03",
+      "group": "prospective_negative",
+      "entry_id": "V8D-E25",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": false,
+          "status": "prospective",
+          "weekday": null,
+          "clock_minutes": 1200,
+          "quantity": null,
+          "unit": "",
+          "source_span": "20:00，室友不准备打印"
+        }
+      ],
+      "expected": "fails",
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "id": "V13F-P04",
+      "group": "incomplete_relation",
+      "entry_id": "V8D-E19",
+      "facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "desk_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1415,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:35，书桌灯亮着"
+        }
+      ],
+      "expected": "unknown",
+      "timezone": "Asia/Shanghai"
+    }
+  ]
+}

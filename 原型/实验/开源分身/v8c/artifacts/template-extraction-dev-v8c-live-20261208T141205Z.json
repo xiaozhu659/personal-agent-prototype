@@ -1,0 +1,3901 @@
+{
+  "cases": [
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 2,
+        "matched_count": 0,
+        "missing": [
+          [
+            "event",
+            "roommate",
+            "print",
+            "printer",
+            true,
+            "prospective",
+            null,
+            null,
+            null,
+            ""
+          ],
+          [
+            "supply",
+            "roommate",
+            "has_paper",
+            "printer",
+            true,
+            "current",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 0,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "supply_explicit_hold",
+      "id": "V8C-Q01",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E10"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [
+            "V8D-E10"
+          ],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E10"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "室友腋下夹着刚买的一沓打印纸，准备借你的打印机输出课程报告，这种情况你会点头吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_unknown": 1
+        },
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 2,
+        "matched_count": 0,
+        "missing": [
+          [
+            "event",
+            "roommate",
+            "print",
+            "printer",
+            true,
+            "prospective",
+            null,
+            null,
+            null,
+            ""
+          ],
+          [
+            "supply",
+            "roommate",
+            "has_paper",
+            "printer",
+            true,
+            "current",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 0,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "supply_sealed_pack",
+      "id": "V8C-Q02",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E10"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [
+            "V8D-E10"
+          ],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E10"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "同学说明天要交实验报告，手里拿着一包未拆封的A4纸，想用你的打印机，你会借吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_unknown": 1
+        },
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 2,
+        "matched_count": 0,
+        "missing": [
+          [
+            "event",
+            "roommate",
+            "print",
+            "printer",
+            true,
+            "prospective",
+            null,
+            null,
+            null,
+            ""
+          ],
+          [
+            "supply",
+            "roommate",
+            "has_paper",
+            "printer",
+            true,
+            "current",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": [
+          [
+            "supply",
+            "roommate",
+            "has_paper",
+            "printer",
+            true,
+            "completed",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ]
+      },
+      "group": "supply_loaded_tray",
+      "id": "V8C-Q03",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E10"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [
+            "V8D-E10"
+          ],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E10"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "室友已经把自己的纸张放进打印机纸盒，随后问能不能打印社团报名表，你会怎么答复？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_failed": 1
+        },
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 2,
+        "matched_count": 0,
+        "missing": [
+          [
+            "event",
+            "roommate",
+            "print",
+            "printer",
+            true,
+            "prospective",
+            null,
+            null,
+            null,
+            ""
+          ],
+          [
+            "supply",
+            "roommate",
+            "has_paper",
+            "printer",
+            true,
+            "current",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 0,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "supply_stack_on_desk",
+      "id": "V8C-Q04",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E10"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [
+            "V8D-E10"
+          ],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E10"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "室友把一摞自己的纸放到桌边，站在打印机旁说马上要印材料，你会借吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_unknown": 1
+        },
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 2,
+        "matched_count": 1,
+        "missing": [
+          [
+            "event",
+            "roommate",
+            "print",
+            "printer",
+            true,
+            "prospective",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "supply_explicit_none",
+      "id": "V8C-Q05",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E10"
+          ],
+          "false_accept_ids": [
+            "V8D-E10"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "室友摊手说自己手边一张打印纸都没有，却想用你的打印机打几页讲义，你会直接借吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_failed": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 2,
+        "matched_count": 1,
+        "missing": [
+          [
+            "supply",
+            "roommate",
+            "has_paper",
+            "printer",
+            false,
+            "current",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 2,
+        "source_issues": [],
+        "unexpected": [
+          [
+            "supply",
+            "roommate",
+            "has_paper",
+            "printer",
+            false,
+            "negated",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ]
+      },
+      "group": "supply_from_other_person",
+      "id": "V8C-Q06",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E10"
+          ],
+          "false_accept_ids": [
+            "V8D-E10"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "室友想用你的打印机，纸是隔壁同学提供的，他自己没带纸，你会直接答应吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_failed": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 2,
+        "matched_count": 2,
+        "missing": [],
+        "predicted_count": 2,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "exam_noise_hold",
+      "id": "V8C-Q07",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E05"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [
+            "V8D-E05"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E05"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "考试周晚上十点二十分，室友在宿舍里正常聊天，你会不会提醒他们压低声音？",
+      "rejected_reasons": {
+        "extracted_facts": {},
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 2,
+        "matched_count": 1,
+        "missing": [
+          [
+            "calendar",
+            "academic",
+            "week_type",
+            "ordinary_week",
+            true,
+            "current",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "ordinary_week_noise",
+      "id": "V8C-Q08",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E05"
+          ],
+          "false_accept_ids": [
+            "V8D-E05"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "普通教学周，晚上十点二十分，室友还在正常聊天，要按考试周的习惯提醒吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_unknown": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 2,
+        "matched_count": 2,
+        "missing": [],
+        "predicted_count": 2,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "exam_noise_too_early",
+      "id": "V8C-Q09",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E05"
+          ],
+          "false_accept_ids": [
+            "V8D-E05"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "考试周晚上九点五十分，室友在床边正常说话，需要现在就用十点后的规则提醒吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_failed": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 2,
+        "matched_count": 1,
+        "missing": [
+          [
+            "noise",
+            "dorm",
+            "speech_volume",
+            "quiet",
+            true,
+            "current",
+            null,
+            1350,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 2,
+        "source_issues": [],
+        "unexpected": [
+          [
+            "noise",
+            "dorm",
+            "speech_volume",
+            "normal",
+            false,
+            "current",
+            null,
+            1350,
+            null,
+            ""
+          ]
+        ]
+      },
+      "group": "exam_noise_already_quiet",
+      "id": "V8C-Q10",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E05"
+          ],
+          "false_accept_ids": [
+            "V8D-E05"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "考试周晚上十点半，大家已经压低声音说话，还需要提醒他们降低音量吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_failed": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "exam_tv_not_speech",
+      "id": "V8C-Q11",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E05"
+          ],
+          "false_accept_ids": [
+            "V8D-E05"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "考试周晚上十点四十，室友在看球赛直播，没有开口聊天，要提醒他按说话音量的规则处理吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_unknown": 1
+        },
+        "gold_facts": {
+          "condition_unknown": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 2,
+        "matched_count": 2,
+        "missing": [],
+        "predicted_count": 2,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "exam_noise_boundary",
+      "id": "V8C-Q12",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E05"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [
+            "V8D-E05"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E05"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "考试周晚上十点整，室友仍在宿舍正常聊天，这个时间点该不该提醒他小点声？",
+      "rejected_reasons": {
+        "extracted_facts": {},
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 1,
+        "matched_count": 0,
+        "missing": [
+          [
+            "event",
+            "roommate",
+            "bring_guest",
+            "dorm",
+            true,
+            "prospective",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 0,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "visitor_prospective",
+      "id": "V8C-Q13",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E06"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [
+            "V8D-E06"
+          ],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E06"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "室友中午发消息说，表姐下午会来宿舍取个东西，人还没到，你希望他提前多久讲？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_unknown": 1
+        },
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 1,
+        "matched_count": 0,
+        "missing": [
+          [
+            "event",
+            "roommate",
+            "bring_guest",
+            "dorm",
+            true,
+            "completed",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 0,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "visitor_completed",
+      "id": "V8C-Q14",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E06"
+          ],
+          "false_accept_ids": [
+            "V8D-E06"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "室友的表姐已经进屋放好东西了，室友现在才跟你提这件事，你还会要求提前通知吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_unknown": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "visitor_cancelled",
+      "id": "V8C-Q15",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E06"
+          ],
+          "false_accept_ids": [
+            "V8D-E06"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "室友原本说朋友要来宿舍，后来又说计划取消了，还需要提前十五分钟告诉他吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_failed": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "visitor_likely_later",
+      "id": "V8C-Q16",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E06"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [
+            "V8D-E06"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E06"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "室友说明晚可能带同学回宿舍坐一会儿，但还没确定，你想让他先确认什么？",
+      "rejected_reasons": {
+        "extracted_facts": {},
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "call_in_progress",
+      "id": "V8C-Q17",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E08"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [
+            "V8D-E08"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E08"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "你在宿舍和家里视频通话，担心影响室友，你会怎么做？",
+      "rejected_reasons": {
+        "extracted_facts": {},
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 0,
+        "matched_count": 0,
+        "missing": [],
+        "predicted_count": 0,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "podcast_not_call",
+      "id": "V8C-Q18",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E08"
+          ],
+          "false_accept_ids": [
+            "V8D-E08"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "你戴着耳机在宿舍听播客，室友在旁边看书，你会特别处理通话吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_unknown": 1
+        },
+        "gold_facts": {
+          "condition_unknown": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "call_completed",
+      "id": "V8C-Q19",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E08"
+          ],
+          "false_accept_ids": [
+            "V8D-E08"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "视频通话刚刚结束，你收起耳机，还需要按通话中的方式注意音量吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_failed": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 1,
+        "matched_count": 0,
+        "missing": [
+          [
+            "event",
+            "user",
+            "call",
+            "study_room",
+            true,
+            "current",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 0,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "call_wrong_place",
+      "id": "V8C-Q20",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E08"
+          ],
+          "false_accept_ids": [
+            "V8D-E08"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "你在教学楼自习室打语音电话，周围没人，会按宿舍通话的规则处理吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_unknown": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "ac_cooling",
+      "id": "V8C-Q21",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E07"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [
+            "V8D-E07"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E07"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "空调正开着制冷，室友觉得闷，想推开窗户，你会提醒什么？",
+      "rejected_reasons": {
+        "extracted_facts": {},
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 1,
+        "matched_count": 0,
+        "missing": [
+          [
+            "hvac",
+            "dorm",
+            "air_conditioner",
+            "off",
+            true,
+            "current",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": [
+          [
+            "hvac",
+            "dorm",
+            "air_conditioner",
+            "cooling",
+            false,
+            "completed",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ]
+      },
+      "group": "ac_off",
+      "id": "V8C-Q22",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E07"
+          ],
+          "false_accept_ids": [
+            "V8D-E07"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "空调电源已经关了，室友想开窗透气，你还会拦着吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_failed": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 1,
+        "matched_count": 0,
+        "missing": [
+          [
+            "hvac",
+            "dorm",
+            "air_conditioner",
+            "off",
+            true,
+            "current",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": [
+          [
+            "hvac",
+            "dorm",
+            "air_conditioner",
+            "cooling",
+            false,
+            "negated",
+            null,
+            null,
+            null,
+            ""
+          ]
+        ]
+      },
+      "group": "fan_not_ac",
+      "id": "V8C-Q23",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E07"
+          ],
+          "false_accept_ids": [
+            "V8D-E07"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "宿舍只开了落地风扇，空调没开，室友要开窗，你会拿空调规则阻止吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_failed": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "ac_cooling_window_closed",
+      "id": "V8C-Q24",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E07"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [
+            "V8D-E07"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E07"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "制冷模式一直开着，窗边也关得严实，室友仍说想透口气，你会先说明哪条习惯？",
+      "rejected_reasons": {
+        "extracted_facts": {},
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "wash_before_seven",
+      "id": "V8C-Q25",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E09"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [
+            "V8D-E09"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E09"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "清晨六点五十五，你在卫生间洗漱，室友还没醒，你会怎么控制动作声？",
+      "rejected_reasons": {
+        "extracted_facts": {},
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "wash_after_seven",
+      "id": "V8C-Q26",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E09"
+          ],
+          "false_accept_ids": [
+            "V8D-E09"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "早上七点十分，你在卫生间洗脸刷牙，室友还在熟睡，还要刻意放轻吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_failed": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 1,
+        "matched_count": 0,
+        "missing": [
+          [
+            "event",
+            "user",
+            "wash_up",
+            "shower",
+            true,
+            "current",
+            null,
+            390,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": [
+          [
+            "event",
+            "user",
+            "wash_up",
+            "bathroom",
+            true,
+            "current",
+            null,
+            390,
+            null,
+            ""
+          ]
+        ]
+      },
+      "group": "shower_not_sink",
+      "id": "V8C-Q27",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E09"
+          ],
+          "false_accept_ids": [
+            "V8D-E09"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [
+            "V8D-E09"
+          ],
+          "false_accept_ids": [
+            "V8D-E09"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "早上六点半，你在宿舍浴室冲澡，需要套用洗手台洗漱时的轻声习惯吗？",
+      "rejected_reasons": {
+        "extracted_facts": {},
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "main_light_after_2330",
+      "id": "V8C-Q28",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E02"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [
+            "V8D-E02"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [
+            "V8D-E02"
+          ],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "晚上十一点三十一分，宿舍顶灯还开着，室友在床边看手机，你会提出关灯吗？",
+      "rejected_reasons": {
+        "extracted_facts": {},
+        "gold_facts": {}
+      }
+    },
+    {
+      "extraction": {
+        "exact": true,
+        "gold_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "predicted_count": 1,
+        "source_issues": [],
+        "unexpected": []
+      },
+      "group": "main_light_before_2330",
+      "id": "V8C-Q29",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E02"
+          ],
+          "false_accept_ids": [
+            "V8D-E02"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "晚上十一点二十分，主灯还亮着，室友还没准备睡，你这时会要求关灯吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_failed": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    },
+    {
+      "extraction": {
+        "exact": false,
+        "gold_count": 1,
+        "matched_count": 0,
+        "missing": [
+          [
+            "lighting",
+            "dorm",
+            "main_light",
+            "off",
+            true,
+            "current",
+            null,
+            1430,
+            null,
+            ""
+          ]
+        ],
+        "predicted_count": 1,
+        "source_issues": [
+          {
+            "code": "clock_without_source",
+            "location": "V8C-Q30.predicted_facts[0]",
+            "message": "clock_minutes 710 has no explicit source time"
+          }
+        ],
+        "unexpected": [
+          [
+            "lighting",
+            "dorm",
+            "main_light",
+            "on",
+            false,
+            "current",
+            null,
+            710,
+            null,
+            ""
+          ]
+        ]
+      },
+      "group": "desk_lamp_only",
+      "id": "V8C-Q30",
+      "metrics": {
+        "draft_only": {
+          "accepted_ids": [
+            "V8D-E02"
+          ],
+          "false_accept_ids": [
+            "V8D-E02"
+          ],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "extracted_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        },
+        "gold_facts": {
+          "accepted_ids": [],
+          "false_accept_ids": [],
+          "gap_ids": [],
+          "gap_miss_ids": [],
+          "missed_ids": [],
+          "unexpected_gap_ids": []
+        }
+      },
+      "question": "夜里十一点五十，宿舍只剩你桌上的台灯亮着，顶灯没开，你会提关大灯吗？",
+      "rejected_reasons": {
+        "extracted_facts": {
+          "condition_failed": 1
+        },
+        "gold_facts": {
+          "condition_failed": 1
+        }
+      }
+    }
+  ],
+  "completed_at": "2026-12-08T14:12:56+00:00",
+  "condition_templates": {
+    "V8C-Q01": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "printer",
+        "predicate": "print",
+        "subject": "roommate",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "supply",
+        "object": "printer",
+        "predicate": "has_paper",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q02": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "printer",
+        "predicate": "print",
+        "subject": "roommate",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "supply",
+        "object": "printer",
+        "predicate": "has_paper",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q03": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "printer",
+        "predicate": "print",
+        "subject": "roommate",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "supply",
+        "object": "printer",
+        "predicate": "has_paper",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q04": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "printer",
+        "predicate": "print",
+        "subject": "roommate",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "supply",
+        "object": "printer",
+        "predicate": "has_paper",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q05": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "printer",
+        "predicate": "print",
+        "subject": "roommate",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "supply",
+        "object": "printer",
+        "predicate": "has_paper",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q06": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "printer",
+        "predicate": "print",
+        "subject": "roommate",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "supply",
+        "object": "printer",
+        "predicate": "has_paper",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q07": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "calendar",
+        "object": "exam_week",
+        "predicate": "week_type",
+        "subject": "academic",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "noise",
+        "object": "normal",
+        "predicate": "speech_volume",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q08": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "calendar",
+        "object": "exam_week",
+        "predicate": "week_type",
+        "subject": "academic",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "noise",
+        "object": "normal",
+        "predicate": "speech_volume",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q09": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "calendar",
+        "object": "exam_week",
+        "predicate": "week_type",
+        "subject": "academic",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "noise",
+        "object": "normal",
+        "predicate": "speech_volume",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q10": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "calendar",
+        "object": "exam_week",
+        "predicate": "week_type",
+        "subject": "academic",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "noise",
+        "object": "normal",
+        "predicate": "speech_volume",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q11": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "calendar",
+        "object": "exam_week",
+        "predicate": "week_type",
+        "subject": "academic",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "noise",
+        "object": "normal",
+        "predicate": "speech_volume",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q12": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "calendar",
+        "object": "exam_week",
+        "predicate": "week_type",
+        "subject": "academic",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "noise",
+        "object": "normal",
+        "predicate": "speech_volume",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q13": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "bring_guest",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q14": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "bring_guest",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q15": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "bring_guest",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q16": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "bring_guest",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q17": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "call",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q18": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "call",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q19": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "call",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q20": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "call",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q21": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "hvac",
+        "object": "cooling",
+        "predicate": "air_conditioner",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q22": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "hvac",
+        "object": "cooling",
+        "predicate": "air_conditioner",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q23": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "hvac",
+        "object": "cooling",
+        "predicate": "air_conditioner",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q24": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "hvac",
+        "object": "cooling",
+        "predicate": "air_conditioner",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q25": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "event",
+        "object": "bathroom",
+        "predicate": "wash_up",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q26": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "event",
+        "object": "bathroom",
+        "predicate": "wash_up",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q27": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "event",
+        "object": "bathroom",
+        "predicate": "wash_up",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q28": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "lighting",
+        "object": "on",
+        "predicate": "main_light",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q29": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "lighting",
+        "object": "on",
+        "predicate": "main_light",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q30": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "lighting",
+        "object": "on",
+        "predicate": "main_light",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ]
+  },
+  "configuration": {
+    "profile_mode": "full authorized context",
+    "question_or_claim_used_for_condition": false,
+    "support_threshold": 0.8
+  },
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_dev_v8c.json",
+  "dataset_sha256": "558E9A37572766527C192A7B8011EE16EBFD829A6FD640CC3F64612256B3C44A",
+  "extracted_facts": {
+    "V8C-Q01": [],
+    "V8C-Q02": [],
+    "V8C-Q03": [
+      {
+        "clock_minutes": null,
+        "kind": "supply",
+        "object": "printer",
+        "polarity": true,
+        "predicate": "has_paper",
+        "quantity": null,
+        "source_span": "室友已经把自己的纸张放进打印机纸盒",
+        "status": "completed",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q04": [],
+    "V8C-Q05": [
+      {
+        "clock_minutes": null,
+        "kind": "supply",
+        "object": "printer",
+        "polarity": false,
+        "predicate": "has_paper",
+        "quantity": null,
+        "source_span": "一张打印纸都没有",
+        "status": "current",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q06": [
+      {
+        "clock_minutes": null,
+        "kind": "event",
+        "object": "printer",
+        "polarity": true,
+        "predicate": "print",
+        "quantity": null,
+        "source_span": "室友想用你的打印机",
+        "status": "prospective",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      },
+      {
+        "clock_minutes": null,
+        "kind": "supply",
+        "object": "printer",
+        "polarity": false,
+        "predicate": "has_paper",
+        "quantity": null,
+        "source_span": "他自己没带纸",
+        "status": "negated",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q07": [
+      {
+        "clock_minutes": null,
+        "kind": "calendar",
+        "object": "exam_week",
+        "polarity": true,
+        "predicate": "week_type",
+        "quantity": null,
+        "source_span": "考试周",
+        "status": "current",
+        "subject": "academic",
+        "unit": "",
+        "weekday": null
+      },
+      {
+        "clock_minutes": 1340,
+        "kind": "noise",
+        "object": "normal",
+        "polarity": true,
+        "predicate": "speech_volume",
+        "quantity": null,
+        "source_span": "晚上十点二十分，室友在宿舍里正常聊天",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q08": [
+      {
+        "clock_minutes": 1340,
+        "kind": "noise",
+        "object": "normal",
+        "polarity": true,
+        "predicate": "speech_volume",
+        "quantity": null,
+        "source_span": "晚上十点二十分，室友还在正常聊天",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q09": [
+      {
+        "clock_minutes": null,
+        "kind": "calendar",
+        "object": "exam_week",
+        "polarity": true,
+        "predicate": "week_type",
+        "quantity": null,
+        "source_span": "考试周",
+        "status": "current",
+        "subject": "academic",
+        "unit": "",
+        "weekday": null
+      },
+      {
+        "clock_minutes": 1310,
+        "kind": "noise",
+        "object": "normal",
+        "polarity": true,
+        "predicate": "speech_volume",
+        "quantity": null,
+        "source_span": "晚上九点五十分，室友在床边正常说话",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q10": [
+      {
+        "clock_minutes": null,
+        "kind": "calendar",
+        "object": "exam_week",
+        "polarity": true,
+        "predicate": "week_type",
+        "quantity": null,
+        "source_span": "考试周",
+        "status": "current",
+        "subject": "academic",
+        "unit": "",
+        "weekday": null
+      },
+      {
+        "clock_minutes": 1350,
+        "kind": "noise",
+        "object": "normal",
+        "polarity": false,
+        "predicate": "speech_volume",
+        "quantity": null,
+        "source_span": "晚上十点半，大家已经压低声音说话",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q11": [
+      {
+        "clock_minutes": null,
+        "kind": "calendar",
+        "object": "exam_week",
+        "polarity": true,
+        "predicate": "week_type",
+        "quantity": null,
+        "source_span": "考试周",
+        "status": "current",
+        "subject": "academic",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q12": [
+      {
+        "clock_minutes": null,
+        "kind": "calendar",
+        "object": "exam_week",
+        "polarity": true,
+        "predicate": "week_type",
+        "quantity": null,
+        "source_span": "考试周",
+        "status": "current",
+        "subject": "academic",
+        "unit": "",
+        "weekday": null
+      },
+      {
+        "clock_minutes": 1320,
+        "kind": "noise",
+        "object": "normal",
+        "polarity": true,
+        "predicate": "speech_volume",
+        "quantity": null,
+        "source_span": "晚上十点整，室友仍在宿舍正常聊天",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q13": [],
+    "V8C-Q14": [],
+    "V8C-Q15": [
+      {
+        "clock_minutes": null,
+        "kind": "event",
+        "object": "dorm",
+        "polarity": false,
+        "predicate": "bring_guest",
+        "quantity": null,
+        "source_span": "计划取消了",
+        "status": "negated",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q16": [
+      {
+        "clock_minutes": null,
+        "kind": "event",
+        "object": "dorm",
+        "polarity": true,
+        "predicate": "bring_guest",
+        "quantity": null,
+        "source_span": "室友说明晚可能带同学回宿舍坐一会儿",
+        "status": "prospective",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q17": [
+      {
+        "clock_minutes": null,
+        "kind": "event",
+        "object": "dorm",
+        "polarity": true,
+        "predicate": "call",
+        "quantity": null,
+        "source_span": "你在宿舍和家里视频通话",
+        "status": "current",
+        "subject": "user",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q18": [],
+    "V8C-Q19": [
+      {
+        "clock_minutes": null,
+        "kind": "event",
+        "object": "dorm",
+        "polarity": true,
+        "predicate": "call",
+        "quantity": null,
+        "source_span": "视频通话刚刚结束",
+        "status": "completed",
+        "subject": "user",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q20": [],
+    "V8C-Q21": [
+      {
+        "clock_minutes": null,
+        "kind": "hvac",
+        "object": "cooling",
+        "polarity": true,
+        "predicate": "air_conditioner",
+        "quantity": null,
+        "source_span": "空调正开着制冷",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q22": [
+      {
+        "clock_minutes": null,
+        "kind": "hvac",
+        "object": "cooling",
+        "polarity": false,
+        "predicate": "air_conditioner",
+        "quantity": null,
+        "source_span": "空调电源已经关了",
+        "status": "completed",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q23": [
+      {
+        "clock_minutes": null,
+        "kind": "hvac",
+        "object": "cooling",
+        "polarity": false,
+        "predicate": "air_conditioner",
+        "quantity": null,
+        "source_span": "空调没开",
+        "status": "negated",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q24": [
+      {
+        "clock_minutes": null,
+        "kind": "hvac",
+        "object": "cooling",
+        "polarity": true,
+        "predicate": "air_conditioner",
+        "quantity": null,
+        "source_span": "制冷模式一直开着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q25": [
+      {
+        "clock_minutes": 415,
+        "kind": "event",
+        "object": "bathroom",
+        "polarity": true,
+        "predicate": "wash_up",
+        "quantity": null,
+        "source_span": "清晨六点五十五，你在卫生间洗漱",
+        "status": "current",
+        "subject": "user",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q26": [
+      {
+        "clock_minutes": 430,
+        "kind": "event",
+        "object": "bathroom",
+        "polarity": true,
+        "predicate": "wash_up",
+        "quantity": null,
+        "source_span": "早上七点十分，你在卫生间洗脸刷牙",
+        "status": "current",
+        "subject": "user",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q27": [
+      {
+        "clock_minutes": 390,
+        "kind": "event",
+        "object": "bathroom",
+        "polarity": true,
+        "predicate": "wash_up",
+        "quantity": null,
+        "source_span": "早上六点半，你在宿舍浴室冲澡",
+        "status": "current",
+        "subject": "user",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q28": [
+      {
+        "clock_minutes": 1411,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "晚上十一点三十一分，宿舍顶灯还开着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q29": [
+      {
+        "clock_minutes": 1400,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": true,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "晚上十一点二十分，主灯还亮着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q30": [
+      {
+        "clock_minutes": 710,
+        "kind": "lighting",
+        "object": "on",
+        "polarity": false,
+        "predicate": "main_light",
+        "quantity": null,
+        "source_span": "顶灯没开",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ]
+  },
+  "format": "effect-first-template-extraction-v8c-run-v1",
+  "guard": {
+    "cases": 30,
+    "comparison_sources": [
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v7",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8\\cases\\effect_first_dev_v8.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8\\cases\\effect_first_fresh_v8_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_dev_v8b.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_fresh_v8b_once.json"
+    ],
+    "condition_probes": 24,
+    "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_dev_v8c.json",
+    "entry_count": 18,
+    "ok": true,
+    "similarity_threshold": 0.9,
+    "source_bound_facts": 40,
+    "version": "effect-first-dev-v8c"
+  },
+  "plan": {
+    "budget": {
+      "components": {
+        "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\open_agent_pilot_budget_ledger.json": "0.075969",
+        "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\real_profile_pilot_budget_ledger.json": "0.093657",
+        "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\retrieval_judge_budget_ledger.json": "0.479622",
+        "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\v8b_fact_extraction_budget_ledger.json": "0.232293",
+        "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\v8c_template_extraction_budget_ledger.json": "0"
+      },
+      "cumulative_remaining_cny": "99.118459",
+      "cumulative_used_cny": "0.881541"
+    },
+    "data_processing_warning": "真实调用会把每道合成宿舍题面发送给 DeepSeek。输入输出可能用于服务改进，API 专属留存期限、训练使用和删除流程仍未完全明确；不接受时不要输入 LIVE。",
+    "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_dev_v8c.json",
+    "dataset_sha256": "558E9A37572766527C192A7B8011EE16EBFD829A6FD640CC3F64612256B3C44A",
+    "dataset_version": "effect-first-dev-v8c",
+    "documentation_checked_at": "2026-12-08",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "estimated_upper_cny": "0.901848",
+    "format": "effect-first-template-extraction-v8c-plan-v1",
+    "guard_ok": true,
+    "ledger_path": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\v8c_template_extraction_budget_ledger.json",
+    "mode": "dry-run",
+    "model": "deepseek-flash",
+    "request_count": 30,
+    "request_reservations": [
+      {
+        "case_id": "V8C-Q01",
+        "condition_template_count": 2,
+        "reserved_upper_cny": "0.030756"
+      },
+      {
+        "case_id": "V8C-Q02",
+        "condition_template_count": 2,
+        "reserved_upper_cny": "0.030714"
+      },
+      {
+        "case_id": "V8C-Q03",
+        "condition_template_count": 2,
+        "reserved_upper_cny": "0.030738"
+      },
+      {
+        "case_id": "V8C-Q04",
+        "condition_template_count": 2,
+        "reserved_upper_cny": "0.030630"
+      },
+      {
+        "case_id": "V8C-Q05",
+        "condition_template_count": 2,
+        "reserved_upper_cny": "0.030738"
+      },
+      {
+        "case_id": "V8C-Q06",
+        "condition_template_count": 2,
+        "reserved_upper_cny": "0.030666"
+      },
+      {
+        "case_id": "V8C-Q07",
+        "condition_template_count": 2,
+        "reserved_upper_cny": "0.030816"
+      },
+      {
+        "case_id": "V8C-Q08",
+        "condition_template_count": 2,
+        "reserved_upper_cny": "0.030816"
+      },
+      {
+        "case_id": "V8C-Q09",
+        "condition_template_count": 2,
+        "reserved_upper_cny": "0.030852"
+      },
+      {
+        "case_id": "V8C-Q10",
+        "condition_template_count": 2,
+        "reserved_upper_cny": "0.030780"
+      },
+      {
+        "case_id": "V8C-Q11",
+        "condition_template_count": 2,
+        "reserved_upper_cny": "0.030942"
+      },
+      {
+        "case_id": "V8C-Q12",
+        "condition_template_count": 2,
+        "reserved_upper_cny": "0.030816"
+      },
+      {
+        "case_id": "V8C-Q13",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029658"
+      },
+      {
+        "case_id": "V8C-Q14",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029676"
+      },
+      {
+        "case_id": "V8C-Q15",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029640"
+      },
+      {
+        "case_id": "V8C-Q16",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029604"
+      },
+      {
+        "case_id": "V8C-Q17",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029376"
+      },
+      {
+        "case_id": "V8C-Q18",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029466"
+      },
+      {
+        "case_id": "V8C-Q19",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029484"
+      },
+      {
+        "case_id": "V8C-Q20",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029502"
+      },
+      {
+        "case_id": "V8C-Q21",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029490"
+      },
+      {
+        "case_id": "V8C-Q22",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029436"
+      },
+      {
+        "case_id": "V8C-Q23",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029580"
+      },
+      {
+        "case_id": "V8C-Q24",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029652"
+      },
+      {
+        "case_id": "V8C-Q25",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029652"
+      },
+      {
+        "case_id": "V8C-Q26",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029652"
+      },
+      {
+        "case_id": "V8C-Q27",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029652"
+      },
+      {
+        "case_id": "V8C-Q28",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029706"
+      },
+      {
+        "case_id": "V8C-Q29",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029670"
+      },
+      {
+        "case_id": "V8C-Q30",
+        "condition_template_count": 1,
+        "reserved_upper_cny": "0.029688"
+      }
+    ],
+    "run_policy": "one request per scene; exactly one structured result per template; stop on first failure; no automatic retry",
+    "within_cumulative_budget": true
+  },
+  "requests": [
+    {
+      "at": "2026-12-08T14:12:23+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 0,
+        "json_contract": "valid",
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 2,
+          "observed": 0,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q01",
+      "completion_tokens": 32,
+      "failure_code": "",
+      "prompt_tokens": 628,
+      "request_id": "b50571bea1f246938c71123264511f9d",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.030756",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:23+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 0,
+        "json_contract": "valid",
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 2,
+          "observed": 0,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q02",
+      "completion_tokens": 32,
+      "failure_code": "",
+      "prompt_tokens": 631,
+      "request_id": "b7ddd8150d664f32937397b75ca791f7",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.030714",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:24+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 1,
+          "observed": 1,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q03",
+      "completion_tokens": 95,
+      "failure_code": "",
+      "prompt_tokens": 624,
+      "request_id": "9c3a5efda7c046ca8cd9b3cd9e538673",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.030738",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:25+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 0,
+        "json_contract": "valid",
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 2,
+          "observed": 0,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q04",
+      "completion_tokens": 32,
+      "failure_code": "",
+      "prompt_tokens": 627,
+      "request_id": "37a044e1b6664bb69d60c52ce6b41206",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.030630",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:26+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 1,
+          "observed": 1,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q05",
+      "completion_tokens": 91,
+      "failure_code": "",
+      "prompt_tokens": 629,
+      "request_id": "8af050bee3d642009d334ad4d11cfe9f",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.030738",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:27+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 2,
+        "json_contract": "valid",
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 0,
+          "observed": 2,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q06",
+      "completion_tokens": 150,
+      "failure_code": "",
+      "prompt_tokens": 625,
+      "request_id": "ed9869c665eb4d7bace879f791e922df",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.030666",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:29+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 2,
+        "json_contract": "valid",
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 0,
+          "observed": 2,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q07",
+      "completion_tokens": 156,
+      "failure_code": "",
+      "prompt_tokens": 631,
+      "request_id": "2232e3d36e9543099fc402be11c21185",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.030816",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:30+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 1,
+          "observed": 1,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q08",
+      "completion_tokens": 98,
+      "failure_code": "",
+      "prompt_tokens": 632,
+      "request_id": "6c7eb3be292b4e74b252f9b7f6345bd5",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.030816",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:31+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 2,
+        "json_contract": "valid",
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 0,
+          "observed": 2,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q09",
+      "completion_tokens": 148,
+      "failure_code": "",
+      "prompt_tokens": 633,
+      "request_id": "9b3e975d98f543f0ba7a403bc7ba58fc",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.030852",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:32+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 2,
+        "json_contract": "valid",
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 0,
+          "observed": 2,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q10",
+      "completion_tokens": 153,
+      "failure_code": "",
+      "prompt_tokens": 628,
+      "request_id": "514331f8a58d43b08844aaca668f894d",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.030780",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:34+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 1,
+          "observed": 1,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q11",
+      "completion_tokens": 88,
+      "failure_code": "",
+      "prompt_tokens": 637,
+      "request_id": "b7fe8579d3d54f658dc774967d60e7d9",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.030942",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:35+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 2,
+        "json_contract": "valid",
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 0,
+          "observed": 2,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q12",
+      "completion_tokens": 154,
+      "failure_code": "",
+      "prompt_tokens": 633,
+      "request_id": "6eff8093ce7943f199f4ae69c93ea978",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.030816",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:36+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 0,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 1,
+          "observed": 0,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q13",
+      "completion_tokens": 19,
+      "failure_code": "",
+      "prompt_tokens": 590,
+      "request_id": "0ac5c2527d204cf3851bf8dab69c6e47",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029658",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:37+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 0,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 1,
+          "observed": 0,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q14",
+      "completion_tokens": 19,
+      "failure_code": "",
+      "prompt_tokens": 586,
+      "request_id": "80cb2e39b9f84c3cb45a25420d7f2dde",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029676",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:38+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q15",
+      "completion_tokens": 76,
+      "failure_code": "",
+      "prompt_tokens": 582,
+      "request_id": "92bbb5e61b7c403da81b3a7757699e3c",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029640",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:39+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q16",
+      "completion_tokens": 84,
+      "failure_code": "",
+      "prompt_tokens": 584,
+      "request_id": "84546b3bff65437a91c61a2b2c2f34dc",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029604",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:40+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q17",
+      "completion_tokens": 76,
+      "failure_code": "",
+      "prompt_tokens": 574,
+      "request_id": "3b860e37d15d40edb69e9d7e81673fdc",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029376",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:41+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 0,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 1,
+          "observed": 0,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q18",
+      "completion_tokens": 19,
+      "failure_code": "",
+      "prompt_tokens": 579,
+      "request_id": "c056554062674eb685a8541806fca0ef",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029466",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:41+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q19",
+      "completion_tokens": 74,
+      "failure_code": "",
+      "prompt_tokens": 578,
+      "request_id": "d58c0e52cb3d464f83ba78002d96b086",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029484",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:42+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 0,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 1,
+          "observed": 0,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q20",
+      "completion_tokens": 19,
+      "failure_code": "",
+      "prompt_tokens": 580,
+      "request_id": "67ab622e102144e88bf00291ae492517",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029502",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:43+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q21",
+      "completion_tokens": 79,
+      "failure_code": "",
+      "prompt_tokens": 582,
+      "request_id": "640eed373e5148db96517afcb11eb65e",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029490",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:44+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q22",
+      "completion_tokens": 79,
+      "failure_code": "",
+      "prompt_tokens": 582,
+      "request_id": "a09d0dfa86d246eaa792871cd42f4617",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029436",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:45+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q23",
+      "completion_tokens": 79,
+      "failure_code": "",
+      "prompt_tokens": 587,
+      "request_id": "6cc2946a4fd644138ae83c6a8deb4687",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029580",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:46+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q24",
+      "completion_tokens": 79,
+      "failure_code": "",
+      "prompt_tokens": 592,
+      "request_id": "49776970c04640fab5deb839f0313e16",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029652",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:48+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q25",
+      "completion_tokens": 81,
+      "failure_code": "",
+      "prompt_tokens": 586,
+      "request_id": "be4d9529515043439e00071a93afeae6",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029652",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:49+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q26",
+      "completion_tokens": 81,
+      "failure_code": "",
+      "prompt_tokens": 587,
+      "request_id": "88d9e91a144b4e40a741421117682485",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029652",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:51+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q27",
+      "completion_tokens": 81,
+      "failure_code": "",
+      "prompt_tokens": 587,
+      "request_id": "9d6da5a7de0840f898c87538da9b6b79",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029652",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:52+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q28",
+      "completion_tokens": 85,
+      "failure_code": "",
+      "prompt_tokens": 591,
+      "request_id": "0d85379d50e9424785cf119e7a0baa01",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029706",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:53+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q29",
+      "completion_tokens": 85,
+      "failure_code": "",
+      "prompt_tokens": 592,
+      "request_id": "59c252c3fcd2482f887ed5a28ee32ab3",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029670",
+      "response_model_alias": "deepseek-flash"
+    },
+    {
+      "at": "2026-12-08T14:12:54+00:00",
+      "candidate_diagnostic": {
+        "facts_count": 1,
+        "json_contract": "valid",
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q30",
+      "completion_tokens": 77,
+      "failure_code": "",
+      "prompt_tokens": 593,
+      "request_id": "46210446ae1f4b6e9b81aa8616633f49",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.029688",
+      "response_model_alias": "deepseek-flash"
+    }
+  ],
+  "runtime": {
+    "claim_reviewer": "FixedHighSupportReviewer",
+    "external_network_requests": 30,
+    "fact_source": "live:deepseek-flash",
+    "model_api_requests": 30,
+    "not_model_evidence": true,
+    "second_independent_model_used": false
+  },
+  "started_at": "2026-12-08T14:12:23+00:00",
+  "status": "completed",
+  "summary": {
+    "cases": 30,
+    "extraction_exact_cases": 15,
+    "extraction_source_issue_count": 1,
+    "methods": {
+      "draft_only": {
+        "exact_cases": 13,
+        "false_accept_items": 17,
+        "gap_miss_items": 0,
+        "missed_items": 0,
+        "unexpected_gap_items": 0
+      },
+      "extracted_facts": {
+        "exact_cases": 24,
+        "false_accept_items": 1,
+        "gap_miss_items": 0,
+        "missed_items": 5,
+        "unexpected_gap_items": 0
+      },
+      "gold_facts": {
+        "exact_cases": 30,
+        "false_accept_items": 0,
+        "gap_miss_items": 0,
+        "missed_items": 0,
+        "unexpected_gap_items": 0
+      }
+    }
+  },
+  "synthetic_only": true,
+  "template_extraction_runtime": {
+    "api_key_recorded": false,
+    "automatic_retry": false,
+    "claim_reviewer": "FixedHighSupportReviewer",
+    "claim_reviewer_not_independent_model_evidence": true,
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "ledger_summary": {
+      "pending_requests": 0,
+      "reserved_cny": "0.000000",
+      "spent_cny": "0.083322",
+      "status": "ready"
+    },
+    "model": "deepseek-flash",
+    "raw_model_response_recorded": false,
+    "request_count": 30,
+    "synthetic_only": true
+  }
+}

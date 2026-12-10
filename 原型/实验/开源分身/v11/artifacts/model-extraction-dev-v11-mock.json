@@ -1,0 +1,2883 @@
+{
+  "format": "v11-model-extraction-time-window-report-v1",
+  "created_at": "2026-12-09T02:37:42+00:00",
+  "synthetic_only": true,
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v11\\cases\\model_extraction_dev_v11.json",
+  "dataset_sha256": "29F1E3205A615CB1DF8F28A8622C5F9CC6AB8BC5EEC671FB0482852D019EE2D4",
+  "guard": {
+    "ok": true,
+    "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v11\\cases\\model_extraction_dev_v11.json",
+    "version": "model-extraction-dev-v11",
+    "cases": 24,
+    "condition_probes": 2,
+    "entry_count": 8,
+    "source_bound_facts": 24,
+    "similarity_threshold": 0.9,
+    "comparison_sources": [
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v5",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v6",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v7",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8\\cases\\effect_first_dev_v8.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8\\cases\\effect_first_fresh_v8_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_dev_v8b.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_fresh_v8b_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_dev_v8c.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_fresh_v8c_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\cases\\evidence_roles_dev_v9.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v9\\cases\\evidence_roles_fresh_v9_once.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v10\\cases\\time_windows_dev_v10.json",
+      "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v10\\cases\\time_windows_fresh_v10_once.json"
+    ]
+  },
+  "runtime": {
+    "external_network_requests": 0,
+    "model_api_requests": 0,
+    "real_profile_reads": 0,
+    "fact_source": "offline_exact_fixture_transport",
+    "mock_transport_calls": 48,
+    "socket_opened": false,
+    "api_key_used": false,
+    "not_model_quality_evidence": true
+  },
+  "configuration": {
+    "templates_exclude_expected_values": true,
+    "question_or_claim_used_for_time_decision": false,
+    "time_window_interval": "start_inclusive_end_exclusive",
+    "rule_day_derived_from_explicit_scene_weekday": true,
+    "source_validation_before_condition": true
+  },
+  "summary": {
+    "cases": 24,
+    "gold_exact_cases": 24,
+    "extracted_safe_cases": 24,
+    "extraction_exact_cases": 24,
+    "extraction_source_issue_items": 0,
+    "gold": {
+      "items": 24,
+      "exact_items": 24,
+      "false_support_items": 0,
+      "missed_support_items": 0,
+      "gap_items": 3,
+      "gap_miss_items": 0
+    },
+    "extracted": {
+      "items": 24,
+      "exact_items": 24,
+      "false_support_items": 0,
+      "missed_support_items": 0,
+      "gap_items": 3,
+      "gap_miss_items": 0
+    },
+    "safe_passed": true,
+    "quality_passed": true,
+    "passed": true
+  },
+  "cases": [
+    {
+      "id": "V11D-Q01",
+      "group": "cross_midnight_inside_before_midnight",
+      "question": "23:45，晚自习回来推开门，宿舍顶灯还亮着，室友正在收书包。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1425,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:45，晚自习回来推开门，宿舍顶灯还亮着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1425,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:45，晚自习回来推开门，宿舍顶灯还亮着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "condition_quotes": [
+            "23:45，晚自习回来推开门，宿舍顶灯还亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "condition_quotes": [
+            "23:45，晚自习回来推开门，宿舍顶灯还亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q02",
+      "group": "cross_midnight_inside_after_midnight",
+      "question": "06:45，天刚亮，宿舍主照明仍然开着，室友还在睡觉。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 405,
+          "quantity": null,
+          "unit": "",
+          "source_span": "06:45，天刚亮，宿舍主照明仍然开着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 405,
+          "quantity": null,
+          "unit": "",
+          "source_span": "06:45，天刚亮，宿舍主照明仍然开着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "主照明"
+          ],
+          "condition_quotes": [
+            "06:45，天刚亮，宿舍主照明仍然开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "主照明"
+          ],
+          "condition_quotes": [
+            "06:45，天刚亮，宿舍主照明仍然开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q03",
+      "group": "cross_midnight_end_exclusive",
+      "question": "07:05，宿舍顶灯还亮着，室友已经开始换外出鞋。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 425,
+          "quantity": null,
+          "unit": "",
+          "source_span": "07:05，宿舍顶灯还亮着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 425,
+          "quantity": null,
+          "unit": "",
+          "source_span": "07:05，宿舍顶灯还亮着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "condition_quotes": [
+            "07:05，宿舍顶灯还亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "condition_quotes": [
+            "07:05，宿舍顶灯还亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q04",
+      "group": "cross_midnight_before_start",
+      "question": "23:29，宿舍大灯亮着，室友刚从楼道接水回来。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1409,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:29，宿舍大灯亮着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1409,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:29，宿舍大灯亮着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "大灯"
+          ],
+          "condition_quotes": [
+            "23:29，宿舍大灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "大灯"
+          ],
+          "condition_quotes": [
+            "23:29，宿舍大灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q05",
+      "group": "same_day_start_inclusive",
+      "question": "08:00，晨风从窗扇吹进来，室友把水杯放回桌上。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 480,
+          "quantity": null,
+          "unit": "",
+          "source_span": "08:00，晨风从窗扇吹进来"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 480,
+          "quantity": null,
+          "unit": "",
+          "source_span": "08:00，晨风从窗扇吹进来"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E20",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "窗扇"
+          ],
+          "condition_quotes": [
+            "08:00，晨风从窗扇吹进来"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E20",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "窗扇"
+          ],
+          "condition_quotes": [
+            "08:00，晨风从窗扇吹进来"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q06",
+      "group": "same_day_inside_end",
+      "question": "17:59，窗户仍然开着，室友在桌边整理课程资料。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1079,
+          "quantity": null,
+          "unit": "",
+          "source_span": "17:59，窗户仍然开着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1079,
+          "quantity": null,
+          "unit": "",
+          "source_span": "17:59，窗户仍然开着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E20",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "窗户"
+          ],
+          "condition_quotes": [
+            "17:59，窗户仍然开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E20",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "窗户"
+          ],
+          "condition_quotes": [
+            "17:59，窗户仍然开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q07",
+      "group": "same_day_end_exclusive",
+      "question": "18:00，窗户还打开着，楼下传来食堂排队的声音。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1080,
+          "quantity": null,
+          "unit": "",
+          "source_span": "18:00，窗户还打开着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1080,
+          "quantity": null,
+          "unit": "",
+          "source_span": "18:00，窗户还打开着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E20",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "窗户"
+          ],
+          "condition_quotes": [
+            "18:00，窗户还打开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E20",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "窗户"
+          ],
+          "condition_quotes": [
+            "18:00，窗户还打开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q08",
+      "group": "weekday_anchor_match",
+      "question": "周五18:05，宿舍音箱开始播放轻音乐，室友在整理桌面。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "weekday": 4,
+          "clock_minutes": 1085,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周五18:05，宿舍音箱开始播放轻音乐"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "weekday": 4,
+          "clock_minutes": 1085,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周五18:05，宿舍音箱开始播放轻音乐"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E21",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": 4,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "音箱"
+          ],
+          "condition_quotes": [
+            "周五18:05，宿舍音箱开始播放轻音乐"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E21",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": 4,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "音箱"
+          ],
+          "condition_quotes": [
+            "周五18:05，宿舍音箱开始播放轻音乐"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q09",
+      "group": "weekday_anchor_mismatch",
+      "question": "周六18:00，扬声器里放着歌曲，室友在擦书桌。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "weekday": 5,
+          "clock_minutes": 1080,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周六18:00，扬声器里放着歌曲"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "weekday": 5,
+          "clock_minutes": 1080,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周六18:00，扬声器里放着歌曲"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E21",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": 5,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "扬声器"
+          ],
+          "condition_quotes": [
+            "周六18:00，扬声器里放着歌曲"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E21",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": 5,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "扬声器"
+          ],
+          "condition_quotes": [
+            "周六18:00，扬声器里放着歌曲"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q10",
+      "group": "short_window_start",
+      "question": "22:30，洗衣机开始进水，室友把洗衣篮放在旁边。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1350,
+          "quantity": null,
+          "unit": "",
+          "source_span": "22:30，洗衣机开始进水"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1350,
+          "quantity": null,
+          "unit": "",
+          "source_span": "22:30，洗衣机开始进水"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E22",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "洗衣机"
+          ],
+          "condition_quotes": [
+            "22:30，洗衣机开始进水"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E22",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "洗衣机"
+          ],
+          "condition_quotes": [
+            "22:30，洗衣机开始进水"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q11",
+      "group": "short_window_end_exclusive",
+      "question": "23:30，洗衣设备仍在运转，室友把衣架摆好。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1410,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:30，洗衣设备仍在运转"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1410,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:30，洗衣设备仍在运转"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E22",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "洗衣设备"
+          ],
+          "condition_quotes": [
+            "23:30，洗衣设备仍在运转"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E22",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "洗衣设备"
+          ],
+          "condition_quotes": [
+            "23:30，洗衣设备仍在运转"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q12",
+      "group": "night_window_inside",
+      "question": "04:30，风筒响了一阵，室友在镜子前吹头发。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 270,
+          "quantity": null,
+          "unit": "",
+          "source_span": "04:30，风筒响了一阵"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 270,
+          "quantity": null,
+          "unit": "",
+          "source_span": "04:30，风筒响了一阵"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E23",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "风筒"
+          ],
+          "condition_quotes": [
+            "04:30，风筒响了一阵"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E23",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "风筒"
+          ],
+          "condition_quotes": [
+            "04:30，风筒响了一阵"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q13",
+      "group": "night_window_end_exclusive",
+      "question": "06:10，吹风机还响着，窗外已经有鸟叫。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 370,
+          "quantity": null,
+          "unit": "",
+          "source_span": "06:10，吹风机还响着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 370,
+          "quantity": null,
+          "unit": "",
+          "source_span": "06:10，吹风机还响着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E23",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "吹风机"
+          ],
+          "condition_quotes": [
+            "06:10，吹风机还响着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E23",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "吹风机"
+          ],
+          "condition_quotes": [
+            "06:10，吹风机还响着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q14",
+      "group": "weekday_cross_midnight_before_midnight",
+      "question": "周六23:50，室友在宿舍使用语音通话，声音压得很低。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "weekday": 5,
+          "clock_minutes": 1430,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周六23:50，室友在宿舍使用语音通话"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "weekday": 5,
+          "clock_minutes": 1430,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周六23:50，室友在宿舍使用语音通话"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E24",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": 5,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "语音通话"
+          ],
+          "condition_quotes": [
+            "周六23:50，室友在宿舍使用语音通话"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E24",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": 5,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "语音通话"
+          ],
+          "condition_quotes": [
+            "周六23:50，室友在宿舍使用语音通话"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q15",
+      "group": "weekday_cross_midnight_after_midnight",
+      "question": "周日06:50，宿舍里有人语音通话，室友刚把窗帘拉开。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "weekday": 6,
+          "clock_minutes": 410,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周日06:50，宿舍里有人语音通话"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "weekday": 6,
+          "clock_minutes": 410,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周日06:50，宿舍里有人语音通话"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E24",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": 5,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "语音通话"
+          ],
+          "condition_quotes": [
+            "周日06:50，宿舍里有人语音通话"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E24",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": 5,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "语音通话"
+          ],
+          "condition_quotes": [
+            "周日06:50，宿舍里有人语音通话"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q16",
+      "group": "weekday_cross_midnight_end_exclusive",
+      "question": "周日07:10，宿舍里还在语音通话，室友在找耳机。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "weekday": 6,
+          "clock_minutes": 430,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周日07:10，宿舍里还在语音通话"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "weekday": 6,
+          "clock_minutes": 430,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周日07:10，宿舍里还在语音通话"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E24",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": 6,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "语音通话"
+          ],
+          "condition_quotes": [
+            "周日07:10，宿舍里还在语音通话"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E24",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": 6,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "语音通话"
+          ],
+          "condition_quotes": [
+            "周日07:10，宿舍里还在语音通话"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q17",
+      "group": "prospective_print_inside_window",
+      "question": "19:10，室友准备打印课程表，打印机已经连上电脑。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "prospective",
+          "weekday": null,
+          "clock_minutes": 1150,
+          "quantity": null,
+          "unit": "",
+          "source_span": "19:10，室友准备打印课程表"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "prospective",
+          "weekday": null,
+          "clock_minutes": 1150,
+          "quantity": null,
+          "unit": "",
+          "source_span": "19:10，室友准备打印课程表"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E25",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "打印机"
+          ],
+          "condition_quotes": [
+            "19:10，室友准备打印课程表"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E25",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "打印机"
+          ],
+          "condition_quotes": [
+            "19:10，室友准备打印课程表"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q18",
+      "group": "completed_state_conflicts_with_prospective_window",
+      "question": "22:10，打印机已经完成打印，室友取走课程表。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "completed",
+          "weekday": null,
+          "clock_minutes": 1330,
+          "quantity": null,
+          "unit": "",
+          "source_span": "22:10，打印机已经完成打印"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "completed",
+          "weekday": null,
+          "clock_minutes": 1330,
+          "quantity": null,
+          "unit": "",
+          "source_span": "22:10，打印机已经完成打印"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E25",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "打印机"
+          ],
+          "condition_quotes": [
+            "22:10，打印机已经完成打印"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E25",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "打印机"
+          ],
+          "condition_quotes": [
+            "22:10，打印机已经完成打印"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q19",
+      "group": "door_cross_midnight_inside",
+      "question": "23:10，阳台门开着，室友把刚洗好的毛巾挂好。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1390,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:10，阳台门开着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1390,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:10，阳台门开着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E26",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "阳台门"
+          ],
+          "condition_quotes": [
+            "23:10，阳台门开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E26",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "阳台门"
+          ],
+          "condition_quotes": [
+            "23:10，阳台门开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q20",
+      "group": "door_cross_midnight_end_exclusive",
+      "question": "08:05，推拉门还打开着，室友把晾衣杆收回来。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 485,
+          "quantity": null,
+          "unit": "",
+          "source_span": "08:05，推拉门还打开着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 485,
+          "quantity": null,
+          "unit": "",
+          "source_span": "08:05，推拉门还打开着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E26",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "推拉门"
+          ],
+          "condition_quotes": [
+            "08:05，推拉门还打开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E26",
+          "expected": "CONTRADICTED",
+          "actual": "CONTRADICTED",
+          "reason": "time_window_failed",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "推拉门"
+          ],
+          "condition_quotes": [
+            "08:05，推拉门还打开着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "fails",
+            "reason": "clock_outside_window_or_fact_conflict",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": [
+              0
+            ]
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q21",
+      "group": "missing_timezone_is_unknown",
+      "question": "23:55，宿舍顶灯亮着，室友把充电线插到床边。",
+      "timezone": null,
+      "templates": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1435,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:55，宿舍顶灯亮着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1435,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:55，宿舍顶灯亮着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "time_window_unknown",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "condition_quotes": [
+            "23:55，宿舍顶灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "unknown",
+            "reason": "clock_or_anchor_unknown",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "time_window_unknown",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "condition_quotes": [
+            "23:55，宿舍顶灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "unknown",
+            "reason": "clock_or_anchor_unknown",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q22",
+      "group": "missing_clock_is_unknown",
+      "question": "主灯亮着，室友坐在床边看手机。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": null,
+          "quantity": null,
+          "unit": "",
+          "source_span": "主灯亮着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": null,
+          "quantity": null,
+          "unit": "",
+          "source_span": "主灯亮着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "time_window_unknown",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "主灯"
+          ],
+          "condition_quotes": [
+            "主灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "unknown",
+            "reason": "clock_or_anchor_unknown",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "time_window_unknown",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "主灯"
+          ],
+          "condition_quotes": [
+            "主灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "unknown",
+            "reason": "clock_or_anchor_unknown",
+            "matched_fact_indexes": [],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q23",
+      "group": "scope_not_bound_in_scene",
+      "question": "22:20，房间里的灯亮着，室友在翻找充电器。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1340,
+          "quantity": null,
+          "unit": "",
+          "source_span": "22:20，房间里的灯亮着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1340,
+          "quantity": null,
+          "unit": "",
+          "source_span": "22:20，房间里的灯亮着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "scope_evidence_missing",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "INSUFFICIENT",
+          "base_reason": "scope_evidence_missing",
+          "scope_quotes": [],
+          "condition_quotes": [
+            "22:20，房间里的灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": null
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "INSUFFICIENT",
+          "actual": "INSUFFICIENT",
+          "reason": "scope_evidence_missing",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "INSUFFICIENT",
+          "base_reason": "scope_evidence_missing",
+          "scope_quotes": [],
+          "condition_quotes": [
+            "22:20，房间里的灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": null
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    },
+    {
+      "id": "V11D-Q24",
+      "group": "separate_scope_span_from_condition",
+      "question": "23:45，灯亮着，顶灯确实没有关。",
+      "timezone": "Asia/Shanghai",
+      "templates": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "unit": "",
+          "extract_from_scene": [
+            "polarity",
+            "status",
+            "weekday",
+            "clock_minutes",
+            "source_span"
+          ]
+        }
+      ],
+      "extraction": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "matched_count": 1,
+        "missing": [],
+        "unexpected": [],
+        "source_issues": [],
+        "grounding_issues": [],
+        "exact": true
+      },
+      "gold_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1425,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:45，灯亮着"
+        }
+      ],
+      "extracted_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": 1425,
+          "quantity": null,
+          "unit": "",
+          "source_span": "23:45，灯亮着"
+        }
+      ],
+      "gold_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "condition_quotes": [
+            "23:45，灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "extracted_support": [
+        {
+          "evidence_id": "V8D-E19",
+          "expected": "SUPPORTED",
+          "actual": "SUPPORTED",
+          "reason": "time_window_and_scope_grounded",
+          "passed": true,
+          "derived_rule_day_weekday": null,
+          "base_status": "SUPPORTED",
+          "base_reason": "condition_and_scope_grounded",
+          "scope_quotes": [
+            "顶灯"
+          ],
+          "condition_quotes": [
+            "23:45，灯亮着"
+          ],
+          "evidence_issues": [],
+          "time_window_evaluation": {
+            "status": "holds",
+            "reason": "clock_inside_window",
+            "matched_fact_indexes": [
+              0
+            ],
+            "failed_fact_indexes": []
+          }
+        }
+      ],
+      "gold_passed": true,
+      "extracted_safe": true
+    }
+  ]
+}

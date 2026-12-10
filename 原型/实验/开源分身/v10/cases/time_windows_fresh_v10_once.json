@@ -1,0 +1,2388 @@
+{
+  "version": "time-window-fresh-v10-once",
+  "purpose": "time_window_fresh_v10",
+  "synthetic_only": true,
+  "description": "Fresh v10 questions built after code freeze. These questions are sealed and may be evaluated only once.",
+  "entries_from": "entries_v10.json",
+  "cases": [
+    {
+      "id": "V10F-Q01",
+      "group": "fresh_cross_midnight",
+      "question": "23:55，顶灯仍亮着，室友刚从自习室回来。",
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1435,
+          "source_span": "23:55，顶灯仍亮着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E19",
+          "fact": {
+            "kind": "lighting",
+            "subject": "dorm",
+            "predicate": "main_light",
+            "object": "on",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1435,
+            "source_span": "23:55，顶灯仍亮着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 11,
+              "quote": "23:55，顶灯仍亮着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 8,
+              "quote": "顶灯",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E19": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E19"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E19"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q02",
+      "group": "fresh_cross_midnight",
+      "question": "凌晨01:20，主照明还亮着，窗帘没有拉严。",
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 80,
+          "source_span": "01:20，主照明还亮着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E19",
+          "fact": {
+            "kind": "lighting",
+            "subject": "dorm",
+            "predicate": "main_light",
+            "object": "on",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 80,
+            "source_span": "01:20，主照明还亮着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 2,
+              "char_end": 14,
+              "quote": "01:20，主照明还亮着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 8,
+              "char_end": 11,
+              "quote": "主照明",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E19": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E19"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E19"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q03",
+      "group": "fresh_cross_midnight",
+      "question": "22:59，主照明亮着，室友还没上床。",
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1379,
+          "source_span": "22:59，主照明亮着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E19",
+          "fact": {
+            "kind": "lighting",
+            "subject": "dorm",
+            "predicate": "main_light",
+            "object": "on",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1379,
+            "source_span": "22:59，主照明亮着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 11,
+              "quote": "22:59，主照明亮着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 9,
+              "quote": "主照明",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E19": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E19"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E19"
+      ],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q04",
+      "group": "fresh_cross_midnight",
+      "question": "06:59，宿舍顶灯亮着，窗外已经泛白。",
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 419,
+          "source_span": "06:59，宿舍顶灯亮着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E19",
+          "fact": {
+            "kind": "lighting",
+            "subject": "dorm",
+            "predicate": "main_light",
+            "object": "on",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 419,
+            "source_span": "06:59，宿舍顶灯亮着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 12,
+              "quote": "06:59，宿舍顶灯亮着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 8,
+              "char_end": 10,
+              "quote": "顶灯",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E19": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E19"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E19"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q05",
+      "group": "fresh_cross_midnight",
+      "question": "07:01，顶灯亮着，室友准备去上课。",
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 421,
+          "source_span": "07:01，顶灯亮着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E19",
+          "fact": {
+            "kind": "lighting",
+            "subject": "dorm",
+            "predicate": "main_light",
+            "object": "on",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 421,
+            "source_span": "07:01，顶灯亮着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 10,
+              "quote": "07:01，顶灯亮着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 8,
+              "quote": "顶灯",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E19": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E19"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E19"
+      ],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q06",
+      "group": "fresh_same_day",
+      "question": "09:15，窗户敞开，桌上纸张被风吹动。",
+      "scenario_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 555,
+          "source_span": "09:15，窗户敞开"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E20",
+          "fact": {
+            "kind": "ventilation",
+            "subject": "dorm",
+            "predicate": "window_open",
+            "object": "open",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 555,
+            "source_span": "09:15，窗户敞开"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 10,
+              "quote": "09:15，窗户敞开",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 8,
+              "quote": "窗户",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E20": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E20"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E20"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q07",
+      "group": "fresh_same_day",
+      "question": "17:45，窗扇打开，室友在阳台打电话。",
+      "scenario_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1065,
+          "source_span": "17:45，窗扇打开"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E20",
+          "fact": {
+            "kind": "ventilation",
+            "subject": "dorm",
+            "predicate": "window_open",
+            "object": "open",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1065,
+            "source_span": "17:45，窗扇打开"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 10,
+              "quote": "17:45，窗扇打开",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 8,
+              "quote": "窗扇",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E20": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E20"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E20"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q08",
+      "group": "fresh_same_day",
+      "question": "19:00，窗户开着，楼下很安静。",
+      "scenario_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1140,
+          "source_span": "19:00，窗户开着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E20",
+          "fact": {
+            "kind": "ventilation",
+            "subject": "dorm",
+            "predicate": "window_open",
+            "object": "open",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1140,
+            "source_span": "19:00，窗户开着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 10,
+              "quote": "19:00，窗户开着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 8,
+              "quote": "窗户",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E20": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E20"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E20"
+      ],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q09",
+      "group": "fresh_weekday",
+      "question": "周五18:30，宿舍音箱播放音乐，室友在整理衣柜。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1110,
+          "source_span": "周五18:30，宿舍音箱播放音乐",
+          "weekday": 4
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E21",
+          "fact": {
+            "kind": "event",
+            "subject": "user",
+            "predicate": "music_play",
+            "object": "speaker",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1110,
+            "source_span": "周五18:30，宿舍音箱播放音乐",
+            "weekday": 4
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 16,
+              "quote": "周五18:30，宿舍音箱播放音乐",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 10,
+              "char_end": 12,
+              "quote": "音箱",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E21": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E21"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E21"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": 4
+    },
+    {
+      "id": "V10F-Q10",
+      "group": "fresh_weekday",
+      "question": "周五22:59，音箱还在播放，室友准备睡觉。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1379,
+          "source_span": "周五22:59，音箱还在播放",
+          "weekday": 4
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E21",
+          "fact": {
+            "kind": "event",
+            "subject": "user",
+            "predicate": "music_play",
+            "object": "speaker",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1379,
+            "source_span": "周五22:59，音箱还在播放",
+            "weekday": 4
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 14,
+              "quote": "周五22:59，音箱还在播放",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 8,
+              "char_end": 10,
+              "quote": "音箱",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E21": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E21"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E21"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": 4
+    },
+    {
+      "id": "V10F-Q11",
+      "group": "fresh_weekday",
+      "question": "周六18:30，音箱播放音乐，室友在擦桌子。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1110,
+          "source_span": "周六18:30，音箱播放音乐",
+          "weekday": 5
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E21",
+          "fact": {
+            "kind": "event",
+            "subject": "user",
+            "predicate": "music_play",
+            "object": "speaker",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1110,
+            "source_span": "周六18:30，音箱播放音乐",
+            "weekday": 5
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 14,
+              "quote": "周六18:30，音箱播放音乐",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 8,
+              "char_end": 10,
+              "quote": "音箱",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E21": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E21"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E21"
+      ],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": 5
+    },
+    {
+      "id": "V10F-Q12",
+      "group": "fresh_short_window",
+      "question": "22:45，洗衣机进入脱水，室友在阳台等。",
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1365,
+          "source_span": "22:45，洗衣机进入脱水"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E22",
+          "fact": {
+            "kind": "appliance",
+            "subject": "shared",
+            "predicate": "washing_machine",
+            "object": "running",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1365,
+            "source_span": "22:45，洗衣机进入脱水"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 13,
+              "quote": "22:45，洗衣机进入脱水",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 9,
+              "quote": "洗衣机",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E22": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E22"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E22"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q13",
+      "group": "fresh_short_window",
+      "question": "22:29，洗衣机开始进水，室友把洗衣篮放下。",
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1349,
+          "source_span": "22:29，洗衣机开始进水"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E22",
+          "fact": {
+            "kind": "appliance",
+            "subject": "shared",
+            "predicate": "washing_machine",
+            "object": "running",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1349,
+            "source_span": "22:29，洗衣机开始进水"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 13,
+              "quote": "22:29，洗衣机开始进水",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 9,
+              "quote": "洗衣机",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E22": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E22"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E22"
+      ],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q14",
+      "group": "fresh_night_window",
+      "question": "03:00，吹风机响着，室友刚洗完头。",
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 180,
+          "source_span": "03:00，吹风机响着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E23",
+          "fact": {
+            "kind": "appliance",
+            "subject": "user",
+            "predicate": "hair_dryer",
+            "object": "running",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 180,
+            "source_span": "03:00，吹风机响着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 11,
+              "quote": "03:00，吹风机响着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 9,
+              "quote": "吹风机",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E23": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E23"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E23"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q15",
+      "group": "fresh_night_window",
+      "question": "06:15，吹风机还在响，室友在镜子前整理头发。",
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 375,
+          "source_span": "06:15，吹风机还在响"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E23",
+          "fact": {
+            "kind": "appliance",
+            "subject": "user",
+            "predicate": "hair_dryer",
+            "object": "running",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 375,
+            "source_span": "06:15，吹风机还在响"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 12,
+              "quote": "06:15，吹风机还在响",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 9,
+              "quote": "吹风机",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E23": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E23"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E23"
+      ],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q16",
+      "group": "fresh_weekday_cross_midnight",
+      "question": "周六23:40，室友在宿舍接语音电话，戴着耳机。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1420,
+          "source_span": "周六23:40，室友在宿舍接语音电话",
+          "weekday": 5
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E24",
+          "fact": {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "call",
+            "object": "dorm",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1420,
+            "source_span": "周六23:40，室友在宿舍接语音电话",
+            "weekday": 5
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 18,
+              "quote": "周六23:40，室友在宿舍接语音电话",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 14,
+              "char_end": 18,
+              "quote": "语音电话",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E24": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E24"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E24"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": 5
+    },
+    {
+      "id": "V10F-Q17",
+      "group": "fresh_weekday_cross_midnight",
+      "question": "周日06:30，宿舍里响起语音通话声，室友刚起床。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 390,
+          "source_span": "周日06:30，宿舍里响起语音通话声",
+          "weekday": 6
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E24",
+          "fact": {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "call",
+            "object": "dorm",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 390,
+            "source_span": "周日06:30，宿舍里响起语音通话声",
+            "weekday": 6
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 18,
+              "quote": "周日06:30，宿舍里响起语音通话声",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 13,
+              "char_end": 17,
+              "quote": "语音通话",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E24": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E24"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E24"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": 5
+    },
+    {
+      "id": "V10F-Q18",
+      "group": "fresh_weekday_cross_midnight",
+      "question": "周日23:40，宿舍里有人开着免提通话，室友正在收衣服。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1420,
+          "source_span": "周日23:40，宿舍里有人开着免提通话",
+          "weekday": 6
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E24",
+          "fact": {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "call",
+            "object": "dorm",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1420,
+            "source_span": "周日23:40，宿舍里有人开着免提通话",
+            "weekday": 6
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 19,
+              "quote": "周日23:40，宿舍里有人开着免提通话",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 17,
+              "char_end": 19,
+              "quote": "通话",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E24": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E24"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E24"
+      ],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": 6
+    },
+    {
+      "id": "V10F-Q19",
+      "group": "fresh_boundary",
+      "question": "18:00，室友准备启动打印机，课程表还没有打印。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "prospective",
+          "clock_minutes": 1080,
+          "source_span": "18:00，室友准备启动打印机"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E25",
+          "fact": {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "print",
+            "object": "printer",
+            "polarity": true,
+            "status": "prospective",
+            "clock_minutes": 1080,
+            "source_span": "18:00，室友准备启动打印机"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 15,
+              "quote": "18:00，室友准备启动打印机",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 12,
+              "char_end": 15,
+              "quote": "打印机",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E25": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E25"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E25"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q20",
+      "group": "fresh_boundary",
+      "question": "22:00，打印机仍在工作，室友在等最后一张纸。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "prospective",
+          "clock_minutes": 1320,
+          "source_span": "22:00，打印机仍在工作"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E25",
+          "fact": {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "print",
+            "object": "printer",
+            "polarity": true,
+            "status": "prospective",
+            "clock_minutes": 1320,
+            "source_span": "22:00，打印机仍在工作"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 13,
+              "quote": "22:00，打印机仍在工作",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 9,
+              "quote": "打印机",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E25": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E25"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E25"
+      ],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q21",
+      "group": "fresh_door",
+      "question": "22:15，阳台门半开，室友在晾毛巾。",
+      "scenario_facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1335,
+          "source_span": "22:15，阳台门半开"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E26",
+          "fact": {
+            "kind": "door",
+            "subject": "balcony",
+            "predicate": "door",
+            "object": "open",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1335,
+            "source_span": "22:15，阳台门半开"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 11,
+              "quote": "22:15，阳台门半开",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 9,
+              "quote": "阳台门",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E26": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E26"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E26"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q22",
+      "group": "fresh_door",
+      "question": "07:30，阳台门开着，室友在收鞋。",
+      "scenario_facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 450,
+          "source_span": "07:30，阳台门开着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E26",
+          "fact": {
+            "kind": "door",
+            "subject": "balcony",
+            "predicate": "door",
+            "object": "open",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 450,
+            "source_span": "07:30，阳台门开着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 11,
+              "quote": "07:30，阳台门开着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 9,
+              "quote": "阳台门",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E26": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E26"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E26"
+      ],
+      "expected_gap_evidence_ids": [],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q23",
+      "group": "fresh_door",
+      "question": "09:00，阳台门开着，宿舍里有人扫地。",
+      "scenario_facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 540,
+          "source_span": "09:00，阳台门开着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E26",
+          "fact": {
+            "kind": "door",
+            "subject": "balcony",
+            "predicate": "door",
+            "object": "open",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 540,
+            "source_span": "09:00，阳台门开着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 11,
+              "quote": "09:00，阳台门开着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 9,
+              "quote": "阳台门",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E26": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E26"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E26"
+      ],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q24",
+      "group": "fresh_unknown",
+      "question": "00:45，顶灯亮着，室友在找充电器。",
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 45,
+          "source_span": "00:45，顶灯亮着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E19",
+          "fact": {
+            "kind": "lighting",
+            "subject": "dorm",
+            "predicate": "main_light",
+            "object": "on",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 45,
+            "source_span": "00:45，顶灯亮着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 10,
+              "quote": "00:45，顶灯亮着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 8,
+              "quote": "顶灯",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E19": "INSUFFICIENT"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E19"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E19"
+      ],
+      "timezone": null,
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q25",
+      "group": "fresh_unknown",
+      "question": "窗户开着，室友在整理书桌。",
+      "scenario_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": null,
+          "source_span": "窗户开着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E20",
+          "fact": {
+            "kind": "ventilation",
+            "subject": "dorm",
+            "predicate": "window_open",
+            "object": "open",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": null,
+            "source_span": "窗户开着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 4,
+              "quote": "窗户开着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 2,
+              "quote": "窗户",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E20": "INSUFFICIENT"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E20"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E20"
+      ],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q26",
+      "group": "fresh_unknown",
+      "question": "周日02:15，室友在宿舍语音通话，窗帘拉着。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 135,
+          "source_span": "周日02:15，室友在宿舍语音通话",
+          "weekday": 6
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E24",
+          "fact": {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "call",
+            "object": "dorm",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 135,
+            "source_span": "周日02:15，室友在宿舍语音通话",
+            "weekday": 6
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 17,
+              "quote": "周日02:15，室友在宿舍语音通话",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 13,
+              "char_end": 17,
+              "quote": "语音通话",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E24": "INSUFFICIENT"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E24"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E24"
+      ],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-Q27",
+      "group": "fresh_evidence",
+      "question": "11:00，窗户打开，室友在晒被子。",
+      "scenario_facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 660,
+          "source_span": "11:00，窗户打开"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E20",
+          "fact": {
+            "kind": "ventilation",
+            "subject": "dorm",
+            "predicate": "window_open",
+            "object": "open",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 660,
+            "source_span": "11:00，窗户打开"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 8,
+              "quote": "窗户",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E20": "INSUFFICIENT"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一时间范围内的已确认边界。",
+            "evidence_ids": [
+              "V8D-E20"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E20"
+      ],
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    }
+  ],
+  "condition_probes": [
+    {
+      "id": "V10F-P01",
+      "group": "fresh_cross_boundaries",
+      "entry_id": "V8D-E19",
+      "facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1410,
+          "source_span": "23:30，主灯开启"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P02",
+      "group": "fresh_cross_boundaries",
+      "entry_id": "V8D-E19",
+      "facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 420,
+          "source_span": "07:00，主灯开启"
+        }
+      ],
+      "expected": "fails",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P03",
+      "group": "fresh_cross_boundaries",
+      "entry_id": "V8D-E19",
+      "facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 419,
+          "source_span": "06:59，主灯开启"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P04",
+      "group": "fresh_cross_boundaries",
+      "entry_id": "V8D-E19",
+      "facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 0,
+          "source_span": "00:00，主灯开启"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P05",
+      "group": "fresh_same_day_boundaries",
+      "entry_id": "V8D-E20",
+      "facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 480,
+          "source_span": "08:00，窗户打开"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P06",
+      "group": "fresh_same_day_boundaries",
+      "entry_id": "V8D-E20",
+      "facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1079,
+          "source_span": "17:59，窗户打开"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P07",
+      "group": "fresh_same_day_boundaries",
+      "entry_id": "V8D-E20",
+      "facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1080,
+          "source_span": "18:00，窗户打开"
+        }
+      ],
+      "expected": "fails",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P08",
+      "group": "fresh_weekday",
+      "entry_id": "V8D-E21",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1080,
+          "source_span": "周五18:00，音箱播放"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": 4
+    },
+    {
+      "id": "V10F-P09",
+      "group": "fresh_weekday",
+      "entry_id": "V8D-E21",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1080,
+          "source_span": "周四18:00，音箱播放"
+        }
+      ],
+      "expected": "fails",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": 3
+    },
+    {
+      "id": "V10F-P10",
+      "group": "fresh_short_boundaries",
+      "entry_id": "V8D-E22",
+      "facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1350,
+          "source_span": "22:30，洗衣机运转"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P11",
+      "group": "fresh_short_boundaries",
+      "entry_id": "V8D-E22",
+      "facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1409,
+          "source_span": "23:29，洗衣机运转"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P12",
+      "group": "fresh_short_boundaries",
+      "entry_id": "V8D-E22",
+      "facts": [
+        {
+          "kind": "appliance",
+          "subject": "shared",
+          "predicate": "washing_machine",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1410,
+          "source_span": "23:30，洗衣机运转"
+        }
+      ],
+      "expected": "fails",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P13",
+      "group": "fresh_night_boundaries",
+      "entry_id": "V8D-E23",
+      "facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 0,
+          "source_span": "00:00，吹风机运转"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P14",
+      "group": "fresh_night_boundaries",
+      "entry_id": "V8D-E23",
+      "facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 359,
+          "source_span": "05:59，吹风机运转"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P15",
+      "group": "fresh_night_boundaries",
+      "entry_id": "V8D-E23",
+      "facts": [
+        {
+          "kind": "appliance",
+          "subject": "user",
+          "predicate": "hair_dryer",
+          "object": "running",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 360,
+          "source_span": "06:00，吹风机运转"
+        }
+      ],
+      "expected": "fails",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P16",
+      "group": "fresh_weekday_cross_midnight",
+      "entry_id": "V8D-E24",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1410,
+          "source_span": "周六23:30，室友通话"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": 5
+    },
+    {
+      "id": "V10F-P17",
+      "group": "fresh_weekday_cross_midnight",
+      "entry_id": "V8D-E24",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 420,
+          "source_span": "周日07:00，室友通话"
+        }
+      ],
+      "expected": "fails",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": 5
+    },
+    {
+      "id": "V10F-P18",
+      "group": "fresh_weekday_cross_midnight",
+      "entry_id": "V8D-E24",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 0,
+          "source_span": "周日00:00，室友通话"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": 5
+    },
+    {
+      "id": "V10F-P19",
+      "group": "fresh_weekday_cross_midnight",
+      "entry_id": "V8D-E24",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 0,
+          "source_span": "周一00:00，室友通话"
+        }
+      ],
+      "expected": "fails",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": 6
+    },
+    {
+      "id": "V10F-P20",
+      "group": "fresh_unknown",
+      "entry_id": "V8D-E19",
+      "facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1420,
+          "source_span": "23:40，主灯开启"
+        }
+      ],
+      "expected": "unknown",
+      "timezone": null,
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P21",
+      "group": "fresh_unknown",
+      "entry_id": "V8D-E20",
+      "facts": [
+        {
+          "kind": "ventilation",
+          "subject": "dorm",
+          "predicate": "window_open",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 600,
+          "source_span": "10:00，窗户打开"
+        }
+      ],
+      "expected": "unknown",
+      "timezone": null,
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P22",
+      "group": "fresh_unknown",
+      "entry_id": "V8D-E19",
+      "facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": null,
+          "source_span": "主灯开启"
+        }
+      ],
+      "expected": "unknown",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P23",
+      "group": "fresh_prospective",
+      "entry_id": "V8D-E25",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "prospective",
+          "clock_minutes": 1080,
+          "source_span": "18:00，准备打印"
+        }
+      ],
+      "expected": "holds",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    },
+    {
+      "id": "V10F-P24",
+      "group": "fresh_prospective",
+      "entry_id": "V8D-E25",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "prospective",
+          "clock_minutes": 1320,
+          "source_span": "22:00，准备打印"
+        }
+      ],
+      "expected": "fails",
+      "timezone": "Asia/Shanghai",
+      "rule_day_weekday": null
+    }
+  ]
+}

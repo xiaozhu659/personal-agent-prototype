@@ -29,11 +29,13 @@ def entry(
 
 
 class FakeProvider:
-    def __init__(self, query_vector=(1.0, 0.0), support=None):
+    def __init__(self, query_vector=(1.0, 0.0), support=None, condition=None):
         self.query_vector = query_vector
         self.query_texts = []
         self.document_batches = []
         self.support_batches = []
+        self.condition_batches = []
+        self.condition = condition or (lambda _question, _condition: 0.1)
         self.support = support or (
             lambda _question, text: 0.9 if "安静" in text else 0.1
         )
@@ -49,6 +51,10 @@ class FakeProvider:
     def score_support(self, question, documents):
         self.support_batches.append(list(documents))
         return [self.support(question, text) for text in documents]
+
+    def score_condition_applicability(self, question, conditions):
+        self.condition_batches.append(list(conditions))
+        return [self.condition(question, condition) for condition in conditions]
 
 
 class RetrievalWithEmbeddingsTests(unittest.TestCase):
@@ -90,6 +96,49 @@ class RetrievalWithEmbeddingsTests(unittest.TestCase):
 
         self.assertEqual([item.id for item, _score in results], [valid.id])
         self.assertEqual(provider.document_batches, [[valid.content]])
+
+    def test_condition_gate_uses_semantic_judgment_for_unstated_conditions(self):
+        matching = entry(
+            "P-1", "对声音敏感，入睡前希望保持安静", condition="抽象条件甲",
+        )
+        unrelated = entry(
+            "P-2", "周末喜欢整理书桌", condition="抽象条件乙",
+        )
+        provider = FakeProvider(
+            condition=lambda _question, condition: 0.91
+            if condition == "抽象条件甲" else 0.12,
+        )
+
+        results = search_entries(
+            [unrelated, matching], "虚构问题是否成立", vector_provider=provider,
+        )
+
+        self.assertEqual([item.id for item, _score in results], [matching.id])
+        self.assertEqual(
+            provider.condition_batches,
+            [["抽象条件乙", "抽象条件甲"]],
+        )
+
+    def test_explicit_active_condition_does_not_reinterpret_other_conditions(self):
+        matching = entry(
+            "P-1", "对声音敏感，入睡前希望保持安静", condition="抽象条件甲",
+        )
+        unrelated = entry(
+            "P-2", "对声音敏感，入睡前希望保持安静", condition="抽象条件乙",
+        )
+        provider = FakeProvider(
+            condition=lambda _question, _condition: 0.99,
+        )
+
+        results = search_entries(
+            [unrelated, matching],
+            "虚构问题",
+            active_condition="抽象条件甲",
+            vector_provider=provider,
+        )
+
+        self.assertEqual([item.id for item, _score in results], [matching.id])
+        self.assertEqual(provider.condition_batches, [])
 
     def test_provider_failure_does_not_fall_back_to_keyword_ranking(self):
         matched = entry("P-1", "宿舍夜间关灯前希望提前商量")

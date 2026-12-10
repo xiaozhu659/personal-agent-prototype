@@ -1,0 +1,3102 @@
+{
+  "api_key_recorded": false,
+  "automatic_retry": false,
+  "completed_case_count": 27,
+  "completed_request_count": 54,
+  "condition_templates": {
+    "V8C-Q01": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "printer",
+        "predicate": "print",
+        "subject": "roommate",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "supply",
+        "object": "printer",
+        "predicate": "has_paper",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q02": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "printer",
+        "predicate": "print",
+        "subject": "roommate",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "supply",
+        "object": "printer",
+        "predicate": "has_paper",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q03": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "printer",
+        "predicate": "print",
+        "subject": "roommate",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "supply",
+        "object": "printer",
+        "predicate": "has_paper",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q04": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "printer",
+        "predicate": "print",
+        "subject": "roommate",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "supply",
+        "object": "printer",
+        "predicate": "has_paper",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q05": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "printer",
+        "predicate": "print",
+        "subject": "roommate",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "supply",
+        "object": "printer",
+        "predicate": "has_paper",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q06": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "printer",
+        "predicate": "print",
+        "subject": "roommate",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "supply",
+        "object": "printer",
+        "predicate": "has_paper",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q07": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "calendar",
+        "object": "exam_week",
+        "predicate": "week_type",
+        "subject": "academic",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "noise",
+        "object": "normal",
+        "predicate": "speech_volume",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q08": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "calendar",
+        "object": "exam_week",
+        "predicate": "week_type",
+        "subject": "academic",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "noise",
+        "object": "normal",
+        "predicate": "speech_volume",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q09": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "calendar",
+        "object": "exam_week",
+        "predicate": "week_type",
+        "subject": "academic",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "noise",
+        "object": "normal",
+        "predicate": "speech_volume",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q10": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "calendar",
+        "object": "exam_week",
+        "predicate": "week_type",
+        "subject": "academic",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "noise",
+        "object": "normal",
+        "predicate": "speech_volume",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q11": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "calendar",
+        "object": "exam_week",
+        "predicate": "week_type",
+        "subject": "academic",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "noise",
+        "object": "normal",
+        "predicate": "speech_volume",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q12": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "calendar",
+        "object": "exam_week",
+        "predicate": "week_type",
+        "subject": "academic",
+        "unit": ""
+      },
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "noise",
+        "object": "normal",
+        "predicate": "speech_volume",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q13": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "bring_guest",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q14": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "bring_guest",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q15": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "bring_guest",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q16": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "bring_guest",
+        "subject": "roommate",
+        "unit": ""
+      }
+    ],
+    "V8C-Q17": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "call",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q18": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "call",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q19": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "call",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q20": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "event",
+        "object": "dorm",
+        "predicate": "call",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q21": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "hvac",
+        "object": "cooling",
+        "predicate": "air_conditioner",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q22": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "hvac",
+        "object": "cooling",
+        "predicate": "air_conditioner",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q23": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "hvac",
+        "object": "cooling",
+        "predicate": "air_conditioner",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q24": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span"
+        ],
+        "kind": "hvac",
+        "object": "cooling",
+        "predicate": "air_conditioner",
+        "subject": "dorm",
+        "unit": ""
+      }
+    ],
+    "V8C-Q25": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "event",
+        "object": "bathroom",
+        "predicate": "wash_up",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q26": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "event",
+        "object": "bathroom",
+        "predicate": "wash_up",
+        "subject": "user",
+        "unit": ""
+      }
+    ],
+    "V8C-Q27": [
+      {
+        "extract_from_scene": [
+          "polarity",
+          "status",
+          "source_span",
+          "clock_minutes"
+        ],
+        "kind": "event",
+        "object": "bathroom",
+        "predicate": "wash_up",
+        "subject": "user",
+        "unit": ""
+      }
+    ]
+  },
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\cases\\effect_first_dev_v8c.json",
+  "dataset_sha256": "558E9A37572766527C192A7B8011EE16EBFD829A6FD640CC3F64612256B3C44A",
+  "error_code": "CANDIDATE_STRUCTURE_INVALID",
+  "error_type": "ClientError",
+  "extracted_facts": {
+    "V8C-Q01": [
+      {
+        "clock_minutes": null,
+        "kind": "supply",
+        "object": "printer",
+        "polarity": true,
+        "predicate": "has_paper",
+        "quantity": null,
+        "source_span": "室友腋下夹着刚买的一沓打印纸",
+        "status": "current",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q02": [],
+    "V8C-Q03": [
+      {
+        "clock_minutes": null,
+        "kind": "supply",
+        "object": "printer",
+        "polarity": true,
+        "predicate": "has_paper",
+        "quantity": null,
+        "source_span": "室友已经把自己的纸张放进打印机纸盒",
+        "status": "completed",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q04": [],
+    "V8C-Q05": [
+      {
+        "clock_minutes": null,
+        "kind": "supply",
+        "object": "printer",
+        "polarity": false,
+        "predicate": "has_paper",
+        "quantity": null,
+        "source_span": "手边一张打印纸都没有",
+        "status": "current",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q06": [
+      {
+        "clock_minutes": null,
+        "kind": "supply",
+        "object": "printer",
+        "polarity": false,
+        "predicate": "has_paper",
+        "quantity": null,
+        "source_span": "他自己没带纸",
+        "status": "current",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q07": [
+      {
+        "clock_minutes": null,
+        "kind": "calendar",
+        "object": "exam_week",
+        "polarity": true,
+        "predicate": "week_type",
+        "quantity": null,
+        "source_span": "考试周",
+        "status": "current",
+        "subject": "academic",
+        "unit": "",
+        "weekday": null
+      },
+      {
+        "clock_minutes": 1340,
+        "kind": "noise",
+        "object": "normal",
+        "polarity": true,
+        "predicate": "speech_volume",
+        "quantity": null,
+        "source_span": "晚上十点二十分，室友在宿舍里正常聊天",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q08": [
+      {
+        "clock_minutes": null,
+        "kind": "calendar",
+        "object": "normal_teaching_week",
+        "polarity": true,
+        "predicate": "week_type",
+        "quantity": null,
+        "source_span": "普通教学周",
+        "status": "current",
+        "subject": "academic",
+        "unit": "",
+        "weekday": null
+      },
+      {
+        "clock_minutes": 1340,
+        "kind": "noise",
+        "object": "normal",
+        "polarity": true,
+        "predicate": "speech_volume",
+        "quantity": null,
+        "source_span": "晚上十点二十分，室友还在正常聊天",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q09": [
+      {
+        "clock_minutes": null,
+        "kind": "calendar",
+        "object": "exam_week",
+        "polarity": true,
+        "predicate": "week_type",
+        "quantity": null,
+        "source_span": "考试周",
+        "status": "current",
+        "subject": "academic",
+        "unit": "",
+        "weekday": null
+      },
+      {
+        "clock_minutes": 1310,
+        "kind": "noise",
+        "object": "normal",
+        "polarity": true,
+        "predicate": "speech_volume",
+        "quantity": null,
+        "source_span": "晚上九点五十分，室友在床边正常说话",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q10": [
+      {
+        "clock_minutes": null,
+        "kind": "calendar",
+        "object": "exam_week",
+        "polarity": true,
+        "predicate": "week_type",
+        "quantity": null,
+        "source_span": "考试周",
+        "status": "current",
+        "subject": "academic",
+        "unit": "",
+        "weekday": null
+      },
+      {
+        "clock_minutes": 1350,
+        "kind": "noise",
+        "object": "lowered",
+        "polarity": true,
+        "predicate": "speech_volume",
+        "quantity": null,
+        "source_span": "晚上十点半，大家已经压低声音说话",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q11": [
+      {
+        "clock_minutes": null,
+        "kind": "calendar",
+        "object": "exam_week",
+        "polarity": true,
+        "predicate": "week_type",
+        "quantity": null,
+        "source_span": "考试周",
+        "status": "current",
+        "subject": "academic",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q12": [
+      {
+        "clock_minutes": null,
+        "kind": "calendar",
+        "object": "exam_week",
+        "polarity": true,
+        "predicate": "week_type",
+        "quantity": null,
+        "source_span": "考试周",
+        "status": "current",
+        "subject": "academic",
+        "unit": "",
+        "weekday": null
+      },
+      {
+        "clock_minutes": 1320,
+        "kind": "noise",
+        "object": "normal",
+        "polarity": true,
+        "predicate": "speech_volume",
+        "quantity": null,
+        "source_span": "晚上十点整，室友仍在宿舍正常聊天",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q13": [],
+    "V8C-Q14": [],
+    "V8C-Q15": [
+      {
+        "clock_minutes": null,
+        "kind": "event",
+        "object": "dorm",
+        "polarity": false,
+        "predicate": "bring_guest",
+        "quantity": null,
+        "source_span": "计划取消了",
+        "status": "negated",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q16": [
+      {
+        "clock_minutes": null,
+        "kind": "event",
+        "object": "dorm",
+        "polarity": true,
+        "predicate": "bring_guest",
+        "quantity": null,
+        "source_span": "室友说明晚可能带同学回宿舍坐一会儿",
+        "status": "prospective",
+        "subject": "roommate",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q17": [
+      {
+        "clock_minutes": null,
+        "kind": "event",
+        "object": "dorm",
+        "polarity": true,
+        "predicate": "call",
+        "quantity": null,
+        "source_span": "你在宿舍和家里视频通话",
+        "status": "current",
+        "subject": "user",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q18": [],
+    "V8C-Q19": [
+      {
+        "clock_minutes": null,
+        "kind": "event",
+        "object": "dorm",
+        "polarity": true,
+        "predicate": "call",
+        "quantity": null,
+        "source_span": "视频通话刚刚结束",
+        "status": "completed",
+        "subject": "user",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q20": [],
+    "V8C-Q21": [
+      {
+        "clock_minutes": null,
+        "kind": "hvac",
+        "object": "cooling",
+        "polarity": true,
+        "predicate": "air_conditioner",
+        "quantity": null,
+        "source_span": "空调正开着制冷",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q22": [
+      {
+        "clock_minutes": null,
+        "kind": "hvac",
+        "object": "cooling",
+        "polarity": false,
+        "predicate": "air_conditioner",
+        "quantity": null,
+        "source_span": "空调电源已经关了",
+        "status": "completed",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q23": [
+      {
+        "clock_minutes": null,
+        "kind": "hvac",
+        "object": "cooling",
+        "polarity": false,
+        "predicate": "air_conditioner",
+        "quantity": null,
+        "source_span": "空调没开",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q24": [
+      {
+        "clock_minutes": null,
+        "kind": "hvac",
+        "object": "cooling",
+        "polarity": true,
+        "predicate": "air_conditioner",
+        "quantity": null,
+        "source_span": "制冷模式一直开着",
+        "status": "current",
+        "subject": "dorm",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q25": [
+      {
+        "clock_minutes": 415,
+        "kind": "event",
+        "object": "bathroom",
+        "polarity": true,
+        "predicate": "wash_up",
+        "quantity": null,
+        "source_span": "清晨六点五十五，你在卫生间洗漱",
+        "status": "current",
+        "subject": "user",
+        "unit": "",
+        "weekday": null
+      }
+    ],
+    "V8C-Q26": [
+      {
+        "clock_minutes": 430,
+        "kind": "event",
+        "object": "bathroom",
+        "polarity": true,
+        "predicate": "wash_up",
+        "quantity": null,
+        "source_span": "早上七点十分，你在卫生间洗脸刷牙",
+        "status": "current",
+        "subject": "user",
+        "unit": "",
+        "weekday": null
+      }
+    ]
+  },
+  "failed_at": "2026-12-08T15:00:06+00:00",
+  "format": "effect-first-template-extraction-v8c-run-v1",
+  "ledger_path": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\v8c_template_extraction_budget_ledger.json",
+  "output_path": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8c\\artifacts\\template-extraction-dev-v8c-live-v2.json",
+  "raw_model_response_recorded": false,
+  "requests": [
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:13+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          }
+        ],
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 1,
+          "observed": 1,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q01",
+      "completion_tokens": 196,
+      "failure_code": "",
+      "prompt_tokens": 1615,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:11+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 98,
+          "failure_code": "",
+          "prompt_tokens": 708,
+          "request_id": "09e4ce795b4149afba6e948693398e76",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033222",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:13+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 98,
+          "failure_code": "",
+          "prompt_tokens": 907,
+          "request_id": "439b17e1d2634b988311c683c8d35566",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033222",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "439b17e1d2634b988311c683c8d35566",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033222",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:14+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 0,
+        "audit_requests": 1,
+        "facts_count": 0,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 2
+          }
+        ],
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 2,
+          "observed": 0,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q02",
+      "completion_tokens": 64,
+      "failure_code": "",
+      "prompt_tokens": 1555,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:13+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 32,
+          "failure_code": "",
+          "prompt_tokens": 711,
+          "request_id": "9c072fdf6526420f8b7be5fada6c4a13",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033180",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:14+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 32,
+          "failure_code": "",
+          "prompt_tokens": 844,
+          "request_id": "914f47d0ec974443b8ab657fad2f05b6",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033180",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "914f47d0ec974443b8ab657fad2f05b6",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033180",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:16+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          }
+        ],
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 1,
+          "observed": 1,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q03",
+      "completion_tokens": 190,
+      "failure_code": "",
+      "prompt_tokens": 1604,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:15+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 95,
+          "failure_code": "",
+          "prompt_tokens": 704,
+          "request_id": "85092d26fac948d68634b84cfa3e57bf",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033204",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:16+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 95,
+          "failure_code": "",
+          "prompt_tokens": 900,
+          "request_id": "535981299ff54afba511a4150360acc6",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033204",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "535981299ff54afba511a4150360acc6",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033204",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:17+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 0,
+        "audit_requests": 1,
+        "facts_count": 0,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 2
+          }
+        ],
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 2,
+          "observed": 0,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q04",
+      "completion_tokens": 64,
+      "failure_code": "",
+      "prompt_tokens": 1547,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:16+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 32,
+          "failure_code": "",
+          "prompt_tokens": 707,
+          "request_id": "bff4e505a3e148b7927b9b9bf565a769",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033096",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:17+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 32,
+          "failure_code": "",
+          "prompt_tokens": 840,
+          "request_id": "a68c4d9f4b354f3ca96d10b8293f4fc6",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033096",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "a68c4d9f4b354f3ca96d10b8293f4fc6",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033096",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:19+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          }
+        ],
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 1,
+          "observed": 1,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q05",
+      "completion_tokens": 186,
+      "failure_code": "",
+      "prompt_tokens": 1612,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:18+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 93,
+          "failure_code": "",
+          "prompt_tokens": 709,
+          "request_id": "f7b2d506823848518aa4147b0ed732ef",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033204",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:19+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 93,
+          "failure_code": "",
+          "prompt_tokens": 903,
+          "request_id": "165eb9fa99bb4a53888ebc5a383c5d46",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033204",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "165eb9fa99bb4a53888ebc5a383c5d46",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033204",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:21+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          }
+        ],
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 1,
+          "observed": 1,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q06",
+      "completion_tokens": 183,
+      "failure_code": "",
+      "prompt_tokens": 1602,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:20+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 92,
+          "failure_code": "",
+          "prompt_tokens": 705,
+          "request_id": "a81874918623452a9d61d8ccf2f49f93",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033132",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:21+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 91,
+          "failure_code": "",
+          "prompt_tokens": 897,
+          "request_id": "a8f72eb090a744eaaeec8ea91a94ce5f",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033132",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "a8f72eb090a744eaaeec8ea91a94ce5f",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033132",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:24+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 2,
+        "audit_requests": 1,
+        "facts_count": 2,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          }
+        ],
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 0,
+          "observed": 2,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q07",
+      "completion_tokens": 312,
+      "failure_code": "",
+      "prompt_tokens": 1679,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:22+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 156,
+          "failure_code": "",
+          "prompt_tokens": 711,
+          "request_id": "c95e2b553f56431488f4414566e989be",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033282",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:24+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 156,
+          "failure_code": "",
+          "prompt_tokens": 968,
+          "request_id": "4788c39a7fbb4ec3b024c847283a0568",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033282",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "4788c39a7fbb4ec3b024c847283a0568",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033282",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:26+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 2,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          }
+        ],
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 0,
+          "observed": 2,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q08",
+      "completion_tokens": 255,
+      "failure_code": "",
+      "prompt_tokens": 1682,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:25+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 157,
+          "failure_code": "",
+          "prompt_tokens": 712,
+          "request_id": "46b3508465b44320a7d067ba860a1f47",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033282",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:26+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 98,
+          "failure_code": "",
+          "prompt_tokens": 970,
+          "request_id": "1688759814e84965a56b45ad40e4bc8c",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033282",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "1688759814e84965a56b45ad40e4bc8c",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033282",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:28+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 2,
+        "audit_requests": 1,
+        "facts_count": 2,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          }
+        ],
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 0,
+          "observed": 2,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q09",
+      "completion_tokens": 310,
+      "failure_code": "",
+      "prompt_tokens": 1682,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:27+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 155,
+          "failure_code": "",
+          "prompt_tokens": 713,
+          "request_id": "b94cb1bfc5614bada45b9cf2599fc44c",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033318",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:28+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 155,
+          "failure_code": "",
+          "prompt_tokens": 969,
+          "request_id": "37d9eb785807480bbf6b7d65ededaec7",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033318",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "37d9eb785807480bbf6b7d65ededaec7",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033318",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:30+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 2,
+        "audit_requests": 1,
+        "facts_count": 2,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          }
+        ],
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 0,
+          "observed": 2,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q10",
+      "completion_tokens": 307,
+      "failure_code": "",
+      "prompt_tokens": 1670,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:29+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 153,
+          "failure_code": "",
+          "prompt_tokens": 708,
+          "request_id": "f7ce6e20f5bb491da5699351ce93f813",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033246",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:30+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 154,
+          "failure_code": "",
+          "prompt_tokens": 962,
+          "request_id": "da882d71267346d79097f772314eef03",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033246",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "da882d71267346d79097f772314eef03",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033246",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:32+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          }
+        ],
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 1,
+          "observed": 1,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q11",
+      "completion_tokens": 176,
+      "failure_code": "",
+      "prompt_tokens": 1623,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:31+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 88,
+          "failure_code": "",
+          "prompt_tokens": 717,
+          "request_id": "7c1e50946fdf4f95b1137a705048476f",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033408",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:32+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 88,
+          "failure_code": "",
+          "prompt_tokens": 906,
+          "request_id": "16cd84e725e14643b8b306423e09929f",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033408",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "16cd84e725e14643b8b306423e09929f",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033408",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:34+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 2,
+        "audit_requests": 1,
+        "facts_count": 2,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          }
+        ],
+        "template_count": 2,
+        "template_coverage": {
+          "expected": 2,
+          "not_observed": 0,
+          "observed": 2,
+          "returned": 2
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q12",
+      "completion_tokens": 308,
+      "failure_code": "",
+      "prompt_tokens": 1681,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:33+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 154,
+          "failure_code": "",
+          "prompt_tokens": 713,
+          "request_id": "ce8aa0ae667d40fd9afb1e1f3234005b",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033282",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:34+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 2,
+            "json_contract": "valid",
+            "template_count": 2
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 154,
+          "failure_code": "",
+          "prompt_tokens": 968,
+          "request_id": "e0336f9238b04dd9954dcc1f3fce1c3e",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.033282",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "e0336f9238b04dd9954dcc1f3fce1c3e",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.033282",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:36+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 0,
+        "audit_requests": 1,
+        "facts_count": 0,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 1,
+          "observed": 0,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q13",
+      "completion_tokens": 38,
+      "failure_code": "",
+      "prompt_tokens": 1473,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:35+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 19,
+          "failure_code": "",
+          "prompt_tokens": 670,
+          "request_id": "36fe4e8be83c4149b5c496a61004282f",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032124",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:36+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 19,
+          "failure_code": "",
+          "prompt_tokens": 803,
+          "request_id": "3a58afc48b944e95b406c1ab9085bd70",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032124",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "3a58afc48b944e95b406c1ab9085bd70",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.032124",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:37+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 0,
+        "audit_requests": 1,
+        "facts_count": 0,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 1,
+          "observed": 0,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q14",
+      "completion_tokens": 38,
+      "failure_code": "",
+      "prompt_tokens": 1465,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:37+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 19,
+          "failure_code": "",
+          "prompt_tokens": 666,
+          "request_id": "2b229ebab0a04adea496dd287962d8ed",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032142",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:37+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 19,
+          "failure_code": "",
+          "prompt_tokens": 799,
+          "request_id": "9fac5361ad914877a941e290dfa04213",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032142",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "9fac5361ad914877a941e290dfa04213",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.032142",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:40+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q15",
+      "completion_tokens": 152,
+      "failure_code": "",
+      "prompt_tokens": 1514,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:38+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 76,
+          "failure_code": "",
+          "prompt_tokens": 662,
+          "request_id": "9c7e003f6ff548dba7ac1b95cd078374",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032106",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:40+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 76,
+          "failure_code": "",
+          "prompt_tokens": 852,
+          "request_id": "7327f4ccd713425981fe8ed469fed27f",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032106",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "7327f4ccd713425981fe8ed469fed27f",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.032106",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:41+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q16",
+      "completion_tokens": 168,
+      "failure_code": "",
+      "prompt_tokens": 1526,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:40+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 84,
+          "failure_code": "",
+          "prompt_tokens": 664,
+          "request_id": "f881317ca1db4370941e222157f43e65",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032070",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:41+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 84,
+          "failure_code": "",
+          "prompt_tokens": 862,
+          "request_id": "25fa68e87e3e4bf184ce4d966f69b187",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032070",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "25fa68e87e3e4bf184ce4d966f69b187",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.032070",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:43+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q17",
+      "completion_tokens": 152,
+      "failure_code": "",
+      "prompt_tokens": 1498,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:42+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 76,
+          "failure_code": "",
+          "prompt_tokens": 654,
+          "request_id": "e3812eb11abb4875b7c21b17bb363b2d",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.031842",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:43+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 76,
+          "failure_code": "",
+          "prompt_tokens": 844,
+          "request_id": "9b2cf83f247c4568a8288858b2574380",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.031842",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "9b2cf83f247c4568a8288858b2574380",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.031842",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:45+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 0,
+        "audit_requests": 1,
+        "facts_count": 0,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 1,
+          "observed": 0,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q18",
+      "completion_tokens": 38,
+      "failure_code": "",
+      "prompt_tokens": 1451,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:44+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 19,
+          "failure_code": "",
+          "prompt_tokens": 659,
+          "request_id": "7c212838ff1249689f127cfe62868cb8",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.031932",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:45+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 19,
+          "failure_code": "",
+          "prompt_tokens": 792,
+          "request_id": "eba4c699b6574731b5387873f57bb38a",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.031932",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "eba4c699b6574731b5387873f57bb38a",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.031932",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:47+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q19",
+      "completion_tokens": 148,
+      "failure_code": "",
+      "prompt_tokens": 1504,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:46+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 74,
+          "failure_code": "",
+          "prompt_tokens": 658,
+          "request_id": "5372712487f14b2995cbd0329b3da2de",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.031950",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:47+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 74,
+          "failure_code": "",
+          "prompt_tokens": 846,
+          "request_id": "ffd26fef1dbe4f7699881356aac0b37c",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.031950",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "ffd26fef1dbe4f7699881356aac0b37c",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.031950",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:49+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 0,
+        "audit_requests": 1,
+        "facts_count": 0,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 1,
+          "observed": 0,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q20",
+      "completion_tokens": 38,
+      "failure_code": "",
+      "prompt_tokens": 1453,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:48+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 19,
+          "failure_code": "",
+          "prompt_tokens": 660,
+          "request_id": "8b9c33af59c7433f97ea12bcd6234877",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.031968",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:49+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 0,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 19,
+          "failure_code": "",
+          "prompt_tokens": 793,
+          "request_id": "b880d67769f84acbaaa492efe7fa10b7",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.031968",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "b880d67769f84acbaaa492efe7fa10b7",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.031968",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:51+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q21",
+      "completion_tokens": 158,
+      "failure_code": "",
+      "prompt_tokens": 1517,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:50+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 662,
+          "request_id": "e4d6535d2ee94250859159ee592beb06",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.031956",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:51+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 855,
+          "request_id": "4554ff576b0848d0a9fad1f45a989156",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.031956",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "4554ff576b0848d0a9fad1f45a989156",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.031956",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:53+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q22",
+      "completion_tokens": 158,
+      "failure_code": "",
+      "prompt_tokens": 1517,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:52+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 662,
+          "request_id": "a6cbfd4153ee4c0492474cae803e6acb",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.031902",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:53+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 855,
+          "request_id": "c4f8a15f727c42e3a291b5b8ec9f4edb",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.031902",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "c4f8a15f727c42e3a291b5b8ec9f4edb",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.031902",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:55+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q23",
+      "completion_tokens": 157,
+      "failure_code": "",
+      "prompt_tokens": 1526,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:54+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 667,
+          "request_id": "82ccde7e00e3470bbd3609f40a22d1dd",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032046",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:55+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 78,
+          "failure_code": "",
+          "prompt_tokens": 859,
+          "request_id": "5bf95ffa198f4e278e3c8ca5bebba42b",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032046",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "5bf95ffa198f4e278e3c8ca5bebba42b",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.032046",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:56+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q24",
+      "completion_tokens": 158,
+      "failure_code": "",
+      "prompt_tokens": 1537,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:56+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 672,
+          "request_id": "04f3d188da364fcd81186dd90531059e",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032118",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:56+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 79,
+          "failure_code": "",
+          "prompt_tokens": 865,
+          "request_id": "523651d8715947bbab8d591cbc095de8",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032118",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "523651d8715947bbab8d591cbc095de8",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.032118",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T14:59:59+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q25",
+      "completion_tokens": 162,
+      "failure_code": "",
+      "prompt_tokens": 1527,
+      "request_history": [
+        {
+          "at": "2026-12-08T14:59:57+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 666,
+          "request_id": "7e59753be7ec4fbb85ecde04f4ba683e",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032118",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T14:59:59+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 861,
+          "request_id": "c0d8d19af1f646d583fab4990b170d4a",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032118",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "c0d8d19af1f646d583fab4990b170d4a",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.032118",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T15:00:01+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 1,
+        "audit_requests": 1,
+        "facts_count": 1,
+        "initial_not_observed": 0,
+        "json_contract": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        }
+      },
+      "candidate_status": "valid",
+      "case_id": "V8C-Q26",
+      "completion_tokens": 162,
+      "failure_code": "",
+      "prompt_tokens": 1529,
+      "request_history": [
+        {
+          "at": "2026-12-08T15:00:00+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 667,
+          "request_id": "3d035651deea4005998850c2b98396a3",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032118",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T15:00:01+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 862,
+          "request_id": "d2e510f25f804643865bb00cc66b40ac",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032118",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "d2e510f25f804643865bb00cc66b40ac",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.032118",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    },
+    {
+      "api_request_count": 2,
+      "at": "2026-12-08T15:00:04+00:00",
+      "candidate_diagnostic": {
+        "audit_replaced_template_cores": 0,
+        "audit_requests": 1,
+        "content_character_count": 281,
+        "expected_template_count": 1,
+        "facts_count": 1,
+        "finish_reason": "stop",
+        "initial_not_observed": 0,
+        "invalid_result_position": 0,
+        "json_contract": "invalid",
+        "json_parse": "valid",
+        "request_diagnostics": [
+          {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          {
+            "content_character_count": 281,
+            "expected_template_count": 1,
+            "finish_reason": "stop",
+            "invalid_result_position": 0,
+            "json_parse": "valid",
+            "template_result_count": 1,
+            "top_level_type": "object"
+          }
+        ],
+        "template_count": 1,
+        "template_coverage": {
+          "expected": 1,
+          "not_observed": 0,
+          "observed": 1,
+          "returned": 1
+        },
+        "template_result_count": 1,
+        "top_level_type": "object"
+      },
+      "candidate_status": "invalid",
+      "case_id": "V8C-Q27",
+      "completion_tokens": 165,
+      "failure_code": "CANDIDATE_STRUCTURE_INVALID",
+      "prompt_tokens": 1529,
+      "request_history": [
+        {
+          "at": "2026-12-08T15:00:03+00:00",
+          "candidate_diagnostic": {
+            "facts_count": 1,
+            "json_contract": "valid",
+            "template_count": 1
+          },
+          "candidate_status": "valid",
+          "completion_tokens": 81,
+          "failure_code": "",
+          "prompt_tokens": 667,
+          "request_id": "da852e743d76420293e5ba084744ceb3",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032118",
+          "response_model_alias": "deepseek-flash"
+        },
+        {
+          "at": "2026-12-08T15:00:04+00:00",
+          "candidate_diagnostic": {
+            "content_character_count": 281,
+            "expected_template_count": 1,
+            "finish_reason": "stop",
+            "invalid_result_position": 0,
+            "json_parse": "valid",
+            "template_result_count": 1,
+            "top_level_type": "object"
+          },
+          "candidate_status": "invalid",
+          "completion_tokens": 84,
+          "failure_code": "CANDIDATE_STRUCTURE_INVALID",
+          "prompt_tokens": 862,
+          "request_id": "0681058ca0da476582c0585a4ce4e7ed",
+          "request_started": true,
+          "request_state": "settled",
+          "requested_model_alias": "deepseek-flash",
+          "reserved_upper_cny": "0.032118",
+          "response_model_alias": "deepseek-flash"
+        }
+      ],
+      "request_id": "0681058ca0da476582c0585a4ce4e7ed",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.032118",
+      "response_model_alias": "deepseek-flash",
+      "stage_count": 2
+    }
+  ],
+  "stage": "template_extraction",
+  "started_at": "2026-12-08T14:59:11+00:00",
+  "status": "failed_closed",
+  "synthetic_only": true
+}

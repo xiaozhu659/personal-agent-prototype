@@ -14,11 +14,13 @@
 *.key
 *.p12
 *.pfx
+*.dpapi
 /secrets/
 /credentials/
 
 # Python environments and caches
 **/.venv/
+**/.venv-*/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -32,6 +34,8 @@ htmlcov/
 *.db
 *.log
 *.bak
+/归档/*.zip
+/归档/*.zip.sha256
 
 # Editor and OS metadata
 .vscode/

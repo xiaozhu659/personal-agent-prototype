@@ -400,7 +400,8 @@ class StageCZeroEvidenceTests(unittest.TestCase):
     def test_live_confirmation_summary_discloses_all_unresolved_cost_inputs(self):
         text = run_stage_c.live_confirmation_summary()
         for required in (MODEL, DOCUMENTED_VERSION_MAPPING, "输入未命中缓存 $0.30", "输出 $1.20",
-                         "官方中文页峰时价格", "¥3/¥12", "10 元", "已确认",
+                         "官方中文页峰时价格", "¥2/百万 token", "¥8/百万 token",
+                         "¥3.00/¥12.00", "10 元", "已确认",
                          "2 倍", "100 元", "Improve the model for everyone",
                          "Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B 本地支持性检索",
                          "API 留存、训练使用、删除条款：未完全核实"):

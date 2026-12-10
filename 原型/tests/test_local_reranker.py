@@ -8,8 +8,9 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from local_reranker import (
-    CLAIM_SUPPORT_INSTRUCTION, REQUIRED_MODEL_FILES, SUPPORT_INSTRUCTION,
-    LocalRerankerProvider, LocalRerankerUnavailable, format_pair,
+    CLAIM_SUPPORT_INSTRUCTION, CONDITION_APPLICABILITY_INSTRUCTION,
+    REQUIRED_MODEL_FILES, SUPPORT_INSTRUCTION, LocalRerankerProvider,
+    LocalRerankerUnavailable, format_pair,
     missing_model_files,
 )
 
@@ -33,9 +34,9 @@ class LocalRerankerProviderTests(unittest.TestCase):
         pair = format_pair("是否接受临时留宿？", "没有确认过是否接受临时留宿。")
 
         self.assertIn(f"<Instruct>: {SUPPORT_INSTRUCTION}", pair)
-        self.assertIn("directly answers", SUPPORT_INSTRUCTION)
-        self.assertIn("nearby topic", SUPPORT_INSTRUCTION)
-        self.assertIn("does not resolve the exact question", SUPPORT_INSTRUCTION)
+        self.assertIn("can be used as evidence", SUPPORT_INSTRUCTION)
+        self.assertIn("at least one relevant", SUPPORT_INSTRUCTION)
+        self.assertIn("ordinary meaning", SUPPORT_INSTRUCTION)
         self.assertIn("<Query>: 是否接受临时留宿？", pair)
         self.assertIn("<Document>: 没有确认过是否接受临时留宿。", pair)
 
@@ -67,6 +68,25 @@ class LocalRerankerProviderTests(unittest.TestCase):
         self.assertIn(f"<Instruct>: {CLAIM_SUPPORT_INSTRUCTION}", scored_texts[0])
         self.assertIn("<Query>: 虚构主张", scored_texts[0])
         self.assertIn("<Document>: 虚构依据", scored_texts[0])
+
+    def test_condition_applicability_uses_its_own_generic_instruction(self):
+        scored_texts = []
+
+        def scorer(texts):
+            scored_texts.extend(texts)
+            return [0.93 for _text in texts]
+
+        provider = LocalRerankerProvider(self.model_dir, text_scorer=scorer)
+        scores = provider.score_condition_applicability(
+            "虚构问题成立吗？",
+            ["虚构条件甲"],
+        )
+
+        self.assertEqual(list(scores), [0.93])
+        self.assertIn(
+            f"<Instruct>: {CONDITION_APPLICABILITY_INSTRUCTION}",
+            scored_texts[0],
+        )
 
     def test_invalid_scores_fail_instead_of_becoming_evidence(self):
         provider = LocalRerankerProvider(

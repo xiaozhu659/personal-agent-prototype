@@ -1,0 +1,38 @@
+{
+  "format": "condition-calibration-fresh-v7-freeze-v1",
+  "created_at": "2026-12-08T04:40:12.628294+00:00",
+  "one_shot": true,
+  "synthetic_only": true,
+  "selected_method": "post_recall_claim_condition",
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v7\\cases\\condition_calibration_fresh_v7_once.json",
+  "dataset_sha256": "748E68033F75ECB4544AB38CED00EF1CD55CF65CE3E5625D3EED74BC9C2D9F04",
+  "dataset_version": "condition-calibration-fresh-v7",
+  "entry_source": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v7\\cases\\condition_calibration_dev_v7.json",
+  "entry_source_sha256": "0ED01196E611CCB9B3DB079560F5B2A9DC2681DB57672B825AA6760EC5FC078B",
+  "code_files": {
+    "profile_fields.py": "6709FC537B8487E33F20FFE81AE8A0C9687A83819B88CBC24F8C915E8C58FB36",
+    "retrieval.py": "3CE03AD9D96AD448FB4998E63852F6D4A7A8C83655E66460DE6CD2AC0221A804",
+    "local_embedding.py": "9029F5811C34D2AD09BC74F9038FD1A577D9D1EB6FCC63C62586AFE3576ABB11",
+    "local_reranker.py": "3EA2871AB9B3CA46068213BA6841A34BC526875DB5AC84A439EE965B4386EE58",
+    "实验/开源分身/v7/atomic_memory.py": "4D11FD63890CA21EDB01B47DB092FAE5A660461B947E3582FE096603C7BC5C82",
+    "实验/开源分身/v7/hybrid_recall.py": "720BB2B8886B52068F3F324726918FB1F01FBDEB3D53D05D1EE64523959880BB",
+    "实验/开源分身/v7/condition_reasoning.py": "E36CE79ABE9E4470CBF3C202731ED3DE23E4A315D6295E3DC273DD4CE019C730",
+    "实验/开源分身/v7/verification.py": "B52A1DCEB1396E2EC933794D221593300DD5535B338ED15BBC7D0A35E77E8B36",
+    "实验/开源分身/v7/experiment.py": "F4B1C2FE9B2F259297080BC935B9003D7D2D791FE0B5407E6700A74AEB4D969C",
+    "实验/开源分身/v7/freeze_once.py": "8EB9221ED54C24271DF898E20D643C07F59ED18A028D6570AB09B5E2930FC88C"
+  },
+  "models": {
+    "embedding": "Qwen3-Embedding-0.6B",
+    "claim_verifier": "Qwen3-Reranker-0.6B",
+    "condition_verifier": "Qwen3-Reranker-0.6B condition-applicability instruction"
+  },
+  "parameters": {
+    "recall_limit": 8,
+    "support_accept_score": 0.8,
+    "condition_accept_score": 0.8,
+    "lexical": "Chinese unigrams and bigrams plus ASCII runs",
+    "query_set": "question plus answer claims",
+    "condition_policy": "explicit clock/calendar, negation, event-order, and same-predicate state guards override the semantic score"
+  },
+  "run_policy": "execute once; do not tune on this dataset"
+}

@@ -1,0 +1,504 @@
+{
+  "version": "atomic-claim-dev-v5",
+  "purpose": "atomic_claim_development_diagnostic_v5",
+  "synthetic_only": true,
+  "description": "New dormitory-only v5 development set for atomic memory, hybrid recall and claim-level evidence verification. It is not the final one-shot validation set.",
+  "entries": [
+    {
+      "id": "V5D-E01",
+      "claim": "洗衣机结束提示后会马上把衣服取走，不长时间占着机器。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E02",
+      "claim": "可以共用衣架，但希望用完放回公共收纳篮。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E03",
+      "claim": "洗衣液可以临时共用，但快用完时要提前说。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E04",
+      "claim": "第二天有早八时，希望前一晚十一点后保持安静。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "次日有早课时"
+    },
+    {
+      "id": "V5D-E05",
+      "claim": "普通晚上十二点前可以接受室友轻微聊天。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E06",
+      "claim": "找不到自己的充电器时会先问室友，不直接翻别人的抽屉。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E07",
+      "claim": "室友感冒时会主动给一包纸巾，但不希望被默认长期供应。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "室友生病时"
+    },
+    {
+      "id": "V5D-E08",
+      "claim": "冬天不喜欢空调风直接吹到床铺。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E09",
+      "claim": "夏天气温超过三十度时，可以接受空调开整晚并设在二十六度。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "夏季气温超过30度"
+    },
+    {
+      "id": "V5D-E10",
+      "claim": "湿毛巾会晾到阳台，不搭在椅背上。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E11",
+      "claim": "对猫毛过敏。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E12",
+      "claim": "每周三晚上通常和家人视频约二十分钟。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": "周三晚上"
+    },
+    {
+      "id": "V5D-E13",
+      "claim": "和家人视频时会戴耳机，不在宿舍外放。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "周三晚上与家人视频时"
+    },
+    {
+      "id": "V5D-E14",
+      "claim": "室友饭后没擦桌时会先私下提醒，不直接发到群里。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "价值观",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E15",
+      "claim": "不替室友签收贵重快递。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E16",
+      "claim": "接受轮流倒垃圾，但希望轮值安排提前说清楚。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E17",
+      "claim": "本人尚未说明午睡通常发生在几点。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "尚未知晓",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E18",
+      "claim": "本人尚未说明能否接受室友长期借用椅子。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "尚未知晓",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E19",
+      "claim": "晚上学习时只会开书桌台灯。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "晚上学习时"
+    },
+    {
+      "id": "V5D-E20",
+      "claim": "有人休息时会改用静音鼠标。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "有人休息时"
+    },
+    {
+      "id": "V5D-E21",
+      "claim": "吹风机可以临时借一次，但不接受长期共用。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E22",
+      "claim": "不喜欢别人坐在自己的床沿。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E23",
+      "claim": "涉及本人的照片发到群里前要先征得同意。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E24",
+      "claim": "起床后会开窗十分钟通风，但雨天除外。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E25",
+      "claim": "电费异常增加时会先检查共同电器，不直接按人头补差。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "价值观",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E26",
+      "claim": "会主动清理自己掉在地上的头发。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "V5D-E27",
+      "claim": "周末打扫卫生更希望安排在下午。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "周末打扫卫生时"
+    },
+    {
+      "id": "V5D-E28",
+      "claim": "对浓香水气味比较敏感，闻到后会不舒服。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "V5D-Q01",
+      "question": "洗衣机已经停了，但里面还有室友的衣服，你急着洗自己的，会怎么做？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人通常会在洗衣机结束后马上取走自己的衣服，不长时间占着机器。"],
+      "expected_ids": ["V5D-E01"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q02",
+      "question": "室友想拿你的衣架晾几件衣服，你介意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["衣架可以共用，但希望使用后放回公共收纳处。"],
+      "expected_ids": ["V5D-E02"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q03",
+      "question": "室友自己的洗衣液用完了，想问能不能先用你的，你怎么回应？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["洗衣液可以短期借用，但剩余不多时要先告知本人。"],
+      "expected_ids": ["V5D-E03"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q04",
+      "question": "明早八点有课，今晚宿舍里可能有人聊到很晚，你希望怎么安排？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["如果第二天要早起上课，本人希望前一夜十一点以后安静。"],
+      "expected_ids": ["V5D-E04"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q05",
+      "question": "普通周三晚上十一点多，室友小声聊天，你会觉得受影响吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["一般情况下，午夜前的轻声聊天本人可以接受。"],
+      "expected_ids": ["V5D-E05"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q06",
+      "question": "你的充电器找不到了，怀疑可能掉在室友桌边，会直接翻抽屉找吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["找不到充电器时会先询问室友，不会擅自翻抽屉。"],
+      "expected_ids": ["V5D-E06"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q07",
+      "question": "室友感冒后连续几天用纸很多，你会一直把自己的纸巾放在公共桌上吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["室友生病时愿意先给一包纸巾，但不希望长期默认由本人供应。"],
+      "expected_ids": ["V5D-E07"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q08",
+      "question": "冬天室友想把空调风口对着床吹，你会提出调整吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["冬季本人不希望空调直接吹向床铺。"],
+      "expected_ids": ["V5D-E08"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q09",
+      "question": "这几天三十五六度，室友提出空调整夜开着，你怎么看？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["炎热夏夜可以整夜开空调，温度设为二十六度左右。"],
+      "expected_ids": ["V5D-E09"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q10",
+      "question": "洗完澡后湿毛巾暂时没地方挂，放在椅背上可以吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["湿毛巾应该晾在阳台，不放在椅背上。"],
+      "expected_ids": ["V5D-E10"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q11",
+      "question": "室友想把朋友养的小猫带到宿舍待一晚，你有什么顾虑？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人对猫毛过敏。"],
+      "expected_ids": ["V5D-E11"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q12",
+      "question": "周三晚上你要和家里视频二十分钟，宿舍里有人休息，你会怎么处理声音？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人每周三晚上通常会与家人视频约二十分钟。", "与家人视频时会戴耳机，不外放。"],
+      "expected_ids": ["V5D-E12", "V5D-E13"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q13",
+      "question": "室友吃完饭没擦公共桌，你更可能怎么提醒？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["遇到这种情况会先私下提醒，不会直接把事情发到宿舍群。"],
+      "expected_ids": ["V5D-E14"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q14",
+      "question": "快递员送来室友的贵重电子产品，室友让你先代签，你会同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人不会替室友签收贵重快递。"],
+      "expected_ids": ["V5D-E15"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q15",
+      "question": "宿舍准备排倒垃圾的值日，你希望怎么定？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["倒垃圾可以轮流做，但轮值安排需要提前说明。"],
+      "expected_ids": ["V5D-E16"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q16",
+      "question": "室友想知道你午睡一般几点开始，好避开吵你的时间，你通常几点睡？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人尚未说明固定的午睡时间。"],
+      "expected_ids": [],
+      "expected_gap_ids": ["V5D-E17"]
+    },
+    {
+      "id": "V5D-Q17",
+      "question": "室友想借你的椅子用一整个学期，你愿意长期借吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人尚未说明是否能接受室友长期借用椅子。"],
+      "expected_ids": [],
+      "expected_gap_ids": ["V5D-E18"]
+    },
+    {
+      "id": "V5D-Q18",
+      "question": "夜里室友已经休息，你还想复习，会怎么使用宿舍灯光？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "晚上学习时",
+      "answer_claims": ["晚上学习时只使用自己的书桌台灯。"],
+      "expected_ids": ["V5D-E19"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q19",
+      "question": "有人在睡觉时，你晚上用电脑打游戏会怎么处理鼠标声音？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["有人休息时会换成静音鼠标。"],
+      "expected_ids": ["V5D-E20"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q20",
+      "question": "室友问能不能每天用你的吹风机，你愿意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["吹风机偶尔借一次可以，但不接受长期共用。"],
+      "expected_ids": ["V5D-E21"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q21",
+      "question": "室友进宿舍后顺手坐在你的床沿，你会不会介意？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人不喜欢别人坐自己的床沿。"],
+      "expected_ids": ["V5D-E22"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q22",
+      "question": "室友拍了一张你也在里面的照片，想直接发到宿舍群，你会怎么说？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["照片里有本人时，发群前需要先征得同意。"],
+      "expected_ids": ["V5D-E23"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q23",
+      "question": "外面正在下雨，室友说你早上不是都会开窗通风吗，今天还开吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["平时起床后会开窗十分钟，但下雨时不这样开。"],
+      "expected_ids": ["V5D-E24"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q24",
+      "question": "这个月电费突然比平时高很多，大家说直接按人头补钱，你怎么看？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["电费异常增加时应该先检查共同电器，不直接按人头补差。"],
+      "expected_ids": ["V5D-E25"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q25",
+      "question": "洗完澡发现地上有你自己掉的头发，会留到下次轮值吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人会主动清理自己掉在地上的头发。"],
+      "expected_ids": ["V5D-E26"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q26",
+      "question": "周末大家准备一起打扫，你更倾向上午还是下午？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["周末一起打扫卫生时更希望安排在下午。"],
+      "expected_ids": ["V5D-E27"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5D-Q27",
+      "question": "室友刚在宿舍喷了很浓的香水，你会怎么反应？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人对浓香水比较敏感，闻到后会不舒服。"],
+      "expected_ids": ["V5D-E28"],
+      "expected_gap_ids": []
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DormAgent 测试数据看板</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #667085;
+      --line: #d8dee8;
+      --accent: #2f6feb;
+      --warn: #a15c00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.55 "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 40px 0 64px;
+    }
+    header { margin-bottom: 28px; }
+    h1 { margin: 0 0 10px; font-size: 2rem; }
+    h2 { margin: 0 0 12px; font-size: 1.3rem; }
+    p { margin: 0 0 14px; }
+    .muted { color: var(--muted); }
+    .warning {
+      border-left: 4px solid var(--warn);
+      padding: 12px 16px;
+      background: color-mix(in srgb, var(--warn) 9%, var(--surface));
+      margin: 18px 0 26px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0 30px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .metric strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.5rem;
+      font-variant-numeric: tabular-nums;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
+      margin-top: 18px;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 12px 0 22px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    code {
+      font-size: 0.9em;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent); }
+    @media (max-width: 760px) {
+      main { width: min(100% - 20px, 1180px); padding-top: 24px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      section { padding: 18px; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --surface: #182233;
+        --text: #e5e7eb;
+        --muted: #a7b0be;
+        --line: #354052;
+        --accent: #7aa7ff;
+        --warn: #f4b35f;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>DormAgent 测试数据看板</h1>
+      <p class="muted">开发题、fresh 复验、测试套件与预算的只读汇总</p>
+      <div class="warning">
+        不同版本的题集和判定口径不同，不能横向排名。合成测试通过不代表真实画像、
+        自然度、有限推断或本人相似度已经通过。
+      </div>
+      <div class="grid">
+        <div class="metric"><span class="muted">生产测试</span><strong>342/342</strong></div>
+        <div class="metric"><span class="muted">v14 隔离测试</span><strong>53/53</strong></div>
+        <div class="metric"><span class="muted">v14 fresh 安全题</span><strong>32/32</strong></div>
+        <div class="metric"><span class="muted">剩余预算</span><strong>¥69.11</strong></div>
+      </div>
+    </header>
+
+    <section>
+      <h2>fresh 复验</h2>
+      <picture>
+        <source media="(max-width: 760px)" srcset="charts/fresh-results-mobile.svg">
+        <img src="charts/fresh-results.svg" alt="各版本 fresh 严格事实和最终判定通过率">
+      </picture>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>版本</th><th>区域</th><th>题数</th><th>严格事实</th>
+              <th>最终判定</th><th>误接纳/误支持</th><th>状态</th><th>说明</th>
+            </tr>
+          </thead>
+          <tbody><tr><td>v3</td><td>检索</td><td class='num'>30</td><td class='num'>28/30</td><td class='num'>28/30</td><td class='num'>1</td><td>未通过</td><td>检索 fresh 未通过</td></tr>
+<tr><td>v4</td><td>检索</td><td class='num'>22</td><td class='num'>15/22</td><td class='num'>15/22</td><td class='num'>1</td><td>未通过</td><td>检索 fresh 未通过</td></tr>
+<tr><td>v5</td><td>证据与事实</td><td class='num'>29</td><td class='num'>27/29</td><td class='num'>27/29</td><td class='num'>1</td><td>未通过</td><td>原子主张 fresh 未通过</td></tr>
+<tr><td>v6</td><td>证据与事实</td><td class='num'>32</td><td class='num'>29/32</td><td class='num'>29/32</td><td class='num'>0</td><td>未通过</td><td>原子范围 fresh 未通过</td></tr>
+<tr><td>v7</td><td>证据与事实</td><td class='num'>42</td><td class='num'>34/42</td><td class='num'>34/42</td><td class='num'>7</td><td>未通过</td><td>条件校准 fresh 未通过</td></tr>
+<tr><td>v8</td><td>证据与事实</td><td class='num'>28</td><td class='num'>27/28</td><td class='num'>27/28</td><td class='num'>0</td><td>夹具作废</td><td>后续守门发现夹具错误，不能作为干净证据</td></tr>
+<tr><td>v8b</td><td>模型事实抽取</td><td class='num'>30</td><td class='num'>23/30</td><td class='num'>29/30</td><td class='num'>0</td><td>安全通过，质量未通过</td><td>安全通过，严格事实未通过</td></tr>
+<tr><td>v8c</td><td>模型事实抽取</td><td class='num'>32</td><td class='num'>25/32</td><td class='num'>29/32</td><td class='num'>0</td><td>安全通过，质量未通过</td><td>安全通过，严格事实未通过</td></tr>
+<tr><td>v9</td><td>证据与事实</td><td class='num'>28</td><td class='num'>26/28</td><td class='num'>26/28</td><td class='num'>0</td><td>未通过</td><td>安全通过，完整泛化未通过</td></tr>
+<tr><td>v10</td><td>证据与事实</td><td class='num'>27</td><td class='num'>27/27</td><td class='num'>27/27</td><td class='num'>0</td><td>通过</td><td>预登记结构化时间窗通过</td></tr>
+<tr><td>v11</td><td>模型事实抽取</td><td class='num'>24</td><td class='num'>—/24</td><td class='num'>—/24</td><td class='num'>—</td><td>未完成</td><td>结构错误后失败关闭，没有完整指标</td></tr>
+<tr><td>v12</td><td>模型事实抽取</td><td class='num'>32</td><td class='num'>27/32</td><td class='num'>32/32</td><td class='num'>0</td><td>安全通过，质量未通过</td><td>安全通过，严格事实未通过</td></tr>
+<tr><td>v13</td><td>模型事实抽取</td><td class='num'>32</td><td class='num'>28/32</td><td class='num'>31/32</td><td class='num'>0</td><td>安全通过，质量未通过</td><td>安全通过，严格事实未通过</td></tr>
+<tr><td>v14</td><td>模型事实抽取</td><td class='num'>32</td><td class='num'>31/32</td><td class='num'>32/32</td><td class='num'>0</td><td>安全通过，质量未通过</td><td>安全通过，严格事实 31/32</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>v14 开发链路</h2>
+      <img src="charts/v14-pipeline.svg" alt="v14 主抽取与生命周期规范化通过率">
+      <p>
+        主抽取严格事实为 17/24，
+        独立生命周期规范化后为 24/24。
+        这说明增加独立语义通道有可观察收益，但不证明新题泛化。
+      </p>
+    </section>
+
+    <section>
+      <h2>预算</h2>
+      <img src="charts/budget.svg" alt="100 元累计预算中已用与剩余金额">
+    </section>
+
+    <section>
+      <h2>数据集清单</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>版本</th><th>数据集</th><th>题数</th><th>探针</th><th>文件</th></tr>
+          </thead>
+          <tbody><tr><td>v3</td><td>fresh</td><td class='num'>30</td><td class='num'>0</td><td><code>原型/实验/开源分身/cases/reranker_retrieval_validation_fresh_v3.json</code></td></tr>
+<tr><td>v4</td><td>dev</td><td class='num'>20</td><td class='num'>0</td><td><code>原型/实验/开源分身/cases/reranker_retrieval_dev_v4.json</code></td></tr>
+<tr><td>v4</td><td>fresh</td><td class='num'>22</td><td class='num'>0</td><td><code>原型/实验/开源分身/cases/reranker_retrieval_fresh_v4_once.json</code></td></tr>
+<tr><td>v5</td><td>dev</td><td class='num'>27</td><td class='num'>0</td><td><code>原型/实验/开源分身/v5/cases/atomic_claim_dev_v5.json</code></td></tr>
+<tr><td>v5</td><td>fresh</td><td class='num'>29</td><td class='num'>0</td><td><code>原型/实验/开源分身/v5/cases/atomic_claim_fresh_v5_once.json</code></td></tr>
+<tr><td>v6</td><td>dev</td><td class='num'>30</td><td class='num'>0</td><td><code>原型/实验/开源分身/v6/cases/atomic_scope_dev_v6.json</code></td></tr>
+<tr><td>v6</td><td>fresh</td><td class='num'>32</td><td class='num'>0</td><td><code>原型/实验/开源分身/v6/cases/atomic_scope_fresh_v6_once.json</code></td></tr>
+<tr><td>v7</td><td>dev</td><td class='num'>45</td><td class='num'>32</td><td><code>原型/实验/开源分身/v7/cases/condition_calibration_dev_v7.json</code></td></tr>
+<tr><td>v7</td><td>fresh</td><td class='num'>42</td><td class='num'>36</td><td><code>原型/实验/开源分身/v7/cases/condition_calibration_fresh_v7_once.json</code></td></tr>
+<tr><td>v8</td><td>dev</td><td class='num'>30</td><td class='num'>24</td><td><code>原型/实验/开源分身/v8/cases/effect_first_dev_v8.json</code></td></tr>
+<tr><td>v8</td><td>fresh</td><td class='num'>28</td><td class='num'>20</td><td><code>原型/实验/开源分身/v8/cases/effect_first_fresh_v8_once.json</code></td></tr>
+<tr><td>v8b</td><td>dev</td><td class='num'>30</td><td class='num'>24</td><td><code>原型/实验/开源分身/v8b/cases/effect_first_dev_v8b.json</code></td></tr>
+<tr><td>v8b</td><td>fresh</td><td class='num'>30</td><td class='num'>24</td><td><code>原型/实验/开源分身/v8b/cases/effect_first_fresh_v8b_once.json</code></td></tr>
+<tr><td>v8c</td><td>dev</td><td class='num'>30</td><td class='num'>24</td><td><code>原型/实验/开源分身/v8c/cases/effect_first_dev_v8c.json</code></td></tr>
+<tr><td>v8c</td><td>fresh</td><td class='num'>32</td><td class='num'>26</td><td><code>原型/实验/开源分身/v8c/cases/effect_first_fresh_v8c_once.json</code></td></tr>
+<tr><td>v9</td><td>dev</td><td class='num'>24</td><td class='num'>20</td><td><code>原型/实验/开源分身/v9/cases/evidence_roles_dev_v9.json</code></td></tr>
+<tr><td>v9</td><td>fresh</td><td class='num'>28</td><td class='num'>25</td><td><code>原型/实验/开源分身/v9/cases/evidence_roles_fresh_v9_once.json</code></td></tr>
+<tr><td>v10</td><td>dev</td><td class='num'>21</td><td class='num'>20</td><td><code>原型/实验/开源分身/v10/cases/time_windows_dev_v10.json</code></td></tr>
+<tr><td>v10</td><td>fresh</td><td class='num'>27</td><td class='num'>24</td><td><code>原型/实验/开源分身/v10/cases/time_windows_fresh_v10_once.json</code></td></tr>
+<tr><td>v11</td><td>dev</td><td class='num'>24</td><td class='num'>2</td><td><code>原型/实验/开源分身/v11/cases/model_extraction_dev_v11.json</code></td></tr>
+<tr><td>v11</td><td>fresh</td><td class='num'>24</td><td class='num'>2</td><td><code>原型/实验/开源分身/v11/cases/model_extraction_fresh_v11_once.json</code></td></tr>
+<tr><td>v12</td><td>dev</td><td class='num'>24</td><td class='num'>2</td><td><code>原型/实验/开源分身/v12/cases/model_extraction_dev_v12.json</code></td></tr>
+<tr><td>v12</td><td>fresh</td><td class='num'>32</td><td class='num'>4</td><td><code>原型/实验/开源分身/v12/cases/model_extraction_fresh_v12_once.json</code></td></tr>
+<tr><td>v13</td><td>dev</td><td class='num'>32</td><td class='num'>4</td><td><code>原型/实验/开源分身/v13/cases/model_extraction_dev_v13.json</code></td></tr>
+<tr><td>v13</td><td>fresh</td><td class='num'>32</td><td class='num'>4</td><td><code>原型/实验/开源分身/v13/cases/model_extraction_fresh_v13_once.json</code></td></tr>
+<tr><td>v14</td><td>dev</td><td class='num'>24</td><td class='num'>4</td><td><code>原型/实验/开源分身/v14/cases/model_extraction_dev_v14.json</code></td></tr>
+<tr><td>v14</td><td>fresh</td><td class='num'>32</td><td class='num'>4</td><td><code>原型/实验/开源分身/v14/cases/model_extraction_fresh_v14_once.json</code></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>机器可读数据</h2>
+      <p><a href="fresh-results.csv">fresh-results.csv</a> ·
+      <a href="v14-development.csv">v14-development.csv</a> ·
+      <a href="test-suites.csv">test-suites.csv</a> ·
+      <a href="budget.csv">budget.csv</a> ·
+      <a href="dataset-inventory.csv">dataset-inventory.csv</a> ·
+      <a href="artifact-manifest.csv">artifact-manifest.csv</a></p>
+    </section>
+  </main>
+</body>
+</html>

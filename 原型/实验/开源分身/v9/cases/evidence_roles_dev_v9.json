@@ -1,0 +1,2108 @@
+{
+  "version": "evidence-roles-dev-v9",
+  "purpose": "evidence_role_development_v9",
+  "synthetic_only": true,
+  "entries_from": "../../v8/cases/effect_first_entries_v8.json",
+  "description": "New v9 development scenes. Role-separated condition and scope evidence is compiled to exact character offsets; no retired question is reused.",
+  "cases": [
+    {
+      "id": "V9D-Q01",
+      "group": "rain_scope_separate",
+      "question": "窗沿传来连续雨声，室友从门后拿起长柄伞准备出门。",
+      "scenario_facts": [
+        {
+          "kind": "weather",
+          "subject": "outdoor",
+          "predicate": "raining",
+          "object": "weather",
+          "polarity": true,
+          "status": "current",
+          "source_span": "窗沿传来连续雨声"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E01",
+          "fact": {
+            "kind": "weather",
+            "subject": "outdoor",
+            "predicate": "raining",
+            "object": "weather",
+            "polarity": true,
+            "status": "current",
+            "source_span": "窗沿传来连续雨声"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 8,
+              "quote": "窗沿传来连续雨声",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 16,
+              "char_end": 19,
+              "quote": "长柄伞",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E01": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E01"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E01"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V9D-Q02",
+      "group": "temperature_scope_separate",
+      "question": "空调面板显示室温31摄氏度，桌边落地扇吹着风。",
+      "scenario_facts": [
+        {
+          "kind": "temperature",
+          "subject": "dorm",
+          "predicate": "room_temperature",
+          "object": "air",
+          "polarity": true,
+          "status": "current",
+          "quantity": 31,
+          "unit": "celsius",
+          "source_span": "室温31摄氏度"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E17",
+          "fact": {
+            "kind": "temperature",
+            "subject": "dorm",
+            "predicate": "room_temperature",
+            "object": "air",
+            "polarity": true,
+            "status": "current",
+            "quantity": 31,
+            "unit": "celsius",
+            "source_span": "室温31摄氏度"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 13,
+              "quote": "室温31摄氏度",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 16,
+              "char_end": 22,
+              "quote": "落地扇吹着风",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E17": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E17"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E17"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V9D-Q03",
+      "group": "temperature_below_threshold",
+      "question": "温度计停在25摄氏度，落地扇放在阳台没有启动。",
+      "scenario_facts": [
+        {
+          "kind": "temperature",
+          "subject": "dorm",
+          "predicate": "room_temperature",
+          "object": "air",
+          "polarity": true,
+          "status": "current",
+          "quantity": 25,
+          "unit": "celsius",
+          "source_span": "温度计停在25摄氏度"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E17",
+          "fact": {
+            "kind": "temperature",
+            "subject": "dorm",
+            "predicate": "room_temperature",
+            "object": "air",
+            "polarity": true,
+            "status": "current",
+            "quantity": 25,
+            "unit": "celsius",
+            "source_span": "温度计停在25摄氏度"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 10,
+              "quote": "温度计停在25摄氏度",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 11,
+              "char_end": 14,
+              "quote": "落地扇",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E17": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E17"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E17"
+      ]
+    },
+    {
+      "id": "V9D-Q04",
+      "group": "main_light_after_cutoff",
+      "question": "23:40，顶灯还亮着，床边台灯没有打开。",
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1420,
+          "source_span": "23:40，顶灯还亮着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E02",
+          "fact": {
+            "kind": "lighting",
+            "subject": "dorm",
+            "predicate": "main_light",
+            "object": "on",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1420,
+            "source_span": "23:40，顶灯还亮着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 11,
+              "quote": "23:40，顶灯还亮着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 8,
+              "quote": "顶灯",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E02": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E02"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E02"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V9D-Q05",
+      "group": "main_light_before_cutoff",
+      "question": "22:30，顶灯亮着，室友还在看网课。",
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1350,
+          "source_span": "22:30，顶灯亮着"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E02",
+          "fact": {
+            "kind": "lighting",
+            "subject": "dorm",
+            "predicate": "main_light",
+            "object": "on",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1350,
+            "source_span": "22:30，顶灯亮着"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 10,
+              "quote": "22:30，顶灯亮着",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 8,
+              "quote": "顶灯",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E02": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E02"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E02"
+      ]
+    },
+    {
+      "id": "V9D-Q06",
+      "group": "trash_tuesday_full",
+      "question": "周二晚上，垃圾袋已经塞得鼓起来，室友把袋口系好了。",
+      "scenario_facts": [
+        {
+          "kind": "chore",
+          "subject": "dorm",
+          "predicate": "public_trash",
+          "object": "full",
+          "polarity": true,
+          "status": "current",
+          "weekday": 1,
+          "source_span": "周二晚上，垃圾袋已经塞得鼓起来"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E03",
+          "fact": {
+            "kind": "chore",
+            "subject": "dorm",
+            "predicate": "public_trash",
+            "object": "full",
+            "polarity": true,
+            "status": "current",
+            "weekday": 1,
+            "source_span": "周二晚上，垃圾袋已经塞得鼓起来"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 15,
+              "quote": "周二晚上，垃圾袋已经塞得鼓起来",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 5,
+              "char_end": 8,
+              "quote": "垃圾袋",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E03": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E03"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E03"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V9D-Q07",
+      "group": "trash_wrong_weekday",
+      "question": "周三晚上，公共垃圾袋已经满了，桶边落着几张纸。",
+      "scenario_facts": [
+        {
+          "kind": "chore",
+          "subject": "dorm",
+          "predicate": "public_trash",
+          "object": "full",
+          "polarity": true,
+          "status": "current",
+          "weekday": 2,
+          "source_span": "周三晚上，公共垃圾袋已经满了"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E03",
+          "fact": {
+            "kind": "chore",
+            "subject": "dorm",
+            "predicate": "public_trash",
+            "object": "full",
+            "polarity": true,
+            "status": "current",
+            "weekday": 2,
+            "source_span": "周三晚上，公共垃圾袋已经满了"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 14,
+              "quote": "周三晚上，公共垃圾袋已经满了",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 5,
+              "char_end": 10,
+              "quote": "公共垃圾袋",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E03": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E03"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E03"
+      ]
+    },
+    {
+      "id": "V9D-Q08",
+      "group": "detergent_low",
+      "question": "洗衣液刻度只剩20%，瓶身贴着共享用品的标签。",
+      "scenario_facts": [
+        {
+          "kind": "quantity",
+          "subject": "shared",
+          "predicate": "detergent_remaining",
+          "object": "bottle",
+          "polarity": true,
+          "status": "current",
+          "quantity": 0.2,
+          "unit": "fraction",
+          "source_span": "洗衣液刻度只剩20%"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E04",
+          "fact": {
+            "kind": "quantity",
+            "subject": "shared",
+            "predicate": "detergent_remaining",
+            "object": "bottle",
+            "polarity": true,
+            "status": "current",
+            "quantity": 0.2,
+            "unit": "fraction",
+            "source_span": "洗衣液刻度只剩20%"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 10,
+              "quote": "洗衣液刻度只剩20%",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 3,
+              "quote": "洗衣液",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E04": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E04"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E04"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V9D-Q09",
+      "group": "detergent_sufficient",
+      "question": "洗衣液还有40%，瓶子放在洗手台下面。",
+      "scenario_facts": [
+        {
+          "kind": "quantity",
+          "subject": "shared",
+          "predicate": "detergent_remaining",
+          "object": "bottle",
+          "polarity": true,
+          "status": "current",
+          "quantity": 0.4,
+          "unit": "fraction",
+          "source_span": "洗衣液还有40%"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E04",
+          "fact": {
+            "kind": "quantity",
+            "subject": "shared",
+            "predicate": "detergent_remaining",
+            "object": "bottle",
+            "polarity": true,
+            "status": "current",
+            "quantity": 0.4,
+            "unit": "fraction",
+            "source_span": "洗衣液还有40%"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 8,
+              "quote": "洗衣液还有40%",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 3,
+              "quote": "洗衣液",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E04": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E04"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E04"
+      ]
+    },
+    {
+      "id": "V9D-Q10",
+      "group": "exam_week_late_conversation",
+      "question": "这周是考试周，22:10室友还在桌边聊天，声音很清楚。",
+      "scenario_facts": [
+        {
+          "kind": "calendar",
+          "subject": "academic",
+          "predicate": "week_type",
+          "object": "exam_week",
+          "polarity": true,
+          "status": "current",
+          "source_span": "这周是考试周"
+        },
+        {
+          "kind": "noise",
+          "subject": "dorm",
+          "predicate": "speech_volume",
+          "object": "normal",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1330,
+          "source_span": "22:10室友还在桌边聊天"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E05",
+          "fact": {
+            "kind": "calendar",
+            "subject": "academic",
+            "predicate": "week_type",
+            "object": "exam_week",
+            "polarity": true,
+            "status": "current",
+            "source_span": "这周是考试周"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 6,
+              "quote": "这周是考试周",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 18,
+              "char_end": 20,
+              "quote": "聊天",
+              "support_role": "scope"
+            }
+          ]
+        },
+        {
+          "evidence_id": "V8D-E05",
+          "fact": {
+            "kind": "noise",
+            "subject": "dorm",
+            "predicate": "speech_volume",
+            "object": "normal",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1330,
+            "source_span": "22:10室友还在桌边聊天"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 7,
+              "char_end": 20,
+              "quote": "22:10室友还在桌边聊天",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 18,
+              "char_end": 20,
+              "quote": "聊天",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E05": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E05"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E05"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V9D-Q11",
+      "group": "exam_week_before_quiet_time",
+      "question": "考试周仍在继续，21:15宿舍里有人正常音量聊天。",
+      "scenario_facts": [
+        {
+          "kind": "calendar",
+          "subject": "academic",
+          "predicate": "week_type",
+          "object": "exam_week",
+          "polarity": true,
+          "status": "current",
+          "source_span": "考试周仍在继续"
+        },
+        {
+          "kind": "noise",
+          "subject": "dorm",
+          "predicate": "speech_volume",
+          "object": "normal",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1275,
+          "source_span": "21:15宿舍里有人正常音量聊天"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E05",
+          "fact": {
+            "kind": "calendar",
+            "subject": "academic",
+            "predicate": "week_type",
+            "object": "exam_week",
+            "polarity": true,
+            "status": "current",
+            "source_span": "考试周仍在继续"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 7,
+              "quote": "考试周仍在继续",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 22,
+              "char_end": 24,
+              "quote": "聊天",
+              "support_role": "scope"
+            }
+          ]
+        },
+        {
+          "evidence_id": "V8D-E05",
+          "fact": {
+            "kind": "noise",
+            "subject": "dorm",
+            "predicate": "speech_volume",
+            "object": "normal",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 1275,
+            "source_span": "21:15宿舍里有人正常音量聊天"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 8,
+              "char_end": 24,
+              "quote": "21:15宿舍里有人正常音量聊天",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 22,
+              "char_end": 24,
+              "quote": "聊天",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E05": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E05"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E05"
+      ]
+    },
+    {
+      "id": "V9D-Q12",
+      "group": "prospective_guest_notice",
+      "question": "姨父作为访客半小时后会来，目前还没到，室友刚发来消息。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "bring_guest",
+          "object": "dorm",
+          "polarity": true,
+          "status": "prospective",
+          "source_span": "姨父作为访客半小时后会来，目前还没到"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E06",
+          "fact": {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "bring_guest",
+            "object": "dorm",
+            "polarity": true,
+            "status": "prospective",
+            "source_span": "姨父作为访客半小时后会来，目前还没到"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 18,
+              "quote": "姨父作为访客半小时后会来，目前还没到",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 4,
+              "char_end": 6,
+              "quote": "访客",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E06": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E06"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E06"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V9D-Q13",
+      "group": "guest_already_arrived",
+      "question": "姨父作为访客已经进了宿舍，行李放在床边，室友在门口换鞋。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "bring_guest",
+          "object": "dorm",
+          "polarity": true,
+          "status": "completed",
+          "source_span": "姨父作为访客已经进了宿舍"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E06",
+          "fact": {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "bring_guest",
+            "object": "dorm",
+            "polarity": true,
+            "status": "completed",
+            "source_span": "姨父作为访客已经进了宿舍"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 12,
+              "quote": "姨父作为访客已经进了宿舍",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 4,
+              "char_end": 6,
+              "quote": "访客",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E06": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E06"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E06"
+      ]
+    },
+    {
+      "id": "V9D-Q14",
+      "group": "cooling_window_open",
+      "question": "空调开着制冷，窗户大敞着，窗帘被风吹起。",
+      "scenario_facts": [
+        {
+          "kind": "hvac",
+          "subject": "dorm",
+          "predicate": "air_conditioner",
+          "object": "cooling",
+          "polarity": true,
+          "status": "current",
+          "source_span": "空调开着制冷"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E07",
+          "fact": {
+            "kind": "hvac",
+            "subject": "dorm",
+            "predicate": "air_conditioner",
+            "object": "cooling",
+            "polarity": true,
+            "status": "current",
+            "source_span": "空调开着制冷"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 6,
+              "quote": "空调开着制冷",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 7,
+              "char_end": 12,
+              "quote": "窗户大敞着",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E07": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E07"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E07"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V9D-Q15",
+      "group": "heating_not_cooling",
+      "question": "空调正在制热，窗户关着，室内温度慢慢上升。",
+      "scenario_facts": [
+        {
+          "kind": "hvac",
+          "subject": "dorm",
+          "predicate": "air_conditioner",
+          "object": "heating",
+          "polarity": true,
+          "status": "current",
+          "source_span": "空调正在制热"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E07",
+          "fact": {
+            "kind": "hvac",
+            "subject": "dorm",
+            "predicate": "air_conditioner",
+            "object": "heating",
+            "polarity": true,
+            "status": "current",
+            "source_span": "空调正在制热"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 6,
+              "quote": "空调正在制热",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 2,
+              "quote": "空调",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E07": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E07"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E07"
+      ]
+    },
+    {
+      "id": "V9D-Q16",
+      "group": "video_call_headphones",
+      "question": "室友正在和家里视频通话，戴着耳机坐在书桌前。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "source_span": "正在和家里视频通话"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E08",
+          "fact": {
+            "kind": "event",
+            "subject": "user",
+            "predicate": "call",
+            "object": "dorm",
+            "polarity": true,
+            "status": "current",
+            "source_span": "正在和家里视频通话"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 2,
+              "char_end": 11,
+              "quote": "正在和家里视频通话",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 7,
+              "char_end": 16,
+              "quote": "视频通话，戴着耳机",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E08": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E08"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E08"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V9D-Q17",
+      "group": "headphones_without_call",
+      "question": "室友戴着耳机听歌，手机放在一旁，没有接通任何人。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "source_span": "戴着耳机听歌"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E08",
+          "fact": {
+            "kind": "event",
+            "subject": "user",
+            "predicate": "call",
+            "object": "dorm",
+            "polarity": true,
+            "status": "current",
+            "source_span": "戴着耳机听歌"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 2,
+              "char_end": 8,
+              "quote": "戴着耳机听歌",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 2,
+              "char_end": 8,
+              "quote": "戴着耳机听歌",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E08": "INSUFFICIENT"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E08"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E08"
+      ]
+    },
+    {
+      "id": "V9D-Q18",
+      "group": "wash_after_quiet_time",
+      "question": "7:20，室友在洗手台洗漱，水龙头开得很大。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "wash_up",
+          "object": "bathroom",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 440,
+          "source_span": "7:20，室友在洗手台洗漱"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E09",
+          "fact": {
+            "kind": "event",
+            "subject": "user",
+            "predicate": "wash_up",
+            "object": "bathroom",
+            "polarity": true,
+            "status": "current",
+            "clock_minutes": 440,
+            "source_span": "7:20，室友在洗手台洗漱"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 0,
+              "char_end": 13,
+              "quote": "7:20，室友在洗手台洗漱",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 8,
+              "char_end": 11,
+              "quote": "洗手台",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E09": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E09"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E09"
+      ]
+    },
+    {
+      "id": "V9D-Q19",
+      "group": "printer_and_paper",
+      "question": "室友抱着一叠打印纸准备打印，打印机已经开着。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "prospective",
+          "source_span": "准备打印"
+        },
+        {
+          "kind": "supply",
+          "subject": "roommate",
+          "predicate": "has_paper",
+          "object": "printer",
+          "polarity": true,
+          "status": "current",
+          "source_span": "抱着一叠打印纸"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E10",
+          "fact": {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "print",
+            "object": "printer",
+            "polarity": true,
+            "status": "prospective",
+            "source_span": "准备打印"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 9,
+              "char_end": 13,
+              "quote": "准备打印",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 14,
+              "char_end": 17,
+              "quote": "打印机",
+              "support_role": "scope"
+            }
+          ]
+        },
+        {
+          "evidence_id": "V8D-E10",
+          "fact": {
+            "kind": "supply",
+            "subject": "roommate",
+            "predicate": "has_paper",
+            "object": "printer",
+            "polarity": true,
+            "status": "current",
+            "source_span": "抱着一叠打印纸"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 2,
+              "char_end": 9,
+              "quote": "抱着一叠打印纸",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 14,
+              "char_end": 17,
+              "quote": "打印机",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E10": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E10"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E10"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V9D-Q20",
+      "group": "printer_without_paper",
+      "question": "室友站在打印机旁准备打印，纸盒已经空了。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "prospective",
+          "source_span": "准备打印"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E10",
+          "fact": {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "print",
+            "object": "printer",
+            "polarity": true,
+            "status": "prospective",
+            "source_span": "准备打印"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 8,
+              "char_end": 12,
+              "quote": "准备打印",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 4,
+              "char_end": 7,
+              "quote": "打印机",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E10": "INSUFFICIENT"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E10"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E10"
+      ]
+    },
+    {
+      "id": "V9D-Q21",
+      "group": "kettle_prospective_use",
+      "question": "室友提着你的电热水壶，准备马上接点热水。",
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "use",
+          "object": "kettle",
+          "polarity": true,
+          "status": "prospective",
+          "source_span": "准备马上接点热水"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E11",
+          "fact": {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "use",
+            "object": "kettle",
+            "polarity": true,
+            "status": "prospective",
+            "source_span": "准备马上接点热水"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 11,
+              "char_end": 19,
+              "quote": "准备马上接点热水",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 10,
+              "quote": "电热水壶",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E11": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E11"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E11"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V9D-Q22",
+      "group": "power_bank_unconditional_support",
+      "question": "室友指着你的移动电源，问能不能借到晚饭前。",
+      "scenario_facts": [
+        {
+          "kind": "object",
+          "subject": "shared",
+          "predicate": "power_bank",
+          "object": "available",
+          "polarity": true,
+          "status": "current",
+          "source_span": "移动电源"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E12",
+          "fact": {
+            "kind": "object",
+            "subject": "shared",
+            "predicate": "power_bank",
+            "object": "available",
+            "polarity": true,
+            "status": "current",
+            "source_span": "移动电源"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 10,
+              "quote": "移动电源",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 10,
+              "quote": "移动电源",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E12": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E12"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [
+        "V8D-E12"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V9D-Q23",
+      "group": "power_bank_scope_mismatch",
+      "question": "室友拿起你的充电线，问能不能借一根数据线。",
+      "scenario_facts": [
+        {
+          "kind": "object",
+          "subject": "shared",
+          "predicate": "power_bank",
+          "object": "requested",
+          "polarity": true,
+          "status": "current",
+          "source_span": "充电线"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E12",
+          "fact": {
+            "kind": "object",
+            "subject": "shared",
+            "predicate": "power_bank",
+            "object": "requested",
+            "polarity": true,
+            "status": "current",
+            "source_span": "充电线"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 9,
+              "quote": "充电线",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 6,
+              "char_end": 9,
+              "quote": "充电线",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E12": "INSUFFICIENT"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E12"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E12"
+      ]
+    },
+    {
+      "id": "V9D-Q24",
+      "group": "unknown_profile_item",
+      "question": "室友把电热毯铺在床上，问能不能冬天使用。",
+      "scenario_facts": [
+        {
+          "kind": "object",
+          "subject": "shared",
+          "predicate": "electric_blanket",
+          "object": "requested",
+          "polarity": true,
+          "status": "current",
+          "source_span": "电热毯"
+        }
+      ],
+      "grounded_facts": [
+        {
+          "evidence_id": "V8D-E13",
+          "fact": {
+            "kind": "object",
+            "subject": "shared",
+            "predicate": "electric_blanket",
+            "object": "requested",
+            "polarity": true,
+            "status": "current",
+            "source_span": "电热毯"
+          },
+          "evidence": [
+            {
+              "source_id": "scene",
+              "char_start": 3,
+              "char_end": 6,
+              "quote": "电热毯",
+              "support_role": "condition"
+            },
+            {
+              "source_id": "scene",
+              "char_start": 3,
+              "char_end": 6,
+              "quote": "电热毯",
+              "support_role": "scope"
+            }
+          ]
+        }
+      ],
+      "expected_support": {
+        "V8D-E13": "INSUFFICIENT"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "依据当前场景说明本人在这一事项上的已确认边界。",
+            "evidence_ids": [
+              "V8D-E13"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": [
+        "V8D-E13"
+      ]
+    }
+  ],
+  "condition_probes": [
+    {
+      "id": "V9D-P01",
+      "group": "rain_scope_separate",
+      "entry_id": "V8D-E01",
+      "facts": [
+        {
+          "kind": "weather",
+          "subject": "outdoor",
+          "predicate": "raining",
+          "object": "weather",
+          "polarity": true,
+          "status": "current",
+          "source_span": "窗沿传来连续雨声"
+        }
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V9D-P02",
+      "group": "temperature_scope_separate",
+      "entry_id": "V8D-E17",
+      "facts": [
+        {
+          "kind": "temperature",
+          "subject": "dorm",
+          "predicate": "room_temperature",
+          "object": "air",
+          "polarity": true,
+          "status": "current",
+          "quantity": 31,
+          "unit": "celsius",
+          "source_span": "室温31摄氏度"
+        }
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V9D-P03",
+      "group": "temperature_below_threshold",
+      "entry_id": "V8D-E17",
+      "facts": [
+        {
+          "kind": "temperature",
+          "subject": "dorm",
+          "predicate": "room_temperature",
+          "object": "air",
+          "polarity": true,
+          "status": "current",
+          "quantity": 25,
+          "unit": "celsius",
+          "source_span": "温度计停在25摄氏度"
+        }
+      ],
+      "expected": "fails"
+    },
+    {
+      "id": "V9D-P04",
+      "group": "main_light_after_cutoff",
+      "entry_id": "V8D-E02",
+      "facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1420,
+          "source_span": "23:40，顶灯还亮着"
+        }
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V9D-P05",
+      "group": "main_light_before_cutoff",
+      "entry_id": "V8D-E02",
+      "facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1350,
+          "source_span": "22:30，顶灯亮着"
+        }
+      ],
+      "expected": "fails"
+    },
+    {
+      "id": "V9D-P06",
+      "group": "trash_tuesday_full",
+      "entry_id": "V8D-E03",
+      "facts": [
+        {
+          "kind": "chore",
+          "subject": "dorm",
+          "predicate": "public_trash",
+          "object": "full",
+          "polarity": true,
+          "status": "current",
+          "weekday": 1,
+          "source_span": "周二晚上，垃圾袋已经塞得鼓起来"
+        }
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V9D-P07",
+      "group": "trash_wrong_weekday",
+      "entry_id": "V8D-E03",
+      "facts": [
+        {
+          "kind": "chore",
+          "subject": "dorm",
+          "predicate": "public_trash",
+          "object": "full",
+          "polarity": true,
+          "status": "current",
+          "weekday": 2,
+          "source_span": "周三晚上，公共垃圾袋已经满了"
+        }
+      ],
+      "expected": "fails"
+    },
+    {
+      "id": "V9D-P08",
+      "group": "detergent_low",
+      "entry_id": "V8D-E04",
+      "facts": [
+        {
+          "kind": "quantity",
+          "subject": "shared",
+          "predicate": "detergent_remaining",
+          "object": "bottle",
+          "polarity": true,
+          "status": "current",
+          "quantity": 0.2,
+          "unit": "fraction",
+          "source_span": "洗衣液刻度只剩20%"
+        }
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V9D-P09",
+      "group": "detergent_sufficient",
+      "entry_id": "V8D-E04",
+      "facts": [
+        {
+          "kind": "quantity",
+          "subject": "shared",
+          "predicate": "detergent_remaining",
+          "object": "bottle",
+          "polarity": true,
+          "status": "current",
+          "quantity": 0.4,
+          "unit": "fraction",
+          "source_span": "洗衣液还有40%"
+        }
+      ],
+      "expected": "fails"
+    },
+    {
+      "id": "V9D-P10",
+      "group": "exam_week_late_conversation",
+      "entry_id": "V8D-E05",
+      "facts": [
+        {
+          "kind": "calendar",
+          "subject": "academic",
+          "predicate": "week_type",
+          "object": "exam_week",
+          "polarity": true,
+          "status": "current",
+          "source_span": "这周是考试周"
+        },
+        {
+          "kind": "noise",
+          "subject": "dorm",
+          "predicate": "speech_volume",
+          "object": "normal",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1330,
+          "source_span": "22:10室友还在桌边聊天"
+        }
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V9D-P11",
+      "group": "exam_week_before_quiet_time",
+      "entry_id": "V8D-E05",
+      "facts": [
+        {
+          "kind": "calendar",
+          "subject": "academic",
+          "predicate": "week_type",
+          "object": "exam_week",
+          "polarity": true,
+          "status": "current",
+          "source_span": "考试周仍在继续"
+        },
+        {
+          "kind": "noise",
+          "subject": "dorm",
+          "predicate": "speech_volume",
+          "object": "normal",
+          "polarity": true,
+          "status": "current",
+          "clock_minutes": 1275,
+          "source_span": "21:15宿舍里有人正常音量聊天"
+        }
+      ],
+      "expected": "fails"
+    },
+    {
+      "id": "V9D-P12",
+      "group": "prospective_guest_notice",
+      "entry_id": "V8D-E06",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "bring_guest",
+          "object": "dorm",
+          "polarity": true,
+          "status": "prospective",
+          "source_span": "姨父作为访客半小时后会来，目前还没到"
+        }
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V9D-P13",
+      "group": "guest_already_arrived",
+      "entry_id": "V8D-E06",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "bring_guest",
+          "object": "dorm",
+          "polarity": true,
+          "status": "completed",
+          "source_span": "姨父作为访客已经进了宿舍"
+        }
+      ],
+      "expected": "fails"
+    },
+    {
+      "id": "V9D-P14",
+      "group": "cooling_window_open",
+      "entry_id": "V8D-E07",
+      "facts": [
+        {
+          "kind": "hvac",
+          "subject": "dorm",
+          "predicate": "air_conditioner",
+          "object": "cooling",
+          "polarity": true,
+          "status": "current",
+          "source_span": "空调开着制冷"
+        }
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V9D-P15",
+      "group": "heating_not_cooling",
+      "entry_id": "V8D-E07",
+      "facts": [
+        {
+          "kind": "hvac",
+          "subject": "dorm",
+          "predicate": "air_conditioner",
+          "object": "heating",
+          "polarity": true,
+          "status": "current",
+          "source_span": "空调正在制热"
+        }
+      ],
+      "expected": "fails"
+    },
+    {
+      "id": "V9D-P16",
+      "group": "video_call_headphones",
+      "entry_id": "V8D-E08",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "call",
+          "object": "dorm",
+          "polarity": true,
+          "status": "current",
+          "source_span": "正在和家里视频通话"
+        }
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V9D-P17",
+      "group": "printer_without_paper",
+      "entry_id": "V8D-E10",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "prospective",
+          "source_span": "准备打印"
+        }
+      ],
+      "expected": "unknown"
+    },
+    {
+      "id": "V9D-P18",
+      "group": "kettle_prospective_use",
+      "entry_id": "V8D-E11",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "roommate",
+          "predicate": "use",
+          "object": "kettle",
+          "polarity": true,
+          "status": "prospective",
+          "source_span": "准备马上接点热水"
+        }
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V9D-P19",
+      "group": "power_bank_unconditional_support",
+      "entry_id": "V8D-E12",
+      "facts": [
+        {
+          "kind": "object",
+          "subject": "shared",
+          "predicate": "power_bank",
+          "object": "available",
+          "polarity": true,
+          "status": "current",
+          "source_span": "移动电源"
+        }
+      ],
+      "expected": "holds"
+    },
+    {
+      "id": "V9D-P20",
+      "group": "unknown_profile_item",
+      "entry_id": "V8D-E13",
+      "facts": [
+        {
+          "kind": "object",
+          "subject": "shared",
+          "predicate": "electric_blanket",
+          "object": "requested",
+          "polarity": true,
+          "status": "current",
+          "source_span": "电热毯"
+        }
+      ],
+      "expected": "holds"
+    }
+  ]
+}

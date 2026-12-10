@@ -23,6 +23,13 @@ PILOT_POLICY = hashlib.sha256("|".join(map(str, (
     USD_TO_CNY_CEILING, RESERVE_MULTIPLIER, BUDGET_CNY,
     OUTPUT_TOKEN_LIMIT, MAX_REQUEST_BYTES,
 ))).encode("ascii")).hexdigest()
+LEGACY_FLASH_PILOT_POLICY = hashlib.sha256("|".join(map(str, (
+    "open-dorm-agent-pilot-v1", "deepseek-flash",
+    "DeepSeek-V4.1-Flash-1017", "2026-12-02",
+    Decimal("0.30"), Decimal("1.20"), USD_TO_CNY_CEILING,
+    RESERVE_MULTIPLIER, BUDGET_CNY, OUTPUT_TOKEN_LIMIT, MAX_REQUEST_BYTES,
+))).encode("ascii")).hexdigest()
+ACCEPTED_PILOT_POLICIES = frozenset({PILOT_POLICY, LEGACY_FLASH_PILOT_POLICY})
 
 
 def default_ledger_path() -> Path:
@@ -62,7 +69,7 @@ class PilotBudgetLedger(BudgetLedger):
             state = json.loads(self.path.read_text(encoding="utf-8"),
                                object_pairs_hook=self._unique_object)
             if (not isinstance(state, dict) or set(state) != self._FIELDS
-                    or state["policy"] != PILOT_POLICY
+                    or state["policy"] not in ACCEPTED_PILOT_POLICIES
                     or self._state_money(state["budget_cny"]) != BUDGET_CNY
                     or self._state_money(state["base_spent_cny"]) != self.base_spent_cny
                     or not isinstance(state["blocked"], str) or not isinstance(state["calls"], list)):

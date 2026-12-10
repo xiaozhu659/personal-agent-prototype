@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 190" role="img" aria-labelledby="budget-title budget-desc">
+<title id="budget-title">累计预算使用情况</title>
+<desc id="budget-desc">100 元预算中已使用 30.885347 元，剩余 69.114653 元。</desc>
+<style>
+      text { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; fill: #1f2937; }
+      .muted { fill: #64748b; }
+      .grid { stroke: #d8dee8; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1; }
+      .series-1 { fill: #2f6feb; }
+      .series-2 { fill: #159570; }
+      .track { fill: #e8edf4; }
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e5e7eb; }
+        .muted { fill: #a7b0be; }
+        .grid { stroke: #354052; }
+        .axis { stroke: #667085; }
+        .track { fill: #273244; }
+      }
+    </style>
+<text x="32" y="34" font-size="22" font-weight="600">累计预算使用情况</text>
+<text x="32" y="60" font-size="13" class="muted">上限 100 元；截至 v14 fresh 运行后的已知台账</text>
+<rect x="32" y="88" width="916" height="34" rx="5" class="track"/>
+<rect x="32" y="88" width="282.9" height="34" rx="5" class="series-1"><title>已用 30.885347 元</title></rect>
+<text x="173.5" y="110" font-size="13" text-anchor="middle" fill="#ffffff">已用 ¥30.89</text>
+<text x="631.5" y="110" font-size="13" text-anchor="middle">剩余 ¥69.11</text>
+<text x="32" y="156" font-size="12" class="muted">已用 30.9%</text>
+<text x="948" y="156" font-size="12" text-anchor="end" class="muted">剩余 69.1%</text>
+</svg>

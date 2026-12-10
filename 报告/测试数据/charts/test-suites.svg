@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 246" role="img" aria-labelledby="rate-title rate-desc">
+<title id="rate-title">测试套件通过率</title>
+<desc id="rate-desc">生产测试和 v14 隔离测试均通过；右侧显示通过数/总数</desc>
+<style>
+      text { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; fill: #1f2937; }
+      .muted { fill: #64748b; }
+      .grid { stroke: #d8dee8; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1; }
+      .series-1 { fill: #2f6feb; }
+      .series-2 { fill: #159570; }
+      .track { fill: #e8edf4; }
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e5e7eb; }
+        .muted { fill: #a7b0be; }
+        .grid { stroke: #354052; }
+        .axis { stroke: #667085; }
+        .track { fill: #273244; }
+      }
+    </style>
+<text x="32" y="34" font-size="22" font-weight="600">测试套件通过率</text>
+<text x="32" y="60" font-size="13" class="muted">生产测试和 v14 隔离测试均通过；右侧显示通过数/总数</text>
+<text x="252" y="114" font-size="13" text-anchor="end">生产原型测试</text>
+<rect x="270" y="96" width="646" height="26" rx="4" class="track"/>
+<rect x="270" y="96" width="646.0" height="26" rx="4" class="series-1"><title>生产原型测试: 342/342</title></rect>
+<text x="926" y="114" font-size="12" class="muted">342/342</text>
+<text x="252" y="172" font-size="13" text-anchor="end">v14 隔离测试</text>
+<rect x="270" y="154" width="646" height="26" rx="4" class="track"/>
+<rect x="270" y="154" width="646.0" height="26" rx="4" class="series-1"><title>v14 隔离测试: 53/53</title></rect>
+<text x="926" y="172" font-size="12" class="muted">53/53</text>
+</svg>

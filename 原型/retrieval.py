@@ -33,6 +33,8 @@ _KEYWORDS = frozenset(
 )
 SEMANTIC_RECALL_LIMIT = 8
 SUPPORT_ACCEPT_SCORE = 0.8
+CONDITION_ACCEPT_SCORE = 0.8
+GENERIC_CONDITIONS = frozenset(("", "无特定条件", "通用", "不限"))
 
 
 def normalized(text: str) -> str:
@@ -54,23 +56,67 @@ def _compact(text: str) -> str:
 
 
 def _condition_matches(entry: Entry, question: str, active_condition: str) -> bool:
+    """Return only deterministically established condition matches."""
+    return _condition_decision(entry, question, active_condition) is True
+
+
+def _condition_decision(
+    entry: Entry, question: str, active_condition: str,
+) -> bool | None:
+    """Resolve explicit conditions before asking a semantic provider."""
     trigger = _compact(entry.condition)
-    if trigger in ("", "无特定条件", "通用", "不限"):
+    if trigger in GENERIC_CONDITIONS:
         return True
     if active_condition:
         return trigger == _compact(active_condition)
-    question = _compact(question)
-    if trigger not in question:
-        return False
-    negated = re.search(r"(?:不|没|并非|不是|无需)[^，。！？；、,?!;]{0,12}" + re.escape(trigger), question)
+    compact_question = _compact(question)
+    if trigger not in compact_question:
+        return None
+    negated = re.search(
+        r"(?:不|没|并非|不是|无需)[^，。！？；、,?!;]{0,12}"
+        + re.escape(trigger),
+        compact_question,
+    )
     return not negated
+
+
+def _semantic_condition_decisions(
+    entries: list[Entry],
+    question: str,
+    provider: object | None,
+) -> dict[str, bool]:
+    if not entries or provider is None:
+        return {}
+    scorer = getattr(provider, "score_condition_applicability", None)
+    if not callable(scorer):
+        return {}
+    conditions = [entry.condition for entry in entries]
+    try:
+        raw_scores = list(scorer(question.strip(), conditions))
+    except VectorRetrievalUnavailable:
+        raise
+    except Exception as error:
+        raise VectorRetrievalUnavailable("条件适用性语义判定失败") from error
+    if len(raw_scores) != len(entries):
+        raise VectorRetrievalUnavailable("条件适用性返回的分数数量不正确")
+    decisions: dict[str, bool] = {}
+    for entry, raw_score in zip(entries, raw_scores):
+        try:
+            score = float(raw_score)
+        except (TypeError, ValueError) as error:
+            raise VectorRetrievalUnavailable("条件适用性分数包含非数值") from error
+        if not math.isfinite(score) or not 0.0 <= score <= 1.0:
+            raise VectorRetrievalUnavailable("条件适用性分数不在 0 到 1 之间")
+        decisions[entry.id] = score >= CONDITION_ACCEPT_SCORE
+    return decisions
 
 
 def _eligible_entries(
     entries: list[Entry], question: str, scene: str, category: str,
     status: str, active_condition: str,
+    *, condition_gate: bool = True, condition_provider: object | None = None,
 ) -> list[Entry]:
-    eligible = []
+    candidates = []
     for entry in entries:
         if entry.scene not in ("通用", scene):
             continue
@@ -78,10 +124,27 @@ def _eligible_entries(
             continue
         if status != "全部" and entry.status != status:
             continue
-        if not _condition_matches(entry, question, active_condition):
-            continue
-        eligible.append(entry)
-    return eligible
+        candidates.append(entry)
+    if not condition_gate:
+        return candidates
+
+    decisions = {
+        entry.id: _condition_decision(entry, question, active_condition)
+        for entry in candidates
+    }
+    unresolved = [
+        entry for entry in candidates if decisions[entry.id] is None
+    ]
+    decisions.update(_semantic_condition_decisions(
+        unresolved,
+        question,
+        condition_provider,
+    ))
+    return [
+        entry
+        for entry in candidates
+        if decisions.get(entry.id) is True
+    ]
 
 
 def _keyword_candidates(
@@ -187,11 +250,93 @@ def _support_scores(
 
 
 def _support_document(entry: Entry) -> str:
-    return (
-        f"类别：{entry.category}\n"
-        f"适用条件：{entry.condition or '无'}\n"
-        f"记录：{entry.content}"
+    return entry.content
+
+
+def _initial_trace(
+    entries: list[Entry], eligible: list[Entry], scene: str,
+) -> dict[str, dict]:
+    eligible_ids = {entry.id for entry in eligible}
+    trace: dict[str, dict] = {}
+    for entry in entries:
+        if entry.scene not in ("通用", scene):
+            continue
+        trace[entry.id] = {
+            "id": entry.id,
+            "stage": (
+                "embedding_recall" if entry.id in eligible_ids
+                else "applicability_gate"
+            ),
+            "category": entry.category,
+            "status": entry.status,
+            "has_condition": _compact(entry.condition) not in (
+                "", "无特定条件", "通用", "不限",
+            ),
+            "cosine": None,
+            "support_score": None,
+        }
+    return trace
+
+
+def recall_semantic_candidates(
+    entries: list[Entry], question: str, provider: VectorProvider, *,
+    scene: str = SCENE, category: str = "全部", status: str = "全部",
+    active_condition: str = "", condition_gate: bool = True,
+) -> tuple[list[Entry], list[tuple[Entry, float]], list[dict]]:
+    """Recall top semantic candidates without deciding support."""
+    eligible = _eligible_entries(
+        entries, question, scene, category, status, active_condition,
+        condition_gate=condition_gate,
+        condition_provider=provider if condition_gate else None,
     )
+    trace = _initial_trace(entries, eligible, scene)
+    recalled = _semantic_recall(eligible, question, provider)
+    for entry, cosine in recalled:
+        trace[entry.id]["cosine"] = round(cosine, 6)
+    return eligible, recalled, list(trace.values())
+
+
+def search_entries_traced(
+    entries: list[Entry], question: str, scene: str = SCENE,
+    category: str = "全部", status: str = "全部", active_condition: str = "",
+    vector_provider: EvidenceProvider | None = None, *,
+    retrieval_mode: str | None = None,
+) -> tuple[list[tuple[Entry, float]], list[dict]]:
+    """Same decisions as search_entries, plus a per-entry stage trace.
+
+    Stages: applicability_gate (dropped before recall), embedding_recall (not in
+    top-N), support_rerank (recalled but below the accept score), accepted.
+    The trace carries ids, stages and scores only, never profile text.
+    """
+    mode = retrieval_mode or ("vector" if vector_provider is not None else "keyword")
+    eligible = _eligible_entries(
+        entries, question, scene, category, status, active_condition,
+        condition_provider=vector_provider if mode == "vector" else None,
+    )
+    trace = _initial_trace(entries, eligible, scene)
+    if mode == "vector":
+        if vector_provider is None:
+            raise VectorRetrievalUnavailable("向量检索模式缺少嵌入提供器")
+        recalled = _semantic_recall(eligible, question, vector_provider)
+        scores = _support_scores(recalled, question, vector_provider) if recalled else []
+        candidates = []
+        for (entry, cosine), score in zip(recalled, scores):
+            row = trace[entry.id]
+            row["cosine"] = round(cosine, 6)
+            row["support_score"] = round(score, 6)
+            if score >= SUPPORT_ACCEPT_SCORE:
+                row["stage"] = "accepted"
+                candidates.append((entry, score))
+            else:
+                row["stage"] = "support_rerank"
+    elif mode == "keyword":
+        candidates = _keyword_candidates(eligible, tokens(question))
+        for entry, _score in candidates:
+            trace[entry.id]["stage"] = "accepted"
+    else:
+        raise ValueError("检索模式必须是 vector 或 keyword")
+    ordered = sorted(candidates, key=lambda match: (-match[1], match[0].id))
+    return ordered, list(trace.values())
 
 
 def search_entries(
@@ -200,20 +345,11 @@ def search_entries(
     vector_provider: EvidenceProvider | None = None, *,
     retrieval_mode: str | None = None,
 ) -> list[tuple[Entry, float]]:
-    eligible = _eligible_entries(
+    ordered, _trace = search_entries_traced(
         entries, question, scene, category, status, active_condition,
+        vector_provider, retrieval_mode=retrieval_mode,
     )
-    mode = retrieval_mode or ("vector" if vector_provider is not None else "keyword")
-    if mode == "vector":
-        if vector_provider is None:
-            raise VectorRetrievalUnavailable("向量检索模式缺少嵌入提供器")
-        recalled = _semantic_recall(eligible, question, vector_provider)
-        candidates = _supported_candidates(recalled, question, vector_provider)
-    elif mode == "keyword":
-        candidates = _keyword_candidates(eligible, tokens(question))
-    else:
-        raise ValueError("检索模式必须是 vector 或 keyword")
-    return sorted(candidates, key=lambda match: (-match[1], match[0].id))
+    return ordered
 
 
 def expired(entry: Entry) -> bool:

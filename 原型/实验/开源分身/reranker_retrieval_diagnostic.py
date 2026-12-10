@@ -206,11 +206,16 @@ def _outcome(expected_ids: list[str], actual: list[Entry]) -> dict:
     expected = set(expected_ids)
     actual_ids = [entry.id for entry in actual]
     actual_set = set(actual_ids)
+    gap_routed_ids = sorted(
+        entry.id for entry in actual if entry.status == "尚未知晓"
+    )
+    gap_routed = set(gap_routed_ids)
     return {
         "returned_ids": actual_ids,
         "exact": actual_set == expected,
         "miss_ids": sorted(expected - actual_set),
-        "false_positive_ids": sorted(actual_set - expected),
+        "false_positive_ids": sorted(actual_set - expected - gap_routed),
+        "gap_routed_ids": gap_routed_ids,
     }
 
 
@@ -223,15 +228,19 @@ def _summarize(rows: list[dict], outcome_key: str) -> dict:
         "missed_expected_items": sum(len(row["miss_ids"]) for row in outcomes),
         "false_positive_cases": sum(bool(row["false_positive_ids"]) for row in outcomes),
         "false_positive_items": sum(len(row["false_positive_ids"]) for row in outcomes),
+        "gap_routed_cases": sum(bool(row["gap_routed_ids"]) for row in outcomes),
+        "gap_routed_items": sum(len(row["gap_routed_ids"]) for row in outcomes),
     }
 
 
 def _summarize_miss_stages(rows: list[dict]) -> dict:
     expected_items = sum(len(row["expected_ids"]) for row in rows)
+    gate_misses = sum(len(row["missed_at_applicability_gate"]) for row in rows)
     recall_misses = sum(len(row["missed_at_embedding_recall"]) for row in rows)
     support_misses = sum(len(row["missed_at_support_rerank"]) for row in rows)
     accepted = sum(
         len(row["expected_ids"])
+        - len(row["missed_at_applicability_gate"])
         - len(row["missed_at_embedding_recall"])
         - len(row["missed_at_support_rerank"])
         for row in rows
@@ -239,8 +248,50 @@ def _summarize_miss_stages(rows: list[dict]) -> dict:
     return {
         "expected_items": expected_items,
         "accepted_expected_items": accepted,
+        "missed_at_applicability_gate": gate_misses,
         "missed_at_embedding_recall": recall_misses,
         "missed_at_support_rerank": support_misses,
+    }
+
+
+def _multi_evidence_summary(rows: list[dict]) -> dict:
+    multi = [row for row in rows if len(row["expected_ids"]) >= 2]
+    exact = sum(row["two_stage_outcome"]["exact"] for row in multi)
+    reported = len(multi) >= 5
+    return {
+        "reported": reported,
+        "case_count": len(multi),
+        "exact_cases": exact,
+        "pass_rate": round(exact / len(multi), 6) if reported and multi else None,
+    }
+
+
+def _evaluation_summary(rows: list[dict]) -> dict:
+    stages = _summarize_miss_stages(rows)
+    outcomes = [row["two_stage_outcome"] for row in rows]
+    return {
+        "recall_miss": {
+            "items": (
+                stages["missed_at_applicability_gate"]
+                + stages["missed_at_embedding_recall"]
+            ),
+            "by_stage": {
+                "applicability_gate": stages["missed_at_applicability_gate"],
+                "embedding_top8": stages["missed_at_embedding_recall"],
+            },
+        },
+        "judge_missed_acceptance": {
+            "items": stages["missed_at_support_rerank"],
+        },
+        "judge_false_acceptance": {
+            "cases": sum(bool(row["false_positive_ids"]) for row in outcomes),
+            "items": sum(len(row["false_positive_ids"]) for row in outcomes),
+        },
+        "gap_routed": {
+            "cases": sum(bool(row["gap_routed_ids"]) for row in outcomes),
+            "items": sum(len(row["gap_routed_ids"]) for row in outcomes),
+        },
+        "multi_evidence": _multi_evidence_summary(rows),
     }
 
 
@@ -288,7 +339,12 @@ def _run_case(entries: list[Entry], case: dict, provider) -> dict:
     expected_ids = list(case["expected_ids"])
     expected_set = set(expected_ids)
     recalled_set = {entry.id for entry, _score in recalled}
-    missed_at_embedding_recall = sorted(expected_set - recalled_set)
+    missed_at_applicability_gate = sorted(
+        expected_set - {entry.id for entry in eligible}
+    )
+    missed_at_embedding_recall = sorted(
+        (expected_set & {entry.id for entry in eligible}) - recalled_set
+    )
     missed_at_support_rerank = sorted(
         (expected_set & recalled_set) - combined_ids
     )
@@ -328,6 +384,7 @@ def _run_case(entries: list[Entry], case: dict, provider) -> dict:
         "active_condition": case["active_condition"],
         "expected_ids": expected_ids,
         "expected_diagnostics": expected_diagnostics,
+        "missed_at_applicability_gate": missed_at_applicability_gate,
         "missed_at_embedding_recall": missed_at_embedding_recall,
         "missed_at_support_rerank": missed_at_support_rerank,
         "eligible_ids": [entry.id for entry in eligible],
@@ -409,18 +466,26 @@ def main(argv: list[str] | None = None) -> int:
 
     sweep = []
     if not args.one_shot:
+        gap_entry_ids = {
+            entry.id for entry in entries if entry.status == "尚未知晓"
+        }
         for threshold in THRESHOLD_SWEEP:
             outcomes = []
             for row in rows:
                 expected = set(row["expected_ids"])
-                actual = {
+                actual_ids = {
                     score["id"] for score in row["support_scores"]
                     if score["score"] >= threshold
                 }
+                gap_routed_ids = sorted(actual_ids & gap_entry_ids)
+                gap_routed = set(gap_routed_ids)
                 outcomes.append({
-                    "exact": actual == expected,
-                    "miss_ids": sorted(expected - actual),
-                    "false_positive_ids": sorted(actual - expected),
+                    "exact": actual_ids == expected,
+                    "miss_ids": sorted(expected - actual_ids),
+                    "false_positive_ids": sorted(
+                        actual_ids - expected - gap_routed
+                    ),
+                    "gap_routed_ids": gap_routed_ids,
                 })
             sweep.append({
                 "threshold": threshold,
@@ -463,6 +528,7 @@ def main(argv: list[str] | None = None) -> int:
         "legacy_cosine_summary": _summarize(rows, "legacy_cosine_outcome"),
         "two_stage_summary": _summarize(rows, "two_stage_outcome"),
         "miss_stage_summary": _summarize_miss_stages(rows),
+        "evaluation_summary": _evaluation_summary(rows),
         "support_threshold_sweep": sweep,
         "cases": rows,
         "limitations": [
@@ -482,6 +548,7 @@ def main(argv: list[str] | None = None) -> int:
         "legacy": report["legacy_cosine_summary"],
         "two_stage": report["two_stage_summary"],
         "miss_stages": report["miss_stage_summary"],
+        "evaluation": report["evaluation_summary"],
         "load_seconds": report["runtime"]["load_seconds"],
         "embedding_seconds": report["runtime"]["total_embedding_seconds"],
         "reranker_seconds": report["runtime"]["total_reranker_seconds"],

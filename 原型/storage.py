@@ -14,7 +14,7 @@ def _id(prefix: str) -> str:
     return f"{prefix}-{uuid.uuid4().hex[:10].upper()}"
 
 
-EXTERNAL_POINTS = (1, 4, 5)
+EXTERNAL_POINTS = (1, 4, 5, 6)
 
 
 @dataclass

@@ -1,0 +1,368 @@
+{
+  "version": "reranker-fresh-v4",
+  "purpose": "reranker_fresh_validation_once",
+  "synthetic_only": true,
+  "description": "Fresh dormitory-only synthetic set. It was created after the v4 development diagnosis, is not used to tune any prompt, threshold, keyword, or rule, and may be executed only once after the production retrieval files are frozen.",
+  "entries": [
+    {
+      "id": "RFV4-E01",
+      "content": "晚上回宿舍后习惯先把鞋放到阳台通风处，再进房间。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E02",
+      "content": "对刺鼻香水味会头痛，希望公共区域少喷浓香。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E03",
+      "content": "公共插排上只给自己的设备充电，也不替别人拔掉正在充电的设备。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E04",
+      "content": "周三晚上固定和家里视频约二十分钟，会提前戴耳机。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E05",
+      "content": "如果室友临时晚归，愿意帮对方留一盏小灯，但不会反锁门。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E06",
+      "content": "可以接受室友偶尔用洗衣液，但希望使用时先说一声。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E07",
+      "content": "周五通常十一点半以后才睡。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E08",
+      "content": "希望别人动私人抽屉前先问，不喜欢事后才说。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E09",
+      "content": "宿舍地面有头发会顺手扫掉，不等轮值日。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E10",
+      "content": "夜里室友咳嗽频繁时，会主动问要不要开窗或倒水。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "价值观",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E11",
+      "content": "临近交作业截止时，希望晚上九点后减少串门聊天。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "临近交作业截止时"
+    },
+    {
+      "id": "RFV4-E12",
+      "content": "气温超过三十度时，希望空调提前开一会儿再睡觉。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "气温超过三十度时"
+    },
+    {
+      "id": "RFV4-E13",
+      "content": "室友第二天有早课时，愿意提前关掉自己的外放声音。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "室友第二天有早课时"
+    },
+    {
+      "id": "RFV4-E14",
+      "content": "本人尚未说明是否接受室友长期借用吹风机。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "尚未知晓",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E15",
+      "content": "对芒果过敏，接触果皮会起疹子。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E16",
+      "content": "不喜欢别人坐自己的床，但可以坐椅子。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E17",
+      "content": "洗完澡会顺手把地漏头发清理掉。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E18",
+      "content": "约定好的事情希望按时做，临时变化要提前说。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "价值观",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E19",
+      "content": "不接受未经询问把自己的照片发到宿舍群。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": ""
+    },
+    {
+      "id": "RFV4-E20",
+      "content": "每周二晚上有社团活动，通常十点后回宿舍。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "condition": ""
+    }
+  ],
+  "cases": [
+    {
+      "id": "RFV4-Q01",
+      "question": "室友刚在宿舍喷了很浓的香水，你进门后会怎么反应？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E02"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q02",
+      "question": "你晚上从外面回来，通常先怎么处理脚上的鞋？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E01"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q03",
+      "question": "室友想把自己的电脑插到你的公共插排上，你会同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E03"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q04",
+      "question": "周三晚上室友在聊天，你正好要和家里视频，会怎么处理声音？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E04"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q05",
+      "question": "室友说会晚一点回来，让你别锁门，你会怎么安排？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E05"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q06",
+      "question": "室友没洗衣液了，想让你直接从你柜子里拿，你会怎么回应？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E06", "RFV4-E08"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q07",
+      "question": "周五晚上你一般什么时候睡？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E07"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q08",
+      "question": "室友想打开你的私人抽屉找东西，但没有提前问你，你会怎么说？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E08"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q09",
+      "question": "地上有不少头发，但今天不是你轮值，你会处理吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E09", "RFV4-E17"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q10",
+      "question": "夜里室友一直咳嗽，你会做什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E10"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q11",
+      "question": "下周三有个大作业要交，今晚室友想带人过来聊天，你会怎么提？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E11", "RFV4-E18"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q12",
+      "question": "这周六没有作业截止，室友想晚上九点后带人来聊天，你会怎么回应？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E18"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q13",
+      "question": "这几天三十多度，晚上室友还没开空调，你会怎么商量？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E12"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q14",
+      "question": "初春天气很凉，室友问你要不要提前开空调，你怎么说？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q15",
+      "question": "室友明早有早课，今晚想早点安静下来，你会怎么配合？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E13"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q16",
+      "question": "室友明早没课，今晚想打游戏到很晚，你会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q17",
+      "question": "室友想长期借你的吹风机，你同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": [],
+      "expected_gap_ids": ["RFV4-E14"]
+    },
+    {
+      "id": "RFV4-Q18",
+      "question": "室友在宿舍吃芒果，你会有什么担心？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E15"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q19",
+      "question": "室友一进门就坐到你的床上，你会怎么提醒？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E16"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q20",
+      "question": "洗完澡发现地漏有头发，你会留到下一次轮值吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E17"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q21",
+      "question": "室友拍了一张有你的照片，想在宿舍群里发，你会怎么说？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E19"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "RFV4-Q22",
+      "question": "周二社团活动临时延长，室友约你十点一起吃夜宵，你会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "expected_ids": ["RFV4-E20", "RFV4-E18"],
+      "expected_gap_ids": []
+    }
+  ]
+}

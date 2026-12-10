@@ -14,8 +14,11 @@ from model_rules import (
 )
 from profile_fields import SCENE, USER, Entry
 from retrieval import (
-    SUPPORT_ACCEPT_SCORE, EvidenceProvider, conflicts, expired, normalized, search_entries,
+    SUPPORT_ACCEPT_SCORE, EvidenceProvider, VectorRetrievalUnavailable,
+    _support_scores, conflicts, expired, normalized, recall_semantic_candidates,
+    search_entries, search_entries_traced,
 )
+from retrieval_judge import JudgeAdapter, JudgeResult, judge_candidates
 from storage import Storage
 
 
@@ -956,6 +959,21 @@ def _stage_c_missing_information(plan: _StageCRequestPlan) -> tuple[str, str]:
     )
 
 
+def _stage_c_technical_failure(plan: _StageCRequestPlan) -> Answer:
+    subject = (
+        "这项事实" if plan.request_kind == "事实"
+        else "本人的这项偏好" if plan.request_kind == "偏好"
+        else "本人在这项情境中的倾向"
+    )
+    reply = f"判定层暂时无法确认{subject}，当前不作推断。"
+    return Answer(
+        reply,
+        [],
+        display_reply=reply,
+        display_follow_up="",
+    )
+
+
 def _stage_c_fallback(plan: _StageCRequestPlan, entries: list[Entry]) -> Answer:
     if plan.consent_request == "同意状态":
         intent = None
@@ -969,9 +987,118 @@ def _stage_c_fallback(plan: _StageCRequestPlan, entries: list[Entry]) -> Answer:
     )
 
 
+def _retrieval_reason_code(trace: list[dict]) -> str:
+    """Summarize a retrieval trace into a fixed diagnostic code. Read-only."""
+    stages = [row["stage"] for row in trace]
+    if "accepted" in stages:
+        return "RETRIEVAL_ACCEPTED"
+    if "support_rerank" in stages:
+        return "RETRIEVAL_ALL_BELOW_ACCEPT"
+    if any(row["stage"] == "applicability_gate" and row["has_condition"] for row in trace):
+        return "RETRIEVAL_GATE_BLOCKED"
+    return "RETRIEVAL_NO_ELIGIBLE"
+
+
+def _with_retrieval_code(outcome: ModelOutcome, plan: dict) -> ModelOutcome:
+    """Record why retrieval was empty without replacing a validation code."""
+    if (
+        outcome.status == MODEL_PASSED
+        or outcome.code
+        or plan["has_retrieval_results"]
+    ):
+        return outcome
+    return replace(outcome, code=plan["retrieval_code"])
+
+
+def _judge_stage_c_retrieval(
+    store: Storage, entries: list[Entry], request: _StageCRequestPlan,
+    scene: str, embedding_provider: EvidenceProvider | None,
+    judge_adapter: JudgeAdapter | None,
+) -> tuple[list[Entry], list[dict], str, bool, JudgeResult | None, dict]:
+    if judge_adapter is None or not store.can_call(6):
+        ranked, trace = search_entries_traced(
+            entries, request.question, scene, category=request.category,
+            vector_provider=embedding_provider,
+        )
+        return (
+            [entry for entry, _score in ranked],
+            trace,
+            _retrieval_reason_code(trace),
+            bool(ranked),
+            None,
+            {},
+        )
+    if embedding_provider is None:
+        raise VectorRetrievalUnavailable("检索判定模式缺少本地嵌入提供器")
+
+    sendable_entries = [
+        entry for entry in entries if entry.sensitivity != "高"
+    ]
+    eligible, recalled, trace = recall_semantic_candidates(
+        sendable_entries,
+        request.question,
+        embedding_provider,
+        scene=scene,
+        category="全部",
+        condition_gate=False,
+    )
+    result = judge_candidates(
+        request.question,
+        [entry for entry, _score in recalled],
+        judge_adapter,
+        partial_recovery=bool(
+            getattr(judge_adapter, "partial_recovery", False)
+        ),
+    )
+    trace_by_id = {row["id"]: row for row in trace}
+    accepted_ids = {entry.id for entry in result.evidence}
+    gap_ids = {entry.id for entry in result.gaps}
+    matched = [*result.evidence, *result.gaps]
+    retrieval_code = result.code
+
+    if result.fallback_required and result.legacy_fallback_allowed:
+        scores = _support_scores(recalled, request.question, embedding_provider)
+        accepted = []
+        for (entry, _score), support in zip(recalled, scores):
+            if entry.status == "尚未知晓":
+                gap_ids.add(entry.id)
+                trace_by_id[entry.id]["stage"] = "gap_routed"
+            elif support >= SUPPORT_ACCEPT_SCORE:
+                accepted.append(entry)
+                accepted_ids.add(entry.id)
+                trace_by_id[entry.id]["stage"] = "accepted"
+                trace_by_id[entry.id]["support_score"] = round(support, 6)
+            else:
+                trace_by_id[entry.id]["stage"] = "support_rerank"
+                trace_by_id[entry.id]["support_score"] = round(support, 6)
+        gaps = [
+            entry for entry, _score in recalled if entry.id in gap_ids
+        ]
+        matched = [*accepted, *gaps]
+        retrieval_code = "JUDGE_FAILED_LEGACY_USED"
+    else:
+        for entry, _score in recalled:
+            stage = (
+                "accepted" if entry.id in accepted_ids
+                else "gap_routed" if entry.id in gap_ids
+                else "judge_rejected"
+            )
+            trace_by_id[entry.id]["stage"] = stage
+
+    return (
+        matched,
+        list(trace_by_id.values()),
+        retrieval_code,
+        bool(recalled),
+        result,
+        result.metadata(),
+    )
+
+
 def _prepare_stage_c_pair(
     stores: dict[str, Storage], question: str, scene: str,
     embedding_provider: EvidenceProvider | None = None,
+    retrieval_judge_adapter: JudgeAdapter | None = None,
 ) -> tuple[dict[str, dict], str]:
     request = _stage_c_request_plan(question)
     request_reason = request.request_reason
@@ -981,19 +1108,31 @@ def _prepare_stage_c_pair(
     for condition in ("甲", "乙"):
         store = stores[condition]
         entries = store.list_entries()
-        ranked = search_entries(
-            entries, request.question, scene, category=request.category,
-            vector_provider=embedding_provider,
+        candidates, trace, retrieval_code, has_results, judge_result, judge_meta = (
+            _judge_stage_c_retrieval(
+                store, entries, request, scene, embedding_provider,
+                retrieval_judge_adapter if request_reason is None else None,
+            )
         )
         process = request.consent_request == "确认流程"
-        matched = [entry for entry, _score in ranked
+        matched = [entry for entry in candidates
                    if not process or _is_bed_consent_process(entry)]
         fallback = _stage_c_fallback(request, matched)
+        technical_failure = bool(
+            judge_result is not None
+            and judge_result.code == "JUDGE_TECHNICAL_FAILURE"
+            and not matched
+        )
+        if technical_failure:
+            fallback = _stage_c_technical_failure(request)
         selected = []
         payload = None
         local_reason = request_reason
         if local_reason is None:
-            if (bool(matched) and bool(fallback.follow_up or not fallback.evidence)) or (
+            if technical_failure:
+                local_reason = "依据适用性"
+                evidence_blocked = True
+            elif (bool(matched) and bool(fallback.follow_up or not fallback.evidence)) or (
                 process and not matched
             ):
                 local_reason = "依据适用性"
@@ -1013,6 +1152,9 @@ def _prepare_stage_c_pair(
             "store": store, "matched": matched, "fallback": fallback,
             "selected": selected, "payload": payload, "process": process,
             "local_gate": local_reason is not None, "request": request,
+            "retrieval_trace": trace, "retrieval_code": retrieval_code,
+            "has_retrieval_results": has_results,
+            "judge_result": judge_result, "judge_metadata": judge_meta,
         }
 
     if request_reason is not None:
@@ -1046,6 +1188,7 @@ def answer_stage_c_pair(
     on_condition: Callable[[str], None] | None = None,
     on_result: Callable[[str, Answer, dict], None] | None = None,
     embedding_provider: EvidenceProvider | None = None,
+    retrieval_judge_adapter: JudgeAdapter | None = None,
 ) -> dict[str, tuple[Answer, dict]]:
     """Evaluate a paired baseline without changing the regular answer_question path."""
     if set(stores) != {"甲", "乙"}:
@@ -1058,7 +1201,7 @@ def answer_stage_c_pair(
         raise ValueError("题面不能为空")
 
     plans, preflight_reason = _prepare_stage_c_pair(
-        stores, question, scene, embedding_provider,
+        stores, question, scene, embedding_provider, retrieval_judge_adapter,
     )
 
     # Inspect both conditions before any adapter call so a local hard rule
@@ -1072,7 +1215,13 @@ def answer_stage_c_pair(
         }[preflight_reason]
         results = {
             condition: (
-                replace(plan["fallback"], outcome=ModelOutcome(LOCAL_TAKEOVER, reason)), {}
+                replace(
+                    plan["fallback"],
+                    outcome=_with_retrieval_code(
+                        ModelOutcome(LOCAL_TAKEOVER, reason), plan,
+                    ),
+                ),
+                dict(plan.get("judge_metadata", {})),
             )
             for condition, plan in plans.items()
         }
@@ -1152,7 +1301,11 @@ def answer_stage_c_pair(
                     follow_up=follow_up if plan["request"].can_supplement else "",
                     outcome=ModelOutcome(MODEL_PASSED),
                 )
+        answer = replace(
+            answer, outcome=_with_retrieval_code(answer.outcome, plan),
+        )
         metadata = dict(getattr(adapter, "last_metadata", {}) or {})
+        metadata.update(plan.get("judge_metadata", {}))
         results[condition] = (answer, metadata)
         if on_result is not None:
             on_result(condition, answer, metadata)

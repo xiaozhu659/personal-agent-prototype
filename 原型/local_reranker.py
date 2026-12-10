@@ -23,12 +23,18 @@ DEFAULT_MAX_LENGTH = 1024
 DEFAULT_BATCH_SIZE = 2
 DEFAULT_CACHE_SIZE = 2048
 SUPPORT_INSTRUCTION = (
-    "Decide whether the Document directly answers the user's specific Query "
-    "from the profile owner's perspective. The Document must provide the "
-    "requested choice, boundary, action, time, place, quantity, reason, or "
-    "arrangement, rather than merely sharing a nearby topic, concern, object, "
-    "or room. A general statement that does not resolve the exact question is "
-    "not enough."
+    "Decide whether the Document can be used as evidence when answering the "
+    "Query. It counts when it supplies at least one relevant choice, preference, "
+    "boundary, action, time, quantity, reason, condition, or personal habit, "
+    "even if the whole Query is not answered. Judge the ordinary meaning rather "
+    "than lexical overlap."
+)
+CONDITION_APPLICABILITY_INSTRUCTION = (
+    "Decide whether the Query clearly establishes or entails the Condition. "
+    "The Condition counts only when the Query states it, explicitly implies it, "
+    "or provides a matching concrete occasion. A related topic, a possible "
+    "future situation, an unspecified occasion, or a negated condition does not "
+    "count. Judge the ordinary meaning rather than lexical overlap."
 )
 CLAIM_SUPPORT_INSTRUCTION = (
     "Decide whether the Document supports every material element of the Claim. "
@@ -289,6 +295,15 @@ class LocalRerankerProvider:
     ) -> Sequence[float]:
         return self._score_support(question, documents, self.instruction)
 
+    def score_condition_applicability(
+        self, question: str, conditions: Sequence[str],
+    ) -> Sequence[float]:
+        return self._score_support(
+            question,
+            conditions,
+            CONDITION_APPLICABILITY_INSTRUCTION,
+        )
+
     def score_claim_support(
         self, claim: str, documents: Sequence[str],
     ) -> Sequence[float]:
@@ -323,6 +338,14 @@ class LocalRetrievalProvider:
         self, question: str, documents: Sequence[str],
     ) -> Sequence[float]:
         return self.reranker_provider.score_support(question, documents)
+
+    def score_condition_applicability(
+        self, question: str, conditions: Sequence[str],
+    ) -> Sequence[float]:
+        return self.reranker_provider.score_condition_applicability(
+            question,
+            conditions,
+        )
 
     def score_claim_support(
         self, claim: str, documents: Sequence[str],

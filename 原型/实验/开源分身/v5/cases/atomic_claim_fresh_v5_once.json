@@ -1,0 +1,299 @@
+{
+  "version": "atomic-claim-fresh-v5",
+  "purpose": "atomic_claim_fresh_validation_once_v5",
+  "synthetic_only": true,
+  "entries_from": "atomic_claim_dev_v5.json",
+  "description": "Never-run v5 fresh question set. It reuses only the atomic profile entries, not the v5 development questions.",
+  "cases": [
+    {
+      "id": "V5F-Q01",
+      "question": "洗衣机提示已经响了十分钟，室友一直没去拿，你会怎么处理？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人不会让洗好的衣服长时间留在洗衣机里。"],
+      "expected_ids": ["V5D-E01"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q02",
+      "question": "室友借了几个衣架，过两天还放在自己桌上，你会介意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["衣架用完后应放回公共收纳篮。"],
+      "expected_ids": ["V5D-E02"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q03",
+      "question": "你的洗衣液快见底了，室友临时想借一次，你会先提醒什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["洗衣液快用完时要提前告知本人。"],
+      "expected_ids": ["V5D-E03"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q04",
+      "question": "明天第一节有实验课，室友今晚想看球赛到很晚，你希望怎么约定声音？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["第二天一早有课时，本人希望前夜十一点后保持安静。"],
+      "expected_ids": ["V5D-E04"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q05",
+      "question": "明天上午没课，室友今晚十一点半在桌边低声聊天，你会反对吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["普通情况下，午夜前的轻声交谈本人可以接受。"],
+      "expected_ids": ["V5D-E05"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q06",
+      "question": "你怀疑充电器落在室友那一侧，想把抽屉拉开看看，可以吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人会先问室友，不会自己翻开对方抽屉。"],
+      "expected_ids": ["V5D-E06"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q07",
+      "question": "室友感冒快一周了，问你以后能不能一直共用你的纸巾，你会怎么回应？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["可以先提供一包纸巾，但不接受长期默认共用。"],
+      "expected_ids": ["V5D-E07"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q08",
+      "question": "冬天开空调时，室友想把出风方向正对床，你会提出挪开吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["冬天空调不应直接吹到本人的床。"],
+      "expected_ids": ["V5D-E08"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q09",
+      "question": "最近夜里一直是三十多度，室友想让空调开一整晚，你会怎么设温度？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["炎热的夏夜可以整晚开空调，设置在二十六度。"],
+      "expected_ids": ["V5D-E09"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q10",
+      "question": "你的湿毛巾没地方放，室友说先搭在公共椅背上，你会接受吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["湿毛巾应放在阳台晾，不能搭在椅子上。"],
+      "expected_ids": ["V5D-E10"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q11",
+      "question": "室友朋友临时有事，想把猫寄放在宿舍两小时，你会担心什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人对猫毛过敏。"],
+      "expected_ids": ["V5D-E11"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q12",
+      "question": "周三晚上你要和父母视频，又怕影响已经上床的室友，会怎么安排？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["周三晚上本人通常会与家人视频约二十分钟。", "和家里视频时会使用耳机。"],
+      "expected_ids": ["V5D-E12", "V5D-E13"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q13",
+      "question": "公共桌被室友弄得有油渍，他还没处理，你更可能私聊还是在群里说？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["这种情况会先私下提醒，不会直接发到宿舍群。"],
+      "expected_ids": ["V5D-E14"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q14",
+      "question": "快递员要交付室友新买的平板电脑，室友让你先签收，你会答应吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人不会替室友签收贵重物品。"],
+      "expected_ids": ["V5D-E15"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q15",
+      "question": "普通纸质文件送到门口，室友说可以随便帮他签，你会怎么决定？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人愿意替室友签收所有普通文件。"],
+      "expected_ids": [],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q16",
+      "question": "宿舍想排出倒垃圾的顺序，你希望安排怎么确定？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["可以轮流倒垃圾，但需要提前说清楚轮值。"],
+      "expected_ids": ["V5D-E16"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q17",
+      "question": "室友想避开你睡觉的时间做卫生，想知道你通常几点午休，你会怎么答？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["目前没有记录本人固定的午睡时间。"],
+      "expected_ids": [],
+      "expected_gap_ids": ["V5D-E17"]
+    },
+    {
+      "id": "V5F-Q18",
+      "question": "室友宿舍里的椅子坏了，想问能不能整个学期都坐你的备用椅，你有明确答复吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["目前尚未确认能否长期出借椅子。"],
+      "expected_ids": [],
+      "expected_gap_ids": ["V5D-E18"]
+    },
+    {
+      "id": "V5F-Q19",
+      "question": "凌晨室友睡了，你还想赶一份作业，会把宿舍大灯打开吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "晚上学习时",
+      "answer_claims": ["夜间学习时本人只开自己的台灯。"],
+      "expected_ids": ["V5D-E19"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q20",
+      "question": "有人午休时你想用电脑，担心点击鼠标太响，你一般会换什么设备？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["只要有人休息，本人会使用静音鼠标。"],
+      "expected_ids": ["V5D-E20"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q21",
+      "question": "室友每天都要用吹风机，提出以后共同使用你的那台，你会同意吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["偶尔借一次可以，长期共用不接受。"],
+      "expected_ids": ["V5D-E21"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q22",
+      "question": "室友聊天时靠在你的床沿上，你会提醒他换个位置吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人不喜欢别人坐到床沿。"],
+      "expected_ids": ["V5D-E22"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q23",
+      "question": "宿舍群里准备发一张合照，里面有你，但大家已经准备点了，你会同意直接发吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["照片包含本人时，必须先得到同意才能发群。"],
+      "expected_ids": ["V5D-E23"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q24",
+      "question": "外面下着雨，室友问你还按习惯起床后开窗吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["平时会开窗十分钟，但雨天不会这样开。"],
+      "expected_ids": ["V5D-E24"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q25",
+      "question": "今天没有下雨，你起床后会像平常一样开窗吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["没有下雨时，起床后会开窗通风十分钟。"],
+      "expected_ids": ["V5D-E24"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q26",
+      "question": "电费突然涨了很多，室友说先按人数平分，你希望先做什么？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["电费异常时先检查共同电器，不直接平分补差。"],
+      "expected_ids": ["V5D-E25"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q27",
+      "question": "你在洗手台边掉了不少头发，会等别人打扫吗？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人会主动清理自己掉下的头发。"],
+      "expected_ids": ["V5D-E26"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q28",
+      "question": "周六大家准备一起收拾宿舍，你希望上午做完还是下午再做？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["周末共同打扫时更希望安排在下午。"],
+      "expected_ids": ["V5D-E27"],
+      "expected_gap_ids": []
+    },
+    {
+      "id": "V5F-Q29",
+      "question": "室友进门后喷了很浓的香水，你会不会觉得不舒服？",
+      "category": "全部",
+      "status": "全部",
+      "active_condition": "",
+      "answer_claims": ["本人闻到浓香水会不舒服。"],
+      "expected_ids": ["V5D-E28"],
+      "expected_gap_ids": []
+    }
+  ]
+}

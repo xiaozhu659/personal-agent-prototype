@@ -1,0 +1,344 @@
+{
+  "synthetic_only": true,
+  "description": "完全合成的 v8 原子记录；条件用规范结构表达，不从题面关键词推断。",
+  "entries": [
+    {
+      "id": "V8D-E01",
+      "claim": "遇到下雨时可以临时借用雨伞，但需要当天归还。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "室外正在下雨",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "weather",
+            "subject": "outdoor",
+            "predicate": "raining",
+            "object": "weather",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": ["雨伞", "伞"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E02",
+      "claim": "晚上十一点半以后希望关闭宿舍主照明。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "在晚上十一点半以后且主照明仍开启",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "lighting",
+            "subject": "dorm",
+            "predicate": "main_light",
+            "object": "on",
+            "polarity": true,
+            "status": "current",
+            "clock_after": 1410
+          }
+        ]
+      },
+      "scope_terms": ["主灯", "顶灯", "大灯", "照明"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E03",
+      "claim": "每周二晚上负责清理宿舍公共垃圾。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "星期二且公共垃圾已满",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "chore",
+            "subject": "dorm",
+            "predicate": "public_trash",
+            "object": "full",
+            "polarity": true,
+            "status": "current",
+            "weekday": 1
+          }
+        ]
+      },
+      "scope_terms": ["垃圾", "垃圾袋"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E04",
+      "claim": "洗衣液余量低于四分之一时，使用前先询问本人。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "共享洗衣液余量不超过四分之一瓶",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "quantity",
+            "subject": "shared",
+            "predicate": "detergent_remaining",
+            "object": "bottle",
+            "quantity_lte": 0.25,
+            "unit": "fraction"
+          }
+        ]
+      },
+      "scope_terms": ["洗衣液", "洗衣剂"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E05",
+      "claim": "考试周晚上十点以后希望室内说话音量降低。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "当前为考试周且时间已到晚上十点",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "calendar",
+            "subject": "academic",
+            "predicate": "week_type",
+            "object": "exam_week",
+            "polarity": true,
+            "status": "current"
+          },
+          {
+            "kind": "noise",
+            "subject": "dorm",
+            "predicate": "speech_volume",
+            "object": "normal",
+            "polarity": true,
+            "status": "current",
+            "clock_after": 1320
+          }
+        ]
+      },
+      "scope_terms": ["聊天", "说话", "声音", "音量"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E06",
+      "claim": "室友带人进入宿舍前，希望至少提前十五分钟告知。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "室友带入访客的事件尚未发生",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "bring_guest",
+            "object": "dorm",
+            "polarity": true,
+            "status": "prospective"
+          }
+        ]
+      },
+      "scope_terms": ["同学", "朋友", "访客", "带人"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E07",
+      "claim": "空调正在制冷时，希望窗户保持关闭。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "宿舍空调当前处于制冷运行状态",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "hvac",
+            "subject": "dorm",
+            "predicate": "air_conditioner",
+            "object": "cooling",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": ["空调", "窗户"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E08",
+      "claim": "在宿舍进行语音或视频通话时会使用耳机。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "本人当前正在进行语音或视频通话",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "event",
+            "subject": "user",
+            "predicate": "call",
+            "object": "dorm",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": ["语音通话", "视频通话", "打电话", "电话"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E09",
+      "claim": "早上七点以前洗漱时会尽量降低动作声音。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "本人当前在洗漱且时间早于早上七点",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "event",
+            "subject": "user",
+            "predicate": "wash_up",
+            "object": "bathroom",
+            "polarity": true,
+            "status": "current",
+            "clock_before": 420
+          }
+        ]
+      },
+      "scope_terms": ["洗漱", "卫生间", "洗手台"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E10",
+      "claim": "打印机可以在室友自带打印纸时借用。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "室友自带纸张并且当前准备打印",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "print",
+            "object": "printer",
+            "polarity": true,
+            "status": "prospective"
+          },
+          {
+            "kind": "supply",
+            "subject": "roommate",
+            "predicate": "has_paper",
+            "object": "printer",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": ["打印机", "打印纸", "打印"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E11",
+      "claim": "室友使用本人热水壶以前需要先询问。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "室友准备使用本人热水壶",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "event",
+            "subject": "roommate",
+            "predicate": "use",
+            "object": "kettle",
+            "polarity": true,
+            "status": "prospective"
+          }
+        ]
+      },
+      "scope_terms": ["热水壶", "电水壶", "水壶"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E12",
+      "claim": "充电宝可以借半天，但需要当天归还。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "scope_terms": ["充电宝", "移动电源"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E13",
+      "claim": "是否接受室友使用电热毯尚未确认。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "尚未知晓",
+      "scope_terms": ["电热毯", "电褥子"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E14",
+      "claim": "不接受访客在宿舍过夜。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "scope_terms": ["过夜", "留宿", "住一晚"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E15",
+      "claim": "对扬尘比较敏感。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "事实",
+      "status": "用户确认",
+      "scope_terms": ["灰尘", "扬尘", "打扫"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E16",
+      "claim": "公共桌面使用后需要把个人物品收走。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "scope_terms": ["公共桌面", "桌面", "桌子"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E17",
+      "claim": "宿舍温度达到三十摄氏度以上时，可以一起使用落地风扇。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "宿舍温度不低于三十摄氏度",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "temperature",
+            "subject": "dorm",
+            "predicate": "room_temperature",
+            "object": "air",
+            "quantity_gte": 30,
+            "unit": "celsius"
+          }
+        ]
+      },
+      "scope_terms": ["风扇", "电扇", "落地扇"],
+      "exclusive_scope": true
+    },
+    {
+      "id": "V8D-E18",
+      "claim": "冰箱中写有本人名字的食物不接受他人自行取用。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "scope_terms": ["冰箱", "食物", "酸奶"],
+      "exclusive_scope": true
+    }
+  ]
+}

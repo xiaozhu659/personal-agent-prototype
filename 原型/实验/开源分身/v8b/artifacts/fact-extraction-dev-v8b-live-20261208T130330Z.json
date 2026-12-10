@@ -1,0 +1,35 @@
+{
+  "api_key_recorded": false,
+  "automatic_retry": false,
+  "completed_request_count": 1,
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\cases\\effect_first_dev_v8b.json",
+  "dataset_sha256": "14C97A4DEA84734EFEC4D1132503144154BCCC1D37180CED8F1E638AE0230A61",
+  "error_code": "CANDIDATE_STRUCTURE_INVALID",
+  "error_type": "ClientError",
+  "extracted_facts": {},
+  "failed_at": "2026-12-08T13:03:40+00:00",
+  "format": "effect-first-fact-extraction-v8b-run-v1",
+  "ledger_path": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\v8b_fact_extraction_budget_ledger.json",
+  "output_path": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v8b\\artifacts\\fact-extraction-dev-v8b-live-20261208T130330Z.json",
+  "raw_model_response_recorded": false,
+  "requests": [
+    {
+      "at": "2026-12-08T13:03:39+00:00",
+      "candidate_status": "invalid",
+      "case_id": "V8B-Q01",
+      "completion_tokens": 137,
+      "failure_code": "CANDIDATE_STRUCTURE_INVALID",
+      "prompt_tokens": 199,
+      "request_id": "0ff4b7144f0c4379b5a411dd56cea69a",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-flash",
+      "reserved_upper_cny": "0.012324",
+      "response_model_alias": "deepseek-flash"
+    }
+  ],
+  "stage": "fact_extraction",
+  "started_at": "2026-12-08T13:03:39+00:00",
+  "status": "failed_closed",
+  "synthetic_only": true
+}
