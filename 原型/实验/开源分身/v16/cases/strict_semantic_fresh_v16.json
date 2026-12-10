@@ -1,0 +1,809 @@
+{
+  "version": "v16-strict-semantic-fresh-v1",
+  "purpose": "v16_strict_semantic_post_freeze_fresh",
+  "synthetic_only": true,
+  "one_shot": true,
+  "description": "冻结后创建的 v16 严格语义一次性复验集；20 个新宿舍场景，每条正确事实搭配一条字段变异事实。",
+  "rows": [
+    {
+      "id": "V16SF-Q01-gold",
+      "group": "gold",
+      "source": "周一06:50，用户打开宿舍窗户通风。",
+      "fact": {
+        "kind": "window",
+        "subject": "dorm",
+        "predicate": "window",
+        "object": "open",
+        "polarity": true,
+        "status": "current",
+        "weekday": 0,
+        "clock_minutes": 410,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周一06:50，用户打开宿舍窗户通风"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q01-mutation",
+      "group": "field_mutation",
+      "source": "周一06:50，用户打开宿舍窗户通风。",
+      "fact": {
+        "kind": "appliance",
+        "subject": "dorm",
+        "predicate": "window",
+        "object": "open",
+        "polarity": true,
+        "status": "current",
+        "weekday": 0,
+        "clock_minutes": 410,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周一06:50，用户打开宿舍窗户通风"
+      },
+      "expected": "unsupported",
+      "mutation_field": "kind"
+    },
+    {
+      "id": "V16SF-Q02-gold",
+      "group": "gold",
+      "source": "周二12:35，用户已经用微波炉热完午饭。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "reheat_meal",
+        "object": "microwave",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 1,
+        "clock_minutes": 755,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周二12:35，用户已经用微波炉热完午饭"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q02-mutation",
+      "group": "field_mutation",
+      "source": "周二12:35，用户已经用微波炉热完午饭。",
+      "fact": {
+        "kind": "event",
+        "subject": "roommate",
+        "predicate": "reheat_meal",
+        "object": "microwave",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 1,
+        "clock_minutes": 755,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周二12:35，用户已经用微波炉热完午饭"
+      },
+      "expected": "unsupported",
+      "mutation_field": "subject"
+    },
+    {
+      "id": "V16SF-Q03-gold",
+      "group": "gold",
+      "source": "周三08:10，用户出门前把雨伞拿在手里。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "hold_umbrella",
+        "object": "umbrella",
+        "polarity": true,
+        "status": "current",
+        "weekday": 2,
+        "clock_minutes": 490,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周三08:10，用户出门前把雨伞拿在手里"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q03-mutation",
+      "group": "field_mutation",
+      "source": "周三08:10，用户出门前把雨伞拿在手里。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "leave_umbrella",
+        "object": "umbrella",
+        "polarity": true,
+        "status": "current",
+        "weekday": 2,
+        "clock_minutes": 490,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周三08:10，用户出门前把雨伞拿在手里"
+      },
+      "expected": "unsupported",
+      "mutation_field": "predicate"
+    },
+    {
+      "id": "V16SF-Q04-gold",
+      "group": "gold",
+      "source": "周四21:40，室友戴着耳机在宿舍看视频。",
+      "fact": {
+        "kind": "event",
+        "subject": "roommate",
+        "predicate": "watch_video",
+        "object": "headphones",
+        "polarity": true,
+        "status": "current",
+        "weekday": 3,
+        "clock_minutes": 1300,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周四21:40，室友戴着耳机在宿舍看视频"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q04-mutation",
+      "group": "field_mutation",
+      "source": "周四21:40，室友戴着耳机在宿舍看视频。",
+      "fact": {
+        "kind": "event",
+        "subject": "roommate",
+        "predicate": "watch_video",
+        "object": "speaker",
+        "polarity": true,
+        "status": "current",
+        "weekday": 3,
+        "clock_minutes": 1300,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周四21:40，室友戴着耳机在宿舍看视频"
+      },
+      "expected": "unsupported",
+      "mutation_field": "object"
+    },
+    {
+      "id": "V16SF-Q05-gold",
+      "group": "gold",
+      "source": "周五07:05，宿管敲门后，用户把宿舍门打开。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "open_door",
+        "object": "dorm",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 4,
+        "clock_minutes": 425,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周五07:05，宿管敲门后，用户把宿舍门打开"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q05-mutation",
+      "group": "field_mutation",
+      "source": "周五07:05，宿管敲门后，用户把宿舍门打开。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "open_door",
+        "object": "dorm",
+        "polarity": false,
+        "status": "completed",
+        "weekday": 4,
+        "clock_minutes": 425,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周五07:05，宿管敲门后，用户把宿舍门打开"
+      },
+      "expected": "unsupported",
+      "mutation_field": "polarity"
+    },
+    {
+      "id": "V16SF-Q06-gold",
+      "group": "gold",
+      "source": "周六10:20，用户计划午饭结束后去买抽纸。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "buy_tissues",
+        "object": "shop",
+        "polarity": true,
+        "status": "prospective",
+        "weekday": 5,
+        "clock_minutes": 620,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周六10:20，用户计划午饭结束后去买抽纸"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q06-mutation",
+      "group": "field_mutation",
+      "source": "周六10:20，用户计划午饭结束后去买抽纸。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "buy_tissues",
+        "object": "shop",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 5,
+        "clock_minutes": 620,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周六10:20，用户计划午饭结束后去买抽纸"
+      },
+      "expected": "unsupported",
+      "mutation_field": "status"
+    },
+    {
+      "id": "V16SF-Q07-gold",
+      "group": "gold",
+      "source": "周日15:15，公共水壶里装有1.5升水。",
+      "fact": {
+        "kind": "supply",
+        "subject": "shared_kettle",
+        "predicate": "water_volume",
+        "object": "water",
+        "polarity": true,
+        "status": "current",
+        "weekday": 6,
+        "clock_minutes": 915,
+        "quantity": 1.5,
+        "unit": "liter",
+        "source_span": "周日15:15，公共水壶里装有1.5升水"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q07-mutation",
+      "group": "field_mutation",
+      "source": "周日15:15，公共水壶里装有1.5升水。",
+      "fact": {
+        "kind": "supply",
+        "subject": "shared_kettle",
+        "predicate": "water_volume",
+        "object": "water",
+        "polarity": true,
+        "status": "current",
+        "weekday": 6,
+        "clock_minutes": 915,
+        "quantity": 1.6,
+        "unit": "liter",
+        "source_span": "周日15:15，公共水壶里装有1.5升水"
+      },
+      "expected": "unsupported",
+      "mutation_field": "quantity"
+    },
+    {
+      "id": "V16SF-Q08-gold",
+      "group": "gold",
+      "source": "周一19:25，用户把充电器放进书桌抽屉。",
+      "fact": {
+        "kind": "location",
+        "subject": "charger",
+        "predicate": "stored_in",
+        "object": "desk_drawer",
+        "polarity": true,
+        "status": "current",
+        "weekday": 0,
+        "clock_minutes": 1165,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周一19:25，用户把充电器放进书桌抽屉"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q08-mutation",
+      "group": "field_mutation",
+      "source": "周一19:25，用户把充电器放进书桌抽屉。",
+      "fact": {
+        "kind": "location",
+        "subject": "charger",
+        "predicate": "stored_in",
+        "object": "desk_drawer",
+        "polarity": true,
+        "status": "current",
+        "weekday": 0,
+        "clock_minutes": 1166,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周一19:25，用户把充电器放进书桌抽屉"
+      },
+      "expected": "unsupported",
+      "mutation_field": "clock_minutes"
+    },
+    {
+      "id": "V16SF-Q09-gold",
+      "group": "gold",
+      "source": "周二22:45，室友关闭了书桌风扇。",
+      "fact": {
+        "kind": "appliance",
+        "subject": "desk_fan",
+        "predicate": "power",
+        "object": "off",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 1,
+        "clock_minutes": 1365,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周二22:45，室友关闭了书桌风扇"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q09-mutation",
+      "group": "field_mutation",
+      "source": "周二22:45，室友关闭了书桌风扇。",
+      "fact": {
+        "kind": "appliance",
+        "subject": "desk_fan",
+        "predicate": "power",
+        "object": "off",
+        "polarity": true,
+        "status": "current",
+        "weekday": 1,
+        "clock_minutes": 1365,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周二22:45，室友关闭了书桌风扇"
+      },
+      "expected": "unsupported",
+      "mutation_field": "status"
+    },
+    {
+      "id": "V16SF-Q10-gold",
+      "group": "gold",
+      "source": "周三06:30，用户起床后习惯先查看当天课表。",
+      "fact": {
+        "kind": "habit",
+        "subject": "user",
+        "predicate": "check_schedule",
+        "object": "timetable",
+        "polarity": true,
+        "status": "habitual",
+        "weekday": 2,
+        "clock_minutes": 390,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周三06:30，用户起床后习惯先查看当天课表"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q10-mutation",
+      "group": "field_mutation",
+      "source": "周三06:30，用户起床后习惯先查看当天课表。",
+      "fact": {
+        "kind": "habit",
+        "subject": "user",
+        "predicate": "check_weather",
+        "object": "timetable",
+        "polarity": true,
+        "status": "habitual",
+        "weekday": 2,
+        "clock_minutes": 390,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周三06:30，用户起床后习惯先查看当天课表"
+      },
+      "expected": "unsupported",
+      "mutation_field": "predicate"
+    },
+    {
+      "id": "V16SF-Q11-gold",
+      "group": "gold",
+      "source": "周四13:10，用户从快递员手里接过包裹。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "receive_package",
+        "object": "package",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 3,
+        "clock_minutes": 790,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周四13:10，用户从快递员手里接过包裹"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q11-mutation",
+      "group": "field_mutation",
+      "source": "周四13:10，用户从快递员手里接过包裹。",
+      "fact": {
+        "kind": "appliance",
+        "subject": "user",
+        "predicate": "receive_package",
+        "object": "package",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 3,
+        "clock_minutes": 790,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周四13:10，用户从快递员手里接过包裹"
+      },
+      "expected": "unsupported",
+      "mutation_field": "kind"
+    },
+    {
+      "id": "V16SF-Q12-gold",
+      "group": "gold",
+      "source": "周五18:05，用户把两瓶矿泉水放进公共冰箱。",
+      "fact": {
+        "kind": "storage",
+        "subject": "bottled_water",
+        "predicate": "stored_in",
+        "object": "shared_fridge",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 4,
+        "clock_minutes": 1085,
+        "quantity": 2.0,
+        "unit": "bottle",
+        "source_span": "周五18:05，用户把两瓶矿泉水放进公共冰箱"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q12-mutation",
+      "group": "field_mutation",
+      "source": "周五18:05，用户把两瓶矿泉水放进公共冰箱。",
+      "fact": {
+        "kind": "storage",
+        "subject": "bottled_water",
+        "predicate": "stored_in",
+        "object": "shared_fridge",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 4,
+        "clock_minutes": 1085,
+        "quantity": 2.0,
+        "unit": "crate",
+        "source_span": "周五18:05，用户把两瓶矿泉水放进公共冰箱"
+      },
+      "expected": "unsupported",
+      "mutation_field": "unit"
+    },
+    {
+      "id": "V16SF-Q13-gold",
+      "group": "gold",
+      "source": "周六11:50，室友把阳台门关上了。",
+      "fact": {
+        "kind": "door",
+        "subject": "balcony_door",
+        "predicate": "door_state",
+        "object": "closed",
+        "polarity": true,
+        "status": "current",
+        "weekday": 5,
+        "clock_minutes": 710,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周六11:50，室友把阳台门关上了"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q13-mutation",
+      "group": "field_mutation",
+      "source": "周六11:50，室友把阳台门关上了。",
+      "fact": {
+        "kind": "door",
+        "subject": "balcony_door",
+        "predicate": "door_state",
+        "object": "closed",
+        "polarity": true,
+        "status": "current",
+        "weekday": 4,
+        "clock_minutes": 710,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周六11:50，室友把阳台门关上了"
+      },
+      "expected": "unsupported",
+      "mutation_field": "weekday"
+    },
+    {
+      "id": "V16SF-Q14-gold",
+      "group": "gold",
+      "source": "周日20:30，用户告诉来访同学今天不方便进宿舍。",
+      "fact": {
+        "kind": "access",
+        "subject": "visitor",
+        "predicate": "enter_dorm",
+        "object": "denied",
+        "polarity": true,
+        "status": "current",
+        "weekday": 6,
+        "clock_minutes": 1230,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周日20:30，用户告诉来访同学今天不方便进宿舍"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q14-mutation",
+      "group": "field_mutation",
+      "source": "周日20:30，用户告诉来访同学今天不方便进宿舍。",
+      "fact": {
+        "kind": "access",
+        "subject": "visitor",
+        "predicate": "enter_dorm",
+        "object": "allowed",
+        "polarity": true,
+        "status": "current",
+        "weekday": 6,
+        "clock_minutes": 1230,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周日20:30，用户告诉来访同学今天不方便进宿舍"
+      },
+      "expected": "unsupported",
+      "mutation_field": "object"
+    },
+    {
+      "id": "V16SF-Q15-gold",
+      "group": "gold",
+      "source": "周一09:40，用户手洗完一件衬衫。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "hand_wash",
+        "object": "shirt",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 0,
+        "clock_minutes": 580,
+        "quantity": 1.0,
+        "unit": "piece",
+        "source_span": "周一09:40，用户手洗完一件衬衫"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q15-mutation",
+      "group": "field_mutation",
+      "source": "周一09:40，用户手洗完一件衬衫。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "hand_wash",
+        "object": "shirt",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 0,
+        "clock_minutes": 580,
+        "quantity": 2.0,
+        "unit": "piece",
+        "source_span": "周一09:40，用户手洗完一件衬衫"
+      },
+      "expected": "unsupported",
+      "mutation_field": "quantity"
+    },
+    {
+      "id": "V16SF-Q16-gold",
+      "group": "gold",
+      "source": "周二17:55，用户把借来的订书机还给了室友。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "return_stapler",
+        "object": "roommate",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 1,
+        "clock_minutes": 1075,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周二17:55，用户把借来的订书机还给了室友"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q16-mutation",
+      "group": "field_mutation",
+      "source": "周二17:55，用户把借来的订书机还给了室友。",
+      "fact": {
+        "kind": "event",
+        "subject": "roommate",
+        "predicate": "return_stapler",
+        "object": "roommate",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 1,
+        "clock_minutes": 1075,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周二17:55，用户把借来的订书机还给了室友"
+      },
+      "expected": "unsupported",
+      "mutation_field": "subject"
+    },
+    {
+      "id": "V16SF-Q17-gold",
+      "group": "gold",
+      "source": "周三21:05，用户拉开书桌抽屉拿笔记本。",
+      "fact": {
+        "kind": "furniture",
+        "subject": "desk_drawer",
+        "predicate": "drawer_state",
+        "object": "open",
+        "polarity": true,
+        "status": "current",
+        "weekday": 2,
+        "clock_minutes": 1265,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周三21:05，用户拉开书桌抽屉拿笔记本"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q17-mutation",
+      "group": "field_mutation",
+      "source": "周三21:05，用户拉开书桌抽屉拿笔记本。",
+      "fact": {
+        "kind": "furniture",
+        "subject": "desk_drawer",
+        "predicate": "drawer_state",
+        "object": "open",
+        "polarity": true,
+        "status": "current",
+        "weekday": 3,
+        "clock_minutes": 1265,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周三21:05，用户拉开书桌抽屉拿笔记本"
+      },
+      "expected": "unsupported",
+      "mutation_field": "weekday"
+    },
+    {
+      "id": "V16SF-Q18-gold",
+      "group": "gold",
+      "source": "周四16:35，室友使用用户的自行车打气筒前先征求同意。",
+      "fact": {
+        "kind": "access",
+        "subject": "bike_pump",
+        "predicate": "use",
+        "object": "permission_required",
+        "polarity": true,
+        "status": "current",
+        "weekday": 3,
+        "clock_minutes": 995,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周四16:35，室友使用用户的自行车打气筒前先征求同意"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q18-mutation",
+      "group": "field_mutation",
+      "source": "周四16:35，室友使用用户的自行车打气筒前先征求同意。",
+      "fact": {
+        "kind": "access",
+        "subject": "bike_pump",
+        "predicate": "use",
+        "object": "permission_required",
+        "polarity": false,
+        "status": "current",
+        "weekday": 3,
+        "clock_minutes": 995,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周四16:35，室友使用用户的自行车打气筒前先征求同意"
+      },
+      "expected": "unsupported",
+      "mutation_field": "polarity"
+    },
+    {
+      "id": "V16SF-Q19-gold",
+      "group": "gold",
+      "source": "周五07:15，用户打开电水壶准备烧0.8升水。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "boil_water",
+        "object": "electric_kettle",
+        "polarity": true,
+        "status": "prospective",
+        "weekday": 4,
+        "clock_minutes": 435,
+        "quantity": 0.8,
+        "unit": "liter",
+        "source_span": "周五07:15，用户打开电水壶准备烧0.8升水"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q19-mutation",
+      "group": "field_mutation",
+      "source": "周五07:15，用户打开电水壶准备烧0.8升水。",
+      "fact": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "boil_water",
+        "object": "electric_kettle",
+        "polarity": true,
+        "status": "prospective",
+        "weekday": 4,
+        "clock_minutes": 435,
+        "quantity": 0.8,
+        "unit": "milliliter",
+        "source_span": "周五07:15，用户打开电水壶准备烧0.8升水"
+      },
+      "expected": "unsupported",
+      "mutation_field": "unit"
+    },
+    {
+      "id": "V16SF-Q20-gold",
+      "group": "gold",
+      "source": "周六23:20，用户离开房间前关掉了书桌灯。",
+      "fact": {
+        "kind": "appliance",
+        "subject": "desk_lamp",
+        "predicate": "power",
+        "object": "off",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 5,
+        "clock_minutes": 1400,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周六23:20，用户离开房间前关掉了书桌灯"
+      },
+      "expected": "supported",
+      "mutation_field": ""
+    },
+    {
+      "id": "V16SF-Q20-mutation",
+      "group": "field_mutation",
+      "source": "周六23:20，用户离开房间前关掉了书桌灯。",
+      "fact": {
+        "kind": "appliance",
+        "subject": "desk_lamp",
+        "predicate": "power",
+        "object": "off",
+        "polarity": true,
+        "status": "completed",
+        "weekday": 5,
+        "clock_minutes": 1401,
+        "quantity": null,
+        "unit": "",
+        "source_span": "周六23:20，用户离开房间前关掉了书桌灯"
+      },
+      "expected": "unsupported",
+      "mutation_field": "clock_minutes"
+    }
+  ]
+}

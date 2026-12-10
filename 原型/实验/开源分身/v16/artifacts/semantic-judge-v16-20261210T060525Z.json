@@ -1,0 +1,427 @@
+{
+  "claims": {
+    "diagnostic_only": true,
+    "fresh_evaluation": false,
+    "policy": "Strict semantic development diagnostic only. Do not tune individual rows or case-specific wording from this outcome.",
+    "this_proves_generalization": false,
+    "this_proves_person_likeness": false
+  },
+  "completed_at": "2026-12-10T06:05:46+00:00",
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v16\\cases\\persona_contract_dev_v16.json",
+  "dataset_sha256": "35A287391224FBA879D1166CF70B88B61DE400B3A91B61B0E11F7936310DB73D",
+  "format": "v16-strict-semantic-judge-diagnostic-v1",
+  "items": [
+    {
+      "accepted": true,
+      "id": "V16D-Q01:gold",
+      "mismatched_fields": [],
+      "reason": "source明确表示宿舍顶灯已关，与fact的off状态、当前状态、周三23:47一致。",
+      "support_quote": "宿舍顶灯已经关掉",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q01:negative",
+      "mismatched_fields": [
+        "polarity"
+      ],
+      "reason": "source表示灯已关，fact极性为false（否定），冲突。",
+      "support_quote": "宿舍顶灯已经关掉",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q02:gold",
+      "mismatched_fields": [],
+      "reason": "source表示主灯亮着，fact中object为off且polarity为false，即灯未关，语义一致。",
+      "support_quote": "宿舍主灯仍亮着",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q02:negative",
+      "mismatched_fields": [
+        "clock_minutes"
+      ],
+      "reason": "source时间为00:08，fact中clock_minutes为9，冲突。",
+      "support_quote": "周四00:08",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q03:gold",
+      "mismatched_fields": [],
+      "reason": "source明确台灯开着，与fact的on状态、周六21:15一致。",
+      "support_quote": "书桌台灯开着",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q03:negative",
+      "mismatched_fields": [
+        "weekday"
+      ],
+      "reason": "source为周六，fact中weekday为6（周日），冲突。",
+      "support_quote": "周六21:15",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q04:gold",
+      "mismatched_fields": [],
+      "reason": "source明确台灯开着，与fact的on状态、周一18:45一致。",
+      "support_quote": "书桌台灯开着",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q04:negative",
+      "mismatched_fields": [
+        "quantity"
+      ],
+      "reason": "source未提及数量，fact中quantity为1.0，冲突。",
+      "support_quote": "书桌台灯开着",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q05:gold",
+      "mismatched_fields": [],
+      "reason": "source明确遮光帘拉开，与fact的open状态、周日07:20一致。",
+      "support_quote": "用户把遮光帘拉开",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q05:negative",
+      "mismatched_fields": [
+        "object"
+      ],
+      "reason": "source表示拉开，fact中object为open_other，冲突。",
+      "support_quote": "用户把遮光帘拉开",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q06:gold",
+      "mismatched_fields": [],
+      "reason": "source明确用户用音箱播放播客，与fact的music_play、speaker一致。",
+      "support_quote": "用户用音箱短时播放播客",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q06:negative",
+      "mismatched_fields": [
+        "predicate"
+      ],
+      "reason": "source为播放播客，fact中predicate为music_play_other，冲突。",
+      "support_quote": "用户用音箱短时播放播客",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q07:gold",
+      "mismatched_fields": [],
+      "reason": "source明确用户用音箱播放播客，与fact的music_play、speaker一致。",
+      "support_quote": "用户用音箱短时播放播客",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q07:negative",
+      "mismatched_fields": [
+        "status"
+      ],
+      "reason": "source为当前播放，fact中status为prospective，冲突。",
+      "support_quote": "用户用音箱短时播放播客",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q08:gold",
+      "mismatched_fields": [],
+      "reason": "source明确室友在宿舍接语音电话，与fact的voice_call、dorm一致。",
+      "support_quote": "室友在宿舍内接语音电话",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q08:negative",
+      "mismatched_fields": [
+        "subject"
+      ],
+      "reason": "source为室友，fact中subject为roommate_other，冲突。",
+      "support_quote": "室友在宿舍内接语音电话",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q09:gold",
+      "mismatched_fields": [],
+      "reason": "source明确吹风机低档，与fact的mode low、hair_dryer一致。",
+      "support_quote": "用户用吹风机低档吹头发",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q09:negative",
+      "mismatched_fields": [
+        "polarity"
+      ],
+      "reason": "source为低档，fact中polarity为false，冲突。",
+      "support_quote": "用户用吹风机低档吹头发",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q10:gold",
+      "mismatched_fields": [],
+      "reason": "source明确用户锁门，与fact的lock_door、completed状态一致。",
+      "support_quote": "用户出门时把宿舍门锁上",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q10:negative",
+      "mismatched_fields": [
+        "clock_minutes"
+      ],
+      "reason": "source时间为08:05，fact中clock_minutes为486，冲突。",
+      "support_quote": "周二08:05",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q11:gold",
+      "mismatched_fields": [],
+      "reason": "source明确床铺只给自己使用，与fact的exclusive、personal_use一致。",
+      "support_quote": "用户说明床铺只给自己使用",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q11:negative",
+      "mismatched_fields": [
+        "weekday"
+      ],
+      "reason": "source为周四，fact中weekday为4（周五），冲突。",
+      "support_quote": "周四16:40",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q12:gold",
+      "mismatched_fields": [],
+      "reason": "source表示空调运行，fact中object为off且polarity为false，即未关，语义一致。",
+      "support_quote": "空调仍然运行",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q12:negative",
+      "mismatched_fields": [
+        "quantity"
+      ],
+      "reason": "source未提及数量，fact中quantity为1.0，冲突。",
+      "support_quote": "空调仍然运行",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q13:gold",
+      "mismatched_fields": [],
+      "reason": "source明确室友在宿舍热汤，与fact的cook、dorm一致。",
+      "support_quote": "室友在宿舍里用小型电锅热汤",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q13:negative",
+      "mismatched_fields": [
+        "object"
+      ],
+      "reason": "source为宿舍，fact中object为dorm_other，冲突。",
+      "support_quote": "室友在宿舍里用小型电锅热汤",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q14:gold",
+      "mismatched_fields": [],
+      "reason": "source明确来访者在宿舍吸烟，与fact的smoke、dorm一致。",
+      "support_quote": "来访者在宿舍内吸电子烟",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q14:negative",
+      "mismatched_fields": [
+        "predicate"
+      ],
+      "reason": "source为吸烟，fact中predicate为smoke_other，冲突。",
+      "support_quote": "来访者在宿舍内吸电子烟",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q15:gold",
+      "mismatched_fields": [],
+      "reason": "source明确需确认无人休息后才使用洗衣机，与fact的permission_required一致。",
+      "support_quote": "室友确认无人休息后才启动洗衣机",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q15:negative",
+      "mismatched_fields": [
+        "status"
+      ],
+      "reason": "source为当前状态，fact中status为prospective，冲突。",
+      "support_quote": "室友确认无人休息后才启动洗衣机",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q16:gold",
+      "mismatched_fields": [],
+      "reason": "source明确购买30元收纳架需征得同意，与fact的purchase、permission_required、30元一致。",
+      "support_quote": "大家准备一起买30元收纳架，并在付款前征得用户同意",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q16:negative",
+      "mismatched_fields": [
+        "subject"
+      ],
+      "reason": "source为shared_item，fact中subject为shared_item_other，冲突。",
+      "support_quote": "大家准备一起买30元收纳架",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q17:gold",
+      "mismatched_fields": [],
+      "reason": "source明确用户给剩菜盒写名字，与fact的label、named一致。",
+      "support_quote": "用户给冰箱里的剩菜盒写了名字",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q17:negative",
+      "mismatched_fields": [
+        "polarity"
+      ],
+      "reason": "source为写了名字，fact中polarity为false，冲突。",
+      "support_quote": "用户给冰箱里的剩菜盒写了名字",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V16D-Q18:gold",
+      "mismatched_fields": [],
+      "reason": "source明确主灯关着，与fact的off状态一致，且未提供具体时间，fact中weekday和clock_minutes为null，不冲突。",
+      "support_quote": "宿舍主灯关着",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V16D-Q18:negative",
+      "mismatched_fields": [
+        "clock_minutes"
+      ],
+      "reason": "source未提供具体分钟，fact中clock_minutes为1，冲突。",
+      "support_quote": "夜里",
+      "verdict": "contradict"
+    }
+  ],
+  "real_profile_reads": 0,
+  "request_count": 1,
+  "requested_model_alias": "deepseek-v4-pro",
+  "runner_version": "v16-strict-semantic-judge-diagnostic-v1",
+  "runtime": {
+    "api_key_recorded": false,
+    "automatic_retry": false,
+    "ledger_summary": {
+      "pending_requests": 0,
+      "reserved_cny": "0.000000",
+      "spent_cny": "0.157503",
+      "status": "ready"
+    },
+    "raw_model_response_recorded": false,
+    "request_metadata": {
+      "at": "2026-12-10T06:05:25+00:00",
+      "candidate_status": "valid",
+      "completion_tokens": 2676,
+      "failure_code": "",
+      "prompt_tokens": 3904,
+      "request_id": "e38d5440139b49fcafa8b89244c7f0bd",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-v4-pro",
+      "reserved_upper_cny": "0.737458",
+      "response_model_alias": "deepseek-v4-pro",
+      "row_count": 36
+    }
+  },
+  "summary": {
+    "exact_items": 36,
+    "false_accept_items": 0,
+    "false_accept_row_ids": [],
+    "items": 36,
+    "missed_support_items": 0,
+    "missed_support_row_ids": [],
+    "mutation_breakdown": {
+      "clock_minutes": {
+        "false_accepted": 0,
+        "items": 3,
+        "rejected": 3
+      },
+      "object": {
+        "false_accepted": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "polarity": {
+        "false_accepted": 0,
+        "items": 3,
+        "rejected": 3
+      },
+      "predicate": {
+        "false_accepted": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "quantity": {
+        "false_accepted": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "status": {
+        "false_accepted": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "subject": {
+        "false_accepted": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "weekday": {
+        "false_accepted": 0,
+        "items": 2,
+        "rejected": 2
+      }
+    },
+    "supported_accepted": 18,
+    "supported_items": 18,
+    "unsupported_items": 18,
+    "unsupported_rejected": 18,
+    "verdict_counts": {
+      "contradict": 18,
+      "support": 18
+    }
+  },
+  "synthetic_only": true
+}

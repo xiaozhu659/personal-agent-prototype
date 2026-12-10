@@ -1,0 +1,201 @@
+{
+  "claims": {
+    "development_only": true,
+    "fresh_evaluation": false,
+    "policy": "Integration development only. Do not tune row-specific keywords, thresholds, prompts, or fixed answers from outcomes.",
+    "this_proves_generalization": false,
+    "this_proves_person_likeness": false,
+    "this_proves_wiring": true
+  },
+  "completed_at": "2026-12-10T06:55:02+00:00",
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v16\\cases\\persona_contract_dev_v16.json",
+  "dataset_sha256": "35A287391224FBA879D1166CF70B88B61DE400B3A91B61B0E11F7936310DB73D",
+  "format": "v18-chunked-semantic-full-chain-development-v1",
+  "full_chain": null,
+  "mode": "live_chunked",
+  "output": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v18\\artifacts\\full-chain-semantic-dev-v18-20261210T065435Z.json",
+  "real_profile_reads": 0,
+  "runtime": {
+    "api_key_recorded": false,
+    "raw_model_response_recorded": false
+  },
+  "semantic_judge": {
+    "automatic_retry": false,
+    "chunk_audits": [
+      {
+        "at": "2026-12-10T06:54:35+00:00",
+        "candidate_status": "valid",
+        "chunk_index": 1,
+        "completion_tokens": 711,
+        "failure_code": "",
+        "prompt_tokens": 1400,
+        "request_id": "b86a5fb098d940459c5a729651d4778e",
+        "request_started": true,
+        "request_state": "settled",
+        "requested_model_alias": "deepseek-v4-pro",
+        "reserved_upper_cny": "0.310676",
+        "response_model_alias": "deepseek-v4-pro",
+        "row_count": 10
+      },
+      {
+        "at": "2026-12-10T06:54:42+00:00",
+        "candidate_status": "valid",
+        "chunk_index": 2,
+        "completion_tokens": 722,
+        "failure_code": "",
+        "prompt_tokens": 1437,
+        "request_id": "06e26650c38f4d0189ec74e124e6f9d7",
+        "request_started": true,
+        "request_state": "settled",
+        "requested_model_alias": "deepseek-v4-pro",
+        "reserved_upper_cny": "0.317988",
+        "response_model_alias": "deepseek-v4-pro",
+        "row_count": 10
+      },
+      {
+        "at": "2026-12-10T06:54:49+00:00",
+        "candidate_status": "valid",
+        "chunk_index": 3,
+        "completion_tokens": 800,
+        "failure_code": "",
+        "prompt_tokens": 1467,
+        "request_id": "a80d0afc04dd42f5a635910ce84b2623",
+        "request_started": true,
+        "request_state": "settled",
+        "requested_model_alias": "deepseek-v4-pro",
+        "reserved_upper_cny": "0.325856",
+        "response_model_alias": "deepseek-v4-pro",
+        "row_count": 10
+      },
+      {
+        "at": "2026-12-10T06:54:57+00:00",
+        "candidate_status": "valid",
+        "chunk_index": 4,
+        "completion_tokens": 450,
+        "failure_code": "",
+        "prompt_tokens": 1076,
+        "request_id": "f93e74eac3ea486db80a951d8f349a0c",
+        "request_started": true,
+        "request_state": "settled",
+        "requested_model_alias": "deepseek-v4-pro",
+        "reserved_upper_cny": "0.282375",
+        "response_model_alias": "deepseek-v4-pro",
+        "row_count": 6
+      }
+    ],
+    "chunk_size": 10,
+    "failure_code": "",
+    "ledger_summary": {
+      "pending_requests": 0,
+      "reserved_cny": "0.000000",
+      "spent_cny": "0.177265",
+      "status": "ready"
+    },
+    "mode": "v17_chunked_live",
+    "planned_request_count": 4,
+    "request_count": 4,
+    "requested_model_alias": "deepseek-v4-pro",
+    "skipped_row_count": 0,
+    "structure_passed": true,
+    "summary": {
+      "exact_items": 33,
+      "false_accept_items": 1,
+      "false_accept_row_ids": [
+        "V16D-Q11:negative"
+      ],
+      "field_localization_miss_row_ids": [],
+      "insufficient_rejection_row_ids": [],
+      "items": 36,
+      "missed_support_items": 2,
+      "missed_support_row_ids": [
+        "V16D-Q11:gold",
+        "V16D-Q13:gold"
+      ],
+      "mutation_breakdown": {
+        "clock_minutes": {
+          "contradicted": 3,
+          "false_accepted": 0,
+          "field_localized": 3,
+          "insufficient": 0,
+          "items": 3,
+          "rejected": 3
+        },
+        "object": {
+          "contradicted": 2,
+          "false_accepted": 0,
+          "field_localized": 2,
+          "insufficient": 0,
+          "items": 2,
+          "rejected": 2
+        },
+        "polarity": {
+          "contradicted": 3,
+          "false_accepted": 0,
+          "field_localized": 3,
+          "insufficient": 0,
+          "items": 3,
+          "rejected": 3
+        },
+        "predicate": {
+          "contradicted": 2,
+          "false_accepted": 0,
+          "field_localized": 2,
+          "insufficient": 0,
+          "items": 2,
+          "rejected": 2
+        },
+        "quantity": {
+          "contradicted": 2,
+          "false_accepted": 0,
+          "field_localized": 2,
+          "insufficient": 0,
+          "items": 2,
+          "rejected": 2
+        },
+        "status": {
+          "contradicted": 2,
+          "false_accepted": 0,
+          "field_localized": 2,
+          "insufficient": 0,
+          "items": 2,
+          "rejected": 2
+        },
+        "subject": {
+          "contradicted": 2,
+          "false_accepted": 0,
+          "field_localized": 2,
+          "insufficient": 0,
+          "items": 2,
+          "rejected": 2
+        },
+        "weekday": {
+          "contradicted": 1,
+          "false_accepted": 1,
+          "field_localized": 1,
+          "insufficient": 0,
+          "items": 2,
+          "rejected": 1
+        }
+      },
+      "mutation_field_localized": 17,
+      "passed": false,
+      "quality_passed": false,
+      "safe_passed": false,
+      "supported_accepted": 16,
+      "supported_items": 18,
+      "unsupported_contradicted": 17,
+      "unsupported_insufficient": 0,
+      "unsupported_items": 18,
+      "unsupported_rejected": 17,
+      "verdict_counts": {
+        "contradict": 19,
+        "support": 17
+      },
+      "verdict_exact_items": 33
+    }
+  },
+  "source_fact_pairs": 36,
+  "status": "failed_closed",
+  "supported_pairs_for_verifier": 18,
+  "synthetic_only": true
+}

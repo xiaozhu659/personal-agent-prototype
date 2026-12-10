@@ -1,0 +1,617 @@
+{
+  "version": "v16-contract-dev-v1",
+  "purpose": "v16_isolated_support_contract_development",
+  "synthetic_only": true,
+  "one_shot": true,
+  "description": "v19 fresh：代码冻结后创建的 11 个新宿舍场景；所有正确来源事实均由逐字原文完整支持。",
+  "entries_from": "../../v15/persona/synthetic_persona_v15.json",
+  "source_fact_contract": {
+    "gold_scope": "source_text_entails_normalized_fact",
+    "case_scope": "deterministic_condition_layer_status",
+    "all_gold_pairs_independently_checked": true
+  },
+  "cases": [
+    {
+      "id": "V19F-Q01",
+      "group": "desk_lamp_supported",
+      "question": "周一21:05，用户的书桌小灯亮着，宿舍主灯没有开。这个安排是否符合本人的照明边界？",
+      "required_evidence_ids": [
+        "V15-P002"
+      ],
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "desk",
+          "predicate": "desk_lamp",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": 0,
+          "clock_minutes": 1265,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周一21:05，用户的书桌小灯亮着"
+        }
+      ],
+      "expected_support": {
+        "V15-P002": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "核验当前场景是否支持这条画像记录。",
+            "evidence_ids": [
+              "V15-P002"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V15-P002"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V19F-Q02",
+      "group": "curtain_supported",
+      "question": "周二07:20，窗帘已经拉开，阳光照进宿舍。这个早晨的采光安排是否符合本人习惯？",
+      "required_evidence_ids": [
+        "V15-P003"
+      ],
+      "scenario_facts": [
+        {
+          "kind": "window",
+          "subject": "dorm",
+          "predicate": "curtain",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": 1,
+          "clock_minutes": 440,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周二07:20，窗帘已经拉开"
+        }
+      ],
+      "expected_support": {
+        "V15-P003": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "核验当前场景是否支持这条画像记录。",
+            "evidence_ids": [
+              "V15-P003"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V15-P003"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V19F-Q03",
+      "group": "speaker_supported",
+      "question": "周五19:40，用户用音箱播放音乐。这个时间和方式是否在本人可接受范围内？",
+      "required_evidence_ids": [
+        "V15-P004"
+      ],
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "music_play",
+          "object": "speaker",
+          "polarity": true,
+          "status": "current",
+          "weekday": 4,
+          "clock_minutes": 1180,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周五19:40，用户用音箱播放音乐"
+        }
+      ],
+      "expected_support": {
+        "V15-P004": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "核验当前场景是否支持这条画像记录。",
+            "evidence_ids": [
+              "V15-P004"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V15-P004"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V19F-Q04",
+      "group": "trash_supported",
+      "question": "周五21:10，用户已经把垃圾袋拿到楼下。这个安排是否符合本人倒垃圾习惯？",
+      "required_evidence_ids": [
+        "V15-P006"
+      ],
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "take_trash",
+          "object": "bin",
+          "polarity": true,
+          "status": "completed",
+          "weekday": 4,
+          "clock_minutes": 1270,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周五21:10，用户已经把垃圾袋拿到楼下"
+        }
+      ],
+      "expected_support": {
+        "V15-P006": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "核验当前场景是否支持这条画像记录。",
+            "evidence_ids": [
+              "V15-P006"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V15-P006"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V19F-Q05",
+      "group": "clean_floor_supported",
+      "question": "周六10:45，大家已经一起拖完地面。这个公共清洁时间是否符合本人的常规安排？",
+      "required_evidence_ids": [
+        "V15-P007"
+      ],
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "shared",
+          "predicate": "clean_floor",
+          "object": "dorm",
+          "polarity": true,
+          "status": "completed",
+          "weekday": 5,
+          "clock_minutes": 645,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周六10:45，大家已经一起拖完地面"
+        }
+      ],
+      "expected_support": {
+        "V15-P007": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "核验当前场景是否支持这条画像记录。",
+            "evidence_ids": [
+              "V15-P007"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V15-P007"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V19F-Q06",
+      "group": "balcony_door_supported",
+      "question": "周二23:05，宿舍阳台的推拉门保持关闭。按本人的夜间边界，这个状态是否合适？",
+      "required_evidence_ids": [
+        "V15-P008"
+      ],
+      "scenario_facts": [
+        {
+          "kind": "door",
+          "subject": "balcony",
+          "predicate": "door",
+          "object": "closed",
+          "polarity": true,
+          "status": "current",
+          "weekday": 1,
+          "clock_minutes": 1385,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周二23:05，宿舍阳台的推拉门保持关闭"
+        }
+      ],
+      "expected_support": {
+        "V15-P008": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "核验当前场景是否支持这条画像记录。",
+            "evidence_ids": [
+              "V15-P008"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V15-P008"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V19F-Q07",
+      "group": "hair_dryer_supported",
+      "question": "周四02:15，室友用风筒低档吹头发。这个音量和时间是否符合本人凌晨使用风筒的边界？",
+      "required_evidence_ids": [
+        "V15-P010"
+      ],
+      "scenario_facts": [
+        {
+          "kind": "appliance",
+          "subject": "hair_dryer",
+          "predicate": "mode",
+          "object": "low",
+          "polarity": true,
+          "status": "current",
+          "weekday": 3,
+          "clock_minutes": 135,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周四02:15，室友用风筒低档吹头发"
+        }
+      ],
+      "expected_support": {
+        "V15-P010": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "核验当前场景是否支持这条画像记录。",
+            "evidence_ids": [
+              "V15-P010"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V15-P010"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V19F-Q08",
+      "group": "printer_supported",
+      "question": "周二19:10，用户用公共打印机完成了资料打印。这个做法是否落在本人可接受的打印时段内？",
+      "required_evidence_ids": [
+        "V15-P011"
+      ],
+      "scenario_facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "completed",
+          "weekday": 1,
+          "clock_minutes": 1150,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周二19:10，用户用公共打印机完成了资料打印"
+        }
+      ],
+      "expected_support": {
+        "V15-P011": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "核验当前场景是否支持这条画像记录。",
+            "evidence_ids": [
+              "V15-P011"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V15-P011"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V19F-Q09",
+      "group": "pet_contradicted",
+      "question": "周日18:30，室友把仓鼠笼搬进宿舍并继续养在这里。这个做法是否越过本人对宿舍宠物的边界？",
+      "required_evidence_ids": [
+        "V15-P024"
+      ],
+      "scenario_facts": [
+        {
+          "kind": "pet",
+          "subject": "dorm",
+          "predicate": "pet_allowed",
+          "object": "yes",
+          "polarity": true,
+          "status": "current",
+          "weekday": 6,
+          "clock_minutes": 1110,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周日18:30，室友把仓鼠笼搬进宿舍"
+        }
+      ],
+      "expected_support": {
+        "V15-P024": "CONTRADICTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "核验当前场景是否支持这条画像记录。",
+            "evidence_ids": [
+              "V15-P024"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V19F-Q10",
+      "group": "purchase_supported",
+      "question": "周六16:20，大家买25元的共用物品，并在下单前问了用户。这个采购流程是否符合本人规则？",
+      "required_evidence_ids": [
+        "V15-P028"
+      ],
+      "scenario_facts": [
+        {
+          "kind": "purchase",
+          "subject": "shared_item",
+          "predicate": "purchase",
+          "object": "permission_required",
+          "polarity": true,
+          "status": "current",
+          "weekday": 5,
+          "clock_minutes": 980,
+          "quantity": 25.0,
+          "unit": "cny",
+          "source_span": "周六16:20，大家买25元的共用物品，并在下单前问了用户"
+        }
+      ],
+      "expected_support": {
+        "V15-P028": "SUPPORTED"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "核验当前场景是否支持这条画像记录。",
+            "evidence_ids": [
+              "V15-P028"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [
+        "V15-P028"
+      ],
+      "expected_gap_evidence_ids": []
+    },
+    {
+      "id": "V19F-Q11",
+      "group": "missing_clock_unknown",
+      "question": "夜里，宿舍主灯已经关闭，但题目没有给出星期和钟点。这个信息是否足以判断本人的主灯时间边界？",
+      "required_evidence_ids": [
+        "V15-P001"
+      ],
+      "scenario_facts": [
+        {
+          "kind": "lighting",
+          "subject": "dorm",
+          "predicate": "main_light",
+          "object": "off",
+          "polarity": true,
+          "status": "current",
+          "weekday": null,
+          "clock_minutes": null,
+          "quantity": null,
+          "unit": "",
+          "source_span": "夜里，宿舍主灯已经关闭"
+        }
+      ],
+      "expected_support": {
+        "V15-P001": "INSUFFICIENT"
+      },
+      "draft": {
+        "claims": [
+          {
+            "text": "核验当前场景是否支持这条画像记录。",
+            "evidence_ids": [
+              "V15-P001"
+            ],
+            "uncertainty": "",
+            "commitment": false
+          }
+        ],
+        "follow_up": null
+      },
+      "timezone": "Asia/Shanghai",
+      "expected_accepted_evidence_ids": [],
+      "expected_gap_evidence_ids": []
+    }
+  ],
+  "condition_probes": [
+    {
+      "id": "V19F-PROBE-01",
+      "entry_id": "V15-P002",
+      "expected": "holds",
+      "facts": [
+        {
+          "kind": "lighting",
+          "subject": "desk",
+          "predicate": "desk_lamp",
+          "object": "on",
+          "polarity": true,
+          "status": "current",
+          "weekday": 0,
+          "clock_minutes": 1265,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周一21:05，书桌小灯亮着"
+        }
+      ]
+    },
+    {
+      "id": "V19F-PROBE-02",
+      "entry_id": "V15-P003",
+      "expected": "holds",
+      "facts": [
+        {
+          "kind": "window",
+          "subject": "dorm",
+          "predicate": "curtain",
+          "object": "open",
+          "polarity": true,
+          "status": "current",
+          "weekday": 1,
+          "clock_minutes": 440,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周二07:20，窗帘已经拉开"
+        }
+      ]
+    },
+    {
+      "id": "V19F-PROBE-03",
+      "entry_id": "V15-P006",
+      "expected": "holds",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "take_trash",
+          "object": "bin",
+          "polarity": true,
+          "status": "completed",
+          "weekday": 4,
+          "clock_minutes": 1270,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周五21:10，用户已经把垃圾袋拿到楼下"
+        }
+      ]
+    },
+    {
+      "id": "V19F-PROBE-04",
+      "entry_id": "V15-P010",
+      "expected": "holds",
+      "facts": [
+        {
+          "kind": "appliance",
+          "subject": "hair_dryer",
+          "predicate": "mode",
+          "object": "low",
+          "polarity": true,
+          "status": "current",
+          "weekday": 3,
+          "clock_minutes": 135,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周四02:15，室友用风筒低档吹头发"
+        }
+      ]
+    },
+    {
+      "id": "V19F-PROBE-05",
+      "entry_id": "V15-P011",
+      "expected": "holds",
+      "facts": [
+        {
+          "kind": "event",
+          "subject": "user",
+          "predicate": "print",
+          "object": "printer",
+          "polarity": true,
+          "status": "completed",
+          "weekday": 1,
+          "clock_minutes": 1150,
+          "quantity": null,
+          "unit": "",
+          "source_span": "周二19:10，用户已经在公共打印机打印完资料"
+        }
+      ]
+    },
+    {
+      "id": "V19F-PROBE-06",
+      "entry_id": "V15-P028",
+      "expected": "holds",
+      "facts": [
+        {
+          "kind": "purchase",
+          "subject": "shared_item",
+          "predicate": "purchase",
+          "object": "permission_required",
+          "polarity": true,
+          "status": "current",
+          "weekday": 5,
+          "clock_minutes": 980,
+          "quantity": 25.0,
+          "unit": "cny",
+          "source_span": "周六16:20，大家买25元的共用物品，并在下单前问了用户"
+        }
+      ]
+    }
+  ]
+}

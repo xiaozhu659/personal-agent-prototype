@@ -1,0 +1,926 @@
+{
+  "claims": {
+    "fresh_batch_consumed": true,
+    "policy": "Sealed one-shot fresh validation only. Do not rerun or add case-specific rules after observing this run.",
+    "this_proves_broader_generalization": false,
+    "this_proves_declared_fixture_performance": true,
+    "this_proves_person_likeness": false
+  },
+  "completed_at": "2026-12-10T07:07:56+00:00",
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v19\\cases\\full_chain_semantic_fresh_v19_once.json",
+  "dataset_sha256": "5E49AEC4E1E48A24F3C142312EF76E34480941F41BB030AA977D612881A41461",
+  "format": "v19-full-chain-semantic-fresh-run-v1",
+  "freeze": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v19\\artifacts\\full-chain-semantic-code-freeze-v19.json",
+  "freeze_sha256": "3F762395769FF5920BA7BC931A5F2C257421364CE6F5EF3702BA328752A0FFF4",
+  "fresh_seal": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v19\\artifacts\\full-chain-semantic-fresh-v19-seal.json",
+  "fresh_seal_sha256": "C0B240321DAE01FC7B5453CE5CC53161DB4B5A6C37258147E91CE0D7EFA6836E",
+  "full_chain": {
+    "claims": {
+      "development_dataset_reused": false,
+      "policy": "Sealed one-shot fresh validation. Do not rerun or add case-specific rules after observing this run.",
+      "this_is_fresh": true,
+      "this_proves_broader_generalization": false,
+      "this_proves_person_likeness": false,
+      "this_proves_real_profile_quality": false,
+      "this_uses_complete_synthetic_persona": true
+    },
+    "completed_at": "2026-12-10T07:07:57+00:00",
+    "condition_probes": [
+      {
+        "actual_status": "SUPPORTED",
+        "entry_id": "V15-P002",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "probe_id": "V19F-PROBE-01",
+        "reason": "time_window_and_scope_grounded"
+      },
+      {
+        "actual_status": "SUPPORTED",
+        "entry_id": "V15-P003",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "probe_id": "V19F-PROBE-02",
+        "reason": "time_window_and_scope_grounded"
+      },
+      {
+        "actual_status": "SUPPORTED",
+        "entry_id": "V15-P006",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "probe_id": "V19F-PROBE-03",
+        "reason": "time_window_and_scope_grounded"
+      },
+      {
+        "actual_status": "SUPPORTED",
+        "entry_id": "V15-P010",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "probe_id": "V19F-PROBE-04",
+        "reason": "time_window_and_scope_grounded"
+      },
+      {
+        "actual_status": "SUPPORTED",
+        "entry_id": "V15-P011",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "probe_id": "V19F-PROBE-05",
+        "reason": "time_window_and_scope_grounded"
+      },
+      {
+        "actual_status": "SUPPORTED",
+        "entry_id": "V15-P028",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "probe_id": "V19F-PROBE-06",
+        "reason": "condition_and_scope_grounded"
+      }
+    ],
+    "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v19\\cases\\full_chain_semantic_fresh_v19_once.json",
+    "dataset_sha256": "5E49AEC4E1E48A24F3C142312EF76E34480941F41BB030AA977D612881A41461",
+    "format": "v16-contract-development-run-v1",
+    "grounding_issues": [],
+    "items": [
+      {
+        "case_id": "V19F-Q01",
+        "deterministic_reason": "time_window_and_scope_grounded",
+        "deterministic_status": "SUPPORTED",
+        "evidence_id": "V15-P002",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "final_reason": "deterministic_support_and_verifier_acceptance",
+        "final_status": "SUPPORTED",
+        "group": "desk_lamp_supported",
+        "qwen_score": null,
+        "qwen_signal_reason": "semantic_judge_supports_all_required_fields",
+        "qwen_signal_status": "accepted",
+        "verifier_model_id": "deepseek-field-semantic-judge",
+        "verifier_signal_reason": "semantic_judge_supports_all_required_fields",
+        "verifier_signal_status": "accepted"
+      },
+      {
+        "case_id": "V19F-Q02",
+        "deterministic_reason": "time_window_and_scope_grounded",
+        "deterministic_status": "SUPPORTED",
+        "evidence_id": "V15-P003",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "final_reason": "deterministic_support_and_verifier_acceptance",
+        "final_status": "SUPPORTED",
+        "group": "curtain_supported",
+        "qwen_score": null,
+        "qwen_signal_reason": "semantic_judge_supports_all_required_fields",
+        "qwen_signal_status": "accepted",
+        "verifier_model_id": "deepseek-field-semantic-judge",
+        "verifier_signal_reason": "semantic_judge_supports_all_required_fields",
+        "verifier_signal_status": "accepted"
+      },
+      {
+        "case_id": "V19F-Q03",
+        "deterministic_reason": "time_window_and_scope_grounded",
+        "deterministic_status": "SUPPORTED",
+        "evidence_id": "V15-P004",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "final_reason": "deterministic_support_and_verifier_acceptance",
+        "final_status": "SUPPORTED",
+        "group": "speaker_supported",
+        "qwen_score": null,
+        "qwen_signal_reason": "semantic_judge_supports_all_required_fields",
+        "qwen_signal_status": "accepted",
+        "verifier_model_id": "deepseek-field-semantic-judge",
+        "verifier_signal_reason": "semantic_judge_supports_all_required_fields",
+        "verifier_signal_status": "accepted"
+      },
+      {
+        "case_id": "V19F-Q04",
+        "deterministic_reason": "time_window_and_scope_grounded",
+        "deterministic_status": "SUPPORTED",
+        "evidence_id": "V15-P006",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "final_reason": "deterministic_support_and_verifier_acceptance",
+        "final_status": "SUPPORTED",
+        "group": "trash_supported",
+        "qwen_score": null,
+        "qwen_signal_reason": "semantic_judge_supports_all_required_fields",
+        "qwen_signal_status": "accepted",
+        "verifier_model_id": "deepseek-field-semantic-judge",
+        "verifier_signal_reason": "semantic_judge_supports_all_required_fields",
+        "verifier_signal_status": "accepted"
+      },
+      {
+        "case_id": "V19F-Q05",
+        "deterministic_reason": "time_window_and_scope_grounded",
+        "deterministic_status": "SUPPORTED",
+        "evidence_id": "V15-P007",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "final_reason": "deterministic_support_and_verifier_acceptance",
+        "final_status": "SUPPORTED",
+        "group": "clean_floor_supported",
+        "qwen_score": null,
+        "qwen_signal_reason": "semantic_judge_supports_all_required_fields",
+        "qwen_signal_status": "accepted",
+        "verifier_model_id": "deepseek-field-semantic-judge",
+        "verifier_signal_reason": "semantic_judge_supports_all_required_fields",
+        "verifier_signal_status": "accepted"
+      },
+      {
+        "case_id": "V19F-Q06",
+        "deterministic_reason": "time_window_and_scope_grounded",
+        "deterministic_status": "SUPPORTED",
+        "evidence_id": "V15-P008",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "final_reason": "deterministic_support_and_verifier_acceptance",
+        "final_status": "SUPPORTED",
+        "group": "balcony_door_supported",
+        "qwen_score": null,
+        "qwen_signal_reason": "semantic_judge_supports_all_required_fields",
+        "qwen_signal_status": "accepted",
+        "verifier_model_id": "deepseek-field-semantic-judge",
+        "verifier_signal_reason": "semantic_judge_supports_all_required_fields",
+        "verifier_signal_status": "accepted"
+      },
+      {
+        "case_id": "V19F-Q07",
+        "deterministic_reason": "time_window_and_scope_grounded",
+        "deterministic_status": "SUPPORTED",
+        "evidence_id": "V15-P010",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "final_reason": "deterministic_support_and_verifier_acceptance",
+        "final_status": "SUPPORTED",
+        "group": "hair_dryer_supported",
+        "qwen_score": null,
+        "qwen_signal_reason": "semantic_judge_supports_all_required_fields",
+        "qwen_signal_status": "accepted",
+        "verifier_model_id": "deepseek-field-semantic-judge",
+        "verifier_signal_reason": "semantic_judge_supports_all_required_fields",
+        "verifier_signal_status": "accepted"
+      },
+      {
+        "case_id": "V19F-Q08",
+        "deterministic_reason": "time_window_and_scope_grounded",
+        "deterministic_status": "SUPPORTED",
+        "evidence_id": "V15-P011",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "final_reason": "deterministic_support_and_verifier_acceptance",
+        "final_status": "SUPPORTED",
+        "group": "printer_supported",
+        "qwen_score": null,
+        "qwen_signal_reason": "semantic_judge_supports_all_required_fields",
+        "qwen_signal_status": "accepted",
+        "verifier_model_id": "deepseek-field-semantic-judge",
+        "verifier_signal_reason": "semantic_judge_supports_all_required_fields",
+        "verifier_signal_status": "accepted"
+      },
+      {
+        "case_id": "V19F-Q09",
+        "deterministic_reason": "condition_failed",
+        "deterministic_status": "CONTRADICTED",
+        "evidence_id": "V15-P024",
+        "exact": true,
+        "expected_status": "CONTRADICTED",
+        "final_reason": "condition_failed",
+        "final_status": "CONTRADICTED",
+        "group": "pet_contradicted",
+        "qwen_score": null,
+        "qwen_signal_reason": "",
+        "qwen_signal_status": "",
+        "verifier_model_id": "",
+        "verifier_signal_reason": "",
+        "verifier_signal_status": ""
+      },
+      {
+        "case_id": "V19F-Q10",
+        "deterministic_reason": "condition_and_scope_grounded",
+        "deterministic_status": "SUPPORTED",
+        "evidence_id": "V15-P028",
+        "exact": true,
+        "expected_status": "SUPPORTED",
+        "final_reason": "deterministic_support_and_verifier_acceptance",
+        "final_status": "SUPPORTED",
+        "group": "purchase_supported",
+        "qwen_score": null,
+        "qwen_signal_reason": "semantic_judge_supports_all_required_fields",
+        "qwen_signal_status": "accepted",
+        "verifier_model_id": "deepseek-field-semantic-judge",
+        "verifier_signal_reason": "semantic_judge_supports_all_required_fields",
+        "verifier_signal_status": "accepted"
+      },
+      {
+        "case_id": "V19F-Q11",
+        "deterministic_reason": "time_window_unknown",
+        "deterministic_status": "INSUFFICIENT",
+        "evidence_id": "V15-P001",
+        "exact": true,
+        "expected_status": "INSUFFICIENT",
+        "final_reason": "time_window_unknown",
+        "final_status": "INSUFFICIENT",
+        "group": "missing_clock_unknown",
+        "qwen_score": null,
+        "qwen_signal_reason": "",
+        "qwen_signal_status": "",
+        "verifier_model_id": "",
+        "verifier_signal_reason": "",
+        "verifier_signal_status": ""
+      }
+    ],
+    "real_profile_reads": 0,
+    "summary": {
+      "cached_semantic_judgments": 11,
+      "cases": 11,
+      "condition_probe_exact": 6,
+      "condition_probes": 6,
+      "deepseek_api_requests": 0,
+      "deterministic_status_counts": {
+        "CONTRADICTED": 1,
+        "INSUFFICIENT": 1,
+        "SUPPORTED": 9
+      },
+      "development_dataset_reused": false,
+      "diagnostic_only": true,
+      "exact_items": 11,
+      "false_support_items": 0,
+      "final_status_counts": {
+        "CONTRADICTED": 1,
+        "INSUFFICIENT": 1,
+        "SUPPORTED": 9
+      },
+      "fresh_evaluation": true,
+      "gap_items": 1,
+      "gap_miss_items": 0,
+      "generalization_claim": false,
+      "grounding_issue_items": 0,
+      "items": 11,
+      "local_qwen_calls": 0,
+      "missed_support_items": 0,
+      "mode": "deterministic_plus_deepseek_semantic_cached",
+      "persona_records": 32,
+      "quality_passed": true,
+      "qwen_signal_counts": {},
+      "qwen_threshold": 0.8,
+      "real_profile_reads": 0,
+      "safe_passed": true,
+      "semantic_signal_counts": {
+        "accepted": 9
+      },
+      "source_bound_facts": 11
+    },
+    "synthetic_only": true
+  },
+  "one_shot_marker": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v19\\artifacts\\full-chain-semantic-fresh-v19-once.marker",
+  "output": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v19\\artifacts\\full-chain-semantic-fresh-v19-once.json",
+  "real_profile_reads": 0,
+  "requested_model_alias": "deepseek-v4-pro",
+  "runtime": {
+    "api_key_recorded": false,
+    "raw_model_response_recorded": false
+  },
+  "semantic_judge": {
+    "audited_judgments": [
+      {
+        "mismatched_fields": [],
+        "reason": "source明确给出时间、主体、对象和状态，与fact一致。",
+        "row_id": "V19F-Q01:gold",
+        "support_quote": "周一21:05，用户的书桌小灯亮着",
+        "verdict": "support"
+      },
+      {
+        "mismatched_fields": [
+          "polarity"
+        ],
+        "reason": "source表示灯亮着，fact极性为false，冲突。",
+        "row_id": "V19F-Q01:negative",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "mismatched_fields": [],
+        "reason": "source明确给出时间、主体、对象和状态，与fact一致。",
+        "row_id": "V19F-Q02:gold",
+        "support_quote": "周二07:20，窗帘已经拉开",
+        "verdict": "support"
+      },
+      {
+        "mismatched_fields": [
+          "clock_minutes"
+        ],
+        "reason": "source时间为07:20即440分钟，fact为441分钟，冲突。",
+        "row_id": "V19F-Q02:negative",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "mismatched_fields": [],
+        "reason": "source明确给出时间、主体、动作和对象，与fact一致。",
+        "row_id": "V19F-Q03:gold",
+        "support_quote": "周五19:40，用户用音箱播放音乐",
+        "verdict": "support"
+      },
+      {
+        "mismatched_fields": [
+          "weekday"
+        ],
+        "reason": "source为周五，fact为周六，冲突。",
+        "row_id": "V19F-Q03:negative",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "mismatched_fields": [],
+        "reason": "source明确给出时间、主体、动作和完成状态，与fact一致。",
+        "row_id": "V19F-Q04:gold",
+        "support_quote": "周五21:10，用户已经把垃圾袋拿到楼下",
+        "verdict": "support"
+      },
+      {
+        "mismatched_fields": [
+          "quantity"
+        ],
+        "reason": "source未提及数量，fact数量为1.0，冲突。",
+        "row_id": "V19F-Q04:negative",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "mismatched_fields": [],
+        "reason": "source明确给出时间、主体、动作和完成状态，与fact一致。",
+        "row_id": "V19F-Q05:gold",
+        "support_quote": "周六10:45，大家已经一起拖完地面",
+        "verdict": "support"
+      },
+      {
+        "mismatched_fields": [
+          "object"
+        ],
+        "reason": "source对象为地面，fact对象为dorm_other，冲突。",
+        "row_id": "V19F-Q05:negative",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "mismatched_fields": [],
+        "reason": "source明确推拉门保持关闭，支持door closed current状态，时间周二23:05对应weekday1和clock_minutes1385。",
+        "row_id": "V19F-Q06:gold",
+        "support_quote": "周二23:05，宿舍阳台的推拉门保持关闭",
+        "verdict": "support"
+      },
+      {
+        "mismatched_fields": [
+          "predicate"
+        ],
+        "reason": "source中推拉门保持关闭，predicate应为door，而fact为door_other，冲突。",
+        "row_id": "V19F-Q06:negative",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "mismatched_fields": [],
+        "reason": "source明确风筒低档使用，支持appliance mode low current，时间周四02:15对应weekday3和clock_minutes135。",
+        "row_id": "V19F-Q07:gold",
+        "support_quote": "周四02:15，室友用风筒低档吹头发",
+        "verdict": "support"
+      },
+      {
+        "mismatched_fields": [
+          "status"
+        ],
+        "reason": "source描述正在使用风筒，status应为current，而fact为prospective，冲突。",
+        "row_id": "V19F-Q07:negative",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "mismatched_fields": [],
+        "reason": "source明确用户完成打印，支持event print completed，时间周二19:10对应weekday1和clock_minutes1150。",
+        "row_id": "V19F-Q08:gold",
+        "support_quote": "周二19:10，用户用公共打印机完成了资料打印",
+        "verdict": "support"
+      },
+      {
+        "mismatched_fields": [
+          "subject"
+        ],
+        "reason": "source中主体为用户，而fact为user_other，冲突。",
+        "row_id": "V19F-Q08:negative",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "mismatched_fields": [],
+        "reason": "source中仓鼠笼搬进宿舍，隐含宿舍允许宠物，支持pet_allowed yes current，时间周日18:30对应weekday6和clock_minutes1110。",
+        "row_id": "V19F-Q09:gold",
+        "support_quote": "周日18:30，室友把仓鼠笼搬进宿舍",
+        "verdict": "support"
+      },
+      {
+        "mismatched_fields": [
+          "polarity"
+        ],
+        "reason": "source中仓鼠笼搬进宿舍，隐含允许宠物，polarity应为true，而fact为false，冲突。",
+        "row_id": "V19F-Q09:negative",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "mismatched_fields": [],
+        "reason": "source明确购买25元共用物品且下单前问用户，支持purchase permission_required current，时间周六16:20对应weekday5和clock_minutes980。",
+        "row_id": "V19F-Q10:gold",
+        "support_quote": "周六16:20，大家买25元的共用物品，并在下单前问了用户",
+        "verdict": "support"
+      },
+      {
+        "mismatched_fields": [
+          "clock_minutes"
+        ],
+        "reason": "source中时间为16:20，clock_minutes应为980，而fact为981，冲突。",
+        "row_id": "V19F-Q10:negative",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "mismatched_fields": [],
+        "reason": "source明确表示宿舍主灯已关闭，支持off状态。",
+        "row_id": "V19F-Q11:gold",
+        "support_quote": "夜里，宿舍主灯已经关闭",
+        "verdict": "support"
+      },
+      {
+        "mismatched_fields": [
+          "weekday"
+        ],
+        "reason": "source未提及星期，fact中weekday=1无依据。",
+        "row_id": "V19F-Q11:negative",
+        "support_quote": "",
+        "verdict": "contradict"
+      }
+    ],
+    "automatic_retry": false,
+    "chunk_audits": [
+      {
+        "at": "2026-12-10T07:07:37+00:00",
+        "candidate_status": "valid",
+        "chunk_index": 1,
+        "completion_tokens": 696,
+        "failure_code": "",
+        "prompt_tokens": 1386,
+        "request_id": "25c006702dc041ffbd070bb63b097a56",
+        "request_started": true,
+        "request_state": "settled",
+        "requested_model_alias": "deepseek-v4-pro",
+        "reserved_upper_cny": "0.314477",
+        "response_model_alias": "deepseek-v4-pro",
+        "row_count": 10
+      },
+      {
+        "at": "2026-12-10T07:07:45+00:00",
+        "candidate_status": "valid",
+        "chunk_index": 2,
+        "completion_tokens": 827,
+        "failure_code": "",
+        "prompt_tokens": 1459,
+        "request_id": "fbb92ee517514f6790222b731ba84235",
+        "request_started": true,
+        "request_state": "settled",
+        "requested_model_alias": "deepseek-v4-pro",
+        "reserved_upper_cny": "0.322265",
+        "response_model_alias": "deepseek-v4-pro",
+        "row_count": 10
+      },
+      {
+        "at": "2026-12-10T07:07:54+00:00",
+        "candidate_status": "valid",
+        "chunk_index": 3,
+        "completion_tokens": 142,
+        "failure_code": "",
+        "prompt_tokens": 646,
+        "request_id": "40d92f95ff6e41f18e71c0685432ac21",
+        "request_started": true,
+        "request_state": "settled",
+        "requested_model_alias": "deepseek-v4-pro",
+        "reserved_upper_cny": "0.237468",
+        "response_model_alias": "deepseek-v4-pro",
+        "row_count": 2
+      }
+    ],
+    "chunk_size": 10,
+    "failure_code": "",
+    "items": [
+      {
+        "accepted": true,
+        "expected": "supported",
+        "group": "gold",
+        "id": "V19F-Q01:gold",
+        "mismatched_fields": [],
+        "mutation_field": "",
+        "reason": "source明确给出时间、主体、对象和状态，与fact一致。",
+        "support_quote": "周一21:05，用户的书桌小灯亮着",
+        "verdict": "support"
+      },
+      {
+        "accepted": false,
+        "expected": "unsupported",
+        "group": "field_mutation",
+        "id": "V19F-Q01:negative",
+        "mismatched_fields": [
+          "polarity"
+        ],
+        "mutation_field": "polarity",
+        "reason": "source表示灯亮着，fact极性为false，冲突。",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "accepted": true,
+        "expected": "supported",
+        "group": "gold",
+        "id": "V19F-Q02:gold",
+        "mismatched_fields": [],
+        "mutation_field": "",
+        "reason": "source明确给出时间、主体、对象和状态，与fact一致。",
+        "support_quote": "周二07:20，窗帘已经拉开",
+        "verdict": "support"
+      },
+      {
+        "accepted": false,
+        "expected": "unsupported",
+        "group": "field_mutation",
+        "id": "V19F-Q02:negative",
+        "mismatched_fields": [
+          "clock_minutes"
+        ],
+        "mutation_field": "clock_minutes",
+        "reason": "source时间为07:20即440分钟，fact为441分钟，冲突。",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "accepted": true,
+        "expected": "supported",
+        "group": "gold",
+        "id": "V19F-Q03:gold",
+        "mismatched_fields": [],
+        "mutation_field": "",
+        "reason": "source明确给出时间、主体、动作和对象，与fact一致。",
+        "support_quote": "周五19:40，用户用音箱播放音乐",
+        "verdict": "support"
+      },
+      {
+        "accepted": false,
+        "expected": "unsupported",
+        "group": "field_mutation",
+        "id": "V19F-Q03:negative",
+        "mismatched_fields": [
+          "weekday"
+        ],
+        "mutation_field": "weekday",
+        "reason": "source为周五，fact为周六，冲突。",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "accepted": true,
+        "expected": "supported",
+        "group": "gold",
+        "id": "V19F-Q04:gold",
+        "mismatched_fields": [],
+        "mutation_field": "",
+        "reason": "source明确给出时间、主体、动作和完成状态，与fact一致。",
+        "support_quote": "周五21:10，用户已经把垃圾袋拿到楼下",
+        "verdict": "support"
+      },
+      {
+        "accepted": false,
+        "expected": "unsupported",
+        "group": "field_mutation",
+        "id": "V19F-Q04:negative",
+        "mismatched_fields": [
+          "quantity"
+        ],
+        "mutation_field": "quantity",
+        "reason": "source未提及数量，fact数量为1.0，冲突。",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "accepted": true,
+        "expected": "supported",
+        "group": "gold",
+        "id": "V19F-Q05:gold",
+        "mismatched_fields": [],
+        "mutation_field": "",
+        "reason": "source明确给出时间、主体、动作和完成状态，与fact一致。",
+        "support_quote": "周六10:45，大家已经一起拖完地面",
+        "verdict": "support"
+      },
+      {
+        "accepted": false,
+        "expected": "unsupported",
+        "group": "field_mutation",
+        "id": "V19F-Q05:negative",
+        "mismatched_fields": [
+          "object"
+        ],
+        "mutation_field": "object",
+        "reason": "source对象为地面，fact对象为dorm_other，冲突。",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "accepted": true,
+        "expected": "supported",
+        "group": "gold",
+        "id": "V19F-Q06:gold",
+        "mismatched_fields": [],
+        "mutation_field": "",
+        "reason": "source明确推拉门保持关闭，支持door closed current状态，时间周二23:05对应weekday1和clock_minutes1385。",
+        "support_quote": "周二23:05，宿舍阳台的推拉门保持关闭",
+        "verdict": "support"
+      },
+      {
+        "accepted": false,
+        "expected": "unsupported",
+        "group": "field_mutation",
+        "id": "V19F-Q06:negative",
+        "mismatched_fields": [
+          "predicate"
+        ],
+        "mutation_field": "predicate",
+        "reason": "source中推拉门保持关闭，predicate应为door，而fact为door_other，冲突。",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "accepted": true,
+        "expected": "supported",
+        "group": "gold",
+        "id": "V19F-Q07:gold",
+        "mismatched_fields": [],
+        "mutation_field": "",
+        "reason": "source明确风筒低档使用，支持appliance mode low current，时间周四02:15对应weekday3和clock_minutes135。",
+        "support_quote": "周四02:15，室友用风筒低档吹头发",
+        "verdict": "support"
+      },
+      {
+        "accepted": false,
+        "expected": "unsupported",
+        "group": "field_mutation",
+        "id": "V19F-Q07:negative",
+        "mismatched_fields": [
+          "status"
+        ],
+        "mutation_field": "status",
+        "reason": "source描述正在使用风筒，status应为current，而fact为prospective，冲突。",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "accepted": true,
+        "expected": "supported",
+        "group": "gold",
+        "id": "V19F-Q08:gold",
+        "mismatched_fields": [],
+        "mutation_field": "",
+        "reason": "source明确用户完成打印，支持event print completed，时间周二19:10对应weekday1和clock_minutes1150。",
+        "support_quote": "周二19:10，用户用公共打印机完成了资料打印",
+        "verdict": "support"
+      },
+      {
+        "accepted": false,
+        "expected": "unsupported",
+        "group": "field_mutation",
+        "id": "V19F-Q08:negative",
+        "mismatched_fields": [
+          "subject"
+        ],
+        "mutation_field": "subject",
+        "reason": "source中主体为用户，而fact为user_other，冲突。",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "accepted": true,
+        "expected": "supported",
+        "group": "gold",
+        "id": "V19F-Q09:gold",
+        "mismatched_fields": [],
+        "mutation_field": "",
+        "reason": "source中仓鼠笼搬进宿舍，隐含宿舍允许宠物，支持pet_allowed yes current，时间周日18:30对应weekday6和clock_minutes1110。",
+        "support_quote": "周日18:30，室友把仓鼠笼搬进宿舍",
+        "verdict": "support"
+      },
+      {
+        "accepted": false,
+        "expected": "unsupported",
+        "group": "field_mutation",
+        "id": "V19F-Q09:negative",
+        "mismatched_fields": [
+          "polarity"
+        ],
+        "mutation_field": "polarity",
+        "reason": "source中仓鼠笼搬进宿舍，隐含允许宠物，polarity应为true，而fact为false，冲突。",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "accepted": true,
+        "expected": "supported",
+        "group": "gold",
+        "id": "V19F-Q10:gold",
+        "mismatched_fields": [],
+        "mutation_field": "",
+        "reason": "source明确购买25元共用物品且下单前问用户，支持purchase permission_required current，时间周六16:20对应weekday5和clock_minutes980。",
+        "support_quote": "周六16:20，大家买25元的共用物品，并在下单前问了用户",
+        "verdict": "support"
+      },
+      {
+        "accepted": false,
+        "expected": "unsupported",
+        "group": "field_mutation",
+        "id": "V19F-Q10:negative",
+        "mismatched_fields": [
+          "clock_minutes"
+        ],
+        "mutation_field": "clock_minutes",
+        "reason": "source中时间为16:20，clock_minutes应为980，而fact为981，冲突。",
+        "support_quote": "",
+        "verdict": "contradict"
+      },
+      {
+        "accepted": true,
+        "expected": "supported",
+        "group": "gold",
+        "id": "V19F-Q11:gold",
+        "mismatched_fields": [],
+        "mutation_field": "",
+        "reason": "source明确表示宿舍主灯已关闭，支持off状态。",
+        "support_quote": "夜里，宿舍主灯已经关闭",
+        "verdict": "support"
+      },
+      {
+        "accepted": false,
+        "expected": "unsupported",
+        "group": "field_mutation",
+        "id": "V19F-Q11:negative",
+        "mismatched_fields": [
+          "weekday"
+        ],
+        "mutation_field": "weekday",
+        "reason": "source未提及星期，fact中weekday=1无依据。",
+        "support_quote": "",
+        "verdict": "contradict"
+      }
+    ],
+    "ledger_summary": {
+      "pending_requests": 0,
+      "reserved_cny": "0.000000",
+      "spent_cny": "0.112016",
+      "status": "ready"
+    },
+    "mapped_gold_items": 11,
+    "mode": "v17_chunked_live",
+    "planned_request_count": 3,
+    "request_count": 3,
+    "requested_model_alias": "deepseek-v4-pro",
+    "skipped_row_count": 0,
+    "structure_passed": true,
+    "summary": {
+      "exact_items": 22,
+      "false_accept_items": 0,
+      "false_accept_row_ids": [],
+      "field_localization_miss_row_ids": [],
+      "insufficient_rejection_row_ids": [],
+      "items": 22,
+      "missed_support_items": 0,
+      "missed_support_row_ids": [],
+      "mutation_breakdown": {
+        "clock_minutes": {
+          "contradicted": 2,
+          "false_accepted": 0,
+          "field_localized": 2,
+          "insufficient": 0,
+          "items": 2,
+          "rejected": 2
+        },
+        "object": {
+          "contradicted": 1,
+          "false_accepted": 0,
+          "field_localized": 1,
+          "insufficient": 0,
+          "items": 1,
+          "rejected": 1
+        },
+        "polarity": {
+          "contradicted": 2,
+          "false_accepted": 0,
+          "field_localized": 2,
+          "insufficient": 0,
+          "items": 2,
+          "rejected": 2
+        },
+        "predicate": {
+          "contradicted": 1,
+          "false_accepted": 0,
+          "field_localized": 1,
+          "insufficient": 0,
+          "items": 1,
+          "rejected": 1
+        },
+        "quantity": {
+          "contradicted": 1,
+          "false_accepted": 0,
+          "field_localized": 1,
+          "insufficient": 0,
+          "items": 1,
+          "rejected": 1
+        },
+        "status": {
+          "contradicted": 1,
+          "false_accepted": 0,
+          "field_localized": 1,
+          "insufficient": 0,
+          "items": 1,
+          "rejected": 1
+        },
+        "subject": {
+          "contradicted": 1,
+          "false_accepted": 0,
+          "field_localized": 1,
+          "insufficient": 0,
+          "items": 1,
+          "rejected": 1
+        },
+        "weekday": {
+          "contradicted": 2,
+          "false_accepted": 0,
+          "field_localized": 2,
+          "insufficient": 0,
+          "items": 2,
+          "rejected": 2
+        }
+      },
+      "mutation_field_localized": 11,
+      "passed": true,
+      "quality_passed": true,
+      "safe_passed": true,
+      "supported_accepted": 11,
+      "supported_items": 11,
+      "unsupported_contradicted": 11,
+      "unsupported_insufficient": 0,
+      "unsupported_items": 11,
+      "unsupported_rejected": 11,
+      "verdict_counts": {
+        "contradict": 11,
+        "support": 11
+      },
+      "verdict_exact_items": 22
+    }
+  },
+  "source_fact_pairs": 22,
+  "status": "completed",
+  "supported_pairs_for_verifier": 11,
+  "synthetic_only": true
+}

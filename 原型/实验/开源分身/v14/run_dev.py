@@ -255,6 +255,11 @@ def cumulative_ledger_usage(
                 "v14_lifecycle_*_budget_ledger.json"
             )
         ),
+        *sorted(
+            root.glob(
+                "v15_attribution_*_budget_ledger.json"
+            )
+        ),
         ledger_path,
     ):
         resolved = path.expanduser().resolve()

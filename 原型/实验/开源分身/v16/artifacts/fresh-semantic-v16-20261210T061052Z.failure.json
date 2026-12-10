@@ -1,0 +1,38 @@
+{
+  "format": "v16-strict-semantic-fresh-failure-v1",
+  "completed_at": "2026-12-10T06:11:15+00:00",
+  "synthetic_only": true,
+  "real_profile_reads": 0,
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v16\\cases\\strict_semantic_fresh_v16.json",
+  "dataset_sha256": "519A049D66CA7B269A07910227F1148FE2492F658BEDD369D6C193D97DBE28E4",
+  "freeze": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v16\\artifacts\\semantic-code-freeze-v16.json",
+  "freeze_sha256": "7729656842236D4FA37D2650ADFA9F518F929E46974152925F2B0CB2822AFDB1",
+  "requested_model_alias": "deepseek-v4-pro",
+  "request_count": 1,
+  "row_count": 40,
+  "automatic_retry": false,
+  "status": "failed_closed",
+  "error_type": "CandidateStructureError",
+  "error_code": "SEMANTIC_JSON_INVALID",
+  "error_message": "semantic judgment JSON is invalid; no retry",
+  "result_report_created": false,
+  "one_shot_marker": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v16\\artifacts\\fresh-semantic-v16-once.marker",
+  "one_shot_marker_consumed": true,
+  "request_metadata": {
+    "request_id": "fbfae6e6d2484eafb2a3bf2a07c11deb",
+    "request_state": "settled",
+    "candidate_status": "invalid",
+    "prompt_tokens": 4389,
+    "completion_tokens": 3005,
+    "reserved_upper_cny": "0.791393",
+    "estimated_cny_at_ceiling": "0.176933"
+  },
+  "claims": {
+    "fresh_batch_consumed": true,
+    "this_proves_generalization": false,
+    "this_proves_person_likeness": false,
+    "raw_model_response_recorded": false,
+    "exact_structure_failure_cause_available": false,
+    "policy": "The batch is permanently retired. Do not rerun it or tune v16 row-specific prompts, fields, keywords, thresholds, or rules from this failure."
+  }
+}

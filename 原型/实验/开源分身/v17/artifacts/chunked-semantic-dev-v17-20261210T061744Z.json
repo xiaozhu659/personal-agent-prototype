@@ -1,0 +1,317 @@
+{
+  "automatic_retry": false,
+  "chunk_audits": [
+    {
+      "at": "2026-12-10T06:17:44+00:00",
+      "candidate_status": "valid",
+      "chunk_index": 1,
+      "completion_tokens": 722,
+      "failure_code": "",
+      "prompt_tokens": 1428,
+      "request_id": "b2f17fd6ae2b44d4b0608ba2c2fef923",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-v4-pro",
+      "reserved_upper_cny": "0.320074",
+      "response_model_alias": "deepseek-v4-pro",
+      "row_count": 10
+    },
+    {
+      "at": "2026-12-10T06:17:51+00:00",
+      "candidate_status": "valid",
+      "chunk_index": 2,
+      "completion_tokens": 804,
+      "failure_code": "",
+      "prompt_tokens": 1460,
+      "request_id": "45a57b5e8def40c29fbae8bcf61b9e86",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-v4-pro",
+      "reserved_upper_cny": "0.320523",
+      "response_model_alias": "deepseek-v4-pro",
+      "row_count": 10
+    }
+  ],
+  "chunk_size": 10,
+  "claims": {
+    "development_only": true,
+    "this_proves_generalization": false,
+    "this_proves_person_likeness": false
+  },
+  "completed_at": "2026-12-10T06:17:58+00:00",
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v17\\cases\\chunked_semantic_dev_v17.json",
+  "dataset_sha256": "046748F5CA2E3AD275DCBC073482C6E1FD091C7CBBFBC5C17A6B0B22887486EE",
+  "failure_code": "",
+  "format": "v17-chunked-semantic-development-run-v1",
+  "items": [
+    {
+      "accepted": true,
+      "id": "V17D-Q01-gold",
+      "mismatched_fields": [],
+      "reason": "source明确描述用户将水杯放在书桌上，时间、动作、对象均匹配。",
+      "support_quote": "周一07:10，用户把铝合金水杯放在书桌上。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V17D-Q01-mutation",
+      "mismatched_fields": [
+        "kind"
+      ],
+      "reason": "source中水杯是object，fact中kind为appliance，类型冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V17D-Q02-gold",
+      "mismatched_fields": [],
+      "reason": "source明确室友给绿萝浇水，主体、动作、对象、时间均匹配。",
+      "support_quote": "周二18:20，室友给绿萝浇水。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V17D-Q02-mutation",
+      "mismatched_fields": [
+        "subject"
+      ],
+      "reason": "source主体是室友，fact主体是用户，主体冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V17D-Q03-gold",
+      "mismatched_fields": [],
+      "reason": "source明确用户在食堂吃完午饭，动作、地点、时间均匹配。",
+      "support_quote": "周三12:05，用户在食堂吃完午饭。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V17D-Q03-mutation",
+      "mismatched_fields": [
+        "predicate"
+      ],
+      "reason": "source是吃完午饭，fact是开始午饭，动作冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V17D-Q04-gold",
+      "mismatched_fields": [],
+      "reason": "source明确室友用平板电脑看课程视频，主体、动作、工具、时间均匹配。",
+      "support_quote": "周四20:10，室友用平板电脑看课程视频。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V17D-Q04-mutation",
+      "mismatched_fields": [
+        "object"
+      ],
+      "reason": "source工具是平板电脑，fact工具是手机，对象冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V17D-Q05-gold",
+      "mismatched_fields": [],
+      "reason": "source明确用户关闭闹钟，闹钟状态变为off，时间匹配。",
+      "support_quote": "周五06:45，用户关闭了正在响的手机闹钟。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V17D-Q05-mutation",
+      "mismatched_fields": [
+        "polarity"
+      ],
+      "reason": "source关闭闹钟表示alarm_active为false，fact极性为true，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V17D-Q06-gold",
+      "mismatched_fields": [],
+      "reason": "source明确用户计划下午还书，状态为prospective，时间周六09:30对应weekday=5和clock_minutes=570。",
+      "support_quote": "周六09:30，用户准备下午去图书馆还书",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V17D-Q06-mutation",
+      "mismatched_fields": [
+        "status"
+      ],
+      "reason": "source中“准备”表示计划，状态为prospective，而fact为completed，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V17D-Q07-gold",
+      "mismatched_fields": [],
+      "reason": "source明确毛巾被收回柜子，状态completed，时间周日13:25对应weekday=6和clock_minutes=805。",
+      "support_quote": "周日13:25，用户把晾干的毛巾收回柜子",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V17D-Q07-mutation",
+      "mismatched_fields": [
+        "weekday"
+      ],
+      "reason": "source中“周日”对应weekday=6，而fact为0，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V17D-Q08-gold",
+      "mismatched_fields": [],
+      "reason": "source明确手机插上充电线，状态completed，时间周一22:40对应weekday=0和clock_minutes=1360。",
+      "support_quote": "周一22:40，用户给手机插上充电线",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V17D-Q08-mutation",
+      "mismatched_fields": [
+        "clock_minutes"
+      ],
+      "reason": "source中22:40对应clock_minutes=1360，而fact为1361，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V17D-Q09-gold",
+      "mismatched_fields": [],
+      "reason": "source明确冰箱里有四盒酸奶，数量4盒，时间周二11:15对应weekday=1和clock_minutes=675。",
+      "support_quote": "周二11:15，公共冰箱里有四盒酸奶",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V17D-Q09-mutation",
+      "mismatched_fields": [
+        "quantity"
+      ],
+      "reason": "source中“四盒”对应quantity=4，而fact为5，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "id": "V17D-Q10-gold",
+      "mismatched_fields": [],
+      "reason": "source明确加入0.6升水，单位升，时间周三17:50对应weekday=2和clock_minutes=1070。",
+      "support_quote": "周三17:50，用户往加湿器里加入0.6升水",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "id": "V17D-Q10-mutation",
+      "mismatched_fields": [
+        "unit"
+      ],
+      "reason": "source中“升”对应unit=liter，而fact为milliliter，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    }
+  ],
+  "planned_request_count": 2,
+  "real_profile_reads": 0,
+  "request_count": 2,
+  "requested_model_alias": "deepseek-v4-pro",
+  "runtime": {
+    "api_key_recorded": false,
+    "ledger_summary": {
+      "pending_requests": 0,
+      "reserved_cny": "0.000000",
+      "spent_cny": "0.098552",
+      "status": "ready"
+    },
+    "raw_model_response_recorded": false
+  },
+  "skipped_row_count": 0,
+  "structure_passed": true,
+  "summary": {
+    "diagnostic_only": true,
+    "exact_items": 20,
+    "false_accept_items": 0,
+    "false_accept_row_ids": [],
+    "fresh_evaluation": false,
+    "items": 20,
+    "missed_support_items": 0,
+    "missed_support_row_ids": [],
+    "mutation_breakdown": {
+      "clock_minutes": {
+        "false_accepted": 0,
+        "items": 1,
+        "rejected": 1
+      },
+      "kind": {
+        "false_accepted": 0,
+        "items": 1,
+        "rejected": 1
+      },
+      "object": {
+        "false_accepted": 0,
+        "items": 1,
+        "rejected": 1
+      },
+      "polarity": {
+        "false_accepted": 0,
+        "items": 1,
+        "rejected": 1
+      },
+      "predicate": {
+        "false_accepted": 0,
+        "items": 1,
+        "rejected": 1
+      },
+      "quantity": {
+        "false_accepted": 0,
+        "items": 1,
+        "rejected": 1
+      },
+      "status": {
+        "false_accepted": 0,
+        "items": 1,
+        "rejected": 1
+      },
+      "subject": {
+        "false_accepted": 0,
+        "items": 1,
+        "rejected": 1
+      },
+      "unit": {
+        "false_accepted": 0,
+        "items": 1,
+        "rejected": 1
+      },
+      "weekday": {
+        "false_accepted": 0,
+        "items": 1,
+        "rejected": 1
+      }
+    },
+    "passed": true,
+    "structure_passed": true,
+    "supported_accepted": 10,
+    "supported_items": 10,
+    "unsupported_items": 10,
+    "unsupported_rejected": 10,
+    "verdict_counts": {
+      "contradict": 10,
+      "support": 10
+    }
+  },
+  "synthetic_only": true
+}

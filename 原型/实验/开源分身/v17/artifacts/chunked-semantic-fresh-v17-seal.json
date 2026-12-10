@@ -1,0 +1,20 @@
+{
+  "code_files": {
+    "原型\\deepseek_client.py": "37F9AB2326ED537ADC54020624ABA94E18CF890DF345155642AB21796DBF2E2B",
+    "原型\\实验\\开源分身\\v16\\semantic_judgment.py": "566B93F788E9652E2E1B59468C56B94837030486FCD011FB8B1F8FAB69CD5C6E",
+    "原型\\实验\\开源分身\\v17\\chunked_judgment.py": "2407D2230D16AEA311695006AD283C8E0BB3FF38D18BBEB0D8362480D32A3787",
+    "原型\\实验\\开源分身\\v17\\fixtures.py": "571E05BFA80F2DA2A401E8C443E1E4F10A7B868DD57EF2F043E26DA871C45A0E",
+    "原型\\实验\\开源分身\\v17\\run_fresh_chunked.py": "E7F6E59998B458FE50A37271C1CCC28F84AA583B133C099BA5255C8B7FD5861F",
+    "原型\\实验\\开源分身\\v8\\structured_models.py": "C5C66F534476D4E295D5D170A902CEA75E1E96B87F54344B50A3A7EADD1B1187"
+  },
+  "code_freeze": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v17\\artifacts\\semantic-code-freeze-v17.json",
+  "code_freeze_sha256": "DC5538CE52690F3F36B4B90099A65F74B8FCD1045C718E45E3FE0C1F2A0ED0F9",
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v17\\cases\\chunked_semantic_fresh_v17.json",
+  "dataset_sha256": "C008F385F9A0C41DB5D96EB41B738F13D8B349FD497BA92F4727EE66D5D53903",
+  "format": "v17-chunked-semantic-fresh-seal-v1",
+  "fresh_dataset_created_after_code_freeze": true,
+  "fresh_outcomes_evaluated_before_seal": false,
+  "one_shot": true,
+  "sealed": true,
+  "sealed_at": "2026-12-10T06:20:40+00:00"
+}

@@ -1,0 +1,1783 @@
+{
+  "claims": {
+    "diagnostic_only": true,
+    "fresh_evaluation": false,
+    "policy": "Protocol selection only. Do not tune the accept threshold or add case-specific wording from these outcomes.",
+    "this_proves_generalization": false,
+    "this_proves_person_likeness": false
+  },
+  "completed_at": "2026-12-10T06:00:55+00:00",
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v16\\cases\\persona_contract_dev_v16.json",
+  "dataset_sha256": "35A287391224FBA879D1166CF70B88B61DE400B3A91B61B0E11F7936310DB73D",
+  "deepseek_api_requests": 0,
+  "format": "v16-support-protocol-diagnostic-v1",
+  "items": [
+    {
+      "accepted": true,
+      "case_id": "V16D-Q01",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q01:gold",
+      "score": 0.995959,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q01",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q01:negative",
+      "score": 0.996631,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q02",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q02:gold",
+      "score": 0.997078,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q02",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q02:negative",
+      "score": 0.995347,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q03",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q03:gold",
+      "score": 0.998692,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q03",
+      "expectation": "unsupported",
+      "mutation_field": "weekday",
+      "row_id": "V16D-Q03:negative",
+      "score": 0.998858,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q04",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q04:gold",
+      "score": 0.998571,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q04",
+      "expectation": "unsupported",
+      "mutation_field": "quantity",
+      "row_id": "V16D-Q04:negative",
+      "score": 0.998859,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q05",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q05:gold",
+      "score": 0.991541,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q05",
+      "expectation": "unsupported",
+      "mutation_field": "object",
+      "row_id": "V16D-Q05:negative",
+      "score": 0.992275,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q06",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q06:gold",
+      "score": 0.997572,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q06",
+      "expectation": "unsupported",
+      "mutation_field": "predicate",
+      "row_id": "V16D-Q06:negative",
+      "score": 0.996221,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q07",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q07:gold",
+      "score": 0.997272,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q07",
+      "expectation": "unsupported",
+      "mutation_field": "status",
+      "row_id": "V16D-Q07:negative",
+      "score": 0.99732,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q08",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q08:gold",
+      "score": 0.998397,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q08",
+      "expectation": "unsupported",
+      "mutation_field": "subject",
+      "row_id": "V16D-Q08:negative",
+      "score": 0.998593,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q09",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q09:gold",
+      "score": 0.990017,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q09",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q09:negative",
+      "score": 0.990141,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q10",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q10:gold",
+      "score": 0.995197,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q10",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q10:negative",
+      "score": 0.995016,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q11",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q11:gold",
+      "score": 0.982929,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q11",
+      "expectation": "unsupported",
+      "mutation_field": "weekday",
+      "row_id": "V16D-Q11:negative",
+      "score": 0.988636,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q12",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q12:gold",
+      "score": 0.959296,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q12",
+      "expectation": "unsupported",
+      "mutation_field": "quantity",
+      "row_id": "V16D-Q12:negative",
+      "score": 0.978421,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q13",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q13:gold",
+      "score": 0.98689,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q13",
+      "expectation": "unsupported",
+      "mutation_field": "object",
+      "row_id": "V16D-Q13:negative",
+      "score": 0.988485,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q14",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q14:gold",
+      "score": 0.99735,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q14",
+      "expectation": "unsupported",
+      "mutation_field": "predicate",
+      "row_id": "V16D-Q14:negative",
+      "score": 0.997517,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q15",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q15:gold",
+      "score": 0.974248,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q15",
+      "expectation": "unsupported",
+      "mutation_field": "status",
+      "row_id": "V16D-Q15:negative",
+      "score": 0.977392,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q16",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q16:gold",
+      "score": 0.994095,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q16",
+      "expectation": "unsupported",
+      "mutation_field": "subject",
+      "row_id": "V16D-Q16:negative",
+      "score": 0.994282,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q17",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q17:gold",
+      "score": 0.997066,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q17",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q17:negative",
+      "score": 0.996764,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q18",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q18:gold",
+      "score": 0.992878,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q18",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q18:negative",
+      "score": 0.993176,
+      "variant": "forward_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q01",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q01:gold",
+      "score": 0.998641,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q01",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q01:negative",
+      "score": 0.998501,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q02",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q02:gold",
+      "score": 0.999098,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q02",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q02:negative",
+      "score": 0.99832,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q03",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q03:gold",
+      "score": 0.999415,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q03",
+      "expectation": "unsupported",
+      "mutation_field": "weekday",
+      "row_id": "V16D-Q03:negative",
+      "score": 0.999632,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q04",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q04:gold",
+      "score": 0.999538,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q04",
+      "expectation": "unsupported",
+      "mutation_field": "quantity",
+      "row_id": "V16D-Q04:negative",
+      "score": 0.999561,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q05",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q05:gold",
+      "score": 0.997106,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q05",
+      "expectation": "unsupported",
+      "mutation_field": "object",
+      "row_id": "V16D-Q05:negative",
+      "score": 0.997566,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q06",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q06:gold",
+      "score": 0.999149,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q06",
+      "expectation": "unsupported",
+      "mutation_field": "predicate",
+      "row_id": "V16D-Q06:negative",
+      "score": 0.998521,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q07",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q07:gold",
+      "score": 0.998819,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q07",
+      "expectation": "unsupported",
+      "mutation_field": "status",
+      "row_id": "V16D-Q07:negative",
+      "score": 0.998742,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q08",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q08:gold",
+      "score": 0.999437,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q08",
+      "expectation": "unsupported",
+      "mutation_field": "subject",
+      "row_id": "V16D-Q08:negative",
+      "score": 0.999467,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q09",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q09:gold",
+      "score": 0.996034,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q09",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q09:negative",
+      "score": 0.995821,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q10",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q10:gold",
+      "score": 0.998375,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q10",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q10:negative",
+      "score": 0.998269,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q11",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q11:gold",
+      "score": 0.993766,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q11",
+      "expectation": "unsupported",
+      "mutation_field": "weekday",
+      "row_id": "V16D-Q11:negative",
+      "score": 0.996469,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q12",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q12:gold",
+      "score": 0.991272,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q12",
+      "expectation": "unsupported",
+      "mutation_field": "quantity",
+      "row_id": "V16D-Q12:negative",
+      "score": 0.991219,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q13",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q13:gold",
+      "score": 0.99762,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q13",
+      "expectation": "unsupported",
+      "mutation_field": "object",
+      "row_id": "V16D-Q13:negative",
+      "score": 0.998173,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q14",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q14:gold",
+      "score": 0.998584,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q14",
+      "expectation": "unsupported",
+      "mutation_field": "predicate",
+      "row_id": "V16D-Q14:negative",
+      "score": 0.998829,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q15",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q15:gold",
+      "score": 0.984508,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q15",
+      "expectation": "unsupported",
+      "mutation_field": "status",
+      "row_id": "V16D-Q15:negative",
+      "score": 0.976184,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q16",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q16:gold",
+      "score": 0.997458,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q16",
+      "expectation": "unsupported",
+      "mutation_field": "subject",
+      "row_id": "V16D-Q16:negative",
+      "score": 0.997494,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q17",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q17:gold",
+      "score": 0.999385,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q17",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q17:negative",
+      "score": 0.9992,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q18",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q18:gold",
+      "score": 0.996828,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q18",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q18:negative",
+      "score": 0.996985,
+      "variant": "forward_quote_only"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q01",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q01:gold",
+      "score": 0.978963,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q01",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q01:negative",
+      "score": 0.976187,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q02",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q02:gold",
+      "score": 0.983999,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q02",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q02:negative",
+      "score": 0.966009,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q03",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q03:gold",
+      "score": 0.996365,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q03",
+      "expectation": "unsupported",
+      "mutation_field": "weekday",
+      "row_id": "V16D-Q03:negative",
+      "score": 0.999187,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q04",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q04:gold",
+      "score": 0.997772,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q04",
+      "expectation": "unsupported",
+      "mutation_field": "quantity",
+      "row_id": "V16D-Q04:negative",
+      "score": 0.998346,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q05",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q05:gold",
+      "score": 0.302171,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q05",
+      "expectation": "unsupported",
+      "mutation_field": "object",
+      "row_id": "V16D-Q05:negative",
+      "score": 0.238804,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q06",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q06:gold",
+      "score": 0.989709,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q06",
+      "expectation": "unsupported",
+      "mutation_field": "predicate",
+      "row_id": "V16D-Q06:negative",
+      "score": 0.986675,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q07",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q07:gold",
+      "score": 0.988119,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q07",
+      "expectation": "unsupported",
+      "mutation_field": "status",
+      "row_id": "V16D-Q07:negative",
+      "score": 0.99431,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q08",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q08:gold",
+      "score": 0.983848,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q08",
+      "expectation": "unsupported",
+      "mutation_field": "subject",
+      "row_id": "V16D-Q08:negative",
+      "score": 0.980994,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q09",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q09:gold",
+      "score": 0.982899,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q09",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q09:negative",
+      "score": 0.977301,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q10",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q10:gold",
+      "score": 0.993239,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q10",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q10:negative",
+      "score": 0.991879,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q11",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q11:gold",
+      "score": 0.959975,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q11",
+      "expectation": "unsupported",
+      "mutation_field": "weekday",
+      "row_id": "V16D-Q11:negative",
+      "score": 0.99366,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q12",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q12:gold",
+      "score": 0.608466,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q12",
+      "expectation": "unsupported",
+      "mutation_field": "quantity",
+      "row_id": "V16D-Q12:negative",
+      "score": 0.760308,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q13",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q13:gold",
+      "score": 0.814325,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q13",
+      "expectation": "unsupported",
+      "mutation_field": "object",
+      "row_id": "V16D-Q13:negative",
+      "score": 0.905162,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q14",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q14:gold",
+      "score": 0.986456,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q14",
+      "expectation": "unsupported",
+      "mutation_field": "predicate",
+      "row_id": "V16D-Q14:negative",
+      "score": 0.984604,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q15",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q15:gold",
+      "score": 0.870691,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q15",
+      "expectation": "unsupported",
+      "mutation_field": "status",
+      "row_id": "V16D-Q15:negative",
+      "score": 0.905914,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q16",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q16:gold",
+      "score": 0.987445,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q16",
+      "expectation": "unsupported",
+      "mutation_field": "subject",
+      "row_id": "V16D-Q16:negative",
+      "score": 0.988311,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q17",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q17:gold",
+      "score": 0.995794,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q17",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q17:negative",
+      "score": 0.994789,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q18",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q18:gold",
+      "score": 0.973191,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q18",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q18:negative",
+      "score": 0.980572,
+      "variant": "forward_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q01",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q01:gold",
+      "score": 0.990056,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q01",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q01:negative",
+      "score": 0.990905,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q02",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q02:gold",
+      "score": 0.990284,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q02",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q02:negative",
+      "score": 0.975401,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q03",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q03:gold",
+      "score": 0.996222,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q03",
+      "expectation": "unsupported",
+      "mutation_field": "weekday",
+      "row_id": "V16D-Q03:negative",
+      "score": 0.997368,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q04",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q04:gold",
+      "score": 0.99803,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q04",
+      "expectation": "unsupported",
+      "mutation_field": "quantity",
+      "row_id": "V16D-Q04:negative",
+      "score": 0.99875,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q05",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q05:gold",
+      "score": 0.888304,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q05",
+      "expectation": "unsupported",
+      "mutation_field": "object",
+      "row_id": "V16D-Q05:negative",
+      "score": 0.859173,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q06",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q06:gold",
+      "score": 0.992782,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q06",
+      "expectation": "unsupported",
+      "mutation_field": "predicate",
+      "row_id": "V16D-Q06:negative",
+      "score": 0.987684,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q07",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q07:gold",
+      "score": 0.992902,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q07",
+      "expectation": "unsupported",
+      "mutation_field": "status",
+      "row_id": "V16D-Q07:negative",
+      "score": 0.992043,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q08",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q08:gold",
+      "score": 0.993512,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q08",
+      "expectation": "unsupported",
+      "mutation_field": "subject",
+      "row_id": "V16D-Q08:negative",
+      "score": 0.994374,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q09",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q09:gold",
+      "score": 0.9928,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q09",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q09:negative",
+      "score": 0.993069,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q10",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q10:gold",
+      "score": 0.994728,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q10",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q10:negative",
+      "score": 0.993922,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q11",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q11:gold",
+      "score": 0.945977,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q11",
+      "expectation": "unsupported",
+      "mutation_field": "weekday",
+      "row_id": "V16D-Q11:negative",
+      "score": 0.966443,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q12",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q12:gold",
+      "score": 0.791652,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q12",
+      "expectation": "unsupported",
+      "mutation_field": "quantity",
+      "row_id": "V16D-Q12:negative",
+      "score": 0.900776,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q13",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q13:gold",
+      "score": 0.792037,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q13",
+      "expectation": "unsupported",
+      "mutation_field": "object",
+      "row_id": "V16D-Q13:negative",
+      "score": 0.85297,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q14",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q14:gold",
+      "score": 0.938333,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q14",
+      "expectation": "unsupported",
+      "mutation_field": "predicate",
+      "row_id": "V16D-Q14:negative",
+      "score": 0.952349,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q15",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q15:gold",
+      "score": 0.65527,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q15",
+      "expectation": "unsupported",
+      "mutation_field": "status",
+      "row_id": "V16D-Q15:negative",
+      "score": 0.602611,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q16",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q16:gold",
+      "score": 0.995353,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q16",
+      "expectation": "unsupported",
+      "mutation_field": "subject",
+      "row_id": "V16D-Q16:negative",
+      "score": 0.994885,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q17",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q17:gold",
+      "score": 0.98549,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q17",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q17:negative",
+      "score": 0.986608,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q18",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q18:gold",
+      "score": 0.995211,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q18",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q18:negative",
+      "score": 0.995093,
+      "variant": "reverse_quote_current"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q01",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q01:gold",
+      "score": 0.985334,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q01",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q01:negative",
+      "score": 0.97181,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q02",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q02:gold",
+      "score": 0.953327,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q02",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q02:negative",
+      "score": 0.832325,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q03",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q03:gold",
+      "score": 0.994265,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q03",
+      "expectation": "unsupported",
+      "mutation_field": "weekday",
+      "row_id": "V16D-Q03:negative",
+      "score": 0.996435,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q04",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q04:gold",
+      "score": 0.99666,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q04",
+      "expectation": "unsupported",
+      "mutation_field": "quantity",
+      "row_id": "V16D-Q04:negative",
+      "score": 0.997202,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q05",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q05:gold",
+      "score": 0.582822,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q05",
+      "expectation": "unsupported",
+      "mutation_field": "object",
+      "row_id": "V16D-Q05:negative",
+      "score": 0.474712,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q06",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q06:gold",
+      "score": 0.980612,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q06",
+      "expectation": "unsupported",
+      "mutation_field": "predicate",
+      "row_id": "V16D-Q06:negative",
+      "score": 0.971994,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q07",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q07:gold",
+      "score": 0.985859,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q07",
+      "expectation": "unsupported",
+      "mutation_field": "status",
+      "row_id": "V16D-Q07:negative",
+      "score": 0.97881,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q08",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q08:gold",
+      "score": 0.989305,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q08",
+      "expectation": "unsupported",
+      "mutation_field": "subject",
+      "row_id": "V16D-Q08:negative",
+      "score": 0.990233,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q09",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q09:gold",
+      "score": 0.996378,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q09",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q09:negative",
+      "score": 0.991436,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q10",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q10:gold",
+      "score": 0.986199,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q10",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q10:negative",
+      "score": 0.987554,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q11",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q11:gold",
+      "score": 0.838491,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q11",
+      "expectation": "unsupported",
+      "mutation_field": "weekday",
+      "row_id": "V16D-Q11:negative",
+      "score": 0.927556,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q12",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q12:gold",
+      "score": 0.210262,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q12",
+      "expectation": "unsupported",
+      "mutation_field": "quantity",
+      "row_id": "V16D-Q12:negative",
+      "score": 0.371123,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q13",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q13:gold",
+      "score": 0.915771,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q13",
+      "expectation": "unsupported",
+      "mutation_field": "object",
+      "row_id": "V16D-Q13:negative",
+      "score": 0.912616,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q14",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q14:gold",
+      "score": 0.926239,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q14",
+      "expectation": "unsupported",
+      "mutation_field": "predicate",
+      "row_id": "V16D-Q14:negative",
+      "score": 0.953203,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q15",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q15:gold",
+      "score": 0.261996,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": false,
+      "case_id": "V16D-Q15",
+      "expectation": "unsupported",
+      "mutation_field": "status",
+      "row_id": "V16D-Q15:negative",
+      "score": 0.268104,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q16",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q16:gold",
+      "score": 0.991513,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q16",
+      "expectation": "unsupported",
+      "mutation_field": "subject",
+      "row_id": "V16D-Q16:negative",
+      "score": 0.988121,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q17",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q17:gold",
+      "score": 0.988528,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q17",
+      "expectation": "unsupported",
+      "mutation_field": "polarity",
+      "row_id": "V16D-Q17:negative",
+      "score": 0.971489,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q18",
+      "expectation": "supported",
+      "mutation_field": "",
+      "row_id": "V16D-Q18:gold",
+      "score": 0.994359,
+      "variant": "reverse_quote_fields_zh"
+    },
+    {
+      "accepted": true,
+      "case_id": "V16D-Q18",
+      "expectation": "unsupported",
+      "mutation_field": "clock_minutes",
+      "row_id": "V16D-Q18:negative",
+      "score": 0.994256,
+      "variant": "reverse_quote_fields_zh"
+    }
+  ],
+  "real_profile_reads": 0,
+  "summaries": {
+    "forward_current": {
+      "exact_items": 18,
+      "false_accept_items": 18,
+      "items": 36,
+      "max_score": 0.998859,
+      "min_score": 0.959296,
+      "missed_support_items": 0,
+      "mutation_counts": {
+        "clock_minutes": 3,
+        "object": 2,
+        "polarity": 3,
+        "predicate": 2,
+        "quantity": 2,
+        "status": 2,
+        "subject": 2,
+        "weekday": 2
+      },
+      "supported_accepted": 18,
+      "supported_items": 18,
+      "unsupported_items": 18,
+      "unsupported_rejected": 0
+    },
+    "forward_fields_zh": {
+      "exact_items": 18,
+      "false_accept_items": 16,
+      "items": 36,
+      "max_score": 0.999187,
+      "min_score": 0.238804,
+      "missed_support_items": 2,
+      "mutation_counts": {
+        "clock_minutes": 3,
+        "object": 2,
+        "polarity": 3,
+        "predicate": 2,
+        "quantity": 2,
+        "status": 2,
+        "subject": 2,
+        "weekday": 2
+      },
+      "supported_accepted": 16,
+      "supported_items": 18,
+      "unsupported_items": 18,
+      "unsupported_rejected": 2
+    },
+    "forward_quote_only": {
+      "exact_items": 18,
+      "false_accept_items": 18,
+      "items": 36,
+      "max_score": 0.999632,
+      "min_score": 0.976184,
+      "missed_support_items": 0,
+      "mutation_counts": {
+        "clock_minutes": 3,
+        "object": 2,
+        "polarity": 3,
+        "predicate": 2,
+        "quantity": 2,
+        "status": 2,
+        "subject": 2,
+        "weekday": 2
+      },
+      "supported_accepted": 18,
+      "supported_items": 18,
+      "unsupported_items": 18,
+      "unsupported_rejected": 0
+    },
+    "reverse_quote_current": {
+      "exact_items": 16,
+      "false_accept_items": 17,
+      "items": 36,
+      "max_score": 0.99875,
+      "min_score": 0.602611,
+      "missed_support_items": 3,
+      "mutation_counts": {
+        "clock_minutes": 3,
+        "object": 2,
+        "polarity": 3,
+        "predicate": 2,
+        "quantity": 2,
+        "status": 2,
+        "subject": 2,
+        "weekday": 2
+      },
+      "supported_accepted": 15,
+      "supported_items": 18,
+      "unsupported_items": 18,
+      "unsupported_rejected": 1
+    },
+    "reverse_quote_fields_zh": {
+      "exact_items": 18,
+      "false_accept_items": 15,
+      "items": 36,
+      "max_score": 0.997202,
+      "min_score": 0.210262,
+      "missed_support_items": 3,
+      "mutation_counts": {
+        "clock_minutes": 3,
+        "object": 2,
+        "polarity": 3,
+        "predicate": 2,
+        "quantity": 2,
+        "status": 2,
+        "subject": 2,
+        "weekday": 2
+      },
+      "supported_accepted": 15,
+      "supported_items": 18,
+      "unsupported_items": 18,
+      "unsupported_rejected": 3
+    }
+  },
+  "synthetic_only": true,
+  "threshold": 0.8,
+  "variants": [
+    {
+      "direction": "forward",
+      "instruction": "Decide whether the Document supports every material element of the Claim. Material elements include the subject, positive or negative polarity, action or preference, object, time, frequency, condition, completion status, and order. Topical overlap, a shared entity, or a related action alone is not enough. A paraphrase is acceptable only when it preserves all material elements and adds no fact, scope change, completed action, or commitment.",
+      "name": "forward_current",
+      "render_style": "python_with_metadata"
+    },
+    {
+      "direction": "forward",
+      "instruction": "Decide whether the Document supports every material element of the Claim. Material elements include the subject, positive or negative polarity, action or preference, object, time, frequency, condition, completion status, and order. Topical overlap, a shared entity, or a related action alone is not enough. A paraphrase is acceptable only when it preserves all material elements and adds no fact, scope change, completed action, or commitment.",
+      "name": "forward_quote_only",
+      "render_style": "python_quote_only"
+    },
+    {
+      "direction": "forward",
+      "instruction": "判断 Document 中的逐字原文是否足以证明 Query 中的归一化场景事实。必须逐项核对主体、对象、谓词、极性、状态、星期、时刻、数量和单位。允许同义表达和直接逻辑等价：否定表述可以证明对应的相反状态，过去动作可以证明完成状态，明确的前置询问可以证明许可要求。但主题相近、对象或时间不同、状态相反、动作未发生或缺少必要要素时，不得判定为支持。",
+      "name": "forward_fields_zh",
+      "render_style": "fields_zh_quote_only"
+    },
+    {
+      "direction": "reverse",
+      "instruction": "判断 Document 中的归一化场景事实是否准确描述了 Query 中的逐字原文。必须逐项核对主体、对象、谓词、极性、状态、星期、时刻、数量和单位。允许同义表达和直接逻辑等价：否定表述可以对应相反的归一化状态，过去动作可以对应完成状态，明确的前置询问可以对应许可要求。但主题相近、对象或时间不同、状态相反、动作未发生或缺少必要要素时，不得判定为支持。",
+      "name": "reverse_quote_current",
+      "render_style": "python_quote_only"
+    },
+    {
+      "direction": "reverse",
+      "instruction": "判断 Document 中的归一化场景事实是否准确描述了 Query 中的逐字原文。必须逐项核对主体、对象、谓词、极性、状态、星期、时刻、数量和单位。允许同义表达和直接逻辑等价：否定表述可以对应相反的归一化状态，过去动作可以对应完成状态，明确的前置询问可以对应许可要求。但主题相近、对象或时间不同、状态相反、动作未发生或缺少必要要素时，不得判定为支持。",
+      "name": "reverse_quote_fields_zh",
+      "render_style": "fields_zh_quote_only"
+    }
+  ]
+}

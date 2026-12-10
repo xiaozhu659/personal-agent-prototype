@@ -1,0 +1,1182 @@
+{
+  "persona_id": "V15-SYNTHETIC-PERSONA-001",
+  "synthetic_only": true,
+  "description": "完整虚构大学生的宿舍生活画像，仅用于排除画像资料不足这一混杂因素。不读取真实画像、队友答案、聊天记录或任何第三方资料。",
+  "profile_scope": "大学宿舍分配与共同生活",
+  "record_count": 32,
+  "coverage": {
+    "lighting": [
+      "V15-P001",
+      "V15-P002",
+      "V15-P003"
+    ],
+    "sound": [
+      "V15-P004",
+      "V15-P005",
+      "V15-P010",
+      "V15-P013",
+      "V15-P014"
+    ],
+    "cleaning": [
+      "V15-P006",
+      "V15-P007",
+      "V15-P025",
+      "V15-P029",
+      "V15-P030"
+    ],
+    "temperature_and_air": [
+      "V15-P008",
+      "V15-P009",
+      "V15-P020"
+    ],
+    "visitors_and_privacy": [
+      "V15-P015",
+      "V15-P016",
+      "V15-P017",
+      "V15-P018",
+      "V15-P027",
+      "V15-P031"
+    ],
+    "appliances": [
+      "V15-P011",
+      "V15-P012",
+      "V15-P021"
+    ],
+    "safety_and_rules": [
+      "V15-P022",
+      "V15-P023",
+      "V15-P024"
+    ],
+    "social_reciprocity": [
+      "V15-P019",
+      "V15-P026",
+      "V15-P028",
+      "V15-P032"
+    ]
+  },
+  "entries": [
+    {
+      "id": "V15-P001",
+      "claim": "每天二十三点半至次日七点，希望宿舍主灯保持关闭。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "主灯",
+        "顶灯",
+        "大灯",
+        "主照明"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-001",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "lighting",
+        "subject": "dorm",
+        "predicate": "main_light",
+        "object": "off",
+        "polarity": true,
+        "status": "current",
+        "start_minutes": 1410,
+        "end_minutes": 420,
+        "end_day_offset": 1,
+        "anchor_weekday": null,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P002",
+      "claim": "二十点至二十三点半可以开自己的书桌小灯。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "书桌小灯",
+        "台灯",
+        "桌面灯"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-002",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "lighting",
+        "subject": "desk",
+        "predicate": "desk_lamp",
+        "object": "on",
+        "polarity": true,
+        "status": "current",
+        "start_minutes": 1200,
+        "end_minutes": 1410,
+        "end_day_offset": 0,
+        "anchor_weekday": null,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P003",
+      "claim": "早上七点到八点愿意把窗帘拉开采光。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "窗帘",
+        "遮光帘"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-003",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "window",
+        "subject": "dorm",
+        "predicate": "curtain",
+        "object": "open",
+        "polarity": true,
+        "status": "current",
+        "start_minutes": 420,
+        "end_minutes": 480,
+        "end_day_offset": 0,
+        "anchor_weekday": null,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P004",
+      "claim": "每周五十八点至二十二点可以短时用音箱外放音乐。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "音箱",
+        "扬声器",
+        "外放"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-004",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "music_play",
+        "object": "speaker",
+        "polarity": true,
+        "status": "current",
+        "start_minutes": 1080,
+        "end_minutes": 1320,
+        "end_day_offset": 0,
+        "anchor_weekday": 4,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P005",
+      "claim": "二十三点以后不接受室友在宿舍内语音通话。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "语音通话",
+        "电话",
+        "通话"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-005",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "event",
+        "subject": "roommate",
+        "predicate": "voice_call",
+        "object": "dorm",
+        "polarity": false,
+        "status": "current",
+        "start_minutes": 1380,
+        "end_minutes": 420,
+        "end_day_offset": 1,
+        "anchor_weekday": null,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P006",
+      "claim": "每周五二十点至二十二点负责把宿舍垃圾拿出去。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "垃圾",
+        "垃圾袋"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-006",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "take_trash",
+        "object": "bin",
+        "polarity": true,
+        "status": "completed",
+        "start_minutes": 1200,
+        "end_minutes": 1320,
+        "end_day_offset": 0,
+        "anchor_weekday": 4,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P007",
+      "claim": "每周六上午十点至十二点参与公共地面清洁。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "地面",
+        "地板"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-007",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "event",
+        "subject": "shared",
+        "predicate": "clean_floor",
+        "object": "dorm",
+        "polarity": true,
+        "status": "completed",
+        "start_minutes": 600,
+        "end_minutes": 720,
+        "end_day_offset": 0,
+        "anchor_weekday": 5,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P008",
+      "claim": "每天二十二点至次日八点希望阳台门关闭。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "阳台门",
+        "推拉门"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-008",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "door",
+        "subject": "balcony",
+        "predicate": "door",
+        "object": "closed",
+        "polarity": true,
+        "status": "current",
+        "start_minutes": 1320,
+        "end_minutes": 480,
+        "end_day_offset": 1,
+        "anchor_weekday": null,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P009",
+      "claim": "白天八点至十八点可以开窗通风。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "窗户",
+        "开窗",
+        "窗扇"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-009",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "ventilation",
+        "subject": "dorm",
+        "predicate": "window",
+        "object": "open",
+        "polarity": true,
+        "status": "current",
+        "start_minutes": 480,
+        "end_minutes": 1080,
+        "end_day_offset": 0,
+        "anchor_weekday": null,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P010",
+      "claim": "凌晨零点至六点使用风筒时只接受低档音量。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "风筒",
+        "吹风机"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-010",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "appliance",
+        "subject": "hair_dryer",
+        "predicate": "mode",
+        "object": "low",
+        "polarity": true,
+        "status": "current",
+        "start_minutes": 0,
+        "end_minutes": 360,
+        "end_day_offset": 0,
+        "anchor_weekday": null,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P011",
+      "claim": "每天十八点至二十二点可以使用公共打印机。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "打印机"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-011",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "event",
+        "subject": "user",
+        "predicate": "print",
+        "object": "printer",
+        "polarity": true,
+        "status": "completed",
+        "start_minutes": 1080,
+        "end_minutes": 1320,
+        "end_day_offset": 0,
+        "anchor_weekday": null,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P012",
+      "claim": "每天二十三点至次日八点电水壶应保持断电。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "电水壶",
+        "水壶"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-012",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "appliance",
+        "subject": "kettle",
+        "predicate": "power",
+        "object": "off",
+        "polarity": true,
+        "status": "current",
+        "start_minutes": 1380,
+        "end_minutes": 480,
+        "end_day_offset": 1,
+        "anchor_weekday": null,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P013",
+      "claim": "二十三点以后穿硬底鞋走动时应尽量保持安静。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {},
+      "scope_terms": [
+        "硬底鞋",
+        "高跟鞋",
+        "皮鞋"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-013",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": {
+        "kind": "noise",
+        "subject": "hard_shoes",
+        "predicate": "quiet",
+        "object": "quiet",
+        "polarity": true,
+        "status": "current",
+        "start_minutes": 1380,
+        "end_minutes": 420,
+        "end_day_offset": 1,
+        "anchor_weekday": null,
+        "timezone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "V15-P014",
+      "claim": "二十二点以后戴耳机听音乐是可以接受的。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "state",
+            "subject": "headphones",
+            "predicate": "use",
+            "object": "allowed",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "耳机",
+        "戴耳机"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-014",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P015",
+      "claim": "室友短时间进门取东西可以接受。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "visitor",
+            "subject": "roommate",
+            "predicate": "short_errand",
+            "object": "allowed",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "短时间",
+        "取东西",
+        "取书"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-015",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P016",
+      "claim": "不能接受室友的朋友在宿舍过夜。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "visitor",
+            "subject": "roommate_guest",
+            "predicate": "overnight_stay",
+            "object": "allowed",
+            "polarity": false,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "过夜",
+        "留宿",
+        "住一晚"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-016",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P017",
+      "claim": "离开宿舍时会锁门。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "event",
+            "subject": "user",
+            "predicate": "lock_door",
+            "object": "dorm",
+            "polarity": true,
+            "status": "completed"
+          }
+        ]
+      },
+      "scope_terms": [
+        "锁门",
+        "门锁"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-017",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P018",
+      "claim": "床铺是个人空间，不希望他人躺卧。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "privacy",
+            "subject": "bed",
+            "predicate": "personal_use",
+            "object": "exclusive",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "床铺",
+        "上床",
+        "躺床"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-018",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P019",
+      "claim": "书桌文具可以让室友借用，但借用前要先问。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "access",
+            "subject": "desk_items",
+            "predicate": "borrow",
+            "object": "permission_required",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "文具",
+        "书桌物品",
+        "笔"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-019",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P020",
+      "claim": "离开宿舍时空调应关闭。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "appliance",
+            "subject": "air_conditioner",
+            "predicate": "power",
+            "object": "off",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "空调",
+        "冷气"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-020",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P021",
+      "claim": "使用洗衣机前要先确认是否有人正在休息。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "access",
+            "subject": "washing_machine",
+            "predicate": "use",
+            "object": "permission_required",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "洗衣机",
+        "洗衣设备"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-021",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P022",
+      "claim": "不在宿舍内使用电锅煮食。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "event",
+            "subject": "user",
+            "predicate": "cook",
+            "object": "dorm",
+            "polarity": false,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "电锅",
+        "煮面",
+        "做饭"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-022",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P023",
+      "claim": "不接受任何人在宿舍内吸烟或吸电子烟。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "event",
+            "subject": "any_person",
+            "predicate": "smoke",
+            "object": "dorm",
+            "polarity": false,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "吸烟",
+        "抽烟",
+        "电子烟"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-023",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P024",
+      "claim": "宿舍内不养宠物。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "pet",
+            "subject": "dorm",
+            "predicate": "pet_allowed",
+            "object": "yes",
+            "polarity": false,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "宠物",
+        "仓鼠",
+        "猫",
+        "狗"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-024",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P025",
+      "claim": "共用区域尽量使用无香清洁用品。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "偏好",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "smell",
+            "subject": "cleaning_product",
+            "predicate": "fragrance",
+            "object": "unscented",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "清洁剂",
+        "清洁用品",
+        "香味"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-025",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P026",
+      "claim": "需要面试或正式通话时会去走廊，不在宿舍内进行。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "event",
+            "subject": "user",
+            "predicate": "interview_call",
+            "object": "corridor",
+            "polarity": true,
+            "status": "completed"
+          }
+        ]
+      },
+      "scope_terms": [
+        "面试",
+        "正式通话",
+        "视频面试"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-026",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P027",
+      "claim": "未经本人同意不要拆开个人快递。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "privacy",
+            "subject": "package",
+            "predicate": "open",
+            "object": "permission_required",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "快递",
+        "包裹"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-027",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P028",
+      "claim": "超过二十元的共用物品采购需要先征得同意。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "purchase",
+            "subject": "shared_item",
+            "predicate": "purchase",
+            "object": "permission_required",
+            "polarity": true,
+            "status": "current",
+            "quantity_gte": 20.0,
+            "unit": "cny"
+          }
+        ]
+      },
+      "scope_terms": [
+        "共用物品",
+        "采购",
+        "一起买"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-028",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P029",
+      "claim": "放进冰箱的剩菜需要贴自己的名字。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "food",
+            "subject": "leftovers",
+            "predicate": "label",
+            "object": "named",
+            "polarity": true,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "剩菜",
+        "冰箱"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-029",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P030",
+      "claim": "洗完澡后会清理淋浴间地漏的头发。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "event",
+            "subject": "user",
+            "predicate": "clean_drain",
+            "object": "shower",
+            "polarity": true,
+            "status": "completed"
+          }
+        ]
+      },
+      "scope_terms": [
+        "淋浴间",
+        "地漏",
+        "头发"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-030",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P031",
+      "claim": "未经同意不要拍摄或公开宿舍内的个人区域。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "边界",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "privacy",
+            "subject": "personal_area",
+            "predicate": "photograph_allowed",
+            "object": "yes",
+            "polarity": false,
+            "status": "current"
+          }
+        ]
+      },
+      "scope_terms": [
+        "拍照",
+        "拍摄",
+        "照片"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-031",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    },
+    {
+      "id": "V15-P032",
+      "claim": "出现宿舍矛盾时倾向当天直接沟通。",
+      "scene": "大学同居室友｜学校分配宿舍，事先不能挑选室友",
+      "category": "典型选择",
+      "status": "用户确认",
+      "condition": "见结构化条件",
+      "condition_spec": {
+        "all_of": [
+          {
+            "kind": "event",
+            "subject": "roommates",
+            "predicate": "resolve_conflict",
+            "object": "talk",
+            "polarity": true,
+            "status": "completed"
+          }
+        ]
+      },
+      "scope_terms": [
+        "矛盾",
+        "冲突",
+        "沟通"
+      ],
+      "exclusive_scope": true,
+      "source_ref": "SYN-V15-INTERVIEW-032",
+      "source_scope": "V15 合成人物问卷与情境访谈",
+      "provenance": {
+        "kind": "synthetic",
+        "persona_id": "V15-SYNTHETIC-PERSONA-001",
+        "real_profile": false,
+        "third_party_data": false
+      },
+      "time_window": null
+    }
+  ]
+}

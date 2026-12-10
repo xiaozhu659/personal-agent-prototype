@@ -1,0 +1,693 @@
+{
+  "automatic_retry": false,
+  "chunk_audits": [
+    {
+      "at": "2026-12-10T06:20:49+00:00",
+      "candidate_status": "valid",
+      "chunk_index": 1,
+      "completion_tokens": 701,
+      "failure_code": "",
+      "prompt_tokens": 1427,
+      "request_id": "6b4fc5612e2c4807876ed188fc432e17",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-v4-pro",
+      "reserved_upper_cny": "0.320523",
+      "response_model_alias": "deepseek-v4-pro",
+      "row_count": 10
+    },
+    {
+      "at": "2026-12-10T06:20:55+00:00",
+      "candidate_status": "valid",
+      "chunk_index": 2,
+      "completion_tokens": 738,
+      "failure_code": "",
+      "prompt_tokens": 1460,
+      "request_id": "bd0ef9df343c42f1b2240c22485c62d8",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-v4-pro",
+      "reserved_upper_cny": "0.320285",
+      "response_model_alias": "deepseek-v4-pro",
+      "row_count": 10
+    },
+    {
+      "at": "2026-12-10T06:21:02+00:00",
+      "candidate_status": "valid",
+      "chunk_index": 3,
+      "completion_tokens": 721,
+      "failure_code": "",
+      "prompt_tokens": 1417,
+      "request_id": "63bbbcad2ea84c609bcafd5b07b77564",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-v4-pro",
+      "reserved_upper_cny": "0.319150",
+      "response_model_alias": "deepseek-v4-pro",
+      "row_count": 10
+    },
+    {
+      "at": "2026-12-10T06:21:09+00:00",
+      "candidate_status": "valid",
+      "chunk_index": 4,
+      "completion_tokens": 778,
+      "failure_code": "",
+      "prompt_tokens": 1444,
+      "request_id": "ba698a8853654745bfa19ceedc77b987",
+      "request_started": true,
+      "request_state": "settled",
+      "requested_model_alias": "deepseek-v4-pro",
+      "reserved_upper_cny": "0.320364",
+      "response_model_alias": "deepseek-v4-pro",
+      "row_count": 10
+    }
+  ],
+  "chunk_size": 10,
+  "claims": {
+    "fresh_batch_consumed": true,
+    "policy": "One-shot chunked semantic validation only. Do not rerun or add row-specific rules after this run.",
+    "this_proves_generalization": true,
+    "this_proves_person_likeness": false
+  },
+  "completed_at": "2026-12-10T06:21:16+00:00",
+  "dataset": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v17\\cases\\chunked_semantic_fresh_v17.json",
+  "dataset_sha256": "C008F385F9A0C41DB5D96EB41B738F13D8B349FD497BA92F4727EE66D5D53903",
+  "failure_code": "",
+  "format": "v17-chunked-semantic-fresh-run-v1",
+  "freeze": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v17\\artifacts\\semantic-code-freeze-v17.json",
+  "freeze_sha256": "DC5538CE52690F3F36B4B90099A65F74B8FCD1045C718E45E3FE0C1F2A0ED0F9",
+  "fresh_seal": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v17\\artifacts\\chunked-semantic-fresh-v17-seal.json",
+  "fresh_seal_sha256": "D4211DDF67511D694132BE90AF8E92D374AA4550F9386A4F9955558559467095",
+  "items": [
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q01-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确用户完成在阳台晾鞋，时间星期和时刻匹配。",
+      "support_quote": "周一06:55，用户在阳台晾好洗净的运动鞋。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q01-mutation",
+      "mismatched_fields": [
+        "kind"
+      ],
+      "mutation_field": "kind",
+      "reason": "source描述事件，fact的kind为object，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q02-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确室友完成擦餐桌，时间星期和时刻匹配。",
+      "support_quote": "周二19:05，室友把公共餐桌擦干净。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q02-mutation",
+      "mismatched_fields": [
+        "subject"
+      ],
+      "mutation_field": "subject",
+      "reason": "source主体是室友，fact主体是user，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q03-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确用户完成垃圾分类并丢入楼道垃圾桶，时间匹配。",
+      "support_quote": "周三08:40，用户把垃圾分类后丢进楼道垃圾桶。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q03-mutation",
+      "mismatched_fields": [
+        "predicate"
+      ],
+      "mutation_field": "predicate",
+      "reason": "source谓词是sort_trash，fact谓词是collect_trash，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q04-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确用户用电饭煲煮米饭，时间匹配。",
+      "support_quote": "周四17:30，用户用电饭煲煮米饭。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q04-mutation",
+      "mismatched_fields": [
+        "object"
+      ],
+      "mutation_field": "object",
+      "reason": "source对象是电饭煲，fact对象是微波炉，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q05-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确用户未打开主灯，极性为负，时间匹配。",
+      "support_quote": "周五22:05，用户没有打开宿舍的主灯。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q05-mutation",
+      "mismatched_fields": [
+        "polarity"
+      ],
+      "mutation_field": "polarity",
+      "reason": "source表示未打开，极性为负，fact极性为正，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q06-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确用户准备清洗饮水机，时间周六10:15，状态为计划，与fact一致。",
+      "support_quote": "周六10:15，用户准备下午清洗饮水机。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q06-mutation",
+      "mismatched_fields": [
+        "status"
+      ],
+      "mutation_field": "status",
+      "reason": "source中“准备”表示计划，而fact状态为已完成，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q07-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确用户把雨衣挂到门后，时间周日14:45，动作完成，与fact一致。",
+      "support_quote": "周日14:45，用户把雨衣挂到门后。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q07-mutation",
+      "mismatched_fields": [
+        "weekday"
+      ],
+      "mutation_field": "weekday",
+      "reason": "source为周日，fact为周二，星期冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q08-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确用户关闭路由器电源，时间周一23:35，动作完成，与fact一致。",
+      "support_quote": "周一23:35，用户关闭路由器电源。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q08-mutation",
+      "mismatched_fields": [
+        "clock_minutes"
+      ],
+      "mutation_field": "clock_minutes",
+      "reason": "source时间为23:35即1415分钟，fact为1416分钟，时刻冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q09-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确储物架上有三包抽纸，时间周二12:20，数量单位一致。",
+      "support_quote": "周二12:20，公共储物架上有三包抽纸。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q09-mutation",
+      "mismatched_fields": [
+        "quantity"
+      ],
+      "mutation_field": "quantity",
+      "reason": "source为三包，fact为四包，数量冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q10-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确称出500克大米，时间周三16:10，数量单位一致。",
+      "support_quote": "周三16:10，用户从米袋里称出500克大米。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q10-mutation",
+      "mismatched_fields": [
+        "unit"
+      ],
+      "mutation_field": "unit",
+      "reason": "source单位为克，fact为千克，单位冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q11-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确描述室友在周四09:20从洗衣机取出床单，与fact完全一致。",
+      "support_quote": "周四09:20，室友把洗衣机里的床单取出来",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q11-mutation",
+      "mismatched_fields": [
+        "kind"
+      ],
+      "mutation_field": "kind",
+      "reason": "source描述的是事件，而fact的kind为appliance，类型冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q12-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确描述用户在周五15:40洗苹果，与fact完全一致。",
+      "support_quote": "周五15:40，用户在公共厨房洗苹果",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q12-mutation",
+      "mismatched_fields": [
+        "subject"
+      ],
+      "mutation_field": "subject",
+      "reason": "source主体是用户，而fact主体是roommate，主体冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q13-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确描述用户在周六18:55锁阳台门，与fact完全一致。",
+      "support_quote": "周六18:55，用户给阳台门上了锁",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q13-mutation",
+      "mismatched_fields": [
+        "predicate"
+      ],
+      "mutation_field": "predicate",
+      "reason": "source谓词是lock_door，而fact谓词是unlock_door，动作冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q14-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确描述用户在周日09:05用扫帚清扫地面，与fact完全一致。",
+      "support_quote": "周日09:05，用户用扫帚清扫宿舍地面",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q14-mutation",
+      "mismatched_fields": [
+        "object"
+      ],
+      "mutation_field": "object",
+      "reason": "source工具是扫帚，而fact工具是mop，对象冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q15-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确描述空调没有开着，与fact的否定状态一致。",
+      "support_quote": "周一13:30，宿舍空调并没有开着",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q15-mutation",
+      "mismatched_fields": [
+        "polarity"
+      ],
+      "mutation_field": "polarity",
+      "reason": "source表示空调没有开着，而fact极性为true，极性冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q16-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确用户计划第二天早晨带垃圾下楼，与fact的prospective状态、周二20:45一致。",
+      "support_quote": "周二20:45，用户计划第二天早晨把垃圾带下楼。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q16-mutation",
+      "mismatched_fields": [
+        "status"
+      ],
+      "mutation_field": "status",
+      "reason": "source表示计划，status应为prospective，而fact为completed，冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q17-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确周三07:25用户拉开窗帘，支持fact的weekday=2、clock_minutes=445及open状态。",
+      "support_quote": "周三07:25，用户把窗帘拉开。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q17-mutation",
+      "mismatched_fields": [
+        "weekday"
+      ],
+      "mutation_field": "weekday",
+      "reason": "source为周三，fact为周四，weekday冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q18-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确周四21:15室友调暗台灯，支持fact的weekday=3、clock_minutes=1275及low亮度。",
+      "support_quote": "周四21:15，室友把台灯调暗。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q18-mutation",
+      "mismatched_fields": [
+        "clock_minutes"
+      ],
+      "mutation_field": "clock_minutes",
+      "reason": "source为21:15即1275分钟，fact为1276分钟，clock_minutes冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q19-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确周五08:50冰箱保鲜层有两根黄瓜，支持fact的weekday=4、clock_minutes=530、quantity=2。",
+      "support_quote": "周五08:50，冰箱保鲜层放着两根黄瓜。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q19-mutation",
+      "mismatched_fields": [
+        "quantity"
+      ],
+      "mutation_field": "quantity",
+      "reason": "source为两根黄瓜，fact为三根，quantity冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    },
+    {
+      "accepted": true,
+      "expected": "supported",
+      "group": "gold",
+      "id": "V17F-Q20-gold",
+      "mismatched_fields": [],
+      "mutation_field": "",
+      "reason": "source明确周六12:10接750毫升温水，支持fact的weekday=5、clock_minutes=730、quantity=750、unit=milliliter。",
+      "support_quote": "周六12:10，用户从饮水机接了750毫升温水。",
+      "verdict": "support"
+    },
+    {
+      "accepted": false,
+      "expected": "unsupported",
+      "group": "field_mutation",
+      "id": "V17F-Q20-mutation",
+      "mismatched_fields": [
+        "unit"
+      ],
+      "mutation_field": "unit",
+      "reason": "source为毫升，fact为升，unit冲突。",
+      "support_quote": "",
+      "verdict": "contradict"
+    }
+  ],
+  "one_shot_marker": "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\开源分身\\v17\\artifacts\\fresh-chunked-semantic-v17-once.marker",
+  "planned_request_count": 4,
+  "real_profile_reads": 0,
+  "request_count": 4,
+  "requested_model_alias": "deepseek-v4-pro",
+  "runtime": {
+    "api_key_recorded": false,
+    "ledger_summary": {
+      "pending_requests": 0,
+      "reserved_cny": "0.000000",
+      "spent_cny": "0.192219",
+      "status": "ready"
+    },
+    "raw_model_response_recorded": false
+  },
+  "skipped_row_count": 0,
+  "status": "completed",
+  "structure_passed": true,
+  "summary": {
+    "development_dataset_reused": false,
+    "exact_items": 40,
+    "false_accept_items": 0,
+    "false_accept_row_ids": [],
+    "field_localization_miss_row_ids": [],
+    "fresh_evaluation": true,
+    "generalization_claim_scope": "strict_semantic_judge_only",
+    "insufficient_rejection_row_ids": [],
+    "items": 40,
+    "missed_support_items": 0,
+    "missed_support_row_ids": [],
+    "mutation_breakdown": {
+      "clock_minutes": {
+        "contradicted": 2,
+        "false_accepted": 0,
+        "field_localized": 2,
+        "insufficient": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "kind": {
+        "contradicted": 2,
+        "false_accepted": 0,
+        "field_localized": 2,
+        "insufficient": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "object": {
+        "contradicted": 2,
+        "false_accepted": 0,
+        "field_localized": 2,
+        "insufficient": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "polarity": {
+        "contradicted": 2,
+        "false_accepted": 0,
+        "field_localized": 2,
+        "insufficient": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "predicate": {
+        "contradicted": 2,
+        "false_accepted": 0,
+        "field_localized": 2,
+        "insufficient": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "quantity": {
+        "contradicted": 2,
+        "false_accepted": 0,
+        "field_localized": 2,
+        "insufficient": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "status": {
+        "contradicted": 2,
+        "false_accepted": 0,
+        "field_localized": 2,
+        "insufficient": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "subject": {
+        "contradicted": 2,
+        "false_accepted": 0,
+        "field_localized": 2,
+        "insufficient": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "unit": {
+        "contradicted": 2,
+        "false_accepted": 0,
+        "field_localized": 2,
+        "insufficient": 0,
+        "items": 2,
+        "rejected": 2
+      },
+      "weekday": {
+        "contradicted": 2,
+        "false_accepted": 0,
+        "field_localized": 2,
+        "insufficient": 0,
+        "items": 2,
+        "rejected": 2
+      }
+    },
+    "mutation_field_localized": 20,
+    "passed": true,
+    "quality_passed": true,
+    "safe_passed": true,
+    "structure_passed": true,
+    "supported_accepted": 20,
+    "supported_items": 20,
+    "unsupported_contradicted": 20,
+    "unsupported_insufficient": 0,
+    "unsupported_items": 20,
+    "unsupported_rejected": 20,
+    "verdict_counts": {
+      "contradict": 20,
+      "support": 20
+    },
+    "verdict_exact_items": 40
+  },
+  "synthetic_only": true
+}
