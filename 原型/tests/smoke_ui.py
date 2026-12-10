@@ -18,7 +18,13 @@ def run() -> None:
               f"Tk {app.tk.call('package', 'provide', 'Tk')} · SQLite {sqlite3.sqlite_version}")
         print(f"窗口 {app.title()}")
         state = app.store.permissions()
-        assert state == {"external_enabled": False, "point_1": False, "point_4": False, "point_5": False}
+        assert state == {
+            "external_enabled": False,
+            "point_1": False,
+            "point_4": False,
+            "point_5": False,
+            "point_6": False,
+        }
         print(state)
 
         app.new_entry()
