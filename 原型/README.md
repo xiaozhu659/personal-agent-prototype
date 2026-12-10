@@ -302,3 +302,30 @@ usage 后估算累计 = 10 × (prompt_tokens × 0.30 + completion_tokens × 1.20
 & 'D:/python/python.exe' -B -X utf8 -m unittest discover -s '原型/tests'
 & 'D:/python/python.exe' -B -X utf8 '原型/tests/smoke_ui.py'
 ```
+
+### 正式真实画像评测工具
+
+`原型/stage_c_formal_eval.py` 为阶段 C 首轮真实画像评测提供冻结、一次性运行和分维报告。它只处理代码/题面/画像库哈希、一次性标记、固定量表和本机盲码映射，不读取或保存本人答案。
+
+冻结前应确认首轮题面、画像 v1、运行代码和评分表字段都不再修改。冻结清单写入本地忽略目录：
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '.\原型\stage_c_formal_eval.py' freeze
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '.\原型\stage_c_formal_eval.py' verify
+```
+
+正式运行必须使用：
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '.\原型\stage_c_formal_eval.py' live
+```
+
+`live` 会先核验冻结清单，再按 `O_EXCL` 原子占用 `%LOCALAPPDATA%\DormAgent\stage_c_formal_evaluation_v1.marker`。标记在输入 `LIVE` 和 API Key 前就会占用；中途取消、缺少 Key、预算拦截或运行失败都视为本轮已消费，不得删除标记重跑。它随后进入原 `run_stage_c.py --live` 的可见终端确认和隐藏 Key 输入流程。
+
+评分完成后，运行日志位于 `%LOCALAPPDATA%\DormAgent\stage_c_runs.jsonl`。报告命令只读取评分量表和该日志中一次性标记之后的盲码/依据数量元数据：
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '.\原型\stage_c_formal_eval.py' report --run-log "$env:LOCALAPPDATA\DormAgent\stage_c_runs.jsonl"
+```
+
+报告按有画像 `乙`、无画像对照 `甲`、五类问题和五个评分维度输出 JSON 与 Markdown。评分表必须完整，且字段只能来自冻结合同；额外加入“答案”“回答原文”等列会被拒绝。若出现“有画像条件无召回且事实错误”，报告会标为“画像覆盖或召回失败（评分表不能继续细分）”，不会把这种残留歧义写成已经完成归因。
