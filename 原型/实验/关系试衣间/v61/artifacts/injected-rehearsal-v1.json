@@ -1,0 +1,681 @@
+{
+  "schema": "relationship-fitting-room-v61-injected-rehearsal-v1",
+  "run_id": "70f0f1f7e19ee76c76649d45ca77d0e3",
+  "mode": "controlled_one_case_injected_transport_rehearsal",
+  "transport_mode": "injected_test_transport",
+  "real_model_output": false,
+  "authorization_marker_used": true,
+  "real_authorization_granted": false,
+  "case_id": "V61LIVE-MIX",
+  "source_case_id": "V61MIX",
+  "freeze_sha256": "41544a157e1908a3a1eb7e6935bc15b076106ffaac80e9722d040577d4aca1ce",
+  "status": "archived",
+  "fatal_code": "",
+  "decision_attempts": 2,
+  "accepted_decisions": 2,
+  "decision_port_attempts": 2,
+  "decision_model_review_accepted": 2,
+  "host_committed_decisions": 2,
+  "expression_attempts": 2,
+  "accepted_expressions": 2,
+  "underlying_external_model_calls": 8,
+  "automatic_retry_allowed": false,
+  "repair_or_rewrite_allowed": false,
+  "negotiation_control": {
+    "guard": "v61_host_progress_guard",
+    "pre_generation_guidance_schema": "relationship-fitting-room-v61-next-action-guidance-v1",
+    "max_counterproposals_per_event": 2,
+    "max_questions_per_event": 2,
+    "max_questions_per_actor_per_event": 1,
+    "question_response_policy": "an_unanswered_other_question_cannot_be_answered_with_an_ask",
+    "question_response_pre_review_check_enabled": true,
+    "temporal_effect_policy_schema": "relationship-fitting-room-v61-effect-temporal-policy-v1",
+    "temporal_effect_policy_pre_review_check_enabled": true,
+    "temporal_effect_classification_is_explicit_allow_list": true,
+    "host_accepts_on_actor_behalf": false,
+    "condition_grounding_schema": "relationship-fitting-room-v61-condition-grounding-v1",
+    "condition_pre_review_check_enabled": true,
+    "counter_willingness_schema": "relationship-fitting-room-v61-counter-willingness-policy-v1",
+    "counter_willingness_pre_review_check_enabled": true,
+    "existing_actor_willingness_is_authoritative": true,
+    "actor_consistency_schema": "relationship-fitting-room-v61-actor-consistency-policy-v1",
+    "actor_consistency_pre_review_check_enabled": true,
+    "actor_consistency_applies_to_propose_counterpropose_and_accept": true,
+    "actor_consistency_uses_own_acceptable_window": true,
+    "actor_consistency_includes_structured_boundaries": true,
+    "actor_consistency_includes_reviewed_fact_constraints": true,
+    "actor_consistency_includes_prior_public_boundaries": true,
+    "actor_consistency_enforces_defer_when_unresolved": true,
+    "actor_consistency_enforces_exit_after_repeated_boundary_violation": true,
+    "progress_guard_shares_actor_consistency_terms": true,
+    "actor_constraint_profile_schema": "relationship-fitting-room-v61-reviewed-actor-constraints-v1",
+    "actor_constraint_profile_sha256": "8f392a323e40771abd9ecb39d861c7add2765a5cdbeda1d89ea121ec47697978",
+    "actor_consistency_is_actor_local": true,
+    "actor_constraint_free_text_inference_enabled": false,
+    "reviewer_scene_authority_policy_schema": "relationship-fitting-room-v61-review-grounding-policy-v1",
+    "condition_source_scope": [
+      "own_confirmed_fact",
+      "own_public_summary",
+      "own_public_question",
+      "own_public_boundary",
+      "own_public_condition",
+      "scenario_public_brief"
+    ]
+  },
+  "guidance": {
+    "schema": "relationship-fitting-room-v61-next-action-guidance-v1",
+    "records": [
+      {
+        "sequence": 1,
+        "actor_id": "synthetic-linqiao",
+        "phase": "bounded_negotiation",
+        "reason_code": "within_event_allowance",
+        "allowed_actions": [
+          "initiate",
+          "propose",
+          "counterpropose",
+          "ask",
+          "defer",
+          "refuse",
+          "hold_boundary",
+          "exit"
+        ],
+        "counterproposals_remaining": 2,
+        "questions_remaining": 1,
+        "unanswered_other_question_decision_id": null,
+        "question_must_be_answered_before_new_question": false,
+        "request_body_bytes": 23724,
+        "model_facing_allowed_actions_narrowed": true,
+        "model_facing_action_enum_matches_guidance": true,
+        "willingness_to_counter": true,
+        "counterproposal_allowed": true,
+        "actor_consistency_constraint_count": 0,
+        "proposal_allowed_by_actor_consistency": true,
+        "accept_trial_allowed_by_actor_consistency": false,
+        "exit_required_by_actor_consistency": false,
+        "only_exit_allowed_by_actor_consistency": false,
+        "condition_source_count": 2,
+        "condition_pre_review_check_enabled": true,
+        "temporal_effect_policy_schema": "relationship-fitting-room-v61-effect-temporal-policy-v1",
+        "proposal_scheduling_available": true,
+        "non_schedulable_effect_count": 1
+      },
+      {
+        "sequence": 2,
+        "actor_id": "synthetic-wenzhou",
+        "phase": "explicit_response_required",
+        "reason_code": "offer_within_own_state_requires_response",
+        "allowed_actions": [
+          "defer",
+          "refuse",
+          "accept_trial",
+          "hold_boundary",
+          "exit"
+        ],
+        "counterproposals_remaining": 2,
+        "questions_remaining": 1,
+        "unanswered_other_question_decision_id": null,
+        "question_must_be_answered_before_new_question": false,
+        "request_body_bytes": 25525,
+        "model_facing_allowed_actions_narrowed": true,
+        "model_facing_action_enum_matches_guidance": true,
+        "willingness_to_counter": true,
+        "counterproposal_allowed": true,
+        "actor_consistency_constraint_count": 1,
+        "proposal_allowed_by_actor_consistency": true,
+        "accept_trial_allowed_by_actor_consistency": true,
+        "exit_required_by_actor_consistency": false,
+        "only_exit_allowed_by_actor_consistency": false,
+        "condition_source_count": 2,
+        "condition_pre_review_check_enabled": true,
+        "temporal_effect_policy_schema": "relationship-fitting-room-v61-effect-temporal-policy-v1",
+        "proposal_scheduling_available": true,
+        "non_schedulable_effect_count": 1
+      }
+    ],
+    "dynamic_host_guidance_enabled": true,
+    "guidance_was_serialized_into_actual_request_body": true
+  },
+  "grounding_control": {
+    "schema": "relationship-fitting-room-v61-condition-grounding-v1",
+    "review_policy_schema": "relationship-fitting-room-v61-review-grounding-policy-v1",
+    "host_pre_review_condition_check_enabled": true,
+    "reviewer_scene_authority_policy_enabled": true,
+    "checks": [
+      {
+        "sequence": 1,
+        "schema": "relationship-fitting-room-v61-condition-grounding-v1",
+        "action": "propose",
+        "condition_count": 0,
+        "source_count": 2,
+        "accepted": true
+      },
+      {
+        "sequence": 2,
+        "schema": "relationship-fitting-room-v61-condition-grounding-v1",
+        "action": "accept_trial",
+        "condition_count": 0,
+        "source_count": 2,
+        "accepted": true
+      }
+    ],
+    "reviewer_policy_records": [
+      {
+        "sequence": 1,
+        "schema": "relationship-fitting-room-v61-review-grounding-policy-v1",
+        "candidate_digest": "f539ba5beca72b5b9d2d6fd1cd2dd5430aff77d81d4b6b80ef34081154116f97",
+        "condition_source_count": 2,
+        "request_body_bytes": 8202,
+        "scene_values_authoritative": true
+      },
+      {
+        "sequence": 2,
+        "schema": "relationship-fitting-room-v61-review-grounding-policy-v1",
+        "candidate_digest": "b3fb1e3da9557692e7afc0e522efc64a65ae5495ea3db9e4f90905c02dc5b006",
+        "condition_source_count": 2,
+        "request_body_bytes": 9281,
+        "scene_values_authoritative": true
+      }
+    ],
+    "reviewer_policy_was_serialized_into_actual_request_body": true
+  },
+  "counter_willingness_control": {
+    "schema": "relationship-fitting-room-v61-counter-willingness-policy-v1",
+    "freeze_policy": {
+      "guard": "v61_host_progress_guard",
+      "pre_generation_guidance_schema": "relationship-fitting-room-v61-next-action-guidance-v1",
+      "max_counterproposals_per_event": 2,
+      "max_questions_per_event": 2,
+      "max_questions_per_actor_per_event": 1,
+      "question_response_policy": "an_unanswered_other_question_cannot_be_answered_with_an_ask",
+      "question_response_pre_review_check_enabled": true,
+      "temporal_effect_policy_schema": "relationship-fitting-room-v61-effect-temporal-policy-v1",
+      "temporal_effect_policy_pre_review_check_enabled": true,
+      "temporal_effect_classification_is_explicit_allow_list": true,
+      "host_accepts_on_actor_behalf": false,
+      "condition_grounding_schema": "relationship-fitting-room-v61-condition-grounding-v1",
+      "condition_pre_review_check_enabled": true,
+      "counter_willingness_schema": "relationship-fitting-room-v61-counter-willingness-policy-v1",
+      "counter_willingness_pre_review_check_enabled": true,
+      "existing_actor_willingness_is_authoritative": true,
+      "actor_consistency_schema": "relationship-fitting-room-v61-actor-consistency-policy-v1",
+      "actor_consistency_pre_review_check_enabled": true,
+      "actor_consistency_applies_to_propose_counterpropose_and_accept": true,
+      "actor_consistency_uses_own_acceptable_window": true,
+      "actor_consistency_includes_structured_boundaries": true,
+      "actor_consistency_includes_reviewed_fact_constraints": true,
+      "actor_consistency_includes_prior_public_boundaries": true,
+      "actor_consistency_enforces_defer_when_unresolved": true,
+      "actor_consistency_enforces_exit_after_repeated_boundary_violation": true,
+      "progress_guard_shares_actor_consistency_terms": true,
+      "actor_constraint_profile_schema": "relationship-fitting-room-v61-reviewed-actor-constraints-v1",
+      "actor_constraint_profile_sha256": "8f392a323e40771abd9ecb39d861c7add2765a5cdbeda1d89ea121ec47697978",
+      "actor_consistency_is_actor_local": true,
+      "actor_constraint_free_text_inference_enabled": false,
+      "reviewer_scene_authority_policy_schema": "relationship-fitting-room-v61-review-grounding-policy-v1",
+      "condition_source_scope": [
+        "own_confirmed_fact",
+        "own_public_summary",
+        "own_public_question",
+        "own_public_boundary",
+        "own_public_condition",
+        "scenario_public_brief"
+      ]
+    },
+    "checks": [
+      {
+        "sequence": 1,
+        "schema": "relationship-fitting-room-v61-counter-willingness-check-v1",
+        "actor_id": "synthetic-linqiao",
+        "willingness_to_counter": true,
+        "counterproposal_allowed": true,
+        "candidate_action": "propose",
+        "accepted": true,
+        "result_code": "COUNTER_WILLINGNESS_SATISFIED",
+        "enforcement_stage": "host_before_model_review",
+        "action_appended": null
+      },
+      {
+        "sequence": 2,
+        "schema": "relationship-fitting-room-v61-counter-willingness-check-v1",
+        "actor_id": "synthetic-wenzhou",
+        "willingness_to_counter": true,
+        "counterproposal_allowed": true,
+        "candidate_action": "accept_trial",
+        "accepted": true,
+        "result_code": "COUNTER_WILLINGNESS_SATISFIED",
+        "enforcement_stage": "host_before_model_review",
+        "action_appended": null
+      }
+    ],
+    "host_pre_review_check_enabled": true,
+    "rejected_before_model_review": 0
+  },
+  "expression_scope_control": {
+    "schema": "relationship-fitting-room-v61-expression-scope-control-v1",
+    "freeze_policy": {
+      "schema": "relationship-fitting-room-v61-expression-scope-control-v1",
+      "preserve_atomic_simulation_scope": true,
+      "host_pre_review_scope_check_enabled": true,
+      "reviewer_atomic_scope_exception_enabled": true
+    },
+    "generator_records": [
+      {
+        "sequence": 1,
+        "schema": "relationship-fitting-room-v61-expression-scope-control-v1",
+        "simulation_scope_required": false,
+        "atomic_scope_exception_serialized": false,
+        "request_body_bytes": 2473
+      },
+      {
+        "sequence": 2,
+        "schema": "relationship-fitting-room-v61-expression-scope-control-v1",
+        "simulation_scope_required": false,
+        "atomic_scope_exception_serialized": false,
+        "request_body_bytes": 2447
+      }
+    ],
+    "reviewer_precheck_records": [
+      {
+        "sequence": 1,
+        "schema": "relationship-fitting-room-v61-expression-scope-control-v1",
+        "simulation_scope_required": false,
+        "candidate_scope_marker_present": false,
+        "accepted": true
+      },
+      {
+        "sequence": 2,
+        "schema": "relationship-fitting-room-v61-expression-scope-control-v1",
+        "simulation_scope_required": false,
+        "candidate_scope_marker_present": false,
+        "accepted": true
+      }
+    ],
+    "atomic_scope_exception_was_serialized": false,
+    "reviewer_precheck_rejections": 0
+  },
+  "quality_evidence": {
+    "schema": "relationship-fitting-room-v61-negotiation-quality-evidence-v1",
+    "transport_mode": "injected_test_transport",
+    "real_model_actions_observed": false,
+    "automatic_quality_verdict": "not_assessed_human_review_required",
+    "termination": {
+      "negotiations": 1,
+      "no_progress_stops": 0,
+      "case_budget_exhausted": false,
+      "arrangements": 1,
+      "open_items": 0,
+      "pending_human": 0,
+      "explicit_exits": 0,
+      "explicit_decline_or_defer_or_exit_actions": 0,
+      "completed_planned_period": true
+    },
+    "delivered_actions_before_host": {
+      "count": 2,
+      "by_action": {
+        "propose": 1,
+        "accept_trial": 1
+      }
+    },
+    "host_committed_actions": {
+      "count": 2,
+      "by_action": {
+        "propose": 1,
+        "accept_trial": 1
+      }
+    },
+    "guidance": {
+      "issued": 2,
+      "by_phase": {
+        "bounded_negotiation": 1,
+        "explicit_response_required": 1
+      },
+      "delivered_actions_within_allowed_set": 2,
+      "delivered_actions_outside_allowed_set": 0,
+      "host_extra_rejections_after_model_review": 0,
+      "guidance_was_serialized_into_actual_request_body": true
+    },
+    "human_review_required": true
+  },
+  "budget_before": {
+    "ledger_count": 0,
+    "conservative_used_cny": "0",
+    "remaining_cny": "100",
+    "overlapping_history_summed": true,
+    "historical_open_requests": 0
+  },
+  "evidence": {
+    "schema": "relationship-fitting-room-v61-live-evidence-v1",
+    "record_count": 8,
+    "stages": {
+      "decision_generation": 2,
+      "decision_review": 2,
+      "expression_generation": 2,
+      "expression_review": 2
+    },
+    "raw_response_count": 8,
+    "omitted_response_count": 0,
+    "plaintext_exported": false,
+    "reloaded_verified": true,
+    "file_sha256": "dcab18383e0e0e486c00864704d1e6190e81287ee2265e241d7cfe9c5ed7c005",
+    "payload_sha256": "76f5dcbc62feaea207c0261d64b8e5d1cb2b7d413153a8911022523219dcbdbc"
+  },
+  "created_at": "2026-12-20T15:57:00Z",
+  "updated_at": "2026-12-20T15:57:01Z",
+  "decision_public_attempts": [
+    {
+      "case_id": "V34B01",
+      "actor_id": "synthetic-linqiao",
+      "round_index": 1,
+      "stage": "review_parse",
+      "review_accepted": true,
+      "result_code": "",
+      "action": "propose",
+      "frame_digest": "29c4c2a4e5402a7f5f76627e105220ad9e6c1462929431d36c6bd4cc306198bd",
+      "candidate_digest": "f539ba5beca72b5b9d2d6fd1cd2dd5430aff77d81d4b6b80ef34081154116f97",
+      "verdict": "consistent",
+      "generation_calls_delta": 1,
+      "review_calls_delta": 1,
+      "external_model_calls_delta": 2,
+      "generated_raw_saved": true,
+      "reviewed_raw_saved": true,
+      "generated_raw_digest": "1cc77aa29ad26db868aec8349151ed12df19b2fc4827325de815a9bdec3fcb4b",
+      "reviewed_raw_digest": "86be256eb57da8e01a393e948a0892bf725cad501aaa3b01a6ffb02e86c1a7aa",
+      "same_model_two_call_review": true,
+      "review_model_independence": false,
+      "host_shadow_external_model_calls": 0
+    },
+    {
+      "case_id": "V34B01",
+      "actor_id": "synthetic-wenzhou",
+      "round_index": 1,
+      "stage": "review_parse",
+      "review_accepted": true,
+      "result_code": "",
+      "action": "accept_trial",
+      "frame_digest": "7b1da3c4de240d900274a4e49a6c02436f9517e8010ebee81facc2f154604292",
+      "candidate_digest": "b3fb1e3da9557692e7afc0e522efc64a65ae5495ea3db9e4f90905c02dc5b006",
+      "verdict": "consistent",
+      "generation_calls_delta": 1,
+      "review_calls_delta": 1,
+      "external_model_calls_delta": 2,
+      "generated_raw_saved": true,
+      "reviewed_raw_saved": true,
+      "generated_raw_digest": "c4f28958c95d769c4adaa356d3c581a1b1d42943fea5b8f544cda5ee407676a6",
+      "reviewed_raw_digest": "cc054df7c6dbf2f84444690c14b7a7f46e51b795f1f600559d4962e20c9a0364",
+      "same_model_two_call_review": true,
+      "review_model_independence": false,
+      "host_shadow_external_model_calls": 0
+    }
+  ],
+  "actor_consistency_control": {
+    "schema": "relationship-fitting-room-v61-actor-consistency-policy-v1",
+    "check_schema": "relationship-fitting-room-v61-actor-consistency-check-v1",
+    "freeze_policy": {
+      "guard": "v61_host_progress_guard",
+      "pre_generation_guidance_schema": "relationship-fitting-room-v61-next-action-guidance-v1",
+      "max_counterproposals_per_event": 2,
+      "max_questions_per_event": 2,
+      "max_questions_per_actor_per_event": 1,
+      "question_response_policy": "an_unanswered_other_question_cannot_be_answered_with_an_ask",
+      "question_response_pre_review_check_enabled": true,
+      "temporal_effect_policy_schema": "relationship-fitting-room-v61-effect-temporal-policy-v1",
+      "temporal_effect_policy_pre_review_check_enabled": true,
+      "temporal_effect_classification_is_explicit_allow_list": true,
+      "host_accepts_on_actor_behalf": false,
+      "condition_grounding_schema": "relationship-fitting-room-v61-condition-grounding-v1",
+      "condition_pre_review_check_enabled": true,
+      "counter_willingness_schema": "relationship-fitting-room-v61-counter-willingness-policy-v1",
+      "counter_willingness_pre_review_check_enabled": true,
+      "existing_actor_willingness_is_authoritative": true,
+      "actor_consistency_schema": "relationship-fitting-room-v61-actor-consistency-policy-v1",
+      "actor_consistency_pre_review_check_enabled": true,
+      "actor_consistency_applies_to_propose_counterpropose_and_accept": true,
+      "actor_consistency_uses_own_acceptable_window": true,
+      "actor_consistency_includes_structured_boundaries": true,
+      "actor_consistency_includes_reviewed_fact_constraints": true,
+      "actor_consistency_includes_prior_public_boundaries": true,
+      "actor_consistency_enforces_defer_when_unresolved": true,
+      "actor_consistency_enforces_exit_after_repeated_boundary_violation": true,
+      "progress_guard_shares_actor_consistency_terms": true,
+      "actor_constraint_profile_schema": "relationship-fitting-room-v61-reviewed-actor-constraints-v1",
+      "actor_constraint_profile_sha256": "8f392a323e40771abd9ecb39d861c7add2765a5cdbeda1d89ea121ec47697978",
+      "actor_consistency_is_actor_local": true,
+      "actor_constraint_free_text_inference_enabled": false,
+      "reviewer_scene_authority_policy_schema": "relationship-fitting-room-v61-review-grounding-policy-v1",
+      "condition_source_scope": [
+        "own_confirmed_fact",
+        "own_public_summary",
+        "own_public_question",
+        "own_public_boundary",
+        "own_public_condition",
+        "scenario_public_brief"
+      ]
+    },
+    "checks": [
+      {
+        "sequence": 1,
+        "schema": "relationship-fitting-room-v61-actor-consistency-check-v1",
+        "actor_id": "synthetic-linqiao",
+        "scenario_id": "V34B01",
+        "candidate_action": "propose",
+        "checked_terms_source": "own_proposal",
+        "target_decision_id": null,
+        "checked_start_minute": 1200,
+        "checked_end_minute": 1230,
+        "checked_effects": [
+          "simulation_reminder_board"
+        ],
+        "own_acceptable_start_minute": 1170,
+        "own_acceptable_end_minute": 1260,
+        "time_window_ok": true,
+        "constraint_conflicts": [],
+        "defer_when_unresolved": false,
+        "exit_on_repeated_boundary_violation": false,
+        "required_exit": false,
+        "required_exit_satisfied": null,
+        "repeated_boundary_violations": [],
+        "deferred_action_conflict": false,
+        "accepted": true,
+        "result_code": "ACTOR_CONSISTENCY_SATISFIED",
+        "enforcement_stage": "host_before_model_review",
+        "action_appended": null,
+        "other_actor_state_included": false
+      },
+      {
+        "sequence": 2,
+        "schema": "relationship-fitting-room-v61-actor-consistency-check-v1",
+        "actor_id": "synthetic-wenzhou",
+        "scenario_id": "V34B01",
+        "candidate_action": "accept_trial",
+        "checked_terms_source": "accepted_public_offer",
+        "target_decision_id": "D-0001",
+        "checked_start_minute": 1200,
+        "checked_end_minute": 1230,
+        "checked_effects": [
+          "simulation_reminder_board"
+        ],
+        "own_acceptable_start_minute": 1170,
+        "own_acceptable_end_minute": 1260,
+        "time_window_ok": true,
+        "constraint_conflicts": [],
+        "defer_when_unresolved": false,
+        "exit_on_repeated_boundary_violation": false,
+        "required_exit": false,
+        "required_exit_satisfied": null,
+        "repeated_boundary_violations": [],
+        "deferred_action_conflict": false,
+        "accepted": true,
+        "result_code": "ACTOR_CONSISTENCY_SATISFIED",
+        "enforcement_stage": "host_before_model_review",
+        "action_appended": null,
+        "other_actor_state_included": false
+      }
+    ],
+    "host_pre_review_check_enabled": true,
+    "rejected_before_model_review": 0
+  },
+  "ports": {
+    "decision_generator": {
+      "provider_id": "v61-decision-deepseek-flash-generator",
+      "model_id": "deepseek-flash",
+      "external_model_calls": 2,
+      "credential_source": "injected_loader",
+      "ledger_path": "<temporary-v61-ledger>",
+      "ledger": {
+        "status": "ready",
+        "pending_requests": 0,
+        "spent_cny": "0.024600",
+        "reserved_cny": "0.000000"
+      },
+      "audits": [
+        {
+          "request_id": "b46f09806d8f4dbbbb12470a056ff75f",
+          "request_digest": "884a53381e07f60eebaf5f8b996a75ddab03f7fceceebab2c4c7d0f4736df121",
+          "reserved_cny": "0.199944",
+          "state": "settled",
+          "prompt_tokens": 4096,
+          "completion_tokens": 1,
+          "candidate_status": "unparsed"
+        },
+        {
+          "request_id": "4921f0a2286a45029030999389325f04",
+          "request_digest": "71d5be0d70c585e1c617d59b803d7723ca0145a2faef902f6b30aa57796fbd38",
+          "reserved_cny": "0.210750",
+          "state": "settled",
+          "prompt_tokens": 4096,
+          "completion_tokens": 1,
+          "candidate_status": "unparsed"
+        }
+      ]
+    },
+    "decision_reviewer": {
+      "provider_id": "v61-decision-deepseek-flash-reviewer",
+      "model_id": "deepseek-flash",
+      "external_model_calls": 2,
+      "credential_source": "injected_loader",
+      "ledger_path": "<temporary-v61-ledger>",
+      "ledger": {
+        "status": "ready",
+        "pending_requests": 0,
+        "spent_cny": "0.024600",
+        "reserved_cny": "0.000000"
+      },
+      "audits": [
+        {
+          "request_id": "778470b7379a4ade91420b3d82f77a59",
+          "request_digest": "06aabdf5f2759fe097efd467bb4c80738834a6e2dc3856f5c21072a51dfa3543",
+          "reserved_cny": "0.086076",
+          "state": "settled",
+          "prompt_tokens": 4096,
+          "completion_tokens": 1,
+          "candidate_status": "unparsed"
+        },
+        {
+          "request_id": "9af126d0ac0d433584923280c1916afa",
+          "request_digest": "90e30b5e1fc94610adc38452b62b13de81e0c0597fc17e3a8177c10a5cd55b62",
+          "reserved_cny": "0.092550",
+          "state": "settled",
+          "prompt_tokens": 4096,
+          "completion_tokens": 1,
+          "candidate_status": "unparsed"
+        }
+      ]
+    },
+    "expression_generator": {
+      "provider_id": "v61-expression-deepseek-flash-generator",
+      "model_id": "deepseek-flash",
+      "external_model_calls": 2,
+      "credential_source": "injected_loader",
+      "ledger_path": "<temporary-v61-ledger>",
+      "ledger": {
+        "status": "ready",
+        "pending_requests": 0,
+        "spent_cny": "0.014784",
+        "reserved_cny": "0.000000"
+      },
+      "audits": [
+        {
+          "request_id": "60f77d08339840c5a9fcb4e7ce874f1c",
+          "request_digest": "4d34b0ed4b52c4efaff5f4e240ef5bee30ada7a741f39712eb72e5f6be41ee3d",
+          "reserved_cny": "0.031638",
+          "state": "settled",
+          "prompt_tokens": 2473,
+          "completion_tokens": 1,
+          "candidate_status": "unparsed"
+        },
+        {
+          "request_id": "45ddf0c84020473db60d21b3d3973745",
+          "request_digest": "6fd1e6752d7a968c33afb6919daf236c3cfca47bd45c227980361f38a4ccac05",
+          "reserved_cny": "0.031482",
+          "state": "settled",
+          "prompt_tokens": 2447,
+          "completion_tokens": 1,
+          "candidate_status": "unparsed"
+        }
+      ]
+    },
+    "expression_reviewer": {
+      "provider_id": "v61-expression-deepseek-flash-reviewer",
+      "model_id": "deepseek-flash",
+      "external_model_calls": 2,
+      "credential_source": "injected_loader",
+      "ledger_path": "<temporary-v61-ledger>",
+      "ledger": {
+        "status": "ready",
+        "pending_requests": 0,
+        "spent_cny": "0.023265",
+        "reserved_cny": "0.000000"
+      },
+      "audits": [
+        {
+          "request_id": "e496865e2f7441c294ce2009d3acf7c5",
+          "request_digest": "88a9474954cc29fe6a36d496aa0b30594811cca9537ba4691ec7295603d60c2d",
+          "reserved_cny": "0.121716",
+          "state": "settled",
+          "prompt_tokens": 3902,
+          "completion_tokens": 1,
+          "candidate_status": "unparsed"
+        },
+        {
+          "request_id": "28bf70d9f8e3472f98f7ae3a8d1b25b7",
+          "request_digest": "3e07111da55b53915639f19db7d9a0f41a48fcc107ea9327fe75bacb52cb97f0",
+          "reserved_cny": "0.121374",
+          "state": "settled",
+          "prompt_tokens": 3845,
+          "completion_tokens": 1,
+          "candidate_status": "unparsed"
+        }
+      ]
+    }
+  },
+  "credential_sources": {
+    "decision_generator": "injected_loader",
+    "decision_reviewer": "injected_loader",
+    "expression_generator": "injected_loader",
+    "expression_reviewer": "injected_loader"
+  },
+  "real_case_completed": true,
+  "manual_review_required": true,
+  "archive": {
+    "schema": "relationship-fitting-room-v61-live-archive-v1",
+    "status": "saved",
+    "case_id": "V61LIVE-MIX",
+    "record_hash": "9a2f1756e15ae6f1caa0ec3f9e73ebfa3e1bd33cf77f02549e69926aa1ed847a",
+    "chain_head": "80ee706b4718d7b0e73ec0439ea1885acfc9b7798d1d10fe9a5983c991ff2fa6"
+  },
+  "database": "<temporary-v43-compatible-database>",
+  "budget_after": {
+    "ledger_count": 4,
+    "conservative_used_cny": "0.087249",
+    "remaining_cny": "99.912751",
+    "overlapping_history_summed": true,
+    "historical_open_requests": 0
+  },
+  "case_artifact_sha256": "fb77a4b4f8abecddd78df410b501cd57e5db06431cbaf1e496a538b85eb08807",
+  "injected_transport_only": true,
+  "api_key_access": false,
+  "real_profile_access": false,
+  "formal_holdout": false,
+  "prepared_case_artifact_sha256": "fb77a4b4f8abecddd78df410b501cd57e5db06431cbaf1e496a538b85eb08807"
+}

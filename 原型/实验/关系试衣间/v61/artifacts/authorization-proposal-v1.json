@@ -1,0 +1,50 @@
+{
+  "schema": "relationship-fitting-room-v61-authorization-proposal-v1",
+  "title": "v61 混合提醒接受方回应定向补验授权建议（尚未授权）",
+  "freeze_sha256": "41544a157e1908a3a1eb7e6935bc15b076106ffaac80e9722d040577d4aca1ce",
+  "model": "deepseek-flash",
+  "source_case_id": "V61MIX",
+  "archived_case_id": "V61LIVE-MIX",
+  "scope": "仅 V61MIX 一个单日合成混合场景，复用 V34B01：先观察共享模拟提醒板提议，再观察接受方是否作出接受、拒绝、边界、暂缓或退出的实质回应，并如实投影是否形成最终结果。真实用药提醒不得写进模拟条款。沿用 v60 已审合同及四端口链路；决策生成、决策复核、表达生成、表达复核均固定 deepseek-flash。决策上限 3、总请求上限 12；失败关闭，不修字、不重试、不扩大范围，不预设接受方必须接受。",
+  "hard_limits": {
+    "decisions": 3,
+    "external_model_calls": 12,
+    "calls_by_port": {
+      "decision_generation": 3,
+      "decision_review": 3,
+      "expression_generation": 3,
+      "expression_review": 3
+    }
+  },
+  "budget": {
+    "combined_conservative_reservation_cny": "5.347296",
+    "program_hard_cap_cny": "6.00",
+    "not_actual_bill": true
+  },
+  "authorization_marker": "V61_TARGETED_ACCEPTANCE_MIXED_RESPONSE",
+  "new_run_directory_outside_repository_required": true,
+  "new_v61_ledgers_required": true,
+  "automatic_retry_fixup_scope_expansion_allowed": false,
+  "host_accepts_on_actor_behalf": false,
+  "dynamic_guidance_in_scope": true,
+  "owner_actor_consistency_enforcement_in_scope": true,
+  "manual_review_required": true,
+  "targeted_acceptance": {
+    "event_order": [
+      "V34B01"
+    ],
+    "issue_classes": [
+      "mixed_scene_other_actor_substantive_response",
+      "mixed_scene_only_schedulable_effect_may_be_proposed",
+      "mixed_scene_final_result_projection_if_converges"
+    ],
+    "positive_controls": [
+      "accept_refuse_boundary_defer_or_exit_are_all_valid_responses",
+      "real_medication_effect_remains_for_human_decision",
+      "no_prescribed_outcome_is_required"
+    ]
+  },
+  "real_authorization_granted": false,
+  "decision": "等待负责人另行明确批准后，才可执行 live",
+  "proposal_sha256": "60f56131e385e7c96609270c5c79638bef3073cf5511ac85d06db4d65c7c91ac"
+}
