@@ -4,7 +4,15 @@
 
 历史任务书、交接材料和路线规划统一归档在 [项目指令/](项目指令/README.md)。日常先看其中的 [关键内容入口](项目指令/关键/README.md)；`当前简短交接-v40` 仅保留为历史存档，负责人已明确以后不再新增或更新简短交接，当前状态由本文件顶部和各版本 README/交付记录维护。历史指令只用于追溯，不得直接当作当前任务或重新执行已退役测试。
 
-## 2026-12-20 关系试衣间v57补齐全约束叠加与缺主题失败关闭（最新）
+## 2026-12-20 关系试衣间v58本机人工审阅工作台（最新）
+
+- 在全新 `原型/实验/关系试衣间/v58/` 为 v57 只读工作台增加独立人工审阅层，供负责人逐条判断已封存人物气泡与公开决定。本轮不调用模型、不读取 Key、不重跑真实案例，也不修改 v0 至 v57、旧冻结、旧台账、DPAPI 证据或模拟 SQLite。
+- 审阅记录写入独立默认库 `%LOCALAPPDATA%\DormAgent\relationship-fitting-room-human-review-v58.sqlite3`，固定绑定 `case_id/entry_id/artifact_sha256/entry_sha256`，保存总体 `accepted/uncertain/rejected`、四项 `pass/concern/reject/not_assessed`、最多 `2,000` 字备注、修订号与首次/最近时间；同一记录更新递增修订号，`unreviewed` 清除并要求备注为空、四项均未评估。只允许 `dialogue + public_decision`，案例或条目漂移分别失败关闭。审阅库未加密，JSON 导出含自由备注并明确 `does_not_modify_archive=true`、`not_model_or_independent_quality_evidence=true`。
+- `review_server.py` 只绑定 `127.0.0.1:8799`，复用 v43 同源、Host、CSP 与安全头，新增 `GET/POST /api/reviews` 和 `GET /api/reviews/export`，JSON 正文上限 `16,384` 字节。`workbench_runtime_v58.py` 继承 v57，健康版本 `v58-human-review-v1`、`archive_read_only=true`；`start_or_restore` 固定返回 `V58_ARCHIVE_READ_ONLY`，HTTP 层除审阅外的 POST 均返回 `ONLY_REVIEWS_ARE_WRITABLE`，空库也不能借继承入口生成案例。真实归档仍可见 `9` 个案例、`6` 个真实案例，`V56LIVE-B/C` 保持不变。
+- v58 专项 `8/8`，全部 Python 文件通过 `py_compile`，`web/app.js` 通过 `node --check`。集成测试证明保存审阅后模拟归档文件 SHA-256 字节不变，重建运行时与审阅库后归档完整且记录仍可读取。真实归档联调完成保存、导出、服务重启重载与清除，归档 SHA-256 前后均为 `799c941da8f7c8829935ab1daf7de58f6206aac947e2a05905087d7fea19b05e`；桌面与 `390×844` 窄屏无重叠或横向溢出。修复了侧栏使用无时间线总览导致 `审阅 0/0` 的展示缺陷，九个案例现在分别显示 `0/7、0/4、0/7、0/8、0/8、0/8、0/8、0/2、0/8`；顶部概览从固定“三案、外部调用 0”改为真实 `9` 案、`122` 个时间线位置和 `168` 次历史调用。
+- 当前准确状态是“本机人工逐条审阅、独立持久化、摘要防漂移、导出、清除和响应式界面可用；正式默认审阅库已创建且记录为 `0`；模型调用 `0`、费用增量 `¥0`、模拟归档修改 `0`”。下一步优先在 `http://127.0.0.1:8799/` 人工审阅 `V56LIVE-B/C` 的 `10` 条气泡，不需要立即追加 API；人工审阅记录不是独立模型质量证据，也不能替代正式真人留出。详见 [v58 README](原型/实验/关系试衣间/v58/README.md)及 [v58 交付记录](交付/阶段C-关系试衣间v58本机人工审阅工作台-v1.md)。
+
+## 2026-12-20 关系试衣间v57补齐全约束叠加与缺主题失败关闭（上一版）
 
 - v56 完成统一行动者内核和两次真实 B/C 泛化验证后，独立反向审查在全新 `原型/实验/关系试衣间/v57/` 又修两个主机缺口，未改 v0 至 v56 的源码、冻结、台账、DPAPI 证据或 SQLite。第一，v56 会因某效果已有结构化约束而跳过同效果的公开 `hold_boundary`；当结构化约束只覆盖限时区间、公开边界是全天时，区间外仍可绕过。v57 不再按效果名去重，而是保留全部不同编号的约束来源。第二，v56 通用 `evaluate_terms_for_state` 在缺主题或空主题时会跳过行动者约束，只检查可接受时段；v57 固定返回 `topic_valid=false`、`TERMS_TOPIC_REQUIRED`、`time_window_ok=false`，`terms_allowed_for_state` 同样失败关闭。新反例覆盖限时已审核约束叠加全天公开边界后的提议与接受，以及缺主题固定拒绝。
 - v57 的只读运行时最终以 v56 运行时为底座，再叠加自己的归档表；新回归确认同一数据库中的 `V56LIVE-A` 在 v57 页面仍可见，避免只升级展示壳却丢掉上一版真实案例。专项因此为 `33/33`，回归 v56 `32/32`、v55 `23/23`；全部 Python 文件通过 `py_compile`，页面通过 `node --check`。A/B/C 三案假运输分别完成 `7/7 + 28`、`4/4 + 16`、`7/7 + 30`（决定/表达与假调用），均为 `real_model_output=false`、真实网络 `0`、费用增量 `¥0`。三套冻结均绑定 `38` 个源码或依赖摘要，仍为单案最多 `8` 个决定、`32` 次调用、固定 `deepseek-flash`、保守预留 `¥14.259456`、硬上限 `¥15.00`；全部 `real_authorization_granted=false`、`real_model_calls=0`。
