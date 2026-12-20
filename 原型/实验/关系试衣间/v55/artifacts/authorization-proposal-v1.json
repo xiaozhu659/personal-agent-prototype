@@ -1,0 +1,35 @@
+{
+  "schema": "relationship-fitting-room-v55-authorization-proposal-v1",
+  "title": "v55 单案真实运行授权建议（尚未授权）",
+  "freeze_sha256": "b354fb5ed0f02be6ddf41d850b868407e4087819241cc92771ba982f69056ba6",
+  "model": "deepseek-flash",
+  "source_case_id": "V34LIFE-A",
+  "archived_case_id": "V55LIVE-A",
+  "scope": "仅一个合成多日案例；v41 决策生成与同模型复核、v35 表达生成与同模型复核，共四个端口；v55 在每次决策生成前提供公开、可审计的本轮行动约束，并执行当前行动者自己的已确认边界；越界提议在决定复核前失败关闭，同时保留事件级进展阈值",
+  "hard_limits": {
+    "decisions": 8,
+    "external_model_calls": 32,
+    "calls_by_port": {
+      "decision_generation": 8,
+      "decision_review": 8,
+      "expression_generation": 8,
+      "expression_review": 8
+    }
+  },
+  "budget": {
+    "combined_conservative_reservation_cny": "14.259456",
+    "program_hard_cap_cny": "15.00",
+    "not_actual_bill": true
+  },
+  "authorization_marker": "V55_ONE_CASE_CONTROLLED_MULTIDAY",
+  "new_run_directory_outside_repository_required": true,
+  "new_v55_ledgers_required": true,
+  "automatic_retry_fixup_scope_expansion_allowed": false,
+  "host_accepts_on_actor_behalf": false,
+  "dynamic_guidance_in_scope": true,
+  "owner_settled_constraint_enforcement_in_scope": true,
+  "manual_review_required": true,
+  "real_authorization_granted": false,
+  "decision": "等待负责人另行明确批准后，才可执行 live",
+  "proposal_sha256": "91f287a35e3877425090a74f0c9b318aea6ca8d0179ddafc89c2e6b61f17ce86"
+}
