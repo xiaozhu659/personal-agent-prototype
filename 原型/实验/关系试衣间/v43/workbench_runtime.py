@@ -39,6 +39,18 @@ from v49.live_archive import (  # noqa: E402
     LiveArchive as V49LiveArchive,
     LiveCaseNotFoundError as V49LiveCaseNotFoundError,
 )
+from v50.live_archive import (  # noqa: E402
+    LiveArchive as V50LiveArchive,
+    LiveCaseNotFoundError as V50LiveCaseNotFoundError,
+)
+from v51.live_archive import (  # noqa: E402
+    LiveArchive as V51LiveArchive,
+    LiveCaseNotFoundError as V51LiveCaseNotFoundError,
+)
+from v52.live_archive import (  # noqa: E402
+    LiveArchive as V52LiveArchive,
+    LiveCaseNotFoundError as V52LiveCaseNotFoundError,
+)
 
 
 WORKBENCH_SCHEMA = "relationship-fitting-room-v43-workbench-state-v1"
@@ -79,6 +91,9 @@ class WorkbenchRuntime:
         self._live_archive = LiveArchive(path)
         self._v47_archive = V47LiveArchive(path)
         self._v49_archive = V49LiveArchive(path)
+        self._v50_archive = V50LiveArchive(path)
+        self._v51_archive = V51LiveArchive(path)
+        self._v52_archive = V52LiveArchive(path)
 
     @property
     def database_path(self) -> Path:
@@ -113,6 +128,42 @@ class WorkbenchRuntime:
             )
             provenance["negotiation_progress_guard"] = True
             provenance["pre_delivery_action_guidance"] = True
+        elif live_version == "v50":
+            provenance = deepcopy(case["provenance"])
+            provenance["kind"] = (
+                "v50_real_model_case"
+                if provenance.get("real_model_output") is True
+                else "v50_injected_transport_rehearsal"
+            )
+            provenance["negotiation_progress_guard"] = True
+            provenance["pre_delivery_action_guidance"] = True
+            provenance["condition_source_grounding"] = True
+            provenance["reviewer_scene_authority_policy"] = True
+        elif live_version == "v51":
+            provenance = deepcopy(case["provenance"])
+            provenance["kind"] = (
+                "v51_real_model_case"
+                if provenance.get("real_model_output") is True
+                else "v51_injected_transport_rehearsal"
+            )
+            provenance["negotiation_progress_guard"] = True
+            provenance["pre_delivery_action_guidance"] = True
+            provenance["condition_source_grounding"] = True
+            provenance["reviewer_scene_authority_policy"] = True
+            provenance["wire_action_space_narrowed"] = True
+        elif live_version == "v52":
+            provenance = deepcopy(case["provenance"])
+            provenance["kind"] = (
+                "v52_real_model_case"
+                if provenance.get("real_model_output") is True
+                else "v52_injected_transport_rehearsal"
+            )
+            provenance["negotiation_progress_guard"] = True
+            provenance["pre_delivery_action_guidance"] = True
+            provenance["condition_source_grounding"] = True
+            provenance["reviewer_scene_authority_policy"] = True
+            provenance["wire_action_space_narrowed"] = True
+            provenance["atomic_simulation_scope_preserved"] = True
         else:
             provenance = {
                 "kind": "offline_fixture",
@@ -157,6 +208,24 @@ class WorkbenchRuntime:
                 "created_at": item["created_at"],
                 "archive": "v49",
             })
+        for item in self._v50_archive.list_cases():
+            result.append({
+                "case_id": item["case_id"],
+                "created_at": item["created_at"],
+                "archive": "v50",
+            })
+        for item in self._v51_archive.list_cases():
+            result.append({
+                "case_id": item["case_id"],
+                "created_at": item["created_at"],
+                "archive": "v51",
+            })
+        for item in self._v52_archive.list_cases():
+            result.append({
+                "case_id": item["case_id"],
+                "created_at": item["created_at"],
+                "archive": "v52",
+            })
         return sorted(
             result,
             key=lambda item: (item["created_at"], item["case_id"]),
@@ -171,6 +240,12 @@ class WorkbenchRuntime:
                 source = self._v47_archive
             elif item["archive"] == "v49":
                 source = self._v49_archive
+            elif item["archive"] == "v50":
+                source = self._v50_archive
+            elif item["archive"] == "v51":
+                source = self._v51_archive
+            elif item["archive"] == "v52":
+                source = self._v52_archive
             else:
                 source = self._archive
             cases.append(self._overview(
@@ -252,6 +327,9 @@ class WorkbenchRuntime:
             LiveCaseNotFoundError,
             V47LiveCaseNotFoundError,
             V49LiveCaseNotFoundError,
+            V50LiveCaseNotFoundError,
+            V51LiveCaseNotFoundError,
+            V52LiveCaseNotFoundError,
         ) as error:
             try:
                 return self._live_archive.load_case(case_id)
@@ -262,10 +340,23 @@ class WorkbenchRuntime:
                     try:
                         return self._v49_archive.load_case(case_id)
                     except V49LiveCaseNotFoundError:
-                        raise WorkbenchError(
-                            "找不到这个已封存案例",
-                            code="CASE_NOT_FOUND",
-                        ) from error
+                        try:
+                            return self._v50_archive.load_case(case_id)
+                        except V50LiveCaseNotFoundError:
+                            try:
+                                return self._v51_archive.load_case(
+                                    case_id
+                                )
+                            except V51LiveCaseNotFoundError:
+                                try:
+                                    return self._v52_archive.load_case(
+                                        case_id
+                                    )
+                                except V52LiveCaseNotFoundError:
+                                    raise WorkbenchError(
+                                        "找不到这个已封存案例",
+                                        code="CASE_NOT_FOUND",
+                                    ) from error
 
     def replay(self, case_id: str) -> dict[str, Any]:
         if not CASE_ID_PATTERN.fullmatch(case_id):
@@ -283,13 +374,34 @@ class WorkbenchRuntime:
                         manifest = self._v47_archive.replay(case_id)
                         live = True
                     except V47LiveCaseNotFoundError:
-                        manifest = self._v49_archive.replay(case_id)
-                        live = True
+                        try:
+                            manifest = self._v49_archive.replay(case_id)
+                            live = True
+                        except V49LiveCaseNotFoundError:
+                            try:
+                                manifest = self._v50_archive.replay(
+                                    case_id
+                                )
+                                live = True
+                            except V50LiveCaseNotFoundError:
+                                try:
+                                    manifest = self._v51_archive.replay(
+                                        case_id
+                                    )
+                                    live = True
+                                except V51LiveCaseNotFoundError:
+                                    manifest = self._v52_archive.replay(
+                                        case_id
+                                    )
+                                    live = True
         except (
             CaseNotFoundError,
             LiveCaseNotFoundError,
             V47LiveCaseNotFoundError,
             V49LiveCaseNotFoundError,
+            V50LiveCaseNotFoundError,
+            V51LiveCaseNotFoundError,
+            V52LiveCaseNotFoundError,
         ) as error:
             raise WorkbenchError(
                 "找不到这个已封存案例",
@@ -309,44 +421,68 @@ class WorkbenchRuntime:
         live = self._live_archive.integrity_check()
         v47 = self._v47_archive.integrity_check()
         v49 = self._v49_archive.integrity_check()
+        v50 = self._v50_archive.integrity_check()
+        v51 = self._v51_archive.integrity_check()
+        v52 = self._v52_archive.integrity_check()
         report = deepcopy(offline)
         report["case_count"] = (
             offline["case_count"]
             + live["case_count"]
             + v47["case_count"]
             + v49["case_count"]
+            + v50["case_count"]
+            + v51["case_count"]
+            + v52["case_count"]
         )
         report["audit_event_count"] = (
             offline["audit_event_count"]
             + live["audit_event_count"]
             + v47["audit_event_count"]
             + v49["audit_event_count"]
+            + v50["audit_event_count"]
+            + v51["audit_event_count"]
+            + v52["audit_event_count"]
         )
         report["timeline_entry_count"] = (
             offline["timeline_entry_count"]
             + live["timeline_entry_count"]
             + v47["timeline_entry_count"]
             + v49["timeline_entry_count"]
+            + v50["timeline_entry_count"]
+            + v51["timeline_entry_count"]
+            + v52["timeline_entry_count"]
         )
         report["dialogue_bubble_count"] = (
             offline["dialogue_bubble_count"]
             + live["dialogue_bubble_count"]
             + v47["dialogue_bubble_count"]
             + v49["dialogue_bubble_count"]
+            + v50["dialogue_bubble_count"]
+            + v51["dialogue_bubble_count"]
+            + v52["dialogue_bubble_count"]
         )
         report["host_record_count"] = (
             offline["host_record_count"] + live["host_record_count"]
             + v47["host_record_count"]
             + v49["host_record_count"]
+            + v50["host_record_count"]
+            + v51["host_record_count"]
+            + v52["host_record_count"]
         )
         report["external_model_calls"] = (
             live["external_model_calls"] + v47["external_model_calls"]
             + v49["external_model_calls"]
+            + v50["external_model_calls"]
+            + v51["external_model_calls"]
+            + v52["external_model_calls"]
         )
         report["offline_archive"] = offline
         report["live_archive"] = live
         report["v47_archive"] = v47
         report["v49_archive"] = v49
+        report["v50_archive"] = v50
+        report["v51_archive"] = v51
+        report["v52_archive"] = v52
         report["status"] = (
             "ok"
             if (
@@ -354,6 +490,9 @@ class WorkbenchRuntime:
                 and live["status"] == "ok"
                 and v47["status"] == "ok"
                 and v49["status"] == "ok"
+                and v50["status"] == "ok"
+                and v51["status"] == "ok"
+                and v52["status"] == "ok"
             )
             else "invalid"
         )
@@ -402,6 +541,9 @@ class WorkbenchRuntime:
             "ok": True,
             "service": "relationship-fitting-room-v43-offline-workbench",
             "workbench_revision": WORKBENCH_REVISION,
+            "condition_grounded_archive_supported": True,
+            "narrowed_wire_actions_supported": True,
+            "atomic_simulation_scope_guard_supported": True,
             "local_only": True,
             "offline_deterministic_demo": not live_cases,
             "real_model_output": any_real_output,

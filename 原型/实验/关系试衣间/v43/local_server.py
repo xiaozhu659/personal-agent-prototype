@@ -61,10 +61,14 @@ class V43Server(ThreadingHTTPServer):
         address: tuple[str, int],
         *,
         runtime: WorkbenchRuntime,
+        app_script: Path | None = None,
     ) -> None:
         if address[0] != "127.0.0.1":
             raise ValueError("v43 只允许绑定 IPv4 回环地址 127.0.0.1")
         self.runtime = runtime
+        self.static_overrides = (
+            {"app.js": app_script.resolve()} if app_script is not None else {}
+        )
         super().__init__(address, V43Handler)
 
 
@@ -125,7 +129,8 @@ class V43Handler(BaseHTTPRequestHandler):
 
     def _static(self, name: str, content_type: str) -> None:
         try:
-            body = (WEB_ROOT / name).read_bytes()
+            source = self.server.static_overrides.get(name, WEB_ROOT / name)
+            body = source.read_bytes()
         except FileNotFoundError:
             self._error(404, "NOT_FOUND", "页面资源不存在")
             return
@@ -254,6 +259,7 @@ def make_server(
     port: int = 8792,
     *,
     runtime: WorkbenchRuntime,
+    app_script: Path | None = None,
 ) -> V43Server:
     if (
         not isinstance(port, int)
@@ -261,7 +267,11 @@ def make_server(
         or not 0 <= port <= 65_535
     ):
         raise ValueError("端口必须是 0 至 65535 的整数")
-    return V43Server(("127.0.0.1", port), runtime=runtime)
+    return V43Server(
+        ("127.0.0.1", port),
+        runtime=runtime,
+        app_script=app_script,
+    )
 
 
 def main() -> None:
@@ -270,10 +280,15 @@ def main() -> None:
     )
     parser.add_argument("--port", type=int, default=8792)
     parser.add_argument("--database", type=Path)
+    parser.add_argument("--app-script", type=Path)
     args = parser.parse_args()
     try:
         runtime = WorkbenchRuntime(args.database)
-        server = make_server(args.port, runtime=runtime)
+        server = make_server(
+            args.port,
+            runtime=runtime,
+            app_script=args.app_script,
+        )
     except Exception as error:
         print(
             "关系试衣间 v43 未启动："

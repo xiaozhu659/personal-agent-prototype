@@ -114,6 +114,9 @@
 
   function caseRunner(item = currentCase) {
     const kind = caseProvenance(item).kind || "";
+    if (kind.startsWith("v52_")) return "v52";
+    if (kind.startsWith("v51_")) return "v51";
+    if (kind.startsWith("v50_")) return "v50";
     if (kind.startsWith("v49_")) return "v49";
     return kind.startsWith("v47_") ? "v47" : "v45";
   }
@@ -435,7 +438,13 @@
         `${item.counts.host_records} 条主机记录；所有行动、条款与边界均已随案例逐项封存。`;
     $("outcome-overview").textContent =
       overview +
-      (caseProvenance(item).negotiation_progress_guard
+      (caseProvenance(item).atomic_simulation_scope_preserved
+        ? " 本案例保留封存原子中明确写出的模拟范围词，防止边界气泡被说成现实世界命令；主机在复核前再次检查该限定。"
+        : caseProvenance(item).wire_action_space_narrowed
+        ? " 本案例把主机允许的行动同步写入生成请求与输出枚举，消除了九类全开与本轮收窄之间的合同冲突；到达调用上限时保留已完成时间线并归档。"
+        : caseProvenance(item).condition_source_grounding
+        ? " 本案例同时记录 v50 条件原文来源校验、v49 行动指导与主机进展保护：无依据附加条件在复核前失败关闭，公开场景字段由合同明确为权威来源。"
+        : caseProvenance(item).negotiation_progress_guard
         ? " 本案例同时记录 v49 行动指导与主机进展保护：同一事件最多保留两次反提议，达到阈值后不能继续写入无进展修改。"
         : "");
     if (!outcomes) return;

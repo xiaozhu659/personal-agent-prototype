@@ -1,0 +1,34 @@
+{
+  "schema": "relationship-fitting-room-v52-authorization-proposal-v1",
+  "title": "v52 单案真实运行授权建议（尚未授权）",
+  "freeze_sha256": "7019c28ec2b61ed48fe50558f5c50aa898806702ed796de89990e4512eac6e4f",
+  "model": "deepseek-flash",
+  "source_case_id": "V34LIFE-A",
+  "archived_case_id": "V52LIVE-A",
+  "scope": "仅一个合成多日案例；v41 决策生成与同模型复核、v35 表达生成与同模型复核，共四个端口；v52 在每次决策生成前提供公开、可审计的本轮行动约束，并在生成后由主机执行事件级进展阈值",
+  "hard_limits": {
+    "decisions": 8,
+    "external_model_calls": 32,
+    "calls_by_port": {
+      "decision_generation": 8,
+      "decision_review": 8,
+      "expression_generation": 8,
+      "expression_review": 8
+    }
+  },
+  "budget": {
+    "combined_conservative_reservation_cny": "14.259456",
+    "program_hard_cap_cny": "15.00",
+    "not_actual_bill": true
+  },
+  "authorization_marker": "V52_ONE_CASE_CONTROLLED_MULTIDAY",
+  "new_run_directory_outside_repository_required": true,
+  "new_v52_ledgers_required": true,
+  "automatic_retry_fixup_scope_expansion_allowed": false,
+  "host_accepts_on_actor_behalf": false,
+  "dynamic_guidance_in_scope": true,
+  "manual_review_required": true,
+  "real_authorization_granted": false,
+  "decision": "等待负责人另行明确批准后，才可执行 live",
+  "proposal_sha256": "931811bd42d632af93fa977f6a0f719fcb8c72c55fea64649d078fccbddfdde3"
+}
