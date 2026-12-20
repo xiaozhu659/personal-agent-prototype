@@ -1,0 +1,69 @@
+{
+  "schema": "relationship-fitting-room-v44-development-freeze-v1",
+  "scope": "one synthetic multi-day case, fake transports only",
+  "case_id": "V34LIFE-A",
+  "model_id": "deepseek-flash",
+  "plan": {
+    "schema": "relationship-fitting-room-v44-one-case-live-plan-v1",
+    "case_count": 1,
+    "case_id": "V34LIFE-A",
+    "model_id": "deepseek-flash",
+    "planned_max_decisions": 8,
+    "planned_max_expression_calls": 8,
+    "planned_max_calls_by_port": {
+      "decision_generation": 8,
+      "decision_review": 8,
+      "expression_generation": 8,
+      "expression_review": 8
+    },
+    "max_external_model_calls": 32,
+    "request_byte_ceiling_each": 65536,
+    "conservative_reservation_per_request_cny": {
+      "decision_generation": "0.450816",
+      "decision_review": "0.430080",
+      "expression_generation": "0.410016",
+      "expression_review": "0.491520"
+    },
+    "conservative_reservation_by_port_cny": {
+      "decision_generation": "3.606528",
+      "decision_review": "3.440640",
+      "expression_generation": "3.280128",
+      "expression_review": "3.932160"
+    },
+    "combined_conservative_reservation_cny": "14.259456",
+    "program_hard_cap_cny": "15.00",
+    "automatic_retry_allowed": false,
+    "repair_or_rewrite_allowed": false,
+    "failure_closes_run": true,
+    "authorization_marker_reserved": "V44_ONE_CASE_CONTROLLED_LIVE",
+    "real_authorization_granted": false,
+    "saved_key_read": false,
+    "real_profile_in_scope": false,
+    "formal_holdout_in_scope": false
+  },
+  "rehearsal_artifact_sha256": "c407ab1f8ac9b282fed9c2b99a7ef739d576dcfb776e9b7977065ea78890c836",
+  "prepared_case_artifact_sha256": "3a23976154df6dd935c46e3e6fc59dd69de4fe9bdc4da1a2c4fa2c1bd35b7035",
+  "source_hashes": {
+    "原型/实验/关系试衣间/v34/life_cases.py": "cf1f927fa19af7f33e5566c94c744f403d140098edbaf0f5786864b7a1f04639",
+    "原型/实验/关系试衣间/v34/life_engine.py": "b97d1791c7e58ceac46497229f9eec35b902958d5b5305811d3a3af934d4459b",
+    "原型/实验/关系试衣间/v35/expression_contract.py": "ac6508c43161f49c79279370e2b42ac9c050bfa4432aea5453e9a01b7650d625",
+    "原型/实验/关系试衣间/v35/natural_adapters.py": "de33a41d598afd2a7e77df29f9a9b0ff6da915b89ab33ec3c95771d65a928bbd",
+    "原型/实验/关系试衣间/v41/controlled_provider.py": "f85146f900f3c68b481ba639acc6bcdf3e5093c1a5309a2721be7a2edefe1fec",
+    "原型/实验/关系试衣间/v41/decision_contract.py": "06181fff16046c4178b1b5ae0bd5c80ca746beb18152b7df4c58e36a8f878a0d",
+    "原型/实验/关系试衣间/v41/natural_adapters.py": "9eda9d07303c743f48f47249c0b10eef0b6c169c1a82f4349f8c4d72e5ecbbee",
+    "原型/实验/关系试衣间/v42/contract_tooling.py": "62f239b99be0bb6e5c64dc0422b7dadd2b8b03532816262cfa0285b2e86dfd18",
+    "原型/实验/关系试衣间/v42/integrated_pipeline.py": "a08d6909bc34c9153b7707de5ae65db137078becd374af8098b986c4f4f1e381",
+    "原型/实验/关系试衣间/v44/expression_projection.py": "b8734e25a107b7cb3f342692b986cfe306873f21f9c6b31cd7f1cfce5de816d7",
+    "原型/实验/关系试衣间/v44/preview_archive.py": "a648ac0462ec54916301e97e0ec454e2297e857ee56d2e3a0e6dd55262477228",
+    "原型/实验/关系试衣间/v44/run_rehearsal.py": "68fff35f1fed42e1f2555d03c35d6174384e14927532570cfccbef4428ebddd6",
+    "原型/实验/关系试衣间/v44/schema_preflight.py": "d6c71bd91bace59d204b0f35fc8d491f1be5e4fcd3af4489f5b93b6ca3748c5c",
+    "原型/实验/关系试衣间/v44/wire_fixtures.py": "84cc3c19ee3f75a8c0f22cd51600d8486ee7fab3eb8965a4a410e5ff5b8e727e"
+  },
+  "real_authorization_granted": false,
+  "real_model_calls": 0,
+  "api_key_access": false,
+  "network_access": false,
+  "real_profile_in_scope": false,
+  "formal_holdout_in_scope": false,
+  "freeze_sha256": "479a43b38b32039331acc102aaff18aac7170da9590d82fdbbce759422f89e4a"
+}

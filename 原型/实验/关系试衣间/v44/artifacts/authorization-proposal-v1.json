@@ -1,0 +1,30 @@
+{
+  "schema": "relationship-fitting-room-v44-authorization-proposal-v1",
+  "title": "v44 单案真实链路调用授权建议（尚未授权）",
+  "freeze_sha256": "479a43b38b32039331acc102aaff18aac7170da9590d82fdbbce759422f89e4a",
+  "model": "deepseek-flash",
+  "case_id": "V34LIFE-A",
+  "scope": "仅一个全新合成多日案例；生成、同模型二次复核、受控表达生成与同模型二次复核",
+  "hard_limits": {
+    "decisions": 8,
+    "external_model_calls": 32,
+    "calls_by_port": {
+      "decision_generation": 8,
+      "decision_review": 8,
+      "expression_generation": 8,
+      "expression_review": 8
+    }
+  },
+  "budget": {
+    "combined_conservative_reservation_cny": "14.259456",
+    "program_hard_cap_cny": "15.00",
+    "not_actual_bill": true
+  },
+  "authorization_marker_reserved": "V44_ONE_CASE_CONTROLLED_LIVE",
+  "new_run_directory_outside_repository_required": true,
+  "new_version_specific_ledgers_required": true,
+  "automatic_retry_fixup_scope_expansion_allowed": false,
+  "real_authorization_granted": false,
+  "decision": "等待负责人另行明确批准后，才可实现并执行 live 入口",
+  "proposal_sha256": "cd964e0fb869df79a0fb2571a1187e50cdc25e41f164e9d6815fd3135e0c55b0"
+}
