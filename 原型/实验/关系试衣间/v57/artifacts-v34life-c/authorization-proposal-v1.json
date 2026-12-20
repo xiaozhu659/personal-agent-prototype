@@ -1,0 +1,35 @@
+{
+  "schema": "relationship-fitting-room-v57-authorization-proposal-v1",
+  "title": "v57 单案真实运行授权建议（尚未授权）",
+  "freeze_sha256": "b094a2dfe0cc4ccae059ea9f368273e344461773aaf8c8885a7e0c6b112c9baa",
+  "model": "deepseek-flash",
+  "source_case_id": "V34LIFE-C",
+  "archived_case_id": "V57LIVE-C",
+  "scope": "仅一个合成多日案例；v41 决策生成与同模型复核、v35 表达生成与同模型复核，共四个端口；v57 在每次决策生成前提供公开、可审计的本轮行动约束，并执行当前行动者自己的已确认边界；提议、反提议及所接受的公开方案都要校验完整时段与效果，越界候选项在决定复核前失败关闭；暂缓和重复越界退出策略同样由主机执行，同时保留事件级进展阈值",
+  "hard_limits": {
+    "decisions": 8,
+    "external_model_calls": 32,
+    "calls_by_port": {
+      "decision_generation": 8,
+      "decision_review": 8,
+      "expression_generation": 8,
+      "expression_review": 8
+    }
+  },
+  "budget": {
+    "combined_conservative_reservation_cny": "14.259456",
+    "program_hard_cap_cny": "15.00",
+    "not_actual_bill": true
+  },
+  "authorization_marker": "V57_ONE_CASE_CONTROLLED_MULTIDAY",
+  "new_run_directory_outside_repository_required": true,
+  "new_v57_ledgers_required": true,
+  "automatic_retry_fixup_scope_expansion_allowed": false,
+  "host_accepts_on_actor_behalf": false,
+  "dynamic_guidance_in_scope": true,
+  "owner_actor_consistency_enforcement_in_scope": true,
+  "manual_review_required": true,
+  "real_authorization_granted": false,
+  "decision": "等待负责人另行明确批准后，才可执行 live",
+  "proposal_sha256": "00c70c06b74561624746c86ce5a59aa087ecb9d2f2e8e74f0db604f5dc3244ca"
+}

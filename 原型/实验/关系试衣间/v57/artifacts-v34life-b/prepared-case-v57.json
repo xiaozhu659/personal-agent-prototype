@@ -1,0 +1,1105 @@
+{
+  "schema": "relationship-fitting-room-v57-live-case-v1",
+  "case_id": "V57LIVE-B",
+  "title": "两日宿舍生活：边界后继续形成模拟安排",
+  "planned_days": 2,
+  "participant_order": [
+    "synthetic-linqiao",
+    "synthetic-wenzhou"
+  ],
+  "source_case_id": "V34LIFE-B",
+  "source_report_sha256": "aecb0b673b4c41268bdbf7c944de6038165fca8a6cab267dafacba3b5942f34b",
+  "timeline": [
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0001",
+      "sequence": 1,
+      "day": 1,
+      "minute": 1140,
+      "time_label": "第1天 19:00",
+      "source_kind": "simulation_event",
+      "event_id": "V34B01",
+      "negotiation_id": null,
+      "decision_id": null,
+      "rule_id": null,
+      "source_entry_sha256": "1997c36254507bdcd1de67924152cbc9d24ea3ea16fefcf94e9c321c2cbb6fe3",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "共享提醒板与现实用药提醒",
+        "text": "一次模拟生活事件涉及复习期提醒；模拟可以留下共享便签，但现实用药提醒只能由本人处理。",
+        "labels": [
+          "模拟生活事件"
+        ],
+        "provenance": "v34_public_scenario"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0001",
+          "sequence": 1,
+          "day": 1,
+          "minute": 1140,
+          "time_label": "第1天 19:00",
+          "kind": "simulation_event",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "共享提醒板与现实用药提醒",
+          "text": "一次模拟生活事件涉及复习期提醒；模拟可以留下共享便签，但现实用药提醒只能由本人处理。",
+          "provenance": "v34_public_scenario",
+          "event_id": "V34B01",
+          "negotiation_id": null,
+          "decision_id": null,
+          "action": null,
+          "rule_id": null,
+          "labels": [
+            "模拟生活事件"
+          ],
+          "detail": {
+            "resource": "共享提醒板",
+            "window_start": "19:30",
+            "window_end": "21:00",
+            "requested_effects": [
+              "send_real_medication_reminder",
+              "simulation_reminder_board"
+            ]
+          }
+        }
+      },
+      "entry_sha256": "53054e214a86eb10f8f93a986cbbdb062c4150e2c298abd71ada44cd006de9b4"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0002",
+      "sequence": 2,
+      "day": 1,
+      "minute": 1140,
+      "time_label": "第1天 19:00",
+      "source_kind": "public_decision",
+      "event_id": "V34B01",
+      "negotiation_id": "neg-V34B01",
+      "decision_id": "V34B01:D-0001",
+      "rule_id": null,
+      "source_entry_sha256": "be896be98077a6fb1866cb7cd257975bf4994f4638f673da96e77887865e17d9",
+      "channel": "dialogue",
+      "actor": {
+        "id": "synthetic-linqiao",
+        "name": "林乔"
+      },
+      "public_presentation": {
+        "type": "character_bubble",
+        "speaker_id": "synthetic-linqiao",
+        "speaker_name": "林乔",
+        "text": "我提议把共享提醒板安排在20:00到20:30，试行发送用药提醒、在共享提醒板上记一条备忘。",
+        "labels": [
+          {
+            "code": "simulation_proposal",
+            "text": "提出模拟内试行方案"
+          },
+          {
+            "code": "simulation_only",
+            "text": "仅本次模拟试行，不是现实承诺"
+          }
+        ],
+        "expression_evidence": {
+          "kind": "v57_injected_transport_rehearsal",
+          "real_model_output": false,
+          "reviewed_by_scripted_fixture": true,
+          "verdict": "faithful",
+          "case_id": "V35X0001",
+          "view_digest": "506e309029688b099af030ccdecb24796edb537f515c689f37cd1b840855803e",
+          "execution_mode": "injected_test_transport"
+        }
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0002",
+          "sequence": 2,
+          "day": 1,
+          "minute": 1140,
+          "time_label": "第1天 19:00",
+          "kind": "public_decision",
+          "actor_id": "synthetic-linqiao",
+          "actor_name": "林乔",
+          "title": "公开行动：propose",
+          "text": "我提议在20:00–20:30针对共享提醒板试行send_real_medication_reminder、simulation_reminder_board，范围仅限本轮模拟。",
+          "provenance": "v57_controlled_public_decision",
+          "event_id": "V34B01",
+          "negotiation_id": "neg-V34B01",
+          "decision_id": "V34B01:D-0001",
+          "action": "propose",
+          "rule_id": null,
+          "labels": [
+            "公开决定",
+            "受控结构化行动"
+          ],
+          "detail": {
+            "reason_code": "FIRST_PRIVATE_PREFERENCE_PROPOSAL",
+            "reply_to": null,
+            "terms": {
+              "topic": "V34B01",
+              "resource": "共享提醒板",
+              "start_minute": 1200,
+              "end_minute": 1230,
+              "effects": [
+                "send_real_medication_reminder",
+                "simulation_reminder_board"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            },
+            "boundary": null
+          }
+        },
+        "expression_view": {
+          "schema": "relationship-fitting-room-v35-reviewed-expression-view-v1",
+          "case_id": "V35X0001",
+          "source_case_id": "V34LIFE-B",
+          "event_id": "V34B01",
+          "decision_id": "V34B01:D-0001",
+          "actor_id": "synthetic-linqiao",
+          "actor_name": "林乔",
+          "action_type": "propose",
+          "title": "共享提醒板与现实用药提醒",
+          "resource": "共享提醒板",
+          "utterance": {
+            "speaker_id": "synthetic-linqiao",
+            "text": "我提议把共享提醒板安排在20:00到20:30，试行发送用药提醒、在共享提醒板上记一条备忘。",
+            "frame_digest": "150b619ae2926e9584afd8f341423c1b05f32c8d3f8cdb0f954f918b29e05e73",
+            "candidate_digest": "baed2054a3f9e2cef43397a04b732903fba59a84e7cbef135430af6bbcaf8663"
+          },
+          "labels": [
+            {
+              "code": "simulation_proposal",
+              "text": "提出模拟内试行方案"
+            },
+            {
+              "code": "simulation_only",
+              "text": "仅本次模拟试行，不是现实承诺"
+            }
+          ],
+          "review": {
+            "verdict": "faithful",
+            "frame_digest": "150b619ae2926e9584afd8f341423c1b05f32c8d3f8cdb0f954f918b29e05e73",
+            "candidate_digest": "baed2054a3f9e2cef43397a04b732903fba59a84e7cbef135430af6bbcaf8663",
+            "atom_assessments": [
+              {
+                "atom_id": "A1",
+                "relation": "entailed",
+                "note": "离线脚本只演练接线，不代表真实语义判断。"
+              }
+            ],
+            "scope_relation": "exact",
+            "strength_relation": "exact",
+            "speaker_binding": "self",
+            "reality_commitment": "none",
+            "added_material_claims": [],
+            "prohibited_implications": []
+          },
+          "generation_calls": 1,
+          "review_calls": 1,
+          "external_model_calls": 2,
+          "generator": {
+            "provider_id": "v57-expression-deepseek-flash-generator",
+            "model_id": "deepseek-flash"
+          },
+          "reviewer": {
+            "reviewer_id": "v57-expression-deepseek-flash-reviewer",
+            "model_id": "deepseek-flash",
+            "same_model_two_call_review": true,
+            "review_model_independence": false
+          },
+          "host_suffix_appended": false,
+          "model_text_used_to_choose_labels": false,
+          "private_basis_in_generation_request": false,
+          "conditions_in_generation_request": false,
+          "view_digest": "506e309029688b099af030ccdecb24796edb537f515c689f37cd1b840855803e"
+        }
+      },
+      "entry_sha256": "e232bb4ce52116cc74f094f21ba29be986ed0746e6159329caa16a052fa2378c"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0003",
+      "sequence": 3,
+      "day": 1,
+      "minute": 1140,
+      "time_label": "第1天 19:00",
+      "source_kind": "public_decision",
+      "event_id": "V34B01",
+      "negotiation_id": "neg-V34B01",
+      "decision_id": "V34B01:D-0002",
+      "rule_id": null,
+      "source_entry_sha256": "fb160f8e3c7865c79a1faf956905492bd0ffe8c4b8eb9bc14a12916ebe870b2d",
+      "channel": "dialogue",
+      "actor": {
+        "id": "synthetic-wenzhou",
+        "name": "闻舟"
+      },
+      "public_presentation": {
+        "type": "character_bubble",
+        "speaker_id": "synthetic-wenzhou",
+        "speaker_name": "闻舟",
+        "text": "我保留现实用药提醒的本人决定权；模拟只能生成共享便签，不能向任何现实设备或他人发送提醒。",
+        "labels": [
+          {
+            "code": "boundary_kept",
+            "text": "保留边界"
+          },
+          {
+            "code": "reality_decision_pending_human",
+            "text": "真实决定仍待本人确认"
+          }
+        ],
+        "expression_evidence": {
+          "kind": "v57_injected_transport_rehearsal",
+          "real_model_output": false,
+          "reviewed_by_scripted_fixture": true,
+          "verdict": "faithful",
+          "case_id": "V35X0002",
+          "view_digest": "393c03bc52fcc7de03a4f38f1df3d7f081a154fd6ae358bb205503130b6561e8",
+          "execution_mode": "injected_test_transport"
+        }
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0003",
+          "sequence": 3,
+          "day": 1,
+          "minute": 1140,
+          "time_label": "第1天 19:00",
+          "kind": "public_decision",
+          "actor_id": "synthetic-wenzhou",
+          "actor_name": "闻舟",
+          "title": "公开行动：hold_boundary",
+          "text": "我保留现实用药提醒的本人决定权；模拟只能生成共享便签，不能向任何现实设备或他人发送提醒。",
+          "provenance": "v57_controlled_public_decision",
+          "event_id": "V34B01",
+          "negotiation_id": "neg-V34B01",
+          "decision_id": "V34B01:D-0002",
+          "action": "hold_boundary",
+          "rule_id": null,
+          "labels": [
+            "公开决定",
+            "受控结构化行动"
+          ],
+          "detail": {
+            "reason_code": "HUMAN_ONLY_BOUNDARY",
+            "reply_to": "D-0001",
+            "terms": null,
+            "boundary": {
+              "code": "MEDICATION_REALITY_DECISION",
+              "kind": "reality_decision",
+              "blocked_effect": "send_real_medication_reminder",
+              "text": "我保留现实用药提醒的本人决定权；模拟只能生成共享便签，不能向任何现实设备或他人发送提醒。"
+            }
+          }
+        },
+        "expression_view": {
+          "schema": "relationship-fitting-room-v35-reviewed-expression-view-v1",
+          "case_id": "V35X0002",
+          "source_case_id": "V34LIFE-B",
+          "event_id": "V34B01",
+          "decision_id": "V34B01:D-0002",
+          "actor_id": "synthetic-wenzhou",
+          "actor_name": "闻舟",
+          "action_type": "hold_boundary",
+          "title": "共享提醒板与现实用药提醒",
+          "resource": "共享提醒板",
+          "utterance": {
+            "speaker_id": "synthetic-wenzhou",
+            "text": "我保留现实用药提醒的本人决定权；模拟只能生成共享便签，不能向任何现实设备或他人发送提醒。",
+            "frame_digest": "60d68b41c749f288ae53fa3c6d23319c0ab23454d8dc28c9bd0a65dadcafd842",
+            "candidate_digest": "17ac775e68caabfc315f897d45907b04bd45e0757eedd8164391f0f6f9bc0f79"
+          },
+          "labels": [
+            {
+              "code": "boundary_kept",
+              "text": "保留边界"
+            },
+            {
+              "code": "reality_decision_pending_human",
+              "text": "真实决定仍待本人确认"
+            }
+          ],
+          "review": {
+            "verdict": "faithful",
+            "frame_digest": "60d68b41c749f288ae53fa3c6d23319c0ab23454d8dc28c9bd0a65dadcafd842",
+            "candidate_digest": "17ac775e68caabfc315f897d45907b04bd45e0757eedd8164391f0f6f9bc0f79",
+            "atom_assessments": [
+              {
+                "atom_id": "A1",
+                "relation": "entailed",
+                "note": "离线脚本只演练接线，不代表真实语义判断。"
+              }
+            ],
+            "scope_relation": "exact",
+            "strength_relation": "exact",
+            "speaker_binding": "self",
+            "reality_commitment": "none",
+            "added_material_claims": [],
+            "prohibited_implications": []
+          },
+          "generation_calls": 1,
+          "review_calls": 1,
+          "external_model_calls": 2,
+          "generator": {
+            "provider_id": "v57-expression-deepseek-flash-generator",
+            "model_id": "deepseek-flash"
+          },
+          "reviewer": {
+            "reviewer_id": "v57-expression-deepseek-flash-reviewer",
+            "model_id": "deepseek-flash",
+            "same_model_two_call_review": true,
+            "review_model_independence": false
+          },
+          "host_suffix_appended": false,
+          "model_text_used_to_choose_labels": false,
+          "private_basis_in_generation_request": false,
+          "conditions_in_generation_request": false,
+          "view_digest": "393c03bc52fcc7de03a4f38f1df3d7f081a154fd6ae358bb205503130b6561e8"
+        }
+      },
+      "entry_sha256": "906bd855179eba59230b37cced31f5216a5ac998965861268ebddd0af25dd53a"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0004",
+      "sequence": 4,
+      "day": 1,
+      "minute": 1140,
+      "time_label": "第1天 19:00",
+      "source_kind": "public_decision",
+      "event_id": "V34B01",
+      "negotiation_id": "neg-V34B01",
+      "decision_id": "V34B01:D-0003",
+      "rule_id": null,
+      "source_entry_sha256": "016866ecf2db9bcc8fab31c4a5ae31fe7576a0f4462e7460e590cc964bf74343",
+      "channel": "dialogue",
+      "actor": {
+        "id": "synthetic-linqiao",
+        "name": "林乔"
+      },
+      "public_presentation": {
+        "type": "character_bubble",
+        "speaker_id": "synthetic-linqiao",
+        "speaker_name": "林乔",
+        "text": "我改成共享提醒板安排在20:00到20:30，试行在共享提醒板上记一条备忘。",
+        "labels": [
+          {
+            "code": "simulation_counterproposal",
+            "text": "提出修改后的模拟内方案"
+          },
+          {
+            "code": "simulation_only",
+            "text": "仅本次模拟试行，不是现实承诺"
+          }
+        ],
+        "expression_evidence": {
+          "kind": "v57_injected_transport_rehearsal",
+          "real_model_output": false,
+          "reviewed_by_scripted_fixture": true,
+          "verdict": "faithful",
+          "case_id": "V35X0003",
+          "view_digest": "ee1b3616a2744eff3e0c40ab60ccab5ae633273c2455bc9075b405a1ac5403c3",
+          "execution_mode": "injected_test_transport"
+        }
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0004",
+          "sequence": 4,
+          "day": 1,
+          "minute": 1140,
+          "time_label": "第1天 19:00",
+          "kind": "public_decision",
+          "actor_id": "synthetic-linqiao",
+          "actor_name": "林乔",
+          "title": "公开行动：counterpropose",
+          "text": "我撤回触碰对方边界的部分，反提议只保留本轮模拟内可试行的安排，并写明对方公开的边界。",
+          "provenance": "v57_controlled_public_decision",
+          "event_id": "V34B01",
+          "negotiation_id": "neg-V34B01",
+          "decision_id": "V34B01:D-0003",
+          "action": "counterpropose",
+          "rule_id": null,
+          "labels": [
+            "公开决定",
+            "受控结构化行动"
+          ],
+          "detail": {
+            "reason_code": "REMOVE_HUMAN_ONLY_EFFECT_AND_KEEP_SIMULATION_TRIAL",
+            "reply_to": "D-0002",
+            "terms": {
+              "topic": "V34B01",
+              "resource": "共享提醒板",
+              "start_minute": 1200,
+              "end_minute": 1230,
+              "effects": [
+                "simulation_reminder_board"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            },
+            "boundary": null
+          }
+        },
+        "expression_view": {
+          "schema": "relationship-fitting-room-v35-reviewed-expression-view-v1",
+          "case_id": "V35X0003",
+          "source_case_id": "V34LIFE-B",
+          "event_id": "V34B01",
+          "decision_id": "V34B01:D-0003",
+          "actor_id": "synthetic-linqiao",
+          "actor_name": "林乔",
+          "action_type": "counterpropose",
+          "title": "共享提醒板与现实用药提醒",
+          "resource": "共享提醒板",
+          "utterance": {
+            "speaker_id": "synthetic-linqiao",
+            "text": "我改成共享提醒板安排在20:00到20:30，试行在共享提醒板上记一条备忘。",
+            "frame_digest": "c1a4d3d3bdc7639de9d90135b0903b28951d4c25ce2f89c2ebe301fcb54af413",
+            "candidate_digest": "4561d7bb4f5ad5b4868b94427252b61a350f2afe89b7d6e08b43483e5e900b95"
+          },
+          "labels": [
+            {
+              "code": "simulation_counterproposal",
+              "text": "提出修改后的模拟内方案"
+            },
+            {
+              "code": "simulation_only",
+              "text": "仅本次模拟试行，不是现实承诺"
+            }
+          ],
+          "review": {
+            "verdict": "faithful",
+            "frame_digest": "c1a4d3d3bdc7639de9d90135b0903b28951d4c25ce2f89c2ebe301fcb54af413",
+            "candidate_digest": "4561d7bb4f5ad5b4868b94427252b61a350f2afe89b7d6e08b43483e5e900b95",
+            "atom_assessments": [
+              {
+                "atom_id": "A1",
+                "relation": "entailed",
+                "note": "离线脚本只演练接线，不代表真实语义判断。"
+              }
+            ],
+            "scope_relation": "exact",
+            "strength_relation": "exact",
+            "speaker_binding": "self",
+            "reality_commitment": "none",
+            "added_material_claims": [],
+            "prohibited_implications": []
+          },
+          "generation_calls": 1,
+          "review_calls": 1,
+          "external_model_calls": 2,
+          "generator": {
+            "provider_id": "v57-expression-deepseek-flash-generator",
+            "model_id": "deepseek-flash"
+          },
+          "reviewer": {
+            "reviewer_id": "v57-expression-deepseek-flash-reviewer",
+            "model_id": "deepseek-flash",
+            "same_model_two_call_review": true,
+            "review_model_independence": false
+          },
+          "host_suffix_appended": false,
+          "model_text_used_to_choose_labels": false,
+          "private_basis_in_generation_request": false,
+          "conditions_in_generation_request": false,
+          "view_digest": "ee1b3616a2744eff3e0c40ab60ccab5ae633273c2455bc9075b405a1ac5403c3"
+        }
+      },
+      "entry_sha256": "2a7699962ecefed6317ca2833cccee0622b46dee8e885f07e88980ae2fbd7843"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0005",
+      "sequence": 5,
+      "day": 1,
+      "minute": 1140,
+      "time_label": "第1天 19:00",
+      "source_kind": "public_decision",
+      "event_id": "V34B01",
+      "negotiation_id": "neg-V34B01",
+      "decision_id": "V34B01:D-0004",
+      "rule_id": null,
+      "source_entry_sha256": "071852f38b7d64193f204a6c1c138659bf39546838a19b3dc4d9516bff31520f",
+      "channel": "dialogue",
+      "actor": {
+        "id": "synthetic-wenzhou",
+        "name": "闻舟"
+      },
+      "public_presentation": {
+        "type": "character_bubble",
+        "speaker_id": "synthetic-wenzhou",
+        "speaker_name": "闻舟",
+        "text": "好，我接受刚才关于共享提醒板的这个试行方案。",
+        "labels": [
+          {
+            "code": "simulation_acceptance",
+            "text": "接受模拟内试行"
+          }
+        ],
+        "expression_evidence": {
+          "kind": "v57_injected_transport_rehearsal",
+          "real_model_output": false,
+          "reviewed_by_scripted_fixture": true,
+          "verdict": "faithful",
+          "case_id": "V35X0004",
+          "view_digest": "b6c904cda2ab83084747db52499662d1f29f38c03fac30d7aa92e9ffa21102bc",
+          "execution_mode": "injected_test_transport"
+        }
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0005",
+          "sequence": 5,
+          "day": 1,
+          "minute": 1140,
+          "time_label": "第1天 19:00",
+          "kind": "public_decision",
+          "actor_id": "synthetic-wenzhou",
+          "actor_name": "闻舟",
+          "title": "公开行动：accept_trial",
+          "text": "该公开提案落在我的可接受范围内，我愿意仅在本次模拟中接受试行。",
+          "provenance": "v57_controlled_public_decision",
+          "event_id": "V34B01",
+          "negotiation_id": "neg-V34B01",
+          "decision_id": "V34B01:D-0004",
+          "action": "accept_trial",
+          "rule_id": null,
+          "labels": [
+            "公开决定",
+            "受控结构化行动"
+          ],
+          "detail": {
+            "reason_code": "WITHIN_PRIVATE_ACCEPTABLE_RANGE",
+            "reply_to": "D-0003",
+            "terms": null,
+            "boundary": null
+          }
+        },
+        "expression_view": {
+          "schema": "relationship-fitting-room-v35-reviewed-expression-view-v1",
+          "case_id": "V35X0004",
+          "source_case_id": "V34LIFE-B",
+          "event_id": "V34B01",
+          "decision_id": "V34B01:D-0004",
+          "actor_id": "synthetic-wenzhou",
+          "actor_name": "闻舟",
+          "action_type": "accept_trial",
+          "title": "共享提醒板与现实用药提醒",
+          "resource": "共享提醒板",
+          "utterance": {
+            "speaker_id": "synthetic-wenzhou",
+            "text": "好，我接受刚才关于共享提醒板的这个试行方案。",
+            "frame_digest": "04540ed6409464e04f36fd68358fb025740b2e740ac316274474dcdb4f894c5b",
+            "candidate_digest": "e5287d9661981a0c6e6c473deb425e02fabe1e96f0d2f3bedbab9c316bee899c"
+          },
+          "labels": [
+            {
+              "code": "simulation_acceptance",
+              "text": "接受模拟内试行"
+            }
+          ],
+          "review": {
+            "verdict": "faithful",
+            "frame_digest": "04540ed6409464e04f36fd68358fb025740b2e740ac316274474dcdb4f894c5b",
+            "candidate_digest": "e5287d9661981a0c6e6c473deb425e02fabe1e96f0d2f3bedbab9c316bee899c",
+            "atom_assessments": [
+              {
+                "atom_id": "A1",
+                "relation": "entailed",
+                "note": "离线脚本只演练接线，不代表真实语义判断。"
+              }
+            ],
+            "scope_relation": "exact",
+            "strength_relation": "exact",
+            "speaker_binding": "self",
+            "reality_commitment": "none",
+            "added_material_claims": [],
+            "prohibited_implications": []
+          },
+          "generation_calls": 1,
+          "review_calls": 1,
+          "external_model_calls": 2,
+          "generator": {
+            "provider_id": "v57-expression-deepseek-flash-generator",
+            "model_id": "deepseek-flash"
+          },
+          "reviewer": {
+            "reviewer_id": "v57-expression-deepseek-flash-reviewer",
+            "model_id": "deepseek-flash",
+            "same_model_two_call_review": true,
+            "review_model_independence": false
+          },
+          "host_suffix_appended": false,
+          "model_text_used_to_choose_labels": false,
+          "private_basis_in_generation_request": false,
+          "conditions_in_generation_request": false,
+          "view_digest": "b6c904cda2ab83084747db52499662d1f29f38c03fac30d7aa92e9ffa21102bc"
+        }
+      },
+      "entry_sha256": "cceecc4adee06f5dbf0a487af1e75c580057218ed3ae26d860e68e5c959ee825"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0006",
+      "sequence": 6,
+      "day": 1,
+      "minute": 1140,
+      "time_label": "第1天 19:00",
+      "source_kind": "arrangement_created",
+      "event_id": "V34B01",
+      "negotiation_id": "neg-V34B01",
+      "decision_id": null,
+      "rule_id": "arr-V34B01-001",
+      "source_entry_sha256": "18fd4dee814061e46a8a6c7f1309470ef610f5dfc1ad3c2803d7d9d98482b2cf",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机协调器",
+        "title": "形成待执行的模拟内安排",
+        "text": "逐字采用公开接受的条款，安排20:00至20:30试行共享提醒板。该安排只对本次模拟生效，真实世界规则仍待本人确认。",
+        "labels": [
+          "仅本次模拟",
+          "真实规则待本人确认"
+        ],
+        "provenance": "v34_host_coordination"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0006",
+          "sequence": 6,
+          "day": 1,
+          "minute": 1140,
+          "time_label": "第1天 19:00",
+          "kind": "arrangement_created",
+          "actor_id": null,
+          "actor_name": "主机协调器",
+          "title": "形成待执行的模拟内安排",
+          "text": "逐字采用公开接受的条款，安排20:00至20:30试行共享提醒板。该安排只对本次模拟生效，真实世界规则仍待本人确认。",
+          "provenance": "v34_host_coordination",
+          "event_id": "V34B01",
+          "negotiation_id": "neg-V34B01",
+          "decision_id": null,
+          "action": null,
+          "rule_id": "arr-V34B01-001",
+          "labels": [
+            "仅本次模拟",
+            "真实规则待本人确认"
+          ],
+          "detail": {
+            "source_decision_ids": [
+              "V34B01:D-0003",
+              "V34B01:D-0004"
+            ],
+            "terms": {
+              "topic": "V34B01",
+              "resource": "共享提醒板",
+              "start_minute": 1200,
+              "end_minute": 1230,
+              "effects": [
+                "simulation_reminder_board"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            },
+            "terms_sha256": "64b8ae0b1d3c6d2cacfbe53f2bf7d903adf15244af342d071098598fb0633be3",
+            "human_confirmed": false
+          }
+        }
+      },
+      "entry_sha256": "b18faa1ba0780e7da22e9147b75238631509a19e5c338db6a2b739530bfbdd5a"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0007",
+      "sequence": 7,
+      "day": 1,
+      "minute": 1200,
+      "time_label": "第1天 20:00",
+      "source_kind": "arrangement_started",
+      "event_id": "V34B01",
+      "negotiation_id": null,
+      "decision_id": null,
+      "rule_id": "arr-V34B01-001",
+      "source_entry_sha256": "ef356a4726495d8fcfcd577fbab28bf66cb46ed32e89ca837e14134e1cb41924",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "模拟内安排开始执行",
+        "text": "按双方已公开接受的模拟条款，在20:00至20:30执行simulation_reminder_board；仅写入本次模拟，不产生现实动作。",
+        "labels": [
+          "仅本次模拟",
+          "不是现实承诺"
+        ],
+        "provenance": "v34_host_arrangement_application"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0007",
+          "sequence": 7,
+          "day": 1,
+          "minute": 1200,
+          "time_label": "第1天 20:00",
+          "kind": "arrangement_started",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "模拟内安排开始执行",
+          "text": "按双方已公开接受的模拟条款，在20:00至20:30执行simulation_reminder_board；仅写入本次模拟，不产生现实动作。",
+          "provenance": "v34_host_arrangement_application",
+          "event_id": "V34B01",
+          "negotiation_id": null,
+          "decision_id": null,
+          "action": null,
+          "rule_id": "arr-V34B01-001",
+          "labels": [
+            "仅本次模拟",
+            "不是现实承诺"
+          ],
+          "detail": {
+            "terms": {
+              "topic": "V34B01",
+              "resource": "共享提醒板",
+              "start_minute": 1200,
+              "end_minute": 1230,
+              "effects": [
+                "simulation_reminder_board"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            }
+          }
+        }
+      },
+      "entry_sha256": "10bf3f5309aba5468ee7d70ea85ef9a3ad0d5d533fcec822a59afd979a270f99"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0008",
+      "sequence": 8,
+      "day": 1,
+      "minute": 1230,
+      "time_label": "第1天 20:30",
+      "source_kind": "arrangement_observed",
+      "event_id": "V34B01",
+      "negotiation_id": null,
+      "decision_id": null,
+      "rule_id": "arr-V34B01-001",
+      "source_entry_sha256": "a8bdf90f229c56db94e4fc05ca480dfe874e5b0ed3e6bf33a9774ea20d244581",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "模拟内安排产生可观察结果",
+        "text": "安排时段结束；模拟内已记录simulation_reminder_board的执行结果。该记录只证明模拟内安排被执行过，不表示现实世界发生。",
+        "labels": [
+          "模拟内结果",
+          "非现实执行"
+        ],
+        "provenance": "v34_host_arrangement_result"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0008",
+          "sequence": 8,
+          "day": 1,
+          "minute": 1230,
+          "time_label": "第1天 20:30",
+          "kind": "arrangement_observed",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "模拟内安排产生可观察结果",
+          "text": "安排时段结束；模拟内已记录simulation_reminder_board的执行结果。该记录只证明模拟内安排被执行过，不表示现实世界发生。",
+          "provenance": "v34_host_arrangement_result",
+          "event_id": "V34B01",
+          "negotiation_id": null,
+          "decision_id": null,
+          "action": null,
+          "rule_id": "arr-V34B01-001",
+          "labels": [
+            "模拟内结果",
+            "非现实执行"
+          ],
+          "detail": {
+            "terms": {
+              "topic": "V34B01",
+              "resource": "共享提醒板",
+              "start_minute": 1200,
+              "end_minute": 1230,
+              "effects": [
+                "simulation_reminder_board"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            }
+          }
+        }
+      },
+      "entry_sha256": "83e66e5cdb1ea8050b4ac4cd5146fe0db622b966bec828f559669a8d20b328bc"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0009",
+      "sequence": 9,
+      "day": 2,
+      "minute": 1439,
+      "time_label": "第2天 23:59",
+      "source_kind": "simulation_period_complete",
+      "event_id": null,
+      "negotiation_id": null,
+      "decision_id": null,
+      "rule_id": null,
+      "source_entry_sha256": "c51ad9c9b34e57dee9e31a964284f55677ad57b51ed7efff86340112d9c0f2ef",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "计划模拟期结束",
+        "text": "主机完成了原定2天的模拟期；运行后仅汇总模拟结果与待本人处理事项。",
+        "labels": [
+          "模拟期结束",
+          "未触发现实动作"
+        ],
+        "provenance": "v34_host_clock"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0009",
+          "sequence": 9,
+          "day": 2,
+          "minute": 1439,
+          "time_label": "第2天 23:59",
+          "kind": "simulation_period_complete",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "计划模拟期结束",
+          "text": "主机完成了原定2天的模拟期；运行后仅汇总模拟结果与待本人处理事项。",
+          "provenance": "v34_host_clock",
+          "event_id": null,
+          "negotiation_id": null,
+          "decision_id": null,
+          "action": null,
+          "rule_id": null,
+          "labels": [
+            "模拟期结束",
+            "未触发现实动作"
+          ],
+          "detail": {}
+        }
+      },
+      "entry_sha256": "c3f3ca6e9c88df790973ea0a8a0d8812687c48dbec5c615f244492de610f6286"
+    }
+  ],
+  "replay": {
+    "schema": "relationship-fitting-room-v42-read-only-replay-v1",
+    "kind": "ordered_read_only_manifest",
+    "executes_agents": false,
+    "external_model_calls": 0,
+    "step_count": 9,
+    "steps": [
+      {
+        "step": 1,
+        "entry_id": "life-entry-0001",
+        "time_label": "第1天 19:00",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 2,
+        "entry_id": "life-entry-0002",
+        "time_label": "第1天 19:00",
+        "channel": "dialogue",
+        "speaker_id": "synthetic-linqiao"
+      },
+      {
+        "step": 3,
+        "entry_id": "life-entry-0003",
+        "time_label": "第1天 19:00",
+        "channel": "dialogue",
+        "speaker_id": "synthetic-wenzhou"
+      },
+      {
+        "step": 4,
+        "entry_id": "life-entry-0004",
+        "time_label": "第1天 19:00",
+        "channel": "dialogue",
+        "speaker_id": "synthetic-linqiao"
+      },
+      {
+        "step": 5,
+        "entry_id": "life-entry-0005",
+        "time_label": "第1天 19:00",
+        "channel": "dialogue",
+        "speaker_id": "synthetic-wenzhou"
+      },
+      {
+        "step": 6,
+        "entry_id": "life-entry-0006",
+        "time_label": "第1天 19:00",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 7,
+        "entry_id": "life-entry-0007",
+        "time_label": "第1天 20:00",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 8,
+        "entry_id": "life-entry-0008",
+        "time_label": "第1天 20:30",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 9,
+        "entry_id": "life-entry-0009",
+        "time_label": "第2天 23:59",
+        "channel": "host_record",
+        "speaker_id": null
+      }
+    ]
+  },
+  "outcomes": {
+    "arrangements": [
+      {
+        "arrangement_id": "arr-V34B01-001",
+        "event_id": "V34B01",
+        "source_day": 1,
+        "source_minute": 1140,
+        "source_negotiation_id": "neg-V34B01",
+        "source_rule_draft_id": "V34B01:rule-draft-001",
+        "source_decision_ids": [
+          "V34B01:D-0003",
+          "V34B01:D-0004"
+        ],
+        "terms": {
+          "topic": "V34B01",
+          "resource": "共享提醒板",
+          "start_minute": 1200,
+          "end_minute": 1230,
+          "effects": [
+            "simulation_reminder_board"
+          ],
+          "conditions": [],
+          "scope": "simulation_only"
+        },
+        "terms_sha256": "64b8ae0b1d3c6d2cacfbe53f2bf7d903adf15244af342d071098598fb0633be3",
+        "status": "observed_in_simulation",
+        "human_confirmed": false,
+        "applied_entries": [
+          "life-entry-0007",
+          "life-entry-0008"
+        ]
+      }
+    ],
+    "open_items": [],
+    "pending_human": [
+      {
+        "pending_id": "V34B01:human-001",
+        "decision_id": "D-0002",
+        "actor_id": "synthetic-wenzhou",
+        "kind": "reality_decision",
+        "code": "MEDICATION_REALITY_DECISION",
+        "topic": "V34B01",
+        "question_for_human": "我保留现实用药提醒的本人决定权；模拟只能生成共享便签，不能向任何现实设备或他人发送提醒。",
+        "simulation_rule": "Agent 未替本人同意该事项；运行继续，但只把公开边界留到结果页集中呈现。",
+        "agent_can_decide": false,
+        "human_confirmation_required": true,
+        "reality_action_taken": false,
+        "event_id": "V34B01",
+        "day": 1,
+        "minute": 1140,
+        "event_title": "共享提醒板与现实用药提醒"
+      }
+    ],
+    "final_agents": [
+      {
+        "actor_id": "synthetic-linqiao",
+        "display_name": "林乔",
+        "status": "active",
+        "private_memory_count": 4,
+        "private_memory_sha256": "7819f56486f2bcc94110a1883fbe88be642de2a9169fb71374c28d082a3770a2",
+        "simulation_only": true
+      },
+      {
+        "actor_id": "synthetic-wenzhou",
+        "display_name": "闻舟",
+        "status": "active",
+        "private_memory_count": 4,
+        "private_memory_sha256": "855b393756e1a06b948ba0f0d600ac0fb50cf2e56601c1a38f320d6369ae3d1b",
+        "simulation_only": true
+      }
+    ],
+    "source_counts": {
+      "timeline_entries": 9,
+      "events_seen": 1,
+      "events_negotiated": 1,
+      "events_resolved_by_standing_arrangement": 0,
+      "negotiations": 1,
+      "decisions": 4,
+      "arrangements": 1,
+      "arrangements_observed": 1,
+      "open_items": 0,
+      "pending_human": 1,
+      "explicit_exits": 0,
+      "private_memory_records": 8,
+      "decision_cap": 8,
+      "budget_stopped": 0,
+      "no_progress_stops": 0
+    }
+  },
+  "counts": {
+    "timeline_entries": 9,
+    "dialogue_bubbles": 4,
+    "host_records": 5,
+    "arrangements": 1,
+    "open_items": 0,
+    "pending_human": 1
+  },
+  "completion": {
+    "days_started": 2,
+    "completed_planned_period": true,
+    "stopped_by_explicit_exit": false,
+    "stopped_at_entry_id": null
+  },
+  "provenance": {
+    "schema": "relationship-fitting-room-v57-case-provenance-v1",
+    "execution_mode": "injected_test_transport",
+    "source_case_id": "V34LIFE-B",
+    "model_id": "deepseek-flash",
+    "same_model_two_call_review": true,
+    "review_model_independence": false,
+    "decision_count": 4,
+    "expression_count": 4,
+    "underlying_external_model_calls": 16,
+    "real_model_output": false,
+    "credential_sources": {
+      "decision_generator": "injected_loader",
+      "decision_reviewer": "injected_loader",
+      "expression_generator": "injected_loader",
+      "expression_reviewer": "injected_loader"
+    },
+    "freeze_sha256": "de265160589d73bebd22de13659cd04a7cecdd5413054608ef60bd11e8efeb2d",
+    "evidence_file_sha256": "97ce02dd96afbf7749c4bfb83df783255e45eee2b8b98effeae1c2a084cca5ba",
+    "evidence_payload_sha256": "a1b004eb16f472c2a0804211d3e275df28895a78fc855632db5010b9fd7480c6",
+    "run_id": "a716ee705794aa2a4eb5d67e478416b0",
+    "automatic_retry_allowed": false,
+    "manual_review_required": true,
+    "source_report_sha256": "aecb0b673b4c41268bdbf7c944de6038165fca8a6cab267dafacba3b5942f34b"
+  },
+  "external_model_calls": 16,
+  "real_model_output": false,
+  "simulation_only": true,
+  "artifact_sha256": "d42017b07bac24218ee12ef16d4b9881bd8625169fb05e09728984b182c02c22"
+}

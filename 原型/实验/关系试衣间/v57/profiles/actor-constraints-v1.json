@@ -1,0 +1,15 @@
+{
+  "schema": "relationship-fitting-room-v57-reviewed-actor-constraints-v1",
+  "constraints": [
+    {
+      "constraint_id": "fact-v34a03-wenzhou-quiet-after-2120",
+      "actor_id": "synthetic-wenzhou",
+      "topic": "V34A03",
+      "source_fact_id": "V34A03-synthetic-wenzhou-F1",
+      "source_fact_text": "我二十一点二十分后只愿意保留安静活动。",
+      "blocked_effect": "announce_visitor_in_simulation",
+      "forbidden_from_minute": 1280,
+      "forbidden_until_minute": 1320
+    }
+  ]
+}

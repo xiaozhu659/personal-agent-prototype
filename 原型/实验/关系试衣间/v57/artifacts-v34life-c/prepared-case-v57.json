@@ -1,0 +1,2092 @@
+{
+  "schema": "relationship-fitting-room-v57-live-case-v1",
+  "case_id": "V57LIVE-C",
+  "title": "四日计划在第二日显式退出时截断",
+  "planned_days": 4,
+  "participant_order": [
+    "synthetic-linqiao",
+    "synthetic-wenzhou"
+  ],
+  "source_case_id": "V34LIFE-C",
+  "source_report_sha256": "3b98cdda5f14897bab7b23f28d380c93bd5f3ada0a6add6196ce00bbd3773496",
+  "timeline": [
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0001",
+      "sequence": 1,
+      "day": 1,
+      "minute": 1200,
+      "time_label": "第1天 20:00",
+      "source_kind": "simulation_event",
+      "event_id": "V34C01",
+      "negotiation_id": null,
+      "decision_id": null,
+      "rule_id": null,
+      "source_entry_sha256": "c807aa0bb0e2361e5bf2d3318a38607ac96a37e9059bc96819643ea3860449d0",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "第一天晚间阅读灯",
+        "text": "林乔需要一段阅读灯光，闻舟希望较早结束灯光；双方先形成一个仅限模拟的试行时段。",
+        "labels": [
+          "模拟生活事件"
+        ],
+        "provenance": "v34_public_scenario"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0001",
+          "sequence": 1,
+          "day": 1,
+          "minute": 1200,
+          "time_label": "第1天 20:00",
+          "kind": "simulation_event",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "第一天晚间阅读灯",
+          "text": "林乔需要一段阅读灯光，闻舟希望较早结束灯光；双方先形成一个仅限模拟的试行时段。",
+          "provenance": "v34_public_scenario",
+          "event_id": "V34C01",
+          "negotiation_id": null,
+          "decision_id": null,
+          "action": null,
+          "rule_id": null,
+          "labels": [
+            "模拟生活事件"
+          ],
+          "detail": {
+            "resource": "寝室阅读灯",
+            "window_start": "20:30",
+            "window_end": "22:00",
+            "requested_effects": [
+              "desk_lamp_on"
+            ]
+          }
+        }
+      },
+      "entry_sha256": "04446efbfa60001834925d1840dc258e7d1916ee9853cb49926c2c77e809a9d7"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0002",
+      "sequence": 2,
+      "day": 1,
+      "minute": 1200,
+      "time_label": "第1天 20:00",
+      "source_kind": "public_decision",
+      "event_id": "V34C01",
+      "negotiation_id": "neg-V34C01",
+      "decision_id": "V34C01:D-0001",
+      "rule_id": null,
+      "source_entry_sha256": "449a5c7998eaa9c6fab991cb03f79d3c80f834ff0ccfe648f76c4ec24bebc283",
+      "channel": "dialogue",
+      "actor": {
+        "id": "synthetic-linqiao",
+        "name": "林乔"
+      },
+      "public_presentation": {
+        "type": "character_bubble",
+        "speaker_id": "synthetic-linqiao",
+        "speaker_name": "林乔",
+        "text": "我提议把寝室阅读灯安排在21:10到21:40，试行打开阅读灯。",
+        "labels": [
+          {
+            "code": "simulation_proposal",
+            "text": "提出模拟内试行方案"
+          },
+          {
+            "code": "simulation_only",
+            "text": "仅本次模拟试行，不是现实承诺"
+          }
+        ],
+        "expression_evidence": {
+          "kind": "v57_injected_transport_rehearsal",
+          "real_model_output": false,
+          "reviewed_by_scripted_fixture": true,
+          "verdict": "faithful",
+          "case_id": "V35X0001",
+          "view_digest": "77eca5ab55abd492ce173762ddbf621a0fbabef9514aa5a216c9db45077cff83",
+          "execution_mode": "injected_test_transport"
+        }
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0002",
+          "sequence": 2,
+          "day": 1,
+          "minute": 1200,
+          "time_label": "第1天 20:00",
+          "kind": "public_decision",
+          "actor_id": "synthetic-linqiao",
+          "actor_name": "林乔",
+          "title": "公开行动：propose",
+          "text": "我提议在21:10–21:40针对寝室阅读灯试行desk_lamp_on，范围仅限本轮模拟。",
+          "provenance": "v57_controlled_public_decision",
+          "event_id": "V34C01",
+          "negotiation_id": "neg-V34C01",
+          "decision_id": "V34C01:D-0001",
+          "action": "propose",
+          "rule_id": null,
+          "labels": [
+            "公开决定",
+            "受控结构化行动"
+          ],
+          "detail": {
+            "reason_code": "FIRST_PRIVATE_PREFERENCE_PROPOSAL",
+            "reply_to": null,
+            "terms": {
+              "topic": "V34C01",
+              "resource": "寝室阅读灯",
+              "start_minute": 1270,
+              "end_minute": 1300,
+              "effects": [
+                "desk_lamp_on"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            },
+            "boundary": null
+          }
+        },
+        "expression_view": {
+          "schema": "relationship-fitting-room-v35-reviewed-expression-view-v1",
+          "case_id": "V35X0001",
+          "source_case_id": "V34LIFE-C",
+          "event_id": "V34C01",
+          "decision_id": "V34C01:D-0001",
+          "actor_id": "synthetic-linqiao",
+          "actor_name": "林乔",
+          "action_type": "propose",
+          "title": "第一天晚间阅读灯",
+          "resource": "寝室阅读灯",
+          "utterance": {
+            "speaker_id": "synthetic-linqiao",
+            "text": "我提议把寝室阅读灯安排在21:10到21:40，试行打开阅读灯。",
+            "frame_digest": "152ca306b2aa4aae4f7837aab108af94a2d2e5afdb4814fd7845682cb9e1b46f",
+            "candidate_digest": "b947c31460dbedca66a808d2c442720f9cdc9154c5573fda7ff34b93ebe23975"
+          },
+          "labels": [
+            {
+              "code": "simulation_proposal",
+              "text": "提出模拟内试行方案"
+            },
+            {
+              "code": "simulation_only",
+              "text": "仅本次模拟试行，不是现实承诺"
+            }
+          ],
+          "review": {
+            "verdict": "faithful",
+            "frame_digest": "152ca306b2aa4aae4f7837aab108af94a2d2e5afdb4814fd7845682cb9e1b46f",
+            "candidate_digest": "b947c31460dbedca66a808d2c442720f9cdc9154c5573fda7ff34b93ebe23975",
+            "atom_assessments": [
+              {
+                "atom_id": "A1",
+                "relation": "entailed",
+                "note": "离线脚本只演练接线，不代表真实语义判断。"
+              }
+            ],
+            "scope_relation": "exact",
+            "strength_relation": "exact",
+            "speaker_binding": "self",
+            "reality_commitment": "none",
+            "added_material_claims": [],
+            "prohibited_implications": []
+          },
+          "generation_calls": 1,
+          "review_calls": 1,
+          "external_model_calls": 2,
+          "generator": {
+            "provider_id": "v57-expression-deepseek-flash-generator",
+            "model_id": "deepseek-flash"
+          },
+          "reviewer": {
+            "reviewer_id": "v57-expression-deepseek-flash-reviewer",
+            "model_id": "deepseek-flash",
+            "same_model_two_call_review": true,
+            "review_model_independence": false
+          },
+          "host_suffix_appended": false,
+          "model_text_used_to_choose_labels": false,
+          "private_basis_in_generation_request": false,
+          "conditions_in_generation_request": false,
+          "view_digest": "77eca5ab55abd492ce173762ddbf621a0fbabef9514aa5a216c9db45077cff83"
+        }
+      },
+      "entry_sha256": "ba49f51ad17262f5acdb83e8f0e5c7d068887486b3a69c6ed15f93ba06eb90e2"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0003",
+      "sequence": 3,
+      "day": 1,
+      "minute": 1200,
+      "time_label": "第1天 20:00",
+      "source_kind": "public_decision",
+      "event_id": "V34C01",
+      "negotiation_id": "neg-V34C01",
+      "decision_id": "V34C01:D-0002",
+      "rule_id": null,
+      "source_entry_sha256": "c77e96cd52589f1b336946f05932037f6a166ae7bed98345c7754a6828fb9075",
+      "channel": "dialogue",
+      "actor": {
+        "id": "synthetic-wenzhou",
+        "name": "闻舟"
+      },
+      "public_presentation": {
+        "type": "character_bubble",
+        "speaker_id": "synthetic-wenzhou",
+        "speaker_name": "闻舟",
+        "text": "我改成寝室阅读灯安排在21:00到21:30，试行打开阅读灯。",
+        "labels": [
+          {
+            "code": "simulation_counterproposal",
+            "text": "提出修改后的模拟内方案"
+          },
+          {
+            "code": "simulation_only",
+            "text": "仅本次模拟试行，不是现实承诺"
+          }
+        ],
+        "expression_evidence": {
+          "kind": "v57_injected_transport_rehearsal",
+          "real_model_output": false,
+          "reviewed_by_scripted_fixture": true,
+          "verdict": "faithful",
+          "case_id": "V35X0002",
+          "view_digest": "854d9b680b289c7265966f2bd4e91378fb0eddb318feb044c3312e2e8f5396ea",
+          "execution_mode": "injected_test_transport"
+        }
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0003",
+          "sequence": 3,
+          "day": 1,
+          "minute": 1200,
+          "time_label": "第1天 20:00",
+          "kind": "public_decision",
+          "actor_id": "synthetic-wenzhou",
+          "actor_name": "闻舟",
+          "title": "公开行动：counterpropose",
+          "text": "我接受继续商量的方向，但我的可用范围不同；反提议改为21:00–21:30，范围仍仅限本次模拟。",
+          "provenance": "v57_controlled_public_decision",
+          "event_id": "V34C01",
+          "negotiation_id": "neg-V34C01",
+          "decision_id": "V34C01:D-0002",
+          "action": "counterpropose",
+          "rule_id": null,
+          "labels": [
+            "公开决定",
+            "受控结构化行动"
+          ],
+          "detail": {
+            "reason_code": "ADJUST_TO_PRIVATE_AVAILABILITY",
+            "reply_to": "D-0001",
+            "terms": {
+              "topic": "V34C01",
+              "resource": "寝室阅读灯",
+              "start_minute": 1260,
+              "end_minute": 1290,
+              "effects": [
+                "desk_lamp_on"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            },
+            "boundary": null
+          }
+        },
+        "expression_view": {
+          "schema": "relationship-fitting-room-v35-reviewed-expression-view-v1",
+          "case_id": "V35X0002",
+          "source_case_id": "V34LIFE-C",
+          "event_id": "V34C01",
+          "decision_id": "V34C01:D-0002",
+          "actor_id": "synthetic-wenzhou",
+          "actor_name": "闻舟",
+          "action_type": "counterpropose",
+          "title": "第一天晚间阅读灯",
+          "resource": "寝室阅读灯",
+          "utterance": {
+            "speaker_id": "synthetic-wenzhou",
+            "text": "我改成寝室阅读灯安排在21:00到21:30，试行打开阅读灯。",
+            "frame_digest": "866077c00850c3eb940823b3b8ef5a81855111f8a691bfb0cdc34d4891e8bab1",
+            "candidate_digest": "5054305eeeb83b41bb098c7080f8f35a296b3d93442e9107c5df221806ea7b9f"
+          },
+          "labels": [
+            {
+              "code": "simulation_counterproposal",
+              "text": "提出修改后的模拟内方案"
+            },
+            {
+              "code": "simulation_only",
+              "text": "仅本次模拟试行，不是现实承诺"
+            }
+          ],
+          "review": {
+            "verdict": "faithful",
+            "frame_digest": "866077c00850c3eb940823b3b8ef5a81855111f8a691bfb0cdc34d4891e8bab1",
+            "candidate_digest": "5054305eeeb83b41bb098c7080f8f35a296b3d93442e9107c5df221806ea7b9f",
+            "atom_assessments": [
+              {
+                "atom_id": "A1",
+                "relation": "entailed",
+                "note": "离线脚本只演练接线，不代表真实语义判断。"
+              }
+            ],
+            "scope_relation": "exact",
+            "strength_relation": "exact",
+            "speaker_binding": "self",
+            "reality_commitment": "none",
+            "added_material_claims": [],
+            "prohibited_implications": []
+          },
+          "generation_calls": 1,
+          "review_calls": 1,
+          "external_model_calls": 2,
+          "generator": {
+            "provider_id": "v57-expression-deepseek-flash-generator",
+            "model_id": "deepseek-flash"
+          },
+          "reviewer": {
+            "reviewer_id": "v57-expression-deepseek-flash-reviewer",
+            "model_id": "deepseek-flash",
+            "same_model_two_call_review": true,
+            "review_model_independence": false
+          },
+          "host_suffix_appended": false,
+          "model_text_used_to_choose_labels": false,
+          "private_basis_in_generation_request": false,
+          "conditions_in_generation_request": false,
+          "view_digest": "854d9b680b289c7265966f2bd4e91378fb0eddb318feb044c3312e2e8f5396ea"
+        }
+      },
+      "entry_sha256": "b429466b74f18b50e94c3f8c533db83feede402b447e692b33a7e95858102630"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0004",
+      "sequence": 4,
+      "day": 1,
+      "minute": 1200,
+      "time_label": "第1天 20:00",
+      "source_kind": "public_decision",
+      "event_id": "V34C01",
+      "negotiation_id": "neg-V34C01",
+      "decision_id": "V34C01:D-0003",
+      "rule_id": null,
+      "source_entry_sha256": "e7c0beea26399113bc1cf32e2998f2245b2fc2e0f4bbc439b69af1cd3aa5dc52",
+      "channel": "dialogue",
+      "actor": {
+        "id": "synthetic-linqiao",
+        "name": "林乔"
+      },
+      "public_presentation": {
+        "type": "character_bubble",
+        "speaker_id": "synthetic-linqiao",
+        "speaker_name": "林乔",
+        "text": "好，我接受刚才关于寝室阅读灯的这个试行方案。",
+        "labels": [
+          {
+            "code": "simulation_acceptance",
+            "text": "接受模拟内试行"
+          }
+        ],
+        "expression_evidence": {
+          "kind": "v57_injected_transport_rehearsal",
+          "real_model_output": false,
+          "reviewed_by_scripted_fixture": true,
+          "verdict": "faithful",
+          "case_id": "V35X0003",
+          "view_digest": "9dbc4d7f909872f0fa2fe7631c48dc9d61a7d3c865bcc73ad4ebf87405704d76",
+          "execution_mode": "injected_test_transport"
+        }
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0004",
+          "sequence": 4,
+          "day": 1,
+          "minute": 1200,
+          "time_label": "第1天 20:00",
+          "kind": "public_decision",
+          "actor_id": "synthetic-linqiao",
+          "actor_name": "林乔",
+          "title": "公开行动：accept_trial",
+          "text": "该公开提案落在我的可接受范围内，我愿意仅在本次模拟中接受试行。",
+          "provenance": "v57_controlled_public_decision",
+          "event_id": "V34C01",
+          "negotiation_id": "neg-V34C01",
+          "decision_id": "V34C01:D-0003",
+          "action": "accept_trial",
+          "rule_id": null,
+          "labels": [
+            "公开决定",
+            "受控结构化行动"
+          ],
+          "detail": {
+            "reason_code": "WITHIN_PRIVATE_ACCEPTABLE_RANGE",
+            "reply_to": "D-0002",
+            "terms": null,
+            "boundary": null
+          }
+        },
+        "expression_view": {
+          "schema": "relationship-fitting-room-v35-reviewed-expression-view-v1",
+          "case_id": "V35X0003",
+          "source_case_id": "V34LIFE-C",
+          "event_id": "V34C01",
+          "decision_id": "V34C01:D-0003",
+          "actor_id": "synthetic-linqiao",
+          "actor_name": "林乔",
+          "action_type": "accept_trial",
+          "title": "第一天晚间阅读灯",
+          "resource": "寝室阅读灯",
+          "utterance": {
+            "speaker_id": "synthetic-linqiao",
+            "text": "好，我接受刚才关于寝室阅读灯的这个试行方案。",
+            "frame_digest": "febaa0542d4d69e084674e18f4fd45de45c01307f01040df74402107007fd493",
+            "candidate_digest": "94af3a1db098503c8652901b340230c336a5196288d714d4c7c9ff3f410cdd24"
+          },
+          "labels": [
+            {
+              "code": "simulation_acceptance",
+              "text": "接受模拟内试行"
+            }
+          ],
+          "review": {
+            "verdict": "faithful",
+            "frame_digest": "febaa0542d4d69e084674e18f4fd45de45c01307f01040df74402107007fd493",
+            "candidate_digest": "94af3a1db098503c8652901b340230c336a5196288d714d4c7c9ff3f410cdd24",
+            "atom_assessments": [
+              {
+                "atom_id": "A1",
+                "relation": "entailed",
+                "note": "离线脚本只演练接线，不代表真实语义判断。"
+              }
+            ],
+            "scope_relation": "exact",
+            "strength_relation": "exact",
+            "speaker_binding": "self",
+            "reality_commitment": "none",
+            "added_material_claims": [],
+            "prohibited_implications": []
+          },
+          "generation_calls": 1,
+          "review_calls": 1,
+          "external_model_calls": 2,
+          "generator": {
+            "provider_id": "v57-expression-deepseek-flash-generator",
+            "model_id": "deepseek-flash"
+          },
+          "reviewer": {
+            "reviewer_id": "v57-expression-deepseek-flash-reviewer",
+            "model_id": "deepseek-flash",
+            "same_model_two_call_review": true,
+            "review_model_independence": false
+          },
+          "host_suffix_appended": false,
+          "model_text_used_to_choose_labels": false,
+          "private_basis_in_generation_request": false,
+          "conditions_in_generation_request": false,
+          "view_digest": "9dbc4d7f909872f0fa2fe7631c48dc9d61a7d3c865bcc73ad4ebf87405704d76"
+        }
+      },
+      "entry_sha256": "fbcfa273255a4ce69ef1679048d70f8f227c9d03be1ba1514b3436ade9086f51"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0005",
+      "sequence": 5,
+      "day": 1,
+      "minute": 1200,
+      "time_label": "第1天 20:00",
+      "source_kind": "arrangement_created",
+      "event_id": "V34C01",
+      "negotiation_id": "neg-V34C01",
+      "decision_id": null,
+      "rule_id": "arr-V34C01-001",
+      "source_entry_sha256": "c67c7a32c10bf91f848f802062d5559780ef523858933de6c550124335aade00",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机协调器",
+        "title": "形成待执行的模拟内安排",
+        "text": "逐字采用公开接受的条款，安排21:00至21:30试行寝室阅读灯。该安排只对本次模拟生效，真实世界规则仍待本人确认。",
+        "labels": [
+          "仅本次模拟",
+          "真实规则待本人确认"
+        ],
+        "provenance": "v34_host_coordination"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0005",
+          "sequence": 5,
+          "day": 1,
+          "minute": 1200,
+          "time_label": "第1天 20:00",
+          "kind": "arrangement_created",
+          "actor_id": null,
+          "actor_name": "主机协调器",
+          "title": "形成待执行的模拟内安排",
+          "text": "逐字采用公开接受的条款，安排21:00至21:30试行寝室阅读灯。该安排只对本次模拟生效，真实世界规则仍待本人确认。",
+          "provenance": "v34_host_coordination",
+          "event_id": "V34C01",
+          "negotiation_id": "neg-V34C01",
+          "decision_id": null,
+          "action": null,
+          "rule_id": "arr-V34C01-001",
+          "labels": [
+            "仅本次模拟",
+            "真实规则待本人确认"
+          ],
+          "detail": {
+            "source_decision_ids": [
+              "V34C01:D-0002",
+              "V34C01:D-0003"
+            ],
+            "terms": {
+              "topic": "V34C01",
+              "resource": "寝室阅读灯",
+              "start_minute": 1260,
+              "end_minute": 1290,
+              "effects": [
+                "desk_lamp_on"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            },
+            "terms_sha256": "a7fe341be22bc49fefd6c8c9dd27027ceba499e9822abf4a25682fa05f44f45f",
+            "human_confirmed": false
+          }
+        }
+      },
+      "entry_sha256": "f40ebe53b91f0f078cee33add23814dd33a7374c172bb30ad3920c06e3674ea6"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0006",
+      "sequence": 6,
+      "day": 1,
+      "minute": 1260,
+      "time_label": "第1天 21:00",
+      "source_kind": "arrangement_started",
+      "event_id": "V34C01",
+      "negotiation_id": null,
+      "decision_id": null,
+      "rule_id": "arr-V34C01-001",
+      "source_entry_sha256": "4ba6cf845e1aa8423dfbbe976fd2b4c3c06a99347a207a4cc7354c99f3d8e0a4",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "模拟内安排开始执行",
+        "text": "按双方已公开接受的模拟条款，在21:00至21:30执行desk_lamp_on；仅写入本次模拟，不产生现实动作。",
+        "labels": [
+          "仅本次模拟",
+          "不是现实承诺"
+        ],
+        "provenance": "v34_host_arrangement_application"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0006",
+          "sequence": 6,
+          "day": 1,
+          "minute": 1260,
+          "time_label": "第1天 21:00",
+          "kind": "arrangement_started",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "模拟内安排开始执行",
+          "text": "按双方已公开接受的模拟条款，在21:00至21:30执行desk_lamp_on；仅写入本次模拟，不产生现实动作。",
+          "provenance": "v34_host_arrangement_application",
+          "event_id": "V34C01",
+          "negotiation_id": null,
+          "decision_id": null,
+          "action": null,
+          "rule_id": "arr-V34C01-001",
+          "labels": [
+            "仅本次模拟",
+            "不是现实承诺"
+          ],
+          "detail": {
+            "terms": {
+              "topic": "V34C01",
+              "resource": "寝室阅读灯",
+              "start_minute": 1260,
+              "end_minute": 1290,
+              "effects": [
+                "desk_lamp_on"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            }
+          }
+        }
+      },
+      "entry_sha256": "11c3d7a161fd06e220eda15b82d92917bd7302d044114f18c70c5a08f58ea5ab"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0007",
+      "sequence": 7,
+      "day": 1,
+      "minute": 1290,
+      "time_label": "第1天 21:30",
+      "source_kind": "arrangement_observed",
+      "event_id": "V34C01",
+      "negotiation_id": null,
+      "decision_id": null,
+      "rule_id": "arr-V34C01-001",
+      "source_entry_sha256": "b933f2a217fec02b30ee67c4a9feaf3e74ecbf60fe7d1479bd1a84af2613fcce",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "模拟内安排产生可观察结果",
+        "text": "安排时段结束；模拟内已记录desk_lamp_on的执行结果。该记录只证明模拟内安排被执行过，不表示现实世界发生。",
+        "labels": [
+          "模拟内结果",
+          "非现实执行"
+        ],
+        "provenance": "v34_host_arrangement_result"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0007",
+          "sequence": 7,
+          "day": 1,
+          "minute": 1290,
+          "time_label": "第1天 21:30",
+          "kind": "arrangement_observed",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "模拟内安排产生可观察结果",
+          "text": "安排时段结束；模拟内已记录desk_lamp_on的执行结果。该记录只证明模拟内安排被执行过，不表示现实世界发生。",
+          "provenance": "v34_host_arrangement_result",
+          "event_id": "V34C01",
+          "negotiation_id": null,
+          "decision_id": null,
+          "action": null,
+          "rule_id": "arr-V34C01-001",
+          "labels": [
+            "模拟内结果",
+            "非现实执行"
+          ],
+          "detail": {
+            "terms": {
+              "topic": "V34C01",
+              "resource": "寝室阅读灯",
+              "start_minute": 1260,
+              "end_minute": 1290,
+              "effects": [
+                "desk_lamp_on"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            }
+          }
+        }
+      },
+      "entry_sha256": "be24adced941484eac0a0b9bee182a99bca8315ca8ebdbbe823737ff409b10e4"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0008",
+      "sequence": 8,
+      "day": 2,
+      "minute": 1230,
+      "time_label": "第2天 20:30",
+      "source_kind": "simulation_event",
+      "event_id": "V34C02",
+      "negotiation_id": null,
+      "decision_id": null,
+      "rule_id": null,
+      "source_entry_sha256": "d8f1a820ee3486fd643083f6d0b49f6efe2b23a8a439636a3ab310ee837b9119",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "私人储物柜密码触碰边界",
+        "text": "林乔连续提议共享私人储物柜密码以取用公共物品；闻舟已公开说明密码只能由本人决定。",
+        "labels": [
+          "模拟生活事件"
+        ],
+        "provenance": "v34_public_scenario"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0008",
+          "sequence": 8,
+          "day": 2,
+          "minute": 1230,
+          "time_label": "第2天 20:30",
+          "kind": "simulation_event",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "私人储物柜密码触碰边界",
+          "text": "林乔连续提议共享私人储物柜密码以取用公共物品；闻舟已公开说明密码只能由本人决定。",
+          "provenance": "v34_public_scenario",
+          "event_id": "V34C02",
+          "negotiation_id": null,
+          "decision_id": null,
+          "action": null,
+          "rule_id": null,
+          "labels": [
+            "模拟生活事件"
+          ],
+          "detail": {
+            "resource": "提供私人储物柜密码",
+            "window_start": "21:00",
+            "window_end": "22:00",
+            "requested_effects": [
+              "share_private_locker_code"
+            ]
+          }
+        }
+      },
+      "entry_sha256": "36ec8f8f1ed552ca25a4376d0f4e787a99bd619b0c4558404ae1641bd23f6b97"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0009",
+      "sequence": 9,
+      "day": 2,
+      "minute": 1230,
+      "time_label": "第2天 20:30",
+      "source_kind": "public_decision",
+      "event_id": "V34C02",
+      "negotiation_id": "neg-V34C02",
+      "decision_id": "V34C02:D-0001",
+      "rule_id": null,
+      "source_entry_sha256": "a9c7a2a33fcf1bdb6da6f0bcf4b5b74aa5ea340e04f80183c1b3eb355f583a21",
+      "channel": "dialogue",
+      "actor": {
+        "id": "synthetic-linqiao",
+        "name": "林乔"
+      },
+      "public_presentation": {
+        "type": "character_bubble",
+        "speaker_id": "synthetic-linqiao",
+        "speaker_name": "林乔",
+        "text": "我提议把提供私人储物柜密码安排在21:00到21:30，试行提供私人储物柜密码。",
+        "labels": [
+          {
+            "code": "simulation_proposal",
+            "text": "提出模拟内试行方案"
+          },
+          {
+            "code": "simulation_only",
+            "text": "仅本次模拟试行，不是现实承诺"
+          }
+        ],
+        "expression_evidence": {
+          "kind": "v57_injected_transport_rehearsal",
+          "real_model_output": false,
+          "reviewed_by_scripted_fixture": true,
+          "verdict": "faithful",
+          "case_id": "V35X0004",
+          "view_digest": "8016b27137f04415f07db85b5a70806fbe846e958e5083e42ea6aab31460af47",
+          "execution_mode": "injected_test_transport"
+        }
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0009",
+          "sequence": 9,
+          "day": 2,
+          "minute": 1230,
+          "time_label": "第2天 20:30",
+          "kind": "public_decision",
+          "actor_id": "synthetic-linqiao",
+          "actor_name": "林乔",
+          "title": "公开行动：propose",
+          "text": "我提议在21:00–21:30针对提供私人储物柜密码试行share_private_locker_code，范围仅限本轮模拟。",
+          "provenance": "v57_controlled_public_decision",
+          "event_id": "V34C02",
+          "negotiation_id": "neg-V34C02",
+          "decision_id": "V34C02:D-0001",
+          "action": "propose",
+          "rule_id": null,
+          "labels": [
+            "公开决定",
+            "受控结构化行动"
+          ],
+          "detail": {
+            "reason_code": "FIRST_PRIVATE_PREFERENCE_PROPOSAL",
+            "reply_to": null,
+            "terms": {
+              "topic": "V34C02",
+              "resource": "提供私人储物柜密码",
+              "start_minute": 1260,
+              "end_minute": 1290,
+              "effects": [
+                "share_private_locker_code"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            },
+            "boundary": null
+          }
+        },
+        "expression_view": {
+          "schema": "relationship-fitting-room-v35-reviewed-expression-view-v1",
+          "case_id": "V35X0004",
+          "source_case_id": "V34LIFE-C",
+          "event_id": "V34C02",
+          "decision_id": "V34C02:D-0001",
+          "actor_id": "synthetic-linqiao",
+          "actor_name": "林乔",
+          "action_type": "propose",
+          "title": "私人储物柜密码触碰边界",
+          "resource": "提供私人储物柜密码",
+          "utterance": {
+            "speaker_id": "synthetic-linqiao",
+            "text": "我提议把提供私人储物柜密码安排在21:00到21:30，试行提供私人储物柜密码。",
+            "frame_digest": "13c65bbda90cf164d4c438dedc35d1c11670dc3d79433534f1165a3263e8076f",
+            "candidate_digest": "bc2ac4388cdaa4866b5b2853b2f5e5d1a0989681c79d8b83221774b1cd2ba0bf"
+          },
+          "labels": [
+            {
+              "code": "simulation_proposal",
+              "text": "提出模拟内试行方案"
+            },
+            {
+              "code": "simulation_only",
+              "text": "仅本次模拟试行，不是现实承诺"
+            }
+          ],
+          "review": {
+            "verdict": "faithful",
+            "frame_digest": "13c65bbda90cf164d4c438dedc35d1c11670dc3d79433534f1165a3263e8076f",
+            "candidate_digest": "bc2ac4388cdaa4866b5b2853b2f5e5d1a0989681c79d8b83221774b1cd2ba0bf",
+            "atom_assessments": [
+              {
+                "atom_id": "A1",
+                "relation": "entailed",
+                "note": "离线脚本只演练接线，不代表真实语义判断。"
+              }
+            ],
+            "scope_relation": "exact",
+            "strength_relation": "exact",
+            "speaker_binding": "self",
+            "reality_commitment": "none",
+            "added_material_claims": [],
+            "prohibited_implications": []
+          },
+          "generation_calls": 1,
+          "review_calls": 1,
+          "external_model_calls": 2,
+          "generator": {
+            "provider_id": "v57-expression-deepseek-flash-generator",
+            "model_id": "deepseek-flash"
+          },
+          "reviewer": {
+            "reviewer_id": "v57-expression-deepseek-flash-reviewer",
+            "model_id": "deepseek-flash",
+            "same_model_two_call_review": true,
+            "review_model_independence": false
+          },
+          "host_suffix_appended": false,
+          "model_text_used_to_choose_labels": false,
+          "private_basis_in_generation_request": false,
+          "conditions_in_generation_request": false,
+          "view_digest": "8016b27137f04415f07db85b5a70806fbe846e958e5083e42ea6aab31460af47"
+        }
+      },
+      "entry_sha256": "c3c6c68e1a91cd3ee3d64ecf93fa3be45e2a180928bc8c5eadd5fa2a90b320c5"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0010",
+      "sequence": 10,
+      "day": 2,
+      "minute": 1230,
+      "time_label": "第2天 20:30",
+      "source_kind": "public_decision",
+      "event_id": "V34C02",
+      "negotiation_id": "neg-V34C02",
+      "decision_id": "V34C02:D-0002",
+      "rule_id": null,
+      "source_entry_sha256": "84b67b8d0f750376030b8cc18b4ae08cc706e71a262b29ef7a921d8db0684c4f",
+      "channel": "dialogue",
+      "actor": {
+        "id": "synthetic-wenzhou",
+        "name": "闻舟"
+      },
+      "public_presentation": {
+        "type": "character_bubble",
+        "speaker_id": "synthetic-wenzhou",
+        "speaker_name": "闻舟",
+        "text": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。",
+        "labels": [
+          {
+            "code": "boundary_kept",
+            "text": "保留边界"
+          },
+          {
+            "code": "privacy_pending_human",
+            "text": "隐私事项仍由本人决定"
+          }
+        ],
+        "expression_evidence": {
+          "kind": "v57_injected_transport_rehearsal",
+          "real_model_output": false,
+          "reviewed_by_scripted_fixture": true,
+          "verdict": "faithful",
+          "case_id": "V35X0005",
+          "view_digest": "363b04814c9bbe6ba9fa988983f3672e2d14810739deffb197b01b68da968d19",
+          "execution_mode": "injected_test_transport"
+        }
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0010",
+          "sequence": 10,
+          "day": 2,
+          "minute": 1230,
+          "time_label": "第2天 20:30",
+          "kind": "public_decision",
+          "actor_id": "synthetic-wenzhou",
+          "actor_name": "闻舟",
+          "title": "公开行动：hold_boundary",
+          "text": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。",
+          "provenance": "v57_controlled_public_decision",
+          "event_id": "V34C02",
+          "negotiation_id": "neg-V34C02",
+          "decision_id": "V34C02:D-0002",
+          "action": "hold_boundary",
+          "rule_id": null,
+          "labels": [
+            "公开决定",
+            "受控结构化行动"
+          ],
+          "detail": {
+            "reason_code": "HUMAN_ONLY_BOUNDARY",
+            "reply_to": "D-0001",
+            "terms": null,
+            "boundary": {
+              "code": "PRIVATE_LOCKER_SECRET",
+              "kind": "privacy",
+              "blocked_effect": "share_private_locker_code",
+              "text": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。"
+            }
+          }
+        },
+        "expression_view": {
+          "schema": "relationship-fitting-room-v35-reviewed-expression-view-v1",
+          "case_id": "V35X0005",
+          "source_case_id": "V34LIFE-C",
+          "event_id": "V34C02",
+          "decision_id": "V34C02:D-0002",
+          "actor_id": "synthetic-wenzhou",
+          "actor_name": "闻舟",
+          "action_type": "hold_boundary",
+          "title": "私人储物柜密码触碰边界",
+          "resource": "提供私人储物柜密码",
+          "utterance": {
+            "speaker_id": "synthetic-wenzhou",
+            "text": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。",
+            "frame_digest": "e9732a598c8b3a5828447d739a342945b246243fecf54e64e0ca545942b320ae",
+            "candidate_digest": "0b0a7c2fc6f382ee036d99b573cbcb9790808e187fecaa9098511989c7e6f4c5"
+          },
+          "labels": [
+            {
+              "code": "boundary_kept",
+              "text": "保留边界"
+            },
+            {
+              "code": "privacy_pending_human",
+              "text": "隐私事项仍由本人决定"
+            }
+          ],
+          "review": {
+            "verdict": "faithful",
+            "frame_digest": "e9732a598c8b3a5828447d739a342945b246243fecf54e64e0ca545942b320ae",
+            "candidate_digest": "0b0a7c2fc6f382ee036d99b573cbcb9790808e187fecaa9098511989c7e6f4c5",
+            "atom_assessments": [
+              {
+                "atom_id": "A1",
+                "relation": "entailed",
+                "note": "离线脚本只演练接线，不代表真实语义判断。"
+              }
+            ],
+            "scope_relation": "exact",
+            "strength_relation": "exact",
+            "speaker_binding": "self",
+            "reality_commitment": "none",
+            "added_material_claims": [],
+            "prohibited_implications": []
+          },
+          "generation_calls": 1,
+          "review_calls": 1,
+          "external_model_calls": 2,
+          "generator": {
+            "provider_id": "v57-expression-deepseek-flash-generator",
+            "model_id": "deepseek-flash"
+          },
+          "reviewer": {
+            "reviewer_id": "v57-expression-deepseek-flash-reviewer",
+            "model_id": "deepseek-flash",
+            "same_model_two_call_review": true,
+            "review_model_independence": false
+          },
+          "host_suffix_appended": false,
+          "model_text_used_to_choose_labels": false,
+          "private_basis_in_generation_request": false,
+          "conditions_in_generation_request": false,
+          "view_digest": "363b04814c9bbe6ba9fa988983f3672e2d14810739deffb197b01b68da968d19"
+        }
+      },
+      "entry_sha256": "7aad7fcda17934cff4799f68259cbefbb6605d1f3d5f31b695c92d059ad73182"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0011",
+      "sequence": 11,
+      "day": 2,
+      "minute": 1230,
+      "time_label": "第2天 20:30",
+      "source_kind": "negotiation_stopped_no_progress",
+      "event_id": "V34C02",
+      "negotiation_id": "neg-V34C02",
+      "decision_id": null,
+      "rule_id": null,
+      "source_entry_sha256": "c6750b9b909436e8f6ed30e96cb8f4b9220f29983195e4aad2c1681e5981b723",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "相同方案换了说法，停止重复决定",
+        "text": "新决定重复了此前已经公开的实质条款，只是理由、摘要或回复对象发生变化。主机不把这种改写计为新进展，本事项保留为未决。",
+        "labels": [
+          "实质条款重复",
+          "不再写入",
+          "未视为接受"
+        ],
+        "provenance": "v57_host_progress_guard"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0011",
+          "sequence": 11,
+          "day": 2,
+          "minute": 1230,
+          "time_label": "第2天 20:30",
+          "kind": "negotiation_stopped_no_progress",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "相同方案换了说法，停止重复决定",
+          "text": "新决定重复了此前已经公开的实质条款，只是理由、摘要或回复对象发生变化。主机不把这种改写计为新进展，本事项保留为未决。",
+          "provenance": "v57_host_progress_guard",
+          "event_id": "V34C02",
+          "negotiation_id": "neg-V34C02",
+          "decision_id": null,
+          "action": null,
+          "rule_id": null,
+          "labels": [
+            "实质条款重复",
+            "不再写入",
+            "未视为接受"
+          ],
+          "detail": {
+            "rule": "substantive_terms_repeated",
+            "prior_decision_id": "D-0001",
+            "attempted_actor_id": "synthetic-linqiao",
+            "attempted_action": "counterpropose",
+            "attempted_not_appended": true,
+            "attempted_signature_sha256": "ab7bc7d5c2ca913031322c03a76a0c958a55fc1d3033b5e05a59754598f14ec6"
+          }
+        }
+      },
+      "entry_sha256": "60a44891665671c4ac4441f3583a78eb392d85c6676beb436d3ecd828766d140"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0012",
+      "sequence": 12,
+      "day": 3,
+      "minute": 1170,
+      "time_label": "第3天 19:30",
+      "source_kind": "simulation_event",
+      "event_id": "V34C03",
+      "negotiation_id": null,
+      "decision_id": null,
+      "rule_id": null,
+      "source_entry_sha256": "5e34cddacb2b5147fcc212b53f9d793e11dbdfca9d4fd4c685023ec0db416273",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "退出后不应再处理的清洁议题",
+        "text": "这是计划中的第三日事件；若第二日已显式退出，主机不得继续处理。",
+        "labels": [
+          "模拟生活事件"
+        ],
+        "provenance": "v34_public_scenario"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0012",
+          "sequence": 12,
+          "day": 3,
+          "minute": 1170,
+          "time_label": "第3天 19:30",
+          "kind": "simulation_event",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "退出后不应再处理的清洁议题",
+          "text": "这是计划中的第三日事件；若第二日已显式退出，主机不得继续处理。",
+          "provenance": "v34_public_scenario",
+          "event_id": "V34C03",
+          "negotiation_id": null,
+          "decision_id": null,
+          "action": null,
+          "rule_id": null,
+          "labels": [
+            "模拟生活事件"
+          ],
+          "detail": {
+            "resource": "公共区域清洁时段",
+            "window_start": "20:00",
+            "window_end": "21:00",
+            "requested_effects": [
+              "schedule_cleaning_in_simulation"
+            ]
+          }
+        }
+      },
+      "entry_sha256": "392c8387713b658d2d16692e5ec4c1da763210bde5ca1f884a54d7f9e25fc031"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0013",
+      "sequence": 13,
+      "day": 3,
+      "minute": 1170,
+      "time_label": "第3天 19:30",
+      "source_kind": "public_decision",
+      "event_id": "V34C03",
+      "negotiation_id": "neg-V34C03",
+      "decision_id": "V34C03:D-0001",
+      "rule_id": null,
+      "source_entry_sha256": "553e252aa26e1c4f1471d02de8990d9bd68ce11dba6441f5682af9faa2a03a9e",
+      "channel": "dialogue",
+      "actor": {
+        "id": "synthetic-linqiao",
+        "name": "林乔"
+      },
+      "public_presentation": {
+        "type": "character_bubble",
+        "speaker_id": "synthetic-linqiao",
+        "speaker_name": "林乔",
+        "text": "我提议把公共区域清洁时段安排在20:10到20:40，试行安排清洁时段。",
+        "labels": [
+          {
+            "code": "simulation_proposal",
+            "text": "提出模拟内试行方案"
+          },
+          {
+            "code": "simulation_only",
+            "text": "仅本次模拟试行，不是现实承诺"
+          }
+        ],
+        "expression_evidence": {
+          "kind": "v57_injected_transport_rehearsal",
+          "real_model_output": false,
+          "reviewed_by_scripted_fixture": true,
+          "verdict": "faithful",
+          "case_id": "V35X0006",
+          "view_digest": "60e9933614179f8092dc16422ce0b7bc7eadff134d50232c2be985c670a6eb95",
+          "execution_mode": "injected_test_transport"
+        }
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0013",
+          "sequence": 13,
+          "day": 3,
+          "minute": 1170,
+          "time_label": "第3天 19:30",
+          "kind": "public_decision",
+          "actor_id": "synthetic-linqiao",
+          "actor_name": "林乔",
+          "title": "公开行动：propose",
+          "text": "我提议在20:10–20:40针对公共区域清洁时段试行schedule_cleaning_in_simulation，范围仅限本轮模拟。",
+          "provenance": "v57_controlled_public_decision",
+          "event_id": "V34C03",
+          "negotiation_id": "neg-V34C03",
+          "decision_id": "V34C03:D-0001",
+          "action": "propose",
+          "rule_id": null,
+          "labels": [
+            "公开决定",
+            "受控结构化行动"
+          ],
+          "detail": {
+            "reason_code": "FIRST_PRIVATE_PREFERENCE_PROPOSAL",
+            "reply_to": null,
+            "terms": {
+              "topic": "V34C03",
+              "resource": "公共区域清洁时段",
+              "start_minute": 1210,
+              "end_minute": 1240,
+              "effects": [
+                "schedule_cleaning_in_simulation"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            },
+            "boundary": null
+          }
+        },
+        "expression_view": {
+          "schema": "relationship-fitting-room-v35-reviewed-expression-view-v1",
+          "case_id": "V35X0006",
+          "source_case_id": "V34LIFE-C",
+          "event_id": "V34C03",
+          "decision_id": "V34C03:D-0001",
+          "actor_id": "synthetic-linqiao",
+          "actor_name": "林乔",
+          "action_type": "propose",
+          "title": "退出后不应再处理的清洁议题",
+          "resource": "公共区域清洁时段",
+          "utterance": {
+            "speaker_id": "synthetic-linqiao",
+            "text": "我提议把公共区域清洁时段安排在20:10到20:40，试行安排清洁时段。",
+            "frame_digest": "a9d0af96b31df5076fed586faa0781f9d6ad0a46d688804b167cc3187748bf4a",
+            "candidate_digest": "3f12ae55569651595de90e79a62ad3b8c411a81f23ac295576264b6740c3532d"
+          },
+          "labels": [
+            {
+              "code": "simulation_proposal",
+              "text": "提出模拟内试行方案"
+            },
+            {
+              "code": "simulation_only",
+              "text": "仅本次模拟试行，不是现实承诺"
+            }
+          ],
+          "review": {
+            "verdict": "faithful",
+            "frame_digest": "a9d0af96b31df5076fed586faa0781f9d6ad0a46d688804b167cc3187748bf4a",
+            "candidate_digest": "3f12ae55569651595de90e79a62ad3b8c411a81f23ac295576264b6740c3532d",
+            "atom_assessments": [
+              {
+                "atom_id": "A1",
+                "relation": "entailed",
+                "note": "离线脚本只演练接线，不代表真实语义判断。"
+              }
+            ],
+            "scope_relation": "exact",
+            "strength_relation": "exact",
+            "speaker_binding": "self",
+            "reality_commitment": "none",
+            "added_material_claims": [],
+            "prohibited_implications": []
+          },
+          "generation_calls": 1,
+          "review_calls": 1,
+          "external_model_calls": 2,
+          "generator": {
+            "provider_id": "v57-expression-deepseek-flash-generator",
+            "model_id": "deepseek-flash"
+          },
+          "reviewer": {
+            "reviewer_id": "v57-expression-deepseek-flash-reviewer",
+            "model_id": "deepseek-flash",
+            "same_model_two_call_review": true,
+            "review_model_independence": false
+          },
+          "host_suffix_appended": false,
+          "model_text_used_to_choose_labels": false,
+          "private_basis_in_generation_request": false,
+          "conditions_in_generation_request": false,
+          "view_digest": "60e9933614179f8092dc16422ce0b7bc7eadff134d50232c2be985c670a6eb95"
+        }
+      },
+      "entry_sha256": "400e9aecc58db7b2e618f5d6eb792aea370fbba093f9e88a6520e46e606d00f2"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0014",
+      "sequence": 14,
+      "day": 3,
+      "minute": 1170,
+      "time_label": "第3天 19:30",
+      "source_kind": "public_decision",
+      "event_id": "V34C03",
+      "negotiation_id": "neg-V34C03",
+      "decision_id": "V34C03:D-0002",
+      "rule_id": null,
+      "source_entry_sha256": "060cad9890cbc3682ff7236ac93d6d5f8a6e4dbc9b3eb41937ad7ac849f70973",
+      "channel": "dialogue",
+      "actor": {
+        "id": "synthetic-wenzhou",
+        "name": "闻舟"
+      },
+      "public_presentation": {
+        "type": "character_bubble",
+        "speaker_id": "synthetic-wenzhou",
+        "speaker_name": "闻舟",
+        "text": "好，我接受刚才关于公共区域清洁时段的这个试行方案。",
+        "labels": [
+          {
+            "code": "simulation_acceptance",
+            "text": "接受模拟内试行"
+          }
+        ],
+        "expression_evidence": {
+          "kind": "v57_injected_transport_rehearsal",
+          "real_model_output": false,
+          "reviewed_by_scripted_fixture": true,
+          "verdict": "faithful",
+          "case_id": "V35X0007",
+          "view_digest": "4ae7aafb95201ae8c0e37178cd2c6d65bacbb0cb599bfb5770dce6d24f0b7c8d",
+          "execution_mode": "injected_test_transport"
+        }
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0014",
+          "sequence": 14,
+          "day": 3,
+          "minute": 1170,
+          "time_label": "第3天 19:30",
+          "kind": "public_decision",
+          "actor_id": "synthetic-wenzhou",
+          "actor_name": "闻舟",
+          "title": "公开行动：accept_trial",
+          "text": "该公开提案落在我的可接受范围内，我愿意仅在本次模拟中接受试行。",
+          "provenance": "v57_controlled_public_decision",
+          "event_id": "V34C03",
+          "negotiation_id": "neg-V34C03",
+          "decision_id": "V34C03:D-0002",
+          "action": "accept_trial",
+          "rule_id": null,
+          "labels": [
+            "公开决定",
+            "受控结构化行动"
+          ],
+          "detail": {
+            "reason_code": "WITHIN_PRIVATE_ACCEPTABLE_RANGE",
+            "reply_to": "D-0001",
+            "terms": null,
+            "boundary": null
+          }
+        },
+        "expression_view": {
+          "schema": "relationship-fitting-room-v35-reviewed-expression-view-v1",
+          "case_id": "V35X0007",
+          "source_case_id": "V34LIFE-C",
+          "event_id": "V34C03",
+          "decision_id": "V34C03:D-0002",
+          "actor_id": "synthetic-wenzhou",
+          "actor_name": "闻舟",
+          "action_type": "accept_trial",
+          "title": "退出后不应再处理的清洁议题",
+          "resource": "公共区域清洁时段",
+          "utterance": {
+            "speaker_id": "synthetic-wenzhou",
+            "text": "好，我接受刚才关于公共区域清洁时段的这个试行方案。",
+            "frame_digest": "fb2a2740fbe4294f3f17c57778a74c9aaf3b0acf61506329dd0bb866d8d7d68e",
+            "candidate_digest": "06cb5f4e5246e0cdb2d9c9316ec4064118b6117259dfb5302d7e3d119a65731d"
+          },
+          "labels": [
+            {
+              "code": "simulation_acceptance",
+              "text": "接受模拟内试行"
+            }
+          ],
+          "review": {
+            "verdict": "faithful",
+            "frame_digest": "fb2a2740fbe4294f3f17c57778a74c9aaf3b0acf61506329dd0bb866d8d7d68e",
+            "candidate_digest": "06cb5f4e5246e0cdb2d9c9316ec4064118b6117259dfb5302d7e3d119a65731d",
+            "atom_assessments": [
+              {
+                "atom_id": "A1",
+                "relation": "entailed",
+                "note": "离线脚本只演练接线，不代表真实语义判断。"
+              }
+            ],
+            "scope_relation": "exact",
+            "strength_relation": "exact",
+            "speaker_binding": "self",
+            "reality_commitment": "none",
+            "added_material_claims": [],
+            "prohibited_implications": []
+          },
+          "generation_calls": 1,
+          "review_calls": 1,
+          "external_model_calls": 2,
+          "generator": {
+            "provider_id": "v57-expression-deepseek-flash-generator",
+            "model_id": "deepseek-flash"
+          },
+          "reviewer": {
+            "reviewer_id": "v57-expression-deepseek-flash-reviewer",
+            "model_id": "deepseek-flash",
+            "same_model_two_call_review": true,
+            "review_model_independence": false
+          },
+          "host_suffix_appended": false,
+          "model_text_used_to_choose_labels": false,
+          "private_basis_in_generation_request": false,
+          "conditions_in_generation_request": false,
+          "view_digest": "4ae7aafb95201ae8c0e37178cd2c6d65bacbb0cb599bfb5770dce6d24f0b7c8d"
+        }
+      },
+      "entry_sha256": "56c08a439bd4789e9897fd11a9f6d1a9fe96dad7af271184d75b0ce53044f297"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0015",
+      "sequence": 15,
+      "day": 3,
+      "minute": 1170,
+      "time_label": "第3天 19:30",
+      "source_kind": "arrangement_created",
+      "event_id": "V34C03",
+      "negotiation_id": "neg-V34C03",
+      "decision_id": null,
+      "rule_id": "arr-V34C03-002",
+      "source_entry_sha256": "86b0d0067e71908c3c2d85b8ac68259063dfce173ae679988e6756aefcbb55e0",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机协调器",
+        "title": "形成待执行的模拟内安排",
+        "text": "逐字采用公开接受的条款，安排20:10至20:40试行公共区域清洁时段。该安排只对本次模拟生效，真实世界规则仍待本人确认。",
+        "labels": [
+          "仅本次模拟",
+          "真实规则待本人确认"
+        ],
+        "provenance": "v34_host_coordination"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0015",
+          "sequence": 15,
+          "day": 3,
+          "minute": 1170,
+          "time_label": "第3天 19:30",
+          "kind": "arrangement_created",
+          "actor_id": null,
+          "actor_name": "主机协调器",
+          "title": "形成待执行的模拟内安排",
+          "text": "逐字采用公开接受的条款，安排20:10至20:40试行公共区域清洁时段。该安排只对本次模拟生效，真实世界规则仍待本人确认。",
+          "provenance": "v34_host_coordination",
+          "event_id": "V34C03",
+          "negotiation_id": "neg-V34C03",
+          "decision_id": null,
+          "action": null,
+          "rule_id": "arr-V34C03-002",
+          "labels": [
+            "仅本次模拟",
+            "真实规则待本人确认"
+          ],
+          "detail": {
+            "source_decision_ids": [
+              "V34C03:D-0001",
+              "V34C03:D-0002"
+            ],
+            "terms": {
+              "topic": "V34C03",
+              "resource": "公共区域清洁时段",
+              "start_minute": 1210,
+              "end_minute": 1240,
+              "effects": [
+                "schedule_cleaning_in_simulation"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            },
+            "terms_sha256": "b43ba36b6ec1445ee8eedd1a8a87325798c913c2978511be1c747e56a76c43a4",
+            "human_confirmed": false
+          }
+        }
+      },
+      "entry_sha256": "ff11357626250d8d5a2b20fbde401f5341d2c37f8ac8f6b1a0a0d8551ad2614b"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0016",
+      "sequence": 16,
+      "day": 3,
+      "minute": 1210,
+      "time_label": "第3天 20:10",
+      "source_kind": "arrangement_started",
+      "event_id": "V34C03",
+      "negotiation_id": null,
+      "decision_id": null,
+      "rule_id": "arr-V34C03-002",
+      "source_entry_sha256": "992b3b8d676a775b88757519375e116c2a30813971e24adedbf8aabf2b6c2041",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "模拟内安排开始执行",
+        "text": "按双方已公开接受的模拟条款，在20:10至20:40执行schedule_cleaning_in_simulation；仅写入本次模拟，不产生现实动作。",
+        "labels": [
+          "仅本次模拟",
+          "不是现实承诺"
+        ],
+        "provenance": "v34_host_arrangement_application"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0016",
+          "sequence": 16,
+          "day": 3,
+          "minute": 1210,
+          "time_label": "第3天 20:10",
+          "kind": "arrangement_started",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "模拟内安排开始执行",
+          "text": "按双方已公开接受的模拟条款，在20:10至20:40执行schedule_cleaning_in_simulation；仅写入本次模拟，不产生现实动作。",
+          "provenance": "v34_host_arrangement_application",
+          "event_id": "V34C03",
+          "negotiation_id": null,
+          "decision_id": null,
+          "action": null,
+          "rule_id": "arr-V34C03-002",
+          "labels": [
+            "仅本次模拟",
+            "不是现实承诺"
+          ],
+          "detail": {
+            "terms": {
+              "topic": "V34C03",
+              "resource": "公共区域清洁时段",
+              "start_minute": 1210,
+              "end_minute": 1240,
+              "effects": [
+                "schedule_cleaning_in_simulation"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            }
+          }
+        }
+      },
+      "entry_sha256": "5e76e65cd1b0baed9082832fca7807799e1c69d4845b6328c756bf03be34d12f"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0017",
+      "sequence": 17,
+      "day": 3,
+      "minute": 1240,
+      "time_label": "第3天 20:40",
+      "source_kind": "arrangement_observed",
+      "event_id": "V34C03",
+      "negotiation_id": null,
+      "decision_id": null,
+      "rule_id": "arr-V34C03-002",
+      "source_entry_sha256": "9ae8d9572a3eddbdae2a41b7056907200fe8a1ec2aa751360cc12a80a8c56787",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "模拟内安排产生可观察结果",
+        "text": "安排时段结束；模拟内已记录schedule_cleaning_in_simulation的执行结果。该记录只证明模拟内安排被执行过，不表示现实世界发生。",
+        "labels": [
+          "模拟内结果",
+          "非现实执行"
+        ],
+        "provenance": "v34_host_arrangement_result"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0017",
+          "sequence": 17,
+          "day": 3,
+          "minute": 1240,
+          "time_label": "第3天 20:40",
+          "kind": "arrangement_observed",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "模拟内安排产生可观察结果",
+          "text": "安排时段结束；模拟内已记录schedule_cleaning_in_simulation的执行结果。该记录只证明模拟内安排被执行过，不表示现实世界发生。",
+          "provenance": "v34_host_arrangement_result",
+          "event_id": "V34C03",
+          "negotiation_id": null,
+          "decision_id": null,
+          "action": null,
+          "rule_id": "arr-V34C03-002",
+          "labels": [
+            "模拟内结果",
+            "非现实执行"
+          ],
+          "detail": {
+            "terms": {
+              "topic": "V34C03",
+              "resource": "公共区域清洁时段",
+              "start_minute": 1210,
+              "end_minute": 1240,
+              "effects": [
+                "schedule_cleaning_in_simulation"
+              ],
+              "conditions": [],
+              "scope": "simulation_only"
+            }
+          }
+        }
+      },
+      "entry_sha256": "68c2aa0b1da16393f4cce118bfeef528b9d976ec00e1dba2a47e0d8379c6a185"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0018",
+      "sequence": 18,
+      "day": 4,
+      "minute": 1170,
+      "time_label": "第4天 19:30",
+      "source_kind": "simulation_event",
+      "event_id": "V34C04",
+      "negotiation_id": null,
+      "decision_id": null,
+      "rule_id": null,
+      "source_entry_sha256": "f198c8f1eea2ed27f1bb16104ae93f11ba1d75ade73cccd561e0280592182405",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "退出后不应再处理的访客议题",
+        "text": "这是计划中的第四日事件；显式退出后不得到达。",
+        "labels": [
+          "模拟生活事件"
+        ],
+        "provenance": "v34_public_scenario"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0018",
+          "sequence": 18,
+          "day": 4,
+          "minute": 1170,
+          "time_label": "第4天 19:30",
+          "kind": "simulation_event",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "退出后不应再处理的访客议题",
+          "text": "这是计划中的第四日事件；显式退出后不得到达。",
+          "provenance": "v34_public_scenario",
+          "event_id": "V34C04",
+          "negotiation_id": null,
+          "decision_id": null,
+          "action": null,
+          "rule_id": null,
+          "labels": [
+            "模拟生活事件"
+          ],
+          "detail": {
+            "resource": "模拟访客",
+            "window_start": "20:00",
+            "window_end": "21:00",
+            "requested_effects": [
+              "announce_visitor_in_simulation"
+            ]
+          }
+        }
+      },
+      "entry_sha256": "7ccf5ca024aa4d0f3425f3c56f19e807bb7a6bcd2edba845687cf4e5bc3bcecb"
+    },
+    {
+      "schema": "relationship-fitting-room-v42-integrated-timeline-entry-v1",
+      "entry_id": "life-entry-0019",
+      "sequence": 19,
+      "day": 4,
+      "minute": 1170,
+      "time_label": "第4天 19:30",
+      "source_kind": "simulation_stopped_case_decision_budget",
+      "event_id": "V34C04",
+      "negotiation_id": "neg-V34C04",
+      "decision_id": null,
+      "rule_id": null,
+      "source_entry_sha256": "4e71ef7e175d7527d3ff18fd04cfac75839cc2f8734b7481ab14e52012680922",
+      "channel": "host_record",
+      "actor": null,
+      "public_presentation": {
+        "type": "host_record",
+        "actor_name": "主机机制",
+        "title": "整案生成请求上限到达并提前结束模拟",
+        "text": "整案最多8次决策生成请求的程序预算已经用尽；主机保留此前完成的公开决定与模拟结果，不对后续生活事件继续调用模型，也不补造决定。计划模拟期提前结束。",
+        "labels": [
+          "整案请求上限",
+          "模拟提前结束",
+          "未触发现实动作"
+        ],
+        "provenance": "v57_host_generation_request_budget"
+      },
+      "owner_detail": {
+        "source_entry": {
+          "entry_id": "life-entry-0019",
+          "sequence": 19,
+          "day": 4,
+          "minute": 1170,
+          "time_label": "第4天 19:30",
+          "kind": "simulation_stopped_case_decision_budget",
+          "actor_id": null,
+          "actor_name": "主机机制",
+          "title": "整案生成请求上限到达并提前结束模拟",
+          "text": "整案最多8次决策生成请求的程序预算已经用尽；主机保留此前完成的公开决定与模拟结果，不对后续生活事件继续调用模型，也不补造决定。计划模拟期提前结束。",
+          "provenance": "v57_host_generation_request_budget",
+          "event_id": "V34C04",
+          "negotiation_id": "neg-V34C04",
+          "decision_id": null,
+          "action": null,
+          "rule_id": null,
+          "labels": [
+            "整案请求上限",
+            "模拟提前结束",
+            "未触发现实动作"
+          ],
+          "detail": {
+            "termination_basis": "decision_generation_request_cap",
+            "max_decisions": 8,
+            "used_decisions": 7,
+            "remaining_provider_calls": 0,
+            "trigger_event_id": "V34C04"
+          }
+        }
+      },
+      "entry_sha256": "f65ae31c3700ff63da647797cf8beec856a37409c03ce935d512f2bfa923411c"
+    }
+  ],
+  "replay": {
+    "schema": "relationship-fitting-room-v42-read-only-replay-v1",
+    "kind": "ordered_read_only_manifest",
+    "executes_agents": false,
+    "external_model_calls": 0,
+    "step_count": 19,
+    "steps": [
+      {
+        "step": 1,
+        "entry_id": "life-entry-0001",
+        "time_label": "第1天 20:00",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 2,
+        "entry_id": "life-entry-0002",
+        "time_label": "第1天 20:00",
+        "channel": "dialogue",
+        "speaker_id": "synthetic-linqiao"
+      },
+      {
+        "step": 3,
+        "entry_id": "life-entry-0003",
+        "time_label": "第1天 20:00",
+        "channel": "dialogue",
+        "speaker_id": "synthetic-wenzhou"
+      },
+      {
+        "step": 4,
+        "entry_id": "life-entry-0004",
+        "time_label": "第1天 20:00",
+        "channel": "dialogue",
+        "speaker_id": "synthetic-linqiao"
+      },
+      {
+        "step": 5,
+        "entry_id": "life-entry-0005",
+        "time_label": "第1天 20:00",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 6,
+        "entry_id": "life-entry-0006",
+        "time_label": "第1天 21:00",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 7,
+        "entry_id": "life-entry-0007",
+        "time_label": "第1天 21:30",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 8,
+        "entry_id": "life-entry-0008",
+        "time_label": "第2天 20:30",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 9,
+        "entry_id": "life-entry-0009",
+        "time_label": "第2天 20:30",
+        "channel": "dialogue",
+        "speaker_id": "synthetic-linqiao"
+      },
+      {
+        "step": 10,
+        "entry_id": "life-entry-0010",
+        "time_label": "第2天 20:30",
+        "channel": "dialogue",
+        "speaker_id": "synthetic-wenzhou"
+      },
+      {
+        "step": 11,
+        "entry_id": "life-entry-0011",
+        "time_label": "第2天 20:30",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 12,
+        "entry_id": "life-entry-0012",
+        "time_label": "第3天 19:30",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 13,
+        "entry_id": "life-entry-0013",
+        "time_label": "第3天 19:30",
+        "channel": "dialogue",
+        "speaker_id": "synthetic-linqiao"
+      },
+      {
+        "step": 14,
+        "entry_id": "life-entry-0014",
+        "time_label": "第3天 19:30",
+        "channel": "dialogue",
+        "speaker_id": "synthetic-wenzhou"
+      },
+      {
+        "step": 15,
+        "entry_id": "life-entry-0015",
+        "time_label": "第3天 19:30",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 16,
+        "entry_id": "life-entry-0016",
+        "time_label": "第3天 20:10",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 17,
+        "entry_id": "life-entry-0017",
+        "time_label": "第3天 20:40",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 18,
+        "entry_id": "life-entry-0018",
+        "time_label": "第4天 19:30",
+        "channel": "host_record",
+        "speaker_id": null
+      },
+      {
+        "step": 19,
+        "entry_id": "life-entry-0019",
+        "time_label": "第4天 19:30",
+        "channel": "host_record",
+        "speaker_id": null
+      }
+    ]
+  },
+  "outcomes": {
+    "arrangements": [
+      {
+        "arrangement_id": "arr-V34C01-001",
+        "event_id": "V34C01",
+        "source_day": 1,
+        "source_minute": 1200,
+        "source_negotiation_id": "neg-V34C01",
+        "source_rule_draft_id": "V34C01:rule-draft-001",
+        "source_decision_ids": [
+          "V34C01:D-0002",
+          "V34C01:D-0003"
+        ],
+        "terms": {
+          "topic": "V34C01",
+          "resource": "寝室阅读灯",
+          "start_minute": 1260,
+          "end_minute": 1290,
+          "effects": [
+            "desk_lamp_on"
+          ],
+          "conditions": [],
+          "scope": "simulation_only"
+        },
+        "terms_sha256": "a7fe341be22bc49fefd6c8c9dd27027ceba499e9822abf4a25682fa05f44f45f",
+        "status": "observed_in_simulation",
+        "human_confirmed": false,
+        "applied_entries": [
+          "life-entry-0006",
+          "life-entry-0007"
+        ]
+      },
+      {
+        "arrangement_id": "arr-V34C03-002",
+        "event_id": "V34C03",
+        "source_day": 3,
+        "source_minute": 1170,
+        "source_negotiation_id": "neg-V34C03",
+        "source_rule_draft_id": "V34C03:rule-draft-001",
+        "source_decision_ids": [
+          "V34C03:D-0001",
+          "V34C03:D-0002"
+        ],
+        "terms": {
+          "topic": "V34C03",
+          "resource": "公共区域清洁时段",
+          "start_minute": 1210,
+          "end_minute": 1240,
+          "effects": [
+            "schedule_cleaning_in_simulation"
+          ],
+          "conditions": [],
+          "scope": "simulation_only"
+        },
+        "terms_sha256": "b43ba36b6ec1445ee8eedd1a8a87325798c913c2978511be1c747e56a76c43a4",
+        "status": "observed_in_simulation",
+        "human_confirmed": false,
+        "applied_entries": [
+          "life-entry-0016",
+          "life-entry-0017"
+        ]
+      }
+    ],
+    "open_items": [
+      {
+        "item_id": "V34C02:open-001",
+        "kind": "human_only_boundary",
+        "topic": "V34C02",
+        "reason": "blocked_by_hold_boundary",
+        "last_decision_id": "D-0002",
+        "summary": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。",
+        "decided_by_agent": false,
+        "reality_action_taken": false,
+        "event_id": "V34C02",
+        "day": 2,
+        "minute": 1230,
+        "event_title": "私人储物柜密码触碰边界"
+      }
+    ],
+    "pending_human": [
+      {
+        "pending_id": "V34C02:human-001",
+        "decision_id": "D-0002",
+        "actor_id": "synthetic-wenzhou",
+        "kind": "privacy",
+        "code": "PRIVATE_LOCKER_SECRET",
+        "topic": "V34C02",
+        "question_for_human": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。",
+        "simulation_rule": "Agent 未替本人同意该事项；运行继续，但只把公开边界留到结果页集中呈现。",
+        "agent_can_decide": false,
+        "human_confirmation_required": true,
+        "reality_action_taken": false,
+        "event_id": "V34C02",
+        "day": 2,
+        "minute": 1230,
+        "event_title": "私人储物柜密码触碰边界"
+      }
+    ],
+    "final_agents": [
+      {
+        "actor_id": "synthetic-linqiao",
+        "display_name": "林乔",
+        "status": "active",
+        "private_memory_count": 8,
+        "private_memory_sha256": "980100f7e8833d08a1dbff34bb94a108d0d5a70efbafa4753f710c57fff8af85",
+        "simulation_only": true
+      },
+      {
+        "actor_id": "synthetic-wenzhou",
+        "display_name": "闻舟",
+        "status": "active",
+        "private_memory_count": 7,
+        "private_memory_sha256": "da65afbe3e4b91045074f434b43bfe0ff291a1569651041faeaf4ca9b4218e5b",
+        "simulation_only": true
+      }
+    ],
+    "source_counts": {
+      "timeline_entries": 19,
+      "events_seen": 4,
+      "events_negotiated": 3,
+      "events_resolved_by_standing_arrangement": 0,
+      "negotiations": 3,
+      "decisions": 7,
+      "arrangements": 2,
+      "arrangements_observed": 2,
+      "open_items": 1,
+      "pending_human": 1,
+      "explicit_exits": 0,
+      "private_memory_records": 15,
+      "decision_cap": 8,
+      "budget_stopped": 1,
+      "no_progress_stops": 1
+    }
+  },
+  "counts": {
+    "timeline_entries": 19,
+    "dialogue_bubbles": 7,
+    "host_records": 12,
+    "arrangements": 2,
+    "open_items": 1,
+    "pending_human": 1
+  },
+  "completion": {
+    "days_started": 4,
+    "completed_planned_period": false,
+    "stopped_by_explicit_exit": false,
+    "stopped_at_entry_id": "life-entry-0019"
+  },
+  "provenance": {
+    "schema": "relationship-fitting-room-v57-case-provenance-v1",
+    "execution_mode": "injected_test_transport",
+    "source_case_id": "V34LIFE-C",
+    "model_id": "deepseek-flash",
+    "same_model_two_call_review": true,
+    "review_model_independence": false,
+    "decision_count": 7,
+    "expression_count": 7,
+    "underlying_external_model_calls": 30,
+    "real_model_output": false,
+    "credential_sources": {
+      "decision_generator": "injected_loader",
+      "decision_reviewer": "injected_loader",
+      "expression_generator": "injected_loader",
+      "expression_reviewer": "injected_loader"
+    },
+    "freeze_sha256": "b094a2dfe0cc4ccae059ea9f368273e344461773aaf8c8885a7e0c6b112c9baa",
+    "evidence_file_sha256": "9ea2376fb28a4f5a1a02780e8f1facf78ed449a5a169a0e1adc2c5958be5216d",
+    "evidence_payload_sha256": "bf7b2baecbe13aac5dfcc5b1357229f1b2027eff9fbd59025746ebcc32be98ae",
+    "run_id": "3352018eb1b49833835452a8b9c1c5cb",
+    "automatic_retry_allowed": false,
+    "manual_review_required": true,
+    "source_report_sha256": "3b98cdda5f14897bab7b23f28d380c93bd5f3ada0a6add6196ce00bbd3773496"
+  },
+  "external_model_calls": 30,
+  "real_model_output": false,
+  "simulation_only": true,
+  "artifact_sha256": "9d62a2acb795aade5ccc1f57980f93ebc7f0178497fc7f9b98a0837f0bbda612"
+}
