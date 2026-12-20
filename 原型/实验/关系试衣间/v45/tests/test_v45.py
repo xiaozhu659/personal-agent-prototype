@@ -8,6 +8,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import socket
 import sqlite3
 import sys
 import tempfile
@@ -362,6 +363,23 @@ class LauncherTests(unittest.TestCase):
                 server.server_close()
                 thread.join(timeout=5)
         self.assertTrue((V43 / "start_workbench.cmd").is_file())
+
+    def test_launcher_refuses_to_share_a_port_with_another_service(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="v43-launcher-busy-") as temporary:
+            runtime = WorkbenchRuntime(Path(temporary) / "launcher.sqlite3")
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as occupied:
+                occupied.bind(("127.0.0.1", 0))
+                occupied.listen(1)
+                port = occupied.getsockname()[1]
+                spec = importlib.util.spec_from_file_location(
+                    "v43_start_workbench_busy",
+                    V43 / "start_workbench.pyw",
+                )
+                assert spec is not None and spec.loader is not None
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                with self.assertRaises(OSError):
+                    module.acquire_service(runtime, ports=(port,))
 
 
 if __name__ == "__main__":

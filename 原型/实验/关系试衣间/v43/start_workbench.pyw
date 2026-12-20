@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import socket
 import sys
 import threading
 import urllib.error
@@ -51,26 +52,51 @@ def existing_service(port: int) -> bool:
     )
 
 
-def main() -> int:
-    runtime = WorkbenchRuntime()
-    for port in PORTS:
+def port_has_listener(port: int) -> bool:
+    try:
+        with socket.create_connection(
+            ("127.0.0.1", port),
+            timeout=0.15,
+        ):
+            return True
+    except OSError:
+        return False
+
+
+def acquire_service(
+    runtime: WorkbenchRuntime,
+    ports: range | tuple[int, ...] = PORTS,
+) -> tuple[V43Server | None, str]:
+    for port in ports:
+        url = f"http://127.0.0.1:{port}"
         if existing_service(port):
-            webbrowser.open(f"http://127.0.0.1:{port}")
-            return 0
+            return None, url
+        if port_has_listener(port):
+            continue
         try:
-            server = make_server(port, runtime=runtime)
+            return make_server(port, runtime=runtime), url
         except OSError:
             continue
-        url = f"http://127.0.0.1:{port}"
-        threading.Timer(0.35, webbrowser.open, args=(url,)).start()
-        try:
-            server.serve_forever()
-        except KeyboardInterrupt:
-            pass
-        finally:
-            server.server_close()
+    raise OSError("没有可用的本机回环端口")
+
+
+def main() -> int:
+    runtime = WorkbenchRuntime()
+    try:
+        server, url = acquire_service(runtime)
+    except OSError:
+        return 2
+    if server is None:
+        webbrowser.open(url)
         return 0
-    return 2
+    threading.Timer(0.35, webbrowser.open, args=(url,)).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
 
 
 if __name__ == "__main__":
