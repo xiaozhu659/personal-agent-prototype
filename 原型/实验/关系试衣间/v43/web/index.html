@@ -125,6 +125,15 @@
             <span class="legend-item"><i class="legend-dot dialogue-dot"></i>人物气泡</span>
             <span class="legend-item"><i class="legend-dot host-dot"></i>主机记录</span>
           </div>
+          <div id="timeline-view-switch" class="segmented-control" role="group"
+            aria-label="协商记录显示方式" hidden>
+            <button type="button" data-timeline-view="summary" aria-pressed="true">
+              精简视图
+            </button>
+            <button type="button" data-timeline-view="full" aria-pressed="false">
+              完整记录
+            </button>
+          </div>
           <div class="replay-controls">
             <span id="replay-progress" class="replay-progress" aria-live="polite"></span>
             <button id="replay-button" class="secondary-button" type="button" aria-pressed="false">

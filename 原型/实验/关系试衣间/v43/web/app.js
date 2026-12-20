@@ -28,6 +28,7 @@
   let replayIndex = 0;
   let replayPlaying = false;
   let replaySteps = [];
+  let timelineViewMode = "summary";
   let toastTimer = null;
 
   function refreshIcons() {
@@ -332,8 +333,70 @@
       </button>`;
   }
 
+  function repetitionPlan(item) {
+    const dialogues = item.timeline.filter(
+      (entry) => entry.channel === "dialogue",
+    );
+    const offers = dialogues.filter((entry) => {
+      const action = sourceEntry(entry).action;
+      return action === "propose" || action === "counterpropose";
+    });
+    const counters = offers.filter(
+      (entry) => sourceEntry(entry).action === "counterpropose",
+    );
+    if (offers.length !== dialogues.length || counters.length < 3) return null;
+    const result = [...item.timeline].reverse().find((entry) => {
+      const kind = sourceEntry(entry).kind;
+      return kind === "simulation_stopped_case_decision_budget"
+        || kind === "negotiation_stopped_no_progress";
+    });
+    if (!result) return null;
+    const firstProposal = offers.find(
+      (entry) => sourceEntry(entry).action === "propose",
+    ) || offers[0];
+    const firstCounter = offers.find(
+      (entry) =>
+        sourceEntry(entry).action === "counterpropose"
+        && entry.entry_id !== firstProposal.entry_id,
+    );
+    if (!firstCounter) return null;
+    return {
+      primary: [firstProposal, firstCounter],
+      result,
+      omittedDialogues: dialogues.length - 2,
+      totalDecisions: dialogues.length,
+    };
+  }
+
   function renderTimeline(item) {
-    $("timeline").innerHTML = item.timeline.map(renderEntry).join("");
+    const plan = repetitionPlan(item);
+    const switcher = $("timeline-view-switch");
+    switcher.hidden = !plan;
+    if (plan) {
+      switcher
+        .querySelectorAll("[data-timeline-view]")
+        .forEach((button) => {
+          const active = button.dataset.timelineView === timelineViewMode;
+          button.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+    }
+    if (plan && timelineViewMode === "summary") {
+      $("timeline").innerHTML = [
+        renderEntry(plan.primary[0]),
+        renderEntry(plan.primary[1]),
+        `
+          <div class="loop-summary-card" role="note">
+            <span class="loop-summary-icon">${icon("circle-off")}</span>
+            <span>
+              <strong>之后又反提议 ${esc(plan.omittedDialogues)} 次，没有形成新结果</strong>
+              <span>同一事项的措辞和时段不断变化，但没有进入接受、暂缓或拒绝。默认只保留前两条对话和最终结果。</span>
+            </span>
+          </div>`,
+        renderEntry(plan.result),
+      ].join("");
+    } else {
+      $("timeline").innerHTML = item.timeline.map(renderEntry).join("");
+    }
     refreshIcons();
   }
 
@@ -364,9 +427,11 @@
     $("outcome-headline").textContent = highlights.length
       ? `留下 ${highlights.join("、")}`
       : "这次模拟没有留下新的安排或开放事项";
-    $("outcome-overview").textContent =
-      `${item.planned_days} 天中形成 ${item.counts.dialogue_bubbles} 条${isRealModelCase(item) ? "真实模型气泡" : dialogueExpressionLabel(item) + "气泡"}和 ` +
-      `${item.counts.host_records} 条主机记录；所有行动、条款与边界均已随案例逐项封存。`;
+    const repeatPlan = repetitionPlan(item);
+    $("outcome-overview").textContent = repeatPlan
+      ? `${isRealModelCase(item) ? "真实模型" : "模拟角色"}在同一事项连续反提议 ${repeatPlan.totalDecisions - 1} 次，最终没有达成试行安排。页面默认只展示前两条对话和最终结果，完整 ${item.counts.timeline_entries} 条记录仍可切换查看。`
+      : `${item.planned_days} 天中形成 ${item.counts.dialogue_bubbles} 条${isRealModelCase(item) ? "真实模型气泡" : dialogueExpressionLabel(item) + "气泡"}和 ` +
+        `${item.counts.host_records} 条主机记录；所有行动、条款与边界均已随案例逐项封存。`;
     if (!outcomes) return;
   }
 
@@ -455,6 +520,7 @@
       `sha256 ${currentCase.artifact_sha256.slice(0, 12)}`;
     $("case-digest").title =
       `案例封存 SHA-256：${currentCase.artifact_sha256}`;
+    timelineViewMode = "summary";
     renderSummary(currentCase);
     renderTimeline(currentCase);
     renderOutcomes(currentCase);
@@ -666,6 +732,11 @@
       resetReplay();
       return;
     }
+    if (repetitionPlan(currentCase) && timelineViewMode !== "full") {
+      timelineViewMode = "full";
+      renderTimeline(currentCase);
+      resetReplay();
+    }
     setBusy(true);
     try {
       const payload = await api(
@@ -729,6 +800,13 @@
     $("timeline").addEventListener("click", (event) => {
       const row = event.target.closest("[data-entry-id]");
       if (row) openDetail(row.dataset.entryId);
+    });
+    $("timeline-view-switch").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-timeline-view]");
+      if (!button || !currentCase || busy) return;
+      timelineViewMode = button.dataset.timelineView;
+      resetReplay();
+      renderTimeline(currentCase);
     });
     $("replay-button").addEventListener("click", toggleReplay);
     $("integrity-button").addEventListener("click", checkIntegrity);

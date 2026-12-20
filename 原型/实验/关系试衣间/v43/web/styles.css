@@ -333,6 +333,30 @@ button:focus-visible, summary:focus-visible {
 .legend-dot { width: 9px; height: 9px; border-radius: 50%; }
 .dialogue-dot { background: var(--green); }
 .host-dot { background: #7a8780; }
+.segmented-control {
+  padding: 3px;
+  display: inline-flex;
+  gap: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface-soft);
+}
+.segmented-control button {
+  min-height: 27px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 5px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 750;
+}
+.segmented-control button[aria-pressed="true"] {
+  color: var(--green-dark);
+  background: var(--surface);
+  box-shadow: 0 1px 4px rgba(25, 46, 36, .12);
+}
 .replay-controls { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .replay-progress { color: var(--muted); font-size: 10px; white-space: nowrap; }
 
@@ -396,6 +420,37 @@ button:focus-visible, summary:focus-visible {
 .event-row.is-current { border-color: #c17d24; box-shadow: 0 0 0 3px rgba(193, 125, 36, .17); }
 .event-row.is-visited:not(.is-current) { opacity: .68; }
 .is-replaying .event-row:not(.is-current):not(.is-visited) { opacity: .62; }
+.loop-summary-card {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding: 11px 13px;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 9px;
+  border: 1px dashed #b9a16e;
+  border-left: 3px solid #b48036;
+  border-radius: 8px;
+  color: #65481f;
+  background: #fff8e9;
+}
+.loop-summary-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--amber-soft);
+}
+.loop-summary-icon svg { width: 15px; height: 15px; }
+.loop-summary-card strong, .loop-summary-card span { display: block; min-width: 0; }
+.loop-summary-card strong { font-size: 12px; line-height: 1.45; }
+.loop-summary-card span span {
+  margin-top: 3px;
+  color: #765b32;
+  font-size: 10px;
+  line-height: 1.55;
+}
 
 .outcome-rail { min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
 .rail-panel { padding: 15px 15px 16px; }
@@ -508,6 +563,7 @@ button:focus-visible, summary:focus-visible {
   .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .view-toolbar { align-items: stretch; flex-direction: column; gap: 9px; }
   .channel-legend { align-self: flex-start; }
+  .segmented-control { align-self: flex-start; }
   .replay-controls { justify-content: space-between; }
   .timeline-section { padding: 16px 12px 20px; }
   .timeline::before { left: 12px; }

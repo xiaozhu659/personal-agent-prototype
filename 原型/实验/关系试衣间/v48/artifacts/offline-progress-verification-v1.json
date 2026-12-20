@@ -1,0 +1,94 @@
+{
+  "schema": "relationship-fitting-room-v48-offline-progress-verification-v1",
+  "real_model_output": false,
+  "external_model_calls": 0,
+  "api_key_access": false,
+  "network_access": false,
+  "source_case_id": "V34LIFE-A",
+  "replayed_public_prefix": {
+    "source": "v47 first three public actions, re-expressed as offline drafts",
+    "committed_decisions_after_guard": 2,
+    "rejected_attempt_not_appended": true
+  },
+  "policy": {
+    "max_counterproposals": 2,
+    "max_questions": 2,
+    "max_questions_per_actor": 1
+  },
+  "counts": {
+    "timeline_entries": 17,
+    "events_seen": 4,
+    "events_negotiated": 4,
+    "events_resolved_by_standing_arrangement": 0,
+    "negotiations": 4,
+    "decisions": 8,
+    "arrangements": 1,
+    "arrangements_observed": 1,
+    "open_items": 3,
+    "pending_human": 0,
+    "explicit_exits": 0,
+    "private_memory_records": 12,
+    "decision_cap": 8,
+    "budget_stopped": 0,
+    "no_progress_stops": 1
+  },
+  "negotiations": [
+    {
+      "event_id": "V34A01",
+      "decision_count": 2,
+      "actions": {
+        "counterpropose": 1,
+        "propose": 1
+      },
+      "stop_reason": "stalled_no_progress",
+      "guard_rule": "mutual_acceptability_reached_requires_explicit_response",
+      "attempted_not_appended": true
+    },
+    {
+      "event_id": "V34A02",
+      "decision_count": 2,
+      "actions": {
+        "accept_trial": 1,
+        "propose": 1
+      },
+      "stop_reason": "converged",
+      "guard_rule": null,
+      "attempted_not_appended": false
+    },
+    {
+      "event_id": "V34A03",
+      "decision_count": 2,
+      "actions": {
+        "propose": 1,
+        "refuse": 1
+      },
+      "stop_reason": "explicit_refuse",
+      "guard_rule": null,
+      "attempted_not_appended": false
+    },
+    {
+      "event_id": "V34A04",
+      "decision_count": 2,
+      "actions": {
+        "defer": 1,
+        "propose": 1
+      },
+      "stop_reason": "explicit_defer",
+      "guard_rule": null,
+      "attempted_not_appended": false
+    }
+  ],
+  "guard_stop_entries": [
+    {
+      "entry_id": "life-entry-0004",
+      "title": "已有共同可接受方案，停止继续修改",
+      "labels": [
+        "已有可接受方案",
+        "停止继续修改",
+        "未视为接受"
+      ],
+      "rule": "mutual_acceptability_reached_requires_explicit_response"
+    }
+  ],
+  "boundary": "Offline replay and deterministic policy only; no real model call, no real profile and no proof of natural-language quality."
+}
