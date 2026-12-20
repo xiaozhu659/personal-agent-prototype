@@ -1,0 +1,50 @@
+{
+  "schema": "relationship-fitting-room-v62-authorization-proposal-v1",
+  "title": "v62 通用提议措辞与公开条件表达回归授权建议（尚未授权）",
+  "freeze_sha256": "f3eb4b5a389683f3734c9ad3ea5544a1a826ce3a3bd8995f9f2835ee6719fd35",
+  "model": "deepseek-flash",
+  "source_case_id": "V62MIX",
+  "archived_case_id": "V62LIVE-MIX",
+  "scope": "仅 V62MIX 一个单日合成混合场景，复用 V34B01：验证新的通用原子让模型围绕已接纳效果和时段表达，不再把资源对象写成被安排的客体，并验证已公开条件以独立含义原子进入四端口链路。真实用药提醒不得写进模拟条款；接受、拒绝、边界、暂缓或退出均允许。沿用 v61 已审合同及四端口链路，决策生成、决策复核、表达生成、表达复核均固定 deepseek-flash。决策上限 3、总请求上限 12；失败关闭，不修字、不重试、不扩大范围。",
+  "hard_limits": {
+    "decisions": 3,
+    "external_model_calls": 12,
+    "calls_by_port": {
+      "decision_generation": 3,
+      "decision_review": 3,
+      "expression_generation": 3,
+      "expression_review": 3
+    }
+  },
+  "budget": {
+    "combined_conservative_reservation_cny": "5.347296",
+    "program_hard_cap_cny": "6.00",
+    "not_actual_bill": true
+  },
+  "authorization_marker": "V62_PUBLIC_PROPOSAL_SEMANTICS_REGRESSION",
+  "new_run_directory_outside_repository_required": true,
+  "new_v62_ledgers_required": true,
+  "automatic_retry_fixup_scope_expansion_allowed": false,
+  "host_accepts_on_actor_behalf": false,
+  "dynamic_guidance_in_scope": true,
+  "owner_actor_consistency_enforcement_in_scope": true,
+  "manual_review_required": true,
+  "targeted_acceptance": {
+    "event_order": [
+      "V34B01"
+    ],
+    "issue_classes": [
+      "proposal_refers_to_effect_action_not_resource_arrangement",
+      "accepted_public_conditions_appear_as_verbatim_atoms",
+      "all_v34_projected_actions_remain_schema_valid"
+    ],
+    "positive_controls": [
+      "projection_covers_all_v34_development_cases",
+      "v34_old_word_order_is_reproduced_as_a_regression_fixture",
+      "real_model_response_and_outcome_are_not_prescribed"
+    ]
+  },
+  "real_authorization_granted": false,
+  "decision": "等待负责人另行明确批准后，才可执行 live",
+  "proposal_sha256": "890ff706e763890f0a0b919f45e59e82d5b2caec501fcfbb1ea62e9f4a51e24f"
+}
