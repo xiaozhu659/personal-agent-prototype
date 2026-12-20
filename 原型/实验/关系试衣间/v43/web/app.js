@@ -114,6 +114,7 @@
 
   function caseRunner(item = currentCase) {
     const kind = caseProvenance(item).kind || "";
+    if (kind.startsWith("v49_")) return "v49";
     return kind.startsWith("v47_") ? "v47" : "v45";
   }
 
@@ -428,10 +429,15 @@
       ? `留下 ${highlights.join("、")}`
       : "这次模拟没有留下新的安排或开放事项";
     const repeatPlan = repetitionPlan(item);
-    $("outcome-overview").textContent = repeatPlan
+    const overview = repeatPlan
       ? `${isRealModelCase(item) ? "真实模型" : "模拟角色"}在同一事项连续反提议 ${repeatPlan.totalDecisions - 1} 次，最终没有达成试行安排。页面默认只展示前两条对话和最终结果，完整 ${item.counts.timeline_entries} 条记录仍可切换查看。`
       : `${item.planned_days} 天中形成 ${item.counts.dialogue_bubbles} 条${isRealModelCase(item) ? "真实模型气泡" : dialogueExpressionLabel(item) + "气泡"}和 ` +
         `${item.counts.host_records} 条主机记录；所有行动、条款与边界均已随案例逐项封存。`;
+    $("outcome-overview").textContent =
+      overview +
+      (caseProvenance(item).negotiation_progress_guard
+        ? " 本案例同时记录 v49 行动指导与主机进展保护：同一事件最多保留两次反提议，达到阈值后不能继续写入无进展修改。"
+        : "");
     if (!outcomes) return;
   }
 
@@ -637,7 +643,7 @@
     $("detail-title").textContent =
       `${presentationActor(item)} · ${source.action || source.title || "时间线位置"}`;
     const detailBoundary = realModel
-      ? `这是 ${caseRunner()} 受控真实模型单案。决定与气泡来自 Flash，复核仍由同一 Flash 完成；这是合成开发数据，不等同于独立裁判、本人相似度或生产验收。`
+      ? `这是 ${caseRunner()} 受控真实模型单案。决定与气泡来自 Flash，复核仍由同一 Flash 完成。${caseProvenance().pre_delivery_action_guidance ? "每次决策生成前均提供本轮行动集合，返回后仍由主机执行事件级进展阈值。" : ""}这是合成开发数据，不等同于独立裁判、本人相似度或生产验收。`
       : caseProvenance().execution_mode === "injected_test_transport"
         ? `这是 ${caseRunner()} 注入运输演练。请求经过真实客户端合同和台账，但响应来自离线夹具，没有任何真实模型调用。`
         : `这是离线确定性演示。${isDialogue ? "气泡由脚本夹具生成，复核也由脚本完成；" : "这条记录由主机机制产生；"}没有任何真实模型调用。`;

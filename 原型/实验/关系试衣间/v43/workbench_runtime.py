@@ -35,10 +35,14 @@ from v47.live_archive import (  # noqa: E402
     LiveArchive as V47LiveArchive,
     LiveCaseNotFoundError as V47LiveCaseNotFoundError,
 )
+from v49.live_archive import (  # noqa: E402
+    LiveArchive as V49LiveArchive,
+    LiveCaseNotFoundError as V49LiveCaseNotFoundError,
+)
 
 
 WORKBENCH_SCHEMA = "relationship-fitting-room-v43-workbench-state-v1"
-WORKBENCH_REVISION = "v47-handoff-v1"
+WORKBENCH_REVISION = "v49-guided-negotiation-v1"
 CASE_ID_PATTERN = re.compile(r"^[A-Z0-9][A-Z0-9-]{1,79}$")
 
 
@@ -74,6 +78,7 @@ class WorkbenchRuntime:
         self._archive = IntegratedArchive(path)
         self._live_archive = LiveArchive(path)
         self._v47_archive = V47LiveArchive(path)
+        self._v49_archive = V49LiveArchive(path)
 
     @property
     def database_path(self) -> Path:
@@ -99,6 +104,15 @@ class WorkbenchRuntime:
                 if provenance.get("real_model_output") is True
                 else "v47_injected_transport_rehearsal"
             )
+        elif live_version == "v49":
+            provenance = deepcopy(case["provenance"])
+            provenance["kind"] = (
+                "v49_real_model_case"
+                if provenance.get("real_model_output") is True
+                else "v49_injected_transport_rehearsal"
+            )
+            provenance["negotiation_progress_guard"] = True
+            provenance["pre_delivery_action_guidance"] = True
         else:
             provenance = {
                 "kind": "offline_fixture",
@@ -137,6 +151,12 @@ class WorkbenchRuntime:
                 "created_at": item["created_at"],
                 "archive": "v47",
             })
+        for item in self._v49_archive.list_cases():
+            result.append({
+                "case_id": item["case_id"],
+                "created_at": item["created_at"],
+                "archive": "v49",
+            })
         return sorted(
             result,
             key=lambda item: (item["created_at"], item["case_id"]),
@@ -149,6 +169,8 @@ class WorkbenchRuntime:
                 source = self._live_archive
             elif item["archive"] == "v47":
                 source = self._v47_archive
+            elif item["archive"] == "v49":
+                source = self._v49_archive
             else:
                 source = self._archive
             cases.append(self._overview(
@@ -229,6 +251,7 @@ class WorkbenchRuntime:
             CaseNotFoundError,
             LiveCaseNotFoundError,
             V47LiveCaseNotFoundError,
+            V49LiveCaseNotFoundError,
         ) as error:
             try:
                 return self._live_archive.load_case(case_id)
@@ -236,10 +259,13 @@ class WorkbenchRuntime:
                 try:
                     return self._v47_archive.load_case(case_id)
                 except V47LiveCaseNotFoundError:
-                    raise WorkbenchError(
-                        "找不到这个已封存案例",
-                        code="CASE_NOT_FOUND",
-                    ) from error
+                    try:
+                        return self._v49_archive.load_case(case_id)
+                    except V49LiveCaseNotFoundError:
+                        raise WorkbenchError(
+                            "找不到这个已封存案例",
+                            code="CASE_NOT_FOUND",
+                        ) from error
 
     def replay(self, case_id: str) -> dict[str, Any]:
         if not CASE_ID_PATTERN.fullmatch(case_id):
@@ -253,12 +279,17 @@ class WorkbenchRuntime:
                     manifest = self._live_archive.replay(case_id)
                     live = True
                 except LiveCaseNotFoundError:
-                    manifest = self._v47_archive.replay(case_id)
-                    live = True
+                    try:
+                        manifest = self._v47_archive.replay(case_id)
+                        live = True
+                    except V47LiveCaseNotFoundError:
+                        manifest = self._v49_archive.replay(case_id)
+                        live = True
         except (
             CaseNotFoundError,
             LiveCaseNotFoundError,
             V47LiveCaseNotFoundError,
+            V49LiveCaseNotFoundError,
         ) as error:
             raise WorkbenchError(
                 "找不到这个已封存案例",
@@ -277,43 +308,52 @@ class WorkbenchRuntime:
         offline = self._archive.integrity_check()
         live = self._live_archive.integrity_check()
         v47 = self._v47_archive.integrity_check()
+        v49 = self._v49_archive.integrity_check()
         report = deepcopy(offline)
         report["case_count"] = (
             offline["case_count"]
             + live["case_count"]
             + v47["case_count"]
+            + v49["case_count"]
         )
         report["audit_event_count"] = (
             offline["audit_event_count"]
             + live["audit_event_count"]
             + v47["audit_event_count"]
+            + v49["audit_event_count"]
         )
         report["timeline_entry_count"] = (
             offline["timeline_entry_count"]
             + live["timeline_entry_count"]
             + v47["timeline_entry_count"]
+            + v49["timeline_entry_count"]
         )
         report["dialogue_bubble_count"] = (
             offline["dialogue_bubble_count"]
             + live["dialogue_bubble_count"]
             + v47["dialogue_bubble_count"]
+            + v49["dialogue_bubble_count"]
         )
         report["host_record_count"] = (
             offline["host_record_count"] + live["host_record_count"]
             + v47["host_record_count"]
+            + v49["host_record_count"]
         )
         report["external_model_calls"] = (
             live["external_model_calls"] + v47["external_model_calls"]
+            + v49["external_model_calls"]
         )
         report["offline_archive"] = offline
         report["live_archive"] = live
         report["v47_archive"] = v47
+        report["v49_archive"] = v49
         report["status"] = (
             "ok"
             if (
                 offline["status"] == "ok"
                 and live["status"] == "ok"
                 and v47["status"] == "ok"
+                and v49["status"] == "ok"
             )
             else "invalid"
         )
