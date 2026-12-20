@@ -15,12 +15,12 @@
       <span class="brand-mark" aria-hidden="true"><i data-lucide="door-open"></i></span>
       <span class="brand-copy">
         <strong>关系试衣间</strong>
-        <small>离线集成工作台 · v43</small>
+        <small id="brand-subtitle">离线集成工作台 · v43</small>
       </span>
     </a>
     <div class="topbar-meta">
-      <span class="status-badge demo-badge"><i data-lucide="flask-conical"></i>离线确定性演示</span>
-      <span class="status-badge">不是真实模型输出</span>
+      <span id="mode-badge" class="status-badge demo-badge"><i data-lucide="flask-conical"></i>离线确定性演示</span>
+      <span id="truth-badge" class="status-badge">不是真实模型输出</span>
       <span class="status-badge local-badge"><i data-lucide="monitor-dot"></i>仅本机</span>
     </div>
   </header>
@@ -92,7 +92,7 @@
         <header class="case-header">
           <div class="case-title-block">
             <div class="case-kicker">
-              <span class="case-pill">离线确定性演示</span>
+              <span id="case-mode-pill" class="case-pill">离线确定性演示</span>
               <span id="saved-pill" class="case-pill subtle-pill">本机归档 · 只读重放</span>
             </div>
             <h2 id="case-title"></h2>

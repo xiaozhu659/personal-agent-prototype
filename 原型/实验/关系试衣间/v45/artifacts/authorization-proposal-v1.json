@@ -1,0 +1,32 @@
+{
+  "schema": "relationship-fitting-room-v45-authorization-proposal-v1",
+  "title": "v45 单案真实运行授权建议（尚未授权）",
+  "freeze_sha256": "b3473911015c29dc56026190aa5372a9c2b1867c9d4f9d429901419a473033c8",
+  "model": "deepseek-flash",
+  "source_case_id": "V34LIFE-A",
+  "archived_case_id": "V45LIVE-A",
+  "scope": "仅一个合成多日案例；v41 决策生成与同模型复核、v35 表达生成与同模型复核，共四个端口",
+  "hard_limits": {
+    "decisions": 8,
+    "external_model_calls": 32,
+    "calls_by_port": {
+      "decision_generation": 8,
+      "decision_review": 8,
+      "expression_generation": 8,
+      "expression_review": 8
+    }
+  },
+  "budget": {
+    "combined_conservative_reservation_cny": "14.259456",
+    "program_hard_cap_cny": "15.00",
+    "not_actual_bill": true
+  },
+  "authorization_marker": "V45_ONE_CASE_CONTROLLED_MULTIDAY",
+  "new_run_directory_outside_repository_required": true,
+  "new_v45_ledgers_required": true,
+  "automatic_retry_fixup_scope_expansion_allowed": false,
+  "manual_review_required": true,
+  "real_authorization_granted": false,
+  "decision": "等待负责人另行明确批准后，才可执行 live",
+  "proposal_sha256": "d6ae2c7f19cb38b71709ee11d240836627428de7c6056699ab04d934964ce68b"
+}

@@ -99,17 +99,63 @@
     return CASE_LABELS[caseId] || fallback || caseId;
   }
 
+  function caseProvenance(item = currentCase) {
+    return (item && item.provenance) || {
+      kind: "offline_fixture",
+      real_model_output: false,
+      execution_mode: "offline_fixture",
+    };
+  }
+
+  function isRealModelCase(item = currentCase) {
+    return caseProvenance(item).real_model_output === true;
+  }
+
+  function dialogueExpressionLabel(item = currentCase) {
+    if (isRealModelCase(item)) return "真实模型表达";
+    if (caseProvenance(item).execution_mode === "injected_test_transport") {
+      return "注入运输演练表达";
+    }
+    return "离线脚本表达";
+  }
+
+  function applyCaseProvenance() {
+    const real = isRealModelCase();
+    const rehearsal =
+      caseProvenance().execution_mode === "injected_test_transport";
+    $("brand-subtitle").textContent = real
+      ? "受控真实模型单案 · v43"
+      : rehearsal
+        ? "注入运输演练单案 · v43"
+        : "离线集成工作台 · v43";
+    $("mode-badge").textContent = real
+      ? "受控真实模型单案"
+      : rehearsal
+        ? "注入运输演练"
+        : "离线确定性演示";
+    $("truth-badge").textContent = real
+      ? "真实模型输出 · 仅合成开发数据"
+      : rehearsal
+        ? "假运输响应 · 不是真实模型输出"
+        : "不是真实模型输出";
+    $("case-mode-pill").textContent = real
+      ? "v45 真实模型单案"
+      : rehearsal
+        ? "v45 注入运输演练"
+        : "离线确定性演示";
+  }
+
   function updateState(state) {
     cases = state.cases || [];
     const hasCases = cases.length > 0;
     $("start-label").textContent = hasCases
-      ? "重新打开已保存模拟"
+      ? "打开已保存案例"
       : state.simulation_created
         ? "已生成并保存"
         : "开始离线模拟";
     $("start-button").disabled = Boolean(state.simulation_created) || busy;
     $("archive-status").textContent = hasCases
-      ? `已封存 ${cases.length} 案 · 重启可恢复 · 未加密`
+      ? `已封存 ${cases.length} 案${state.live_case_count ? ` · 含 ${state.live_case_count} 个 v45 案例` : ""} · 重启可恢复 · 未加密`
       : "等待首次封存";
     if (!hasCases) {
       $("launch-status").textContent = "尚未生成本轮模拟";
@@ -138,6 +184,12 @@
       .map((item) => {
         const active = item.case_id === activeCaseId;
         const counts = item.counts;
+        const provenance = caseProvenance(item);
+        const provenanceLabel = provenance.real_model_output
+          ? "真实单案"
+          : provenance.execution_mode === "injected_test_transport"
+            ? "注入演练"
+            : "离线夹具";
         return `
           <button class="saved-item ${active ? "is-active" : ""}" type="button"
             data-case-id="${esc(item.case_id)}" aria-pressed="${active ? "true" : "false"}">
@@ -146,7 +198,7 @@
               <strong>${esc(item.case_id)} · ${esc(labelOf(item.case_id, item.title))}</strong>
               <span>${esc(item.planned_days)} 天 · ${esc(counts.dialogue_bubbles)} 条气泡 · ${esc(counts.host_records)} 条主机记录</span>
             </span>
-            <span class="saved-meta">${esc(counts.timeline_entries)} 项</span>
+            <span class="saved-meta">${esc(provenanceLabel)} · ${esc(counts.timeline_entries)} 项</span>
           </button>`;
       })
       .join("");
@@ -253,7 +305,7 @@
     const modeLabel =
       item.channel === "dialogue" ? "人物气泡" : "主机记录";
     const scriptLabel =
-      item.channel === "dialogue" ? "离线脚本表达" : "主机机制";
+      item.channel === "dialogue" ? dialogueExpressionLabel() : "主机机制";
     return `
       <button class="event-row" type="button"
         data-entry-id="${esc(item.entry_id)}"
@@ -308,7 +360,7 @@
       ? `留下 ${highlights.join("、")}`
       : "这次模拟没有留下新的安排或开放事项";
     $("outcome-overview").textContent =
-      `${item.planned_days} 天中形成 ${item.counts.dialogue_bubbles} 条离线脚本气泡和 ` +
+      `${item.planned_days} 天中形成 ${item.counts.dialogue_bubbles} 条${isRealModelCase(item) ? "真实模型气泡" : dialogueExpressionLabel(item) + "气泡"}和 ` +
       `${item.counts.host_records} 条主机记录；所有行动、条款与边界均已随案例逐项封存。`;
     if (!outcomes) return;
   }
@@ -391,8 +443,9 @@
     $("empty-view").hidden = true;
     $("case-view").hidden = false;
     $("case-title").textContent = `${currentCase.case_id} · ${labelOf(currentCase.case_id, currentCase.title)}`;
+    applyCaseProvenance();
     $("case-meta").textContent =
-      `原始标题：${currentCase.title} · ${currentCase.planned_days} 天 · 离线脚本生成与复核 · 本机 SQLite 已保存`;
+      `原始标题：${currentCase.title} · ${currentCase.planned_days} 天 · ${isRealModelCase() ? "Flash 生成与同模型二次复核" : dialogueExpressionLabel() + "生成与复核"} · 本机 SQLite 已保存`;
     $("case-digest").textContent =
       `sha256 ${currentCase.artifact_sha256.slice(0, 12)}`;
     $("case-digest").title =
@@ -465,7 +518,7 @@
     );
     const isDialogue = item.channel === "dialogue";
     const cards = [
-      detailCard("通道", `<p>${isDialogue ? "人物气泡 · 离线脚本表达" : "主机记录 · 主机机制"}</p>`),
+      detailCard("通道", `<p>${isDialogue ? "人物气泡 · " + dialogueExpressionLabel() : "主机记录 · 主机机制"}</p>`),
       detailCard("时间", `<p>${esc(item.time_label)}</p>`),
       detailCard("行动", `<p><code>${esc(source.action || "无行动")}</code></p>`),
       detailCard("原因机器码", `<p><code>${esc(detail.reason_code || "无")}</code></p>`),
@@ -476,14 +529,15 @@
     if (detail.boundary) {
       cards.push(detailCard("边界", `<p>${esc(JSON.stringify(detail.boundary))}</p>`));
     }
+    const realModel = isRealModelCase();
     const expressionBlock = isDialogue
       ? `
         <section class="detail-section">
           <strong>表达复核来源</strong>
           <ul>
-            <li><code>real_model_output=false</code>${esc(evidence.publicEvidence.kind || "offline fixture")}；脚本复核结论 ${esc(evidence.publicEvidence.verdict || evidence.review.verdict || "")}</li>
-            <li><code>generator</code>${esc(evidence.generator.provider_id || "离线表达夹具")}</li>
-            <li><code>reviewer</code>${esc(evidence.reviewer.reviewer_id || "离线脚本复核器")}；不是独立模型裁判</li>
+            <li><code>real_model_output=${realModel}</code>${esc(evidence.publicEvidence.kind || (realModel ? "v45 受控真实单案" : "offline fixture"))}；复核结论 ${esc(evidence.publicEvidence.verdict || evidence.review.verdict || "")}</li>
+            <li><code>generator</code>${esc(evidence.generator.provider_id || (realModel ? "v45-decision-expression-deepseek-flash-generator" : "离线表达夹具"))}</li>
+            <li><code>reviewer</code>${esc(evidence.reviewer.reviewer_id || (realModel ? "v45-decision-expression-deepseek-flash-reviewer" : "离线脚本复核器"))}；${realModel ? "同 Flash 二次复核" : "脚本复核"}，不是独立模型裁判</li>
             ${atoms}
           </ul>
         </section>`
@@ -511,9 +565,14 @@
       `${item.time_label} · ${isDialogue ? "人物气泡" : "主机记录"}`;
     $("detail-title").textContent =
       `${presentationActor(item)} · ${source.action || source.title || "时间线位置"}`;
+    const detailBoundary = realModel
+      ? "这是 v45 受控真实模型单案。决定与气泡来自 Flash，复核仍由同一 Flash 完成；这是合成开发数据，不等同于独立裁判、本人相似度或生产验收。"
+      : caseProvenance().execution_mode === "injected_test_transport"
+        ? "这是 v45 注入运输演练。请求经过真实客户端合同和台账，但响应来自离线夹具，没有任何真实模型调用。"
+        : `这是离线确定性演示。${isDialogue ? "气泡由脚本夹具生成，复核也由脚本完成；" : "这条记录由主机机制产生；"}没有任何真实模型调用。`;
     $("detail-content").innerHTML = `
       <p class="detail-summary">${esc(presentationText(item))}</p>
-      <div class="detail-boundary">这是离线确定性演示。${isDialogue ? "气泡由脚本夹具生成，复核也由脚本完成；" : "这条记录由主机机制产生；"}没有任何真实模型调用。</div>
+      <div class="detail-boundary">${esc(detailBoundary)}</div>
       <div class="detail-grid">${cards.join("")}</div>
       <section class="detail-section">
         <strong>主机与表达标签</strong>

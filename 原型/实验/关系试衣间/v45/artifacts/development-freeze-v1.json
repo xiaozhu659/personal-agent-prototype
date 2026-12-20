@@ -1,0 +1,73 @@
+{
+  "schema": "relationship-fitting-room-v45-development-freeze-v1",
+  "scope": "one synthetic multi-day case; real call requires approval",
+  "source_case_id": "V34LIFE-A",
+  "archived_case_id": "V45LIVE-A",
+  "model_id": "deepseek-flash",
+  "plan": {
+    "schema": "relationship-fitting-room-v45-one-case-live-plan-v1",
+    "case_count": 1,
+    "source_case_id": "V34LIFE-A",
+    "archived_case_id": "V45LIVE-A",
+    "model_id": "deepseek-flash",
+    "planned_max_decisions": 8,
+    "planned_max_calls_by_port": {
+      "decision_generation": 8,
+      "decision_review": 8,
+      "expression_generation": 8,
+      "expression_review": 8
+    },
+    "max_external_model_calls": 32,
+    "request_byte_ceiling_each": 65536,
+    "conservative_reservation_per_request_cny": {
+      "decision_generation": "0.450816",
+      "decision_review": "0.430080",
+      "expression_generation": "0.410016",
+      "expression_review": "0.491520"
+    },
+    "conservative_reservation_by_port_cny": {
+      "decision_generation": "3.606528",
+      "decision_review": "3.440640",
+      "expression_generation": "3.280128",
+      "expression_review": "3.932160"
+    },
+    "combined_conservative_reservation_cny": "14.259456",
+    "program_hard_cap_cny": "15.00",
+    "automatic_retry_allowed": false,
+    "repair_or_rewrite_allowed": false,
+    "failure_closes_run": true,
+    "authorization_marker_reserved": "V45_ONE_CASE_CONTROLLED_MULTIDAY",
+    "real_authorization_granted": false,
+    "saved_key_read": false,
+    "real_profile_in_scope": false,
+    "formal_holdout_in_scope": false
+  },
+  "source_hashes": {
+    "v34/life_cases.py": "cf1f927fa19af7f33e5566c94c744f403d140098edbaf0f5786864b7a1f04639",
+    "v34/life_engine.py": "b97d1791c7e58ceac46497229f9eec35b902958d5b5305811d3a3af934d4459b",
+    "v35/expression_contract.py": "ac6508c43161f49c79279370e2b42ac9c050bfa4432aea5453e9a01b7650d625",
+    "v35/natural_adapters.py": "de33a41d598afd2a7e77df29f9a9b0ff6da915b89ab33ec3c95771d65a928bbd",
+    "v41/controlled_provider.py": "f85146f900f3c68b481ba639acc6bcdf3e5093c1a5309a2721be7a2edefe1fec",
+    "v41/decision_contract.py": "06181fff16046c4178b1b5ae0bd5c80ca746beb18152b7df4c58e36a8f878a0d",
+    "v41/natural_adapters.py": "9eda9d07303c743f48f47249c0b10eef0b6c169c1a82f4349f8c4d72e5ecbbee",
+    "v42/contract_tooling.py": "62f239b99be0bb6e5c64dc0422b7dadd2b8b03532816262cfa0285b2e86dfd18",
+    "v42/integrated_pipeline.py": "a08d6909bc34c9153b7707de5ae65db137078becd374af8098b986c4f4f1e381",
+    "v43/workbench_runtime.py": "6a5b4aeab6aee9aea0ace461fde5ec13ad98e6991a670d376a4f79c3baf09ee1",
+    "v44/expression_projection.py": "b8734e25a107b7cb3f342692b986cfe306873f21f9c6b31cd7f1cfce5de816d7",
+    "v44/schema_preflight.py": "d6c71bd91bace59d204b0f35fc8d491f1be5e4fcd3af4489f5b93b6ca3748c5c",
+    "v44/wire_fixtures.py": "84cc3c19ee3f75a8c0f22cd51600d8486ee7fab3eb8965a4a410e5ff5b8e727e",
+    "v45/adapters_v45.py": "3fe799eebdd2f7699c32be355ef5ebf6140ab785aebbc81a670421da42b86f59",
+    "v45/evidence_vault.py": "c98f9735151f4dd6d1e4bd19bb9292fcbbcfc5f5dcbe11cef543ed1f97673fe3",
+    "v45/execution_witness.py": "51556a7e6ececd151fb2e37648ce4500cd196cbb6a7978db6cd6097396f4b50a",
+    "v45/fake_transport.py": "648b91364e5e56e94fc2a8a628624068a55ea15a8c1ebdfbb6764be6c2a838ec",
+    "v45/live_archive.py": "9d172db07a16f1d7627cde54209c86da512f37d4599f6f87216cd9adb978994b",
+    "v45/live_case.py": "7aaa217c584a2cdff7691d575ea509c4ae210f394e3d3aa07160dfa05b0a9878",
+    "v45/run_v45.py": "d3a68f27fc35cd3b78490f586821499e880949c219faedfdfc53606ba18fff4c"
+  },
+  "real_authorization_granted": false,
+  "real_model_calls": 0,
+  "saved_key_read": false,
+  "real_profile_in_scope": false,
+  "formal_holdout_in_scope": false,
+  "freeze_sha256": "b3473911015c29dc56026190aa5372a9c2b1867c9d4f9d429901419a473033c8"
+}

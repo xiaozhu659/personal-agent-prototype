@@ -13,8 +13,10 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 V42_ROOT = HERE.parent / "v42"
-if str(V42_ROOT) not in sys.path:
-    sys.path.insert(0, str(V42_ROOT))
+V45_ROOT = HERE.parent / "v45"
+for directory in (V42_ROOT, V45_ROOT):
+    if str(directory) not in sys.path:
+        sys.path.insert(0, str(directory))
 
 from integrated_archive import (  # noqa: E402
     ArchiveError,
@@ -24,9 +26,14 @@ from integrated_archive import (  # noqa: E402
 from integrated_pipeline import (  # noqa: E402
     run_integrated_offline_pipeline,
 )
+from live_archive import (  # noqa: E402
+    LiveArchive,
+    LiveCaseNotFoundError,
+)
 
 
 WORKBENCH_SCHEMA = "relationship-fitting-room-v43-workbench-state-v1"
+WORKBENCH_REVISION = "v45-handoff-v1"
 CASE_ID_PATTERN = re.compile(r"^[A-Z0-9][A-Z0-9-]{1,79}$")
 
 
@@ -54,17 +61,38 @@ class WorkbenchRuntime:
 
     def __init__(self, database_path: str | Path | None = None) -> None:
         self._lock = threading.RLock()
-        self._archive = IntegratedArchive(
+        path = (
             Path(database_path)
             if database_path is not None
             else default_database_path()
         )
+        self._archive = IntegratedArchive(path)
+        self._live_archive = LiveArchive(path)
 
     @property
     def database_path(self) -> Path:
         return self._archive.path
 
-    def _overview(self, case: dict[str, Any]) -> dict[str, Any]:
+    def _overview(
+        self,
+        case: dict[str, Any],
+        *,
+        live: bool,
+    ) -> dict[str, Any]:
+        if live:
+            provenance = deepcopy(case["provenance"])
+            provenance["kind"] = (
+                "v45_real_model_case"
+                if provenance.get("real_model_output") is True
+                else "v45_injected_transport_rehearsal"
+            )
+        else:
+            provenance = {
+                "kind": "offline_fixture",
+                "real_model_output": False,
+                "deterministic_scripted": True,
+                "external_model_calls": 0,
+            }
         return {
             "case_id": case["case_id"],
             "title": case["title"],
@@ -73,27 +101,77 @@ class WorkbenchRuntime:
             "counts": deepcopy(case["counts"]),
             "artifact_sha256": case["artifact_sha256"],
             "completion": deepcopy(case["completion"]),
+            "provenance": provenance,
         }
 
+    def _case_metadata(self) -> list[dict[str, Any]]:
+        result: list[dict[str, Any]] = []
+        for item in self._archive.list_cases():
+            result.append({
+                "case_id": item["case_id"],
+                "created_at": item["created_at"],
+                "live": False,
+            })
+        for item in self._live_archive.list_cases():
+            result.append({
+                "case_id": item["case_id"],
+                "created_at": item["created_at"],
+                "live": True,
+            })
+        return sorted(
+            result,
+            key=lambda item: (item["created_at"], item["case_id"]),
+        )
+
     def _state(self, *, created: bool) -> dict[str, Any]:
-        metadata = self._archive.list_cases()
-        cases = [
-            self._overview(self._archive.load_case(item["case_id"]))
-            for item in metadata
-        ]
+        cases: list[dict[str, Any]] = []
+        for item in self._case_metadata():
+            source = (
+                self._live_archive
+                if item["live"]
+                else self._archive
+            )
+            cases.append(self._overview(
+                source.load_case(item["case_id"]),
+                live=item["live"],
+            ))
+        live_case_count = sum(
+            item["provenance"].get("kind") not in {None, "offline_fixture"}
+            for item in cases
+        )
+        stored_external_calls = sum(
+            int(item["provenance"].get(
+                "underlying_external_model_calls",
+                item["provenance"].get("external_model_calls", 0),
+            ))
+            for item in cases
+            if item["provenance"].get("kind")
+            not in {None, "offline_fixture"}
+        )
+        any_real_output = any(
+            item["provenance"].get("real_model_output") is True
+            for item in cases
+        )
         return {
             "schema": WORKBENCH_SCHEMA,
             "status": "ready" if cases else "empty",
             "simulation_created": created,
             "restored_from_archive": bool(cases) and not created,
             "case_count": len(cases),
+            "live_case_count": live_case_count,
             "cases": cases,
             "database_persists_across_restart": True,
             "database_encrypted": False,
             "executes_agents": False,
-            "external_model_calls": 0,
-            "api_key_access": False,
-            "network_access": False,
+            "external_model_calls": stored_external_calls,
+            "api_key_access": bool(live_case_count),
+            "network_access": any(
+                item["provenance"].get("execution_mode") == "real_network"
+                for item in cases
+                if item["provenance"].get("kind")
+                not in {None, "offline_fixture"}
+            ),
+            "real_model_output": any_real_output,
         }
 
     def state(self) -> dict[str, Any]:
@@ -104,7 +182,7 @@ class WorkbenchRuntime:
         """Run deterministic offline fixtures only when the archive is empty."""
 
         with self._lock:
-            if self._archive.list_cases():
+            if self._case_metadata():
                 return self._state(created=False)
             try:
                 run = run_integrated_offline_pipeline()
@@ -123,18 +201,26 @@ class WorkbenchRuntime:
             raise WorkbenchError("案例编号无效", code="CASE_ID_INVALID")
         try:
             return self._archive.load_case(case_id)
-        except CaseNotFoundError as error:
-            raise WorkbenchError(
-                "找不到这个已封存案例",
-                code="CASE_NOT_FOUND",
-            ) from error
+        except (CaseNotFoundError, LiveCaseNotFoundError) as error:
+            try:
+                return self._live_archive.load_case(case_id)
+            except LiveCaseNotFoundError:
+                raise WorkbenchError(
+                    "找不到这个已封存案例",
+                    code="CASE_NOT_FOUND",
+                ) from error
 
     def replay(self, case_id: str) -> dict[str, Any]:
         if not CASE_ID_PATTERN.fullmatch(case_id):
             raise WorkbenchError("案例编号无效", code="CASE_ID_INVALID")
         try:
-            manifest = self._archive.replay(case_id)
-        except CaseNotFoundError as error:
+            try:
+                manifest = self._archive.replay(case_id)
+                live = False
+            except CaseNotFoundError:
+                manifest = self._live_archive.replay(case_id)
+                live = True
+        except (CaseNotFoundError, LiveCaseNotFoundError) as error:
             raise WorkbenchError(
                 "找不到这个已封存案例",
                 code="CASE_NOT_FOUND",
@@ -142,13 +228,41 @@ class WorkbenchRuntime:
         return {
             "case_id": case_id,
             "replay": manifest,
+            "live_case": live,
             "replayed_saved_timeline": True,
             "executes_agents": False,
             "external_model_calls": 0,
         }
 
     def integrity(self) -> dict[str, Any]:
-        report = self._archive.integrity_check()
+        offline = self._archive.integrity_check()
+        live = self._live_archive.integrity_check()
+        report = deepcopy(offline)
+        report["case_count"] = (
+            offline["case_count"] + live["case_count"]
+        )
+        report["audit_event_count"] = (
+            offline["audit_event_count"] + live["audit_event_count"]
+        )
+        report["timeline_entry_count"] = (
+            offline["timeline_entry_count"]
+            + live["timeline_entry_count"]
+        )
+        report["dialogue_bubble_count"] = (
+            offline["dialogue_bubble_count"]
+            + live["dialogue_bubble_count"]
+        )
+        report["host_record_count"] = (
+            offline["host_record_count"] + live["host_record_count"]
+        )
+        report["external_model_calls"] = live["external_model_calls"]
+        report["offline_archive"] = offline
+        report["live_archive"] = live
+        report["status"] = (
+            "ok"
+            if offline["status"] == "ok" and live["status"] == "ok"
+            else "invalid"
+        )
         return {
             "ok": report["status"] == "ok",
             "integrity": report,
@@ -174,21 +288,42 @@ class WorkbenchRuntime:
             totals["arrangement_count"] += counts["arrangements"]
             totals["open_item_count"] += counts["open_items"]
             totals["pending_human_count"] += counts["pending_human"]
+        live_cases = [
+            item for item in state["cases"]
+            if item["provenance"].get("kind")
+            not in {None, "offline_fixture"}
+        ]
+        stored_external_calls = sum(
+            int(item["provenance"].get(
+                "underlying_external_model_calls",
+                item["provenance"].get("external_model_calls", 0),
+            ))
+            for item in live_cases
+        )
+        any_real_output = any(
+            item["provenance"].get("real_model_output") is True
+            for item in live_cases
+        )
         return {
             "ok": True,
             "service": "relationship-fitting-room-v43-offline-workbench",
+            "workbench_revision": WORKBENCH_REVISION,
             "local_only": True,
-            "offline_deterministic_demo": True,
-            "real_model_output": False,
-            "external_model_calls": 0,
-            "api_key_access": False,
+            "offline_deterministic_demo": not live_cases,
+            "real_model_output": any_real_output,
+            "external_model_calls": stored_external_calls,
+            "api_key_access": bool(live_cases),
             "real_profile_access": False,
-            "network_access": False,
+            "network_access": any(
+                item["provenance"].get("execution_mode") == "real_network"
+                for item in live_cases
+            ),
             "production_ready": False,
             "database_persists_across_restart": True,
             "database_encrypted": False,
             "status": state["status"],
             "case_count": state["case_count"],
+            "live_case_count": state["live_case_count"],
             **totals,
         }
 
@@ -196,6 +331,7 @@ class WorkbenchRuntime:
 __all__ = [
     "CASE_ID_PATTERN",
     "WORKBENCH_SCHEMA",
+    "WORKBENCH_REVISION",
     "WorkbenchError",
     "WorkbenchRuntime",
     "default_database_path",
