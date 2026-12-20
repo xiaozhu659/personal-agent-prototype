@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>关系试衣间 · 离线集成工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/lucide.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="关系试衣间离线集成工作台">
+      <span class="brand-mark" aria-hidden="true"><i data-lucide="door-open"></i></span>
+      <span class="brand-copy">
+        <strong>关系试衣间</strong>
+        <small id="brand-subtitle">只读归档与人工审阅 · v59</small>
+      </span>
+    </a>
+    <div class="topbar-meta">
+      <span id="mode-badge" class="status-badge demo-badge"><i data-lucide="flask-conical"></i>离线确定性演示</span>
+      <span id="truth-badge" class="status-badge">不是真实模型输出</span>
+      <span class="status-badge local-badge"><i data-lucide="monitor-dot"></i>仅本机</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" aria-label="模拟与归档">
+      <section class="launch-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">归档概览</p>
+            <h1>人工审阅</h1>
+          </div>
+          <span class="local-mark">v59 只读</span>
+        </div>
+        <div class="cast-row" aria-label="合成人物">
+          <span class="avatar avatar-lin" aria-hidden="true">林</span>
+          <span class="cast-line" aria-hidden="true"></span>
+          <i data-lucide="messages-square" aria-hidden="true"></i>
+          <span class="cast-line" aria-hidden="true"></span>
+          <span class="avatar avatar-wen" aria-hidden="true">闻</span>
+        </div>
+        <dl class="launch-facts">
+          <div><dt>归档案例</dt><dd id="launch-case-count">0</dd></div>
+          <div><dt>时间线位置</dt><dd id="launch-timeline-count">0</dd></div>
+          <div><dt>历史调用</dt><dd id="launch-external-count">0</dd></div>
+        </dl>
+        <button id="start-button" class="primary-button" type="button">
+          <i data-lucide="play" aria-hidden="true"></i>
+          <span id="start-label">开始离线模拟</span>
+        </button>
+        <p id="launch-status" class="launch-status" role="status">尚未生成本轮模拟</p>
+        <div class="boundary-callout">
+          <i data-lucide="shield-alert" aria-hidden="true"></i>
+          <p id="launch-boundary-copy">本页只读已有归档并保存人工审阅，不生成案例、不调用模型，也不改写封存内容。</p>
+        </div>
+      </section>
+
+      <section class="saved-panel" aria-labelledby="saved-heading">
+        <div class="saved-heading">
+          <div>
+            <p class="eyebrow">本机 SQLite 归档</p>
+            <h2 id="saved-heading">已保存案例</h2>
+          </div>
+          <button id="refresh-button" class="icon-button" type="button" aria-label="刷新归档" title="刷新归档">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div id="saved-cases" class="saved-cases"></div>
+        <div class="archive-foot">
+          <i data-lucide="hard-drive" aria-hidden="true"></i>
+          <span id="archive-status">等待首次封存</span>
+        </div>
+      </section>
+    </aside>
+
+    <section class="content" aria-live="polite">
+      <section id="empty-view" class="empty-view">
+        <span class="empty-icon" aria-hidden="true"><i data-lucide="layout-dashboard"></i></span>
+        <p class="eyebrow">等待已封存案例</p>
+        <h2>先由模拟版本写入归档</h2>
+        <p>v59 只读取已有模拟归档并保存人工审阅，不生成、不改写模拟案例。</p>
+        <button id="empty-start-button" class="primary-button" type="button">
+          <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          刷新归档
+        </button>
+      </section>
+
+      <section id="case-view" class="case-view" hidden>
+        <header class="case-header">
+          <div class="case-title-block">
+            <div class="case-kicker">
+              <span id="case-mode-pill" class="case-pill">离线确定性演示</span>
+              <span id="saved-pill" class="case-pill subtle-pill">本机归档 · 只读重放</span>
+            </div>
+            <h2 id="case-title"></h2>
+            <p id="case-meta" class="case-meta"></p>
+          </div>
+          <div class="case-actions">
+            <button id="review-button" class="secondary-button" type="button">
+              <i data-lucide="clipboard-check" aria-hidden="true"></i>
+              <span id="review-button-label">逐条审阅</span>
+            </button>
+            <button id="export-reviews-button" class="secondary-button" type="button">
+              <i data-lucide="download" aria-hidden="true"></i>
+              <span>导出审阅</span>
+            </button>
+            <button id="integrity-button" class="secondary-button" type="button">
+              <i data-lucide="shield-check" aria-hidden="true"></i>
+              <span>校验归档</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="summary-band" aria-label="案例成果">
+          <div id="summary-metrics" class="summary-metrics"></div>
+          <div class="summary-copy">
+            <p class="eyebrow">这次模拟留下了什么</p>
+            <h3 id="outcome-headline"></h3>
+            <p id="outcome-overview"></p>
+          </div>
+        </section>
+
+        <p class="selection-tip">
+          <i data-lucide="mouse-pointer-click" aria-hidden="true"></i>
+          点击任一时间线位置，查看结构化决定、主机标签和来源摘要。
+        </p>
+
+        <div class="view-toolbar">
+          <div class="channel-legend" aria-label="时间线通道">
+            <span class="legend-item"><i class="legend-dot dialogue-dot"></i>人物气泡</span>
+            <span class="legend-item"><i class="legend-dot host-dot"></i>主机记录</span>
+          </div>
+          <div id="timeline-view-switch" class="segmented-control" role="group"
+            aria-label="协商记录显示方式" hidden>
+            <button type="button" data-timeline-view="summary" aria-pressed="true">
+              协商结果
+            </button>
+            <button type="button" data-timeline-view="full" aria-pressed="false">
+              完整过程
+            </button>
+          </div>
+          <div class="replay-controls">
+            <span id="replay-progress" class="replay-progress" aria-live="polite"></span>
+            <button id="replay-button" class="secondary-button" type="button" aria-pressed="false">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span id="replay-label">重演时间线</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <section class="timeline-section" aria-labelledby="timeline-heading">
+            <div class="timeline-heading">
+              <div>
+                <p class="eyebrow">模拟经过</p>
+                <h3 id="timeline-heading">双通道生活时间线</h3>
+              </div>
+              <span id="case-digest" class="digest" title="案例封存摘要"></span>
+            </div>
+            <div id="timeline" class="timeline"></div>
+          </section>
+
+          <aside class="outcome-rail" aria-label="运行后结果">
+            <section class="rail-panel">
+              <div class="rail-heading">
+                <span class="rail-icon arrangement-icon" aria-hidden="true"><i data-lucide="handshake"></i></span>
+                <h3>模拟内安排</h3>
+                <span id="arrangement-count" class="count-badge"></span>
+              </div>
+              <div id="arrangements" class="rail-content"></div>
+            </section>
+            <section class="rail-panel">
+              <div class="rail-heading">
+                <span class="rail-icon pending-icon" aria-hidden="true"><i data-lucide="user-round-check"></i></span>
+                <h3>待本人确认</h3>
+                <span id="pending-count" class="count-badge"></span>
+              </div>
+              <div id="pending-human" class="rail-content"></div>
+            </section>
+            <section class="rail-panel">
+              <div class="rail-heading">
+                <span class="rail-icon open-icon" aria-hidden="true"><i data-lucide="circle-dashed"></i></span>
+                <h3>仍开放</h3>
+                <span id="open-count" class="count-badge"></span>
+              </div>
+              <div id="open-items" class="rail-content"></div>
+            </section>
+            <p class="rail-boundary">只显示已封存的模拟结果；现实执行仍须本人另行确认。</p>
+          </aside>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-inner">
+      <header class="dialog-heading">
+        <div>
+          <p id="detail-kicker" class="eyebrow">时间线位置</p>
+          <h2 id="detail-title"></h2>
+        </div>
+        <button id="close-detail" class="icon-button" type="button" aria-label="关闭详情" title="关闭详情">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </header>
+      <div id="detail-content" class="dialog-content"></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

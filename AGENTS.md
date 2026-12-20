@@ -4,7 +4,16 @@
 
 历史任务书、交接材料和路线规划统一归档在 [项目指令/](项目指令/README.md)。日常先看其中的 [关键内容入口](项目指令/关键/README.md)；`当前简短交接-v40` 仅保留为历史存档，负责人已明确以后不再新增或更新简短交接，当前状态由本文件顶部和各版本 README/交付记录维护。历史指令只用于追溯，不得直接当作当前任务或重新执行已退役测试。
 
-## 2026-12-20 关系试衣间v58本机人工审阅工作台（最新）
+## 2026-12-20 关系试衣间v59结果优先协商与非排期隐私动作（最新）
+
+- 负责人要求修复三项反复出现的展示与语义问题后，在全新 `原型/实验/关系试衣间/v59/` 隔离修订，不改 v0 至 v58、冻结、台账、DPAPI 证据或案例正文。第一，页面按 `negotiation_id` 把任何包含两次以上对话的协商收成一张结果卡，显示最终状态、最终条款或边界、公开行动/调整次数；`查看这次协商的完整过程` 可展开全部气泡。规则覆盖全部案例而非特判 `V56LIVE-C`，该旧案仍标明历史缺陷。
+- `progress_guard.py` 识别对方尚未得到非 `ask` 回应的最新问题。`negotiation_guidance.py` 从生成集合移除 `ask`，`run_v59.py` 在模型复核前、`progress_engine.py` 在最终引擎层以 `QUESTION_ANSWERED_WITH_QUESTION` 拒绝直接反问；回答、提议、边界、暂缓、拒绝或退出均可推进，`hold_boundary` 可直接回指公开问题。
+- 新增显式 `temporal_policy.py` 效果登记：阅读灯、音频、访客、大功率电器、模拟提醒板、清洁属于可排期时段效果；私人储物柜密码、现实用药提醒属于非排期许可或现实决定。纯隐私场景移除 `propose/counterpropose/accept_trial`，混合场景只能对可排期效果提议；违规在复核前以 `NON_TEMPORAL_EFFECT_REQUIRES_NON_SCHEDULING_ACTION` 或 `PROPOSAL_REQUIRES_SCHEDULABLE_EFFECT` 拒绝，未登记效果失败关闭，隐私边界可独立 `hold_boundary`。
+- 只读叠加层使用 `create_if_missing=false`，旧库没有 v59 表时不创建、不写入。专项以临时旧归档验证读取前后字节一致且无 `v59_%` 表；本轮联调产生的两个空表已移除，SQLite 完整性为 `ok`。当前模拟归档 SHA-256 `508f6b7da475e3492d01a2ebb46364c831a592b42bbfbd93c500477a31058db7`，清理后健康读取前后不变。人工审阅继续使用独立 v58 库，当前记录 `0`；原 `8799` 服务已切到 v59，`8798` 保留。
+- v59 专项 `11/11`，回归 v57 `33/33`、v58 `8/8`，全部 Python 文件通过 `py_compile`，页面通过 `node --check`。禁网注入演练完成 `7` 个决定与 `7` 条表达并临时归档，`external_calls_reported=28` 是假运输会计值，`real_model_output=false`，真实网络与费用增量均为 `0`。浏览器核对全部 6 个真实案例：默认没有连续并列修改气泡，`V56LIVE-C` 默认 2 张结果卡，展开后完整 8 条气泡；桌面与 `390×844` 窄屏无重叠或横向溢出。
+- 当前准确状态是“结果优先展示、连续反问阻断、隐私效果非排期化、只读覆盖不造表均已实现并测试；真实调用 `0`、费用增量 `¥0`，尚无 v59 真实模型结果”。下一步若要验证模型在新限制下的真实选择，应另行冻结并授权全新 v59 案例。详见 [v59 README](原型/实验/关系试衣间/v59/README.md)及 [v59 交付记录](交付/阶段C-关系试衣间v59结果优先协商与非排期隐私动作-v1.md)。
+
+## 2026-12-20 关系试衣间v58本机人工审阅工作台（上一版）
 
 - 在全新 `原型/实验/关系试衣间/v58/` 为 v57 只读工作台增加独立人工审阅层，供负责人逐条判断已封存人物气泡与公开决定。本轮不调用模型、不读取 Key、不重跑真实案例，也不修改 v0 至 v57、旧冻结、旧台账、DPAPI 证据或模拟 SQLite。
 - 审阅记录写入独立默认库 `%LOCALAPPDATA%\DormAgent\relationship-fitting-room-human-review-v58.sqlite3`，固定绑定 `case_id/entry_id/artifact_sha256/entry_sha256`，保存总体 `accepted/uncertain/rejected`、四项 `pass/concern/reject/not_assessed`、最多 `2,000` 字备注、修订号与首次/最近时间；同一记录更新递增修订号，`unreviewed` 清除并要求备注为空、四项均未评估。只允许 `dialogue + public_decision`，案例或条目漂移分别失败关闭。审阅库未加密，JSON 导出含自由备注并明确 `does_not_modify_archive=true`、`not_model_or_independent_quality_evidence=true`。
