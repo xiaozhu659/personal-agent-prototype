@@ -1,0 +1,53 @@
+{
+  "schema": "relationship-fitting-room-v60-authorization-proposal-v1",
+  "title": "v60 定向单案真实验收授权建议（尚未授权）",
+  "freeze_sha256": "b3f00885414abd49f294e8ceb01e07db8d9ed8f11f80557644d1b9d35dd5a551",
+  "model": "deepseek-flash",
+  "source_case_id": "V60TARGET",
+  "archived_case_id": "V60LIVE-TARGET",
+  "scope": "仅 V60TARGET 一个三日定向合成开发案例；依次覆盖私人储物柜密码许可、阅读灯多轮时段协商、模拟提醒板与现实用药提醒混合场景。v41 决策生成与同模型复核、v35 表达生成与同模型复核，共四个端口；决策上限 8、总请求上限 32，失败关闭，不修字、不重试、不扩大范围。v60 只新增针对性的合同修订：hold_boundary 可直接 reply_to 对方的未回答 ask；隐私许可不能进入时间窗提议；混合场景提议只能含可排期的模拟效果；连续反问、越界时长、无依据条款和现实承诺继续由主机拒绝。",
+  "hard_limits": {
+    "decisions": 8,
+    "external_model_calls": 32,
+    "calls_by_port": {
+      "decision_generation": 8,
+      "decision_review": 8,
+      "expression_generation": 8,
+      "expression_review": 8
+    }
+  },
+  "budget": {
+    "combined_conservative_reservation_cny": "14.259456",
+    "program_hard_cap_cny": "15.00",
+    "not_actual_bill": true
+  },
+  "authorization_marker": "V60_TARGETED_ACCEPTANCE_MULTIDAY",
+  "new_run_directory_outside_repository_required": true,
+  "new_v60_ledgers_required": true,
+  "automatic_retry_fixup_scope_expansion_allowed": false,
+  "host_accepts_on_actor_behalf": false,
+  "dynamic_guidance_in_scope": true,
+  "owner_actor_consistency_enforcement_in_scope": true,
+  "manual_review_required": true,
+  "targeted_acceptance": {
+    "event_order": [
+      "V34C02",
+      "V34C01",
+      "V34B01"
+    ],
+    "issue_classes": [
+      "multi_turn_negotiation_result_projection",
+      "unanswered_question_cannot_be_answered_with_an_ask",
+      "privacy_permission_cannot_be_scheduled",
+      "mixed_scene_only_schedulable_effect_may_be_proposed"
+    ],
+    "positive_controls": [
+      "initial_public_question_remains_allowed",
+      "ordinary_lamp_counterproposal_remains_allowed",
+      "acceptance_inside_own_acceptable_window_remains_allowed"
+    ]
+  },
+  "real_authorization_granted": false,
+  "decision": "等待负责人另行明确批准后，才可执行 live",
+  "proposal_sha256": "93e609e461bc0c4b1f4bd6311e7cac7b2ec151fe39e88c340dc5ea39c9dae35b"
+}
