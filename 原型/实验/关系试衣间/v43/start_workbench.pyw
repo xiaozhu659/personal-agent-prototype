@@ -26,7 +26,7 @@ from workbench_runtime import WorkbenchRuntime  # noqa: E402
 
 
 SERVICE = "relationship-fitting-room-v43-offline-workbench"
-REVISION = "v45-handoff-v1"
+REVISION = "v47-handoff-v1"
 PORTS = range(8792, 8802)
 
 

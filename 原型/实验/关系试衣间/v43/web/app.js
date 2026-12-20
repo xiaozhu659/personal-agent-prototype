@@ -111,6 +111,11 @@
     return caseProvenance(item).real_model_output === true;
   }
 
+  function caseRunner(item = currentCase) {
+    const kind = caseProvenance(item).kind || "";
+    return kind.startsWith("v47_") ? "v47" : "v45";
+  }
+
   function dialogueExpressionLabel(item = currentCase) {
     if (isRealModelCase(item)) return "真实模型表达";
     if (caseProvenance(item).execution_mode === "injected_test_transport") {
@@ -139,9 +144,9 @@
         ? "假运输响应 · 不是真实模型输出"
         : "不是真实模型输出";
     $("case-mode-pill").textContent = real
-      ? "v45 真实模型单案"
+      ? `${caseRunner()} 真实模型单案`
       : rehearsal
-        ? "v45 注入运输演练"
+        ? `${caseRunner()} 注入运输演练`
         : "离线确定性演示";
   }
 
@@ -155,7 +160,7 @@
         : "开始离线模拟";
     $("start-button").disabled = Boolean(state.simulation_created) || busy;
     $("archive-status").textContent = hasCases
-      ? `已封存 ${cases.length} 案${state.live_case_count ? ` · 含 ${state.live_case_count} 个 v45 案例` : ""} · 重启可恢复 · 未加密`
+      ? `已封存 ${cases.length} 案${state.live_case_count ? ` · 含 ${state.live_case_count} 个受控案例` : ""} · 重启可恢复 · 未加密`
       : "等待首次封存";
     if (!hasCases) {
       $("launch-status").textContent = "尚未生成本轮模拟";
@@ -535,9 +540,9 @@
         <section class="detail-section">
           <strong>表达复核来源</strong>
           <ul>
-            <li><code>real_model_output=${realModel}</code>${esc(evidence.publicEvidence.kind || (realModel ? "v45 受控真实单案" : "offline fixture"))}；复核结论 ${esc(evidence.publicEvidence.verdict || evidence.review.verdict || "")}</li>
-            <li><code>generator</code>${esc(evidence.generator.provider_id || (realModel ? "v45-decision-expression-deepseek-flash-generator" : "离线表达夹具"))}</li>
-            <li><code>reviewer</code>${esc(evidence.reviewer.reviewer_id || (realModel ? "v45-decision-expression-deepseek-flash-reviewer" : "离线脚本复核器"))}；${realModel ? "同 Flash 二次复核" : "脚本复核"}，不是独立模型裁判</li>
+            <li><code>real_model_output=${realModel}</code>${esc(evidence.publicEvidence.kind || (realModel ? `${caseRunner()} 受控真实单案` : "offline fixture"))}；复核结论 ${esc(evidence.publicEvidence.verdict || evidence.review.verdict || "")}</li>
+            <li><code>generator</code>${esc(evidence.generator.provider_id || (realModel ? `${caseRunner()}-decision-expression-deepseek-flash-generator` : "离线表达夹具"))}</li>
+            <li><code>reviewer</code>${esc(evidence.reviewer.reviewer_id || (realModel ? `${caseRunner()}-decision-expression-deepseek-flash-reviewer` : "离线脚本复核器"))}；${realModel ? "同 Flash 二次复核" : "脚本复核"}，不是独立模型裁判</li>
             ${atoms}
           </ul>
         </section>`
@@ -566,9 +571,9 @@
     $("detail-title").textContent =
       `${presentationActor(item)} · ${source.action || source.title || "时间线位置"}`;
     const detailBoundary = realModel
-      ? "这是 v45 受控真实模型单案。决定与气泡来自 Flash，复核仍由同一 Flash 完成；这是合成开发数据，不等同于独立裁判、本人相似度或生产验收。"
+      ? `这是 ${caseRunner()} 受控真实模型单案。决定与气泡来自 Flash，复核仍由同一 Flash 完成；这是合成开发数据，不等同于独立裁判、本人相似度或生产验收。`
       : caseProvenance().execution_mode === "injected_test_transport"
-        ? "这是 v45 注入运输演练。请求经过真实客户端合同和台账，但响应来自离线夹具，没有任何真实模型调用。"
+        ? `这是 ${caseRunner()} 注入运输演练。请求经过真实客户端合同和台账，但响应来自离线夹具，没有任何真实模型调用。`
         : `这是离线确定性演示。${isDialogue ? "气泡由脚本夹具生成，复核也由脚本完成；" : "这条记录由主机机制产生；"}没有任何真实模型调用。`;
     $("detail-content").innerHTML = `
       <p class="detail-summary">${esc(presentationText(item))}</p>
