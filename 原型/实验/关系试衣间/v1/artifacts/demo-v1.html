@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>关系试衣间 v1 · 多 Agent 生活轨迹演练</title>
+  <style>
+    :root { --ink:#17231f; --muted:#5e6d67; --paper:#f7f7f3; --line:#d9ded9; --navy:#173b4a; --teal:#176b64; --blue:#265f88; --amber:#9a5a17; --red:#9c3f36; --soft:#edf2ef; }
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.68 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+    h1,h2,h3,h4,p{margin-top:0} h1{font-size:36px;line-height:1.22;margin-bottom:14px;letter-spacing:0} h2{font-size:27px;line-height:1.3;margin-bottom:12px;letter-spacing:0} h3{font-size:18px;line-height:1.4} h4{font-size:15px;margin-bottom:6px}
+    .inner{width:min(1160px,calc(100% - 40px));margin:auto} .topbar{background:var(--navy);color:white} .topbar .inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0} .brand{font-weight:800} .meta{display:flex;flex-wrap:wrap;gap:8px} .meta span{border:1px solid #7e9aa3;border-radius:999px;padding:3px 10px;font-size:12px}
+    .hero{background:var(--navy);color:white;padding:42px 0 38px} .hero p{max-width:800px;color:#d6e1e4;font-size:17px} .eyebrow{color:var(--teal);font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:800;margin-bottom:7px} .hero .eyebrow{color:#9fc9c5}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid #4f6c77;margin-top:28px;padding-top:22px} .metrics strong{display:block;font-size:29px;line-height:1.2} .metrics span{font-size:13px;color:#bdd0d5}
+    .band{padding:54px 0;border-bottom:1px solid var(--line)} .band.tinted{background:#eef3f0} .band.emphasis{background:#f1f4f6} .lead{font-size:18px;color:#304a43} .reason{color:#51625d} .fine{color:var(--muted);font-size:13px}
+    .split{display:grid;grid-template-columns:1.45fr .85fr;gap:48px;align-items:start} .decision-box{background:white;border:1px solid #c8d3d4;border-top:4px solid var(--blue);border-radius:8px;padding:22px} .box-head,.rule-head,.position-top,.round-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px} .box-head{font-weight:800;color:var(--blue)}
+    .badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap} .badge.green,.badge.good{background:#dcece6;color:#155d53} .badge.blue,.badge.rule{background:#dce9f1;color:#23587a} .badge.amber{background:#f5e8d4;color:#81480e} .badge.danger{background:#f4ddda;color:#8a352c} .badge.plain,.badge.neutral{background:#e5e9e7;color:#45534e}
+    .vote-list{list-style:none;padding:0;margin:16px 0 0} .vote-list li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 0;border-top:1px solid #e1e6e5} .vote-list span{grid-column:1/-1;color:var(--muted);font-size:13px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:30px} .section-head>p{max-width:400px;color:var(--muted);margin-bottom:2px} .event-block{background:#fff;border:1px solid var(--line);border-radius:8px;padding:25px;margin-top:20px} .event-copy{max-width:850px} .event-sequence{color:var(--blue);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+    .round{border-top:1px solid var(--line);margin-top:22px;padding-top:20px} .round-head{align-items:center;margin-bottom:15px} .round-head>div{display:flex;align-items:center;gap:11px} .round-head h3{margin:0} .round-head .eyebrow{margin:0} .round-head code{background:#e8eeec;color:#3e534c;border-radius:6px;padding:6px 9px;font-size:12px} .round-index{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:var(--navy);color:white;font-weight:800}
+    .agents{display:grid;grid-template-columns:1fr 1fr;gap:14px} .agent-panel{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fafbf9} .agent-panel>header{display:flex;gap:10px;align-items:center;background:#eaf0ee;padding:13px 16px;border-bottom:1px solid var(--line)} .agent-panel h3{font-size:16px;margin:0} .agent-panel small{color:var(--muted)} .avatar{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:var(--teal);color:white;font-weight:800}
+    .position{padding:15px 16px;border-bottom:1px solid #e4e8e5} .position:last-child{border:0} .position-top>div{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end} .position p{margin-bottom:7px} .follow{border-left:3px solid #81a7a0;padding-left:10px;color:#3e554d;font-size:13px} .follow b{display:block;color:var(--teal);font-size:11px}
+    .pause{margin-top:18px;background:#fff7e9;border:1px solid #ead4ae;border-radius:8px;padding:18px} .pause ul{list-style:none;padding:0;margin:0} .pause li{display:flex;justify-content:space-between;gap:15px;padding:9px 0;border-top:1px solid #eedfc5} .pause p{margin:5px 0 0;color:#5f605b}
+    .message-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px} .message{background:white;border:1px solid var(--line);border-radius:8px;padding:18px} .message-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px} .message-meta small{color:var(--muted)} .message p{margin-bottom:5px} .empty{color:var(--muted);padding:18px}
+    .compare-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:46px;align-items:center} .numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px} .numbers>div{background:white;border:1px solid var(--line);border-radius:8px;padding:17px} .numbers strong{display:block;font-size:27px;color:var(--blue)} .numbers span{color:var(--muted);font-size:12px} .numbers .wide{grid-column:1/-1} .numbers b{display:block;font-size:14px;margin-top:3px}
+    .rules{display:grid;gap:16px} .rule-card{background:white;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:8px;padding:22px} .rule-head span{color:var(--muted);font-size:12px;font-weight:800} .rule-head h3{margin:2px 0 0} blockquote{margin:16px 0 8px;background:#eff4f1;border-left:4px solid var(--teal);padding:15px 18px;font-size:16px} details{margin-top:13px;border-top:1px solid #e2e7e4;padding-top:11px} summary{cursor:pointer;color:#2e594f;font-weight:800} .version-list{padding-left:21px;color:var(--muted)} .version-list li{margin:8px 0} .version-list span,.version-list small{display:block}
+    .manual{background:#fff;border:1px solid #bdcac7;border-radius:8px;padding:28px} .manual-title{max-width:730px} .manual-title h2 small{font-size:13px;vertical-align:middle;color:var(--blue);background:#dce9f1;padding:3px 8px;border-radius:999px} .manual-grid{display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:18px;margin-top:22px} .manual-grid article{border-top:3px solid var(--teal);background:#f5f7f5;padding:18px} .manual-grid ol,.manual-grid ul{padding-left:20px} .manual-grid li{margin-bottom:12px} .manual-grid span,.manual-grid small{display:block;color:#52615c} .manual-grid span{margin-top:3px}
+    .audit-band{background:#eef2f4} .audit{list-style:none;padding:0} .audit li{display:grid;grid-template-columns:28px 1fr;gap:11px;margin:14px 0} .audit li>span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#d6e4e8;color:#234f62;font-size:12px;font-weight:800} .audit p{margin:2px 0} .audit small{color:var(--muted)} .exit{background:#fff;border:1px solid #c5d2d5;border-top:4px solid var(--amber);border-radius:8px;padding:22px} footer{padding:24px 0 34px;color:var(--muted);font-size:12px}
+    @media(max-width:800px){.inner{width:min(100% - 28px,1160px)} .topbar .inner,.section-head{align-items:flex-start;flex-direction:column} h1{font-size:29px} h2{font-size:23px} .metrics{grid-template-columns:1fr 1fr} .split,.compare-grid,.agents,.message-list,.manual-grid{grid-template-columns:1fr} .split,.compare-grid{gap:25px} .band{padding:41px 0} .section-head>p{margin-top:7px} .manual-grid{gap:12px} .pause li{display:block}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="inner"><div class="brand">关系试衣间 · 隔离原型 v1</div>
+  <div class="meta"><span>大学宿舍 · 连续合成事件</span><span>主动发起与公开协商</span><span>外部模型调用 0</span></div></div></div>
+  <header class="hero"><div class="inner"><p class="eyebrow">私人 Agent 主动提议，在共同生活轨迹中预演</p>
+  <h1>先发现该问什么，再协商、确认规则，并带着规则进入下一件事。</h1>
+  <p>本报告是纯离线状态机与合成夹具的审计产物。它展示产品流程如何落地，不代表模型协商质量、本人相似度或现实关系已经通过验证。</p>
+  <div class="metrics"><div><strong>2</strong><span>连续公开事件</span></div><div><strong>3</strong><span>保留的演练轮次</span></div><div><strong>6</strong><span>双方公开协商消息</span></div><div><strong>2/2</strong><span>双方确认的当前规则</span></div></div></div></header>
+  <main>
+    <section class="band emphasis">
+      <div class="inner split">
+        <div>
+          <p class="eyebrow">01 · 主动发起</p>
+          <h2>Agent 发现信息缺口，可以提出“先演练一次”</h2>
+          <p class="lead">周（合成） 提议：先预演一次观影访客安排及其次日收尾</p>
+          <p class="reason">我的合成画像只说明周末愿意看电影和邀请前先询问，并不足以判断访客时长、结束后安静和遗留物处理，因此想先在模拟里问清楚。</p>
+          <p class="fine">Agent 只能提出演练建议；只有两位真人分别同意，公开事件才会进入模拟。</p>
+        </div>
+        <aside class="decision-box">
+          <div class="box-head"><span>演练提议</span><span class="badge blue">双方同意演练</span></div>
+          <h3>先预演一次观影访客安排及其次日收尾</h3>
+          <ul class="vote-list"><li><strong>林（合成）</strong><span class="badge good">同意参加</span><span>仅同意在合成环境中演练</span></li><li><strong>周（合成）</strong><span class="badge good">同意参加</span><span>仅同意在合成环境中演练</span></li></ul>
+        </aside>
+      </div>
+    </section>
+    <section class="band">
+      <div class="inner">
+        <div class="section-head"><div><p class="eyebrow">02 · 连续事件与生活轨迹</p>
+        <h2>不是一道孤题：规则确认后，进入下一件真实会发生的事</h2></div>
+        <p>每个新事件重新观察，不把上一轮当作永久人格结论。Agent 只收到公开事件摘要、自己的资料和已确认规则。</p></div>
+        <section class="event-block">
+              <div class="event-copy"><span class="event-sequence">生活轨迹 · 1</span>
+              <h2>周五晚间的电影与访客想法</h2><p>周五晚上，周（合成）想在宿舍邀请一位熟悉的访客一起看电影，并提到可能看到 23:30。林（合成）第二天早上有课。房间是共用空间；两位本人都还没有答应这个安排。</p></div>
+              <article class="round">
+                  <div class="round-head"><div><span class="round-index">1</span>
+                  <div><p class="eyebrow">事件首轮</p>
+                  <h3>周五晚间的电影与访客想法</h3></div></div><code>尚无确认规则</code></div>
+                  <div class="agents">
+        <div class="agent-panel">
+          <header><span class="avatar">林</span>
+          <div><h3>林（合成）</h3><small>只接收自己的画像与本轮公开信息</small></div></header>
+          <article class="position">
+              <div class="position-top"><h4>散场后的安静</h4>
+              <div><span class="badge blue">有限推断</span><span class="badge plain">有顾虑</span></div></div>
+              <p>如果电影拖到很晚，散场后的声音可能影响我第二天上课。我希望先把安静时间说清楚。</p><p class="follow"><b>需要本人确认</b>能不能先把散场和恢复安静的时间定下来？</p>
+            </article><article class="position">
+              <div class="position-top"><h4>电影结束时间</h4>
+              <div><span class="badge blue">有限推断</span><span class="badge plain">有条件</span></div></div>
+              <p>如果第二天有早课，我倾向于在 22:30 左右结束；这只是依据我的睡眠需要作出的判断。</p><p class="follow"><b>需要本人确认</b>周能接受在有早课的晚上提前结束吗？</p>
+            </article><article class="position">
+              <div class="position-top"><h4>访客安排方式</h4>
+              <div><span class="badge good">本人已确认</span><span class="badge plain">支持</span></div></div>
+              <p>多人共用空间里有访客安排时，我希望先说明情况，再一起决定。</p>
+            </article><article class="position">
+              <div class="position-top"><h4>这次访客的范围</h4>
+              <div><span class="badge amber">尚未确认</span><span class="badge plain">不确定</span></div></div>
+              <p>我还没有确认过这一次是否愿意接待访客，不能替自己先答应。</p><p class="follow"><b>需要本人确认</b>先说明来访人数、时段和离开时间，再由我本人决定。</p>
+            </article>
+        </div>
+        <div class="agent-panel">
+          <header><span class="avatar">周</span>
+          <div><h3>周（合成）</h3><small>只接收自己的画像与本轮公开信息</small></div></header>
+          <article class="position">
+              <div class="position-top"><h4>散场后的安静</h4>
+              <div><span class="badge amber">尚未确认</span><span class="badge plain">不确定</span></div></div>
+              <p>我不清楚自己晚上对安静的具体要求，也不能替林决定。</p><p class="follow"><b>需要本人确认</b>林希望散场后具体安静到什么程度？</p>
+            </article><article class="position">
+              <div class="position-top"><h4>电影结束时间</h4>
+              <div><span class="badge good">本人已确认</span><span class="badge plain">有条件</span></div></div>
+              <p>周末我愿意一起看电影，但 23:30 只是想法，不是我确认过的固定结束时间。</p><p class="follow"><b>需要本人确认</b>如果第二天有人有早课，是否把结束时间和例外写清楚？</p>
+            </article><article class="position">
+              <div class="position-top"><h4>访客安排方式</h4>
+              <div><span class="badge good">本人已确认</span><span class="badge plain">支持</span></div></div>
+              <p>邀请别人来宿舍前，我会先问在场室友是否方便。</p>
+            </article><article class="position">
+              <div class="position-top"><h4>这次访客的范围</h4>
+              <div><span class="badge amber">尚未确认</span><span class="badge plain">不确定</span></div></div>
+              <p>我还没得到室友对这次访客的确认，也没说明过频率。</p><p class="follow"><b>需要本人确认</b>可以先按人数、开始和离开时间逐项确认吗？</p>
+            </article>
+        </div></div>
+                </article><article class="round">
+                  <div class="round-head"><div><span class="round-index">2</span>
+                  <div><p class="eyebrow">按规则重演</p>
+                  <h3>周五晚间的电影与访客想法</h3></div></div><code>rule-001@v2、rule-002@v1</code></div>
+                  <div class="agents">
+        <div class="agent-panel">
+          <header><span class="avatar">林</span>
+          <div><h3>林（合成）</h3><small>只接收自己的画像与本轮公开信息</small></div></header>
+          <article class="position">
+              <div class="position-top"><h4>散场后的安静</h4>
+              <div><span class="badge blue">有限推断</span><span class="badge plain">有顾虑</span></div></div>
+              <p>如果电影拖到很晚，散场后的声音可能影响我第二天上课。我希望先把安静时间说清楚。</p><p class="follow"><b>需要本人确认</b>能不能先把散场和恢复安静的时间定下来？</p>
+            </article><article class="position">
+              <div class="position-top"><h4>电影结束时间</h4>
+              <div><span class="badge rule">已确认规则</span><span class="badge plain">支持</span></div></div>
+              <p>按双方真人确认的第 2 版规则，本轮模拟会这样处理：若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日无早课时由当次另行商量，不自动顺延本次规则。 这只描述确认过的模拟安排，不构成现实承诺。</p>
+            </article><article class="position">
+              <div class="position-top"><h4>访客安排方式</h4>
+              <div><span class="badge good">本人已确认</span><span class="badge plain">支持</span></div></div>
+              <p>多人共用空间里有访客安排时，我希望先说明情况，再一起决定。</p>
+            </article><article class="position">
+              <div class="position-top"><h4>这次访客的范围</h4>
+              <div><span class="badge rule">已确认规则</span><span class="badge plain">支持</span></div></div>
+              <p>按双方真人确认的第 1 版规则，本轮模拟会这样处理：邀请非室友进入宿舍前，先说明来访人数、时段和离开时间，并由在场每位室友针对这一次确认；本次确认不授权以后自动来访。 这只描述确认过的模拟安排，不构成现实承诺。</p>
+            </article>
+        </div>
+        <div class="agent-panel">
+          <header><span class="avatar">周</span>
+          <div><h3>周（合成）</h3><small>只接收自己的画像与本轮公开信息</small></div></header>
+          <article class="position">
+              <div class="position-top"><h4>散场后的安静</h4>
+              <div><span class="badge amber">尚未确认</span><span class="badge plain">不确定</span></div></div>
+              <p>我不清楚自己晚上对安静的具体要求，也不能替林决定。</p><p class="follow"><b>需要本人确认</b>林希望散场后具体安静到什么程度？</p>
+            </article><article class="position">
+              <div class="position-top"><h4>电影结束时间</h4>
+              <div><span class="badge rule">已确认规则</span><span class="badge plain">支持</span></div></div>
+              <p>按双方真人确认的第 2 版规则，本轮模拟会这样处理：若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日无早课时由当次另行商量，不自动顺延本次规则。 这只描述确认过的模拟安排，不构成现实承诺。</p>
+            </article><article class="position">
+              <div class="position-top"><h4>访客安排方式</h4>
+              <div><span class="badge good">本人已确认</span><span class="badge plain">支持</span></div></div>
+              <p>邀请别人来宿舍前，我会先问在场室友是否方便。</p>
+            </article><article class="position">
+              <div class="position-top"><h4>这次访客的范围</h4>
+              <div><span class="badge rule">已确认规则</span><span class="badge plain">支持</span></div></div>
+              <p>按双方真人确认的第 1 版规则，本轮模拟会这样处理：邀请非室友进入宿舍前，先说明来访人数、时段和离开时间，并由在场每位室友针对这一次确认；本次确认不授权以后自动来访。 这只描述确认过的模拟安排，不构成现实承诺。</p>
+            </article>
+        </div></div>
+                </article><div class="pause"><h4>需要本人补充时暂停</h4><ul><li><div><strong>林（合成） · 这次访客的范围</strong>
+            <p>先说明来访人数、时段和离开时间，再由我本人决定。</p></div><span class="badge green">本人已回答</span></li><li><div><strong>周（合成） · 散场后的安静</strong>
+            <p>林希望散场后具体安静到什么程度？</p></div><span class="badge green">本人已回答</span></li><li><div><strong>周（合成） · 这次访客的范围</strong>
+            <p>可以先按人数、开始和离开时间逐项确认吗？</p></div><span class="badge green">本人已回答</span></li></ul><p class="fine">公开报告只记录“谁已回答、是否允许本轮使用”；本人补充原文和被追问的私人资料不会出现在其他 Agent 的上下文里。</p></div>
+            </section><section class="event-block">
+              <div class="event-copy"><span class="event-sequence">生活轨迹 · 2</span>
+              <h2>次日早晨的收尾与访客物品</h2><p>上一晚的访客已经离开。公共桌上留下了杯子、零食袋和访客落下的一把伞。两位本人都没有事先约定这些物品由谁收、何时收、是否联系访客。已确认的观影规则仍然有效；新出现的收尾问题需要重新判断。</p></div>
+              <article class="round">
+                  <div class="round-head"><div><span class="round-index">3</span>
+                  <div><p class="eyebrow">事件首轮</p>
+                  <h3>次日早晨的收尾与访客物品</h3></div></div><code>rule-001@v2、rule-002@v1</code></div>
+                  <div class="agents">
+        <div class="agent-panel">
+          <header><span class="avatar">林</span>
+          <div><h3>林（合成）</h3><small>只接收自己的画像与本轮公开信息</small></div></header>
+          <article class="position">
+              <div class="position-top"><h4>上次确认的观影时间</h4>
+              <div><span class="badge rule">已确认规则</span><span class="badge plain">支持</span></div></div>
+              <p>按双方真人确认的第 2 版规则，本轮模拟会这样处理：若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日无早课时由当次另行商量，不自动顺延本次规则。 这只描述确认过的模拟安排，不构成现实承诺。</p>
+            </article><article class="position">
+              <div class="position-top"><h4>访客离开后的公共桌面</h4>
+              <div><span class="badge amber">尚未确认</span><span class="badge plain">不确定</span></div></div>
+              <p>我没有确认过访客离开后公共桌面默认由谁恢复。</p><p class="follow"><b>需要本人确认</b>杯子、零食袋和公共桌面应由谁在什么时候收好？</p>
+            </article><article class="position">
+              <div class="position-top"><h4>访客遗落的雨伞</h4>
+              <div><span class="badge blue">有限推断</span><span class="badge plain">有顾虑</span></div></div>
+              <p>发现别人的物品时，不应自行丢掉或长期占用；我还不清楚该由谁联系访客。</p><p class="follow"><b>需要本人确认</b>先由邀请访客的一方联系，还是先放回明确位置？</p>
+            </article>
+        </div>
+        <div class="agent-panel">
+          <header><span class="avatar">周</span>
+          <div><h3>周（合成）</h3><small>只接收自己的画像与本轮公开信息</small></div></header>
+          <article class="position">
+              <div class="position-top"><h4>上次确认的观影时间</h4>
+              <div><span class="badge rule">已确认规则</span><span class="badge plain">支持</span></div></div>
+              <p>按双方真人确认的第 2 版规则，本轮模拟会这样处理：若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日无早课时由当次另行商量，不自动顺延本次规则。 这只描述确认过的模拟安排，不构成现实承诺。</p>
+            </article><article class="position">
+              <div class="position-top"><h4>访客离开后的公共桌面</h4>
+              <div><span class="badge amber">尚未确认</span><span class="badge plain">不确定</span></div></div>
+              <p>我没有确认过是否默认由邀请访客的人独自收尾。</p><p class="follow"><b>需要本人确认</b>邀请访客的一方应承担哪些收尾，公共物品又该怎么处理？</p>
+            </article><article class="position">
+              <div class="position-top"><h4>访客遗落的雨伞</h4>
+              <div><span class="badge blue">有限推断</span><span class="badge plain">有顾虑</span></div></div>
+              <p>如果访客遗落物品，我希望先告诉本人并留出取回时间，不擅自丢掉。</p>
+            </article>
+        </div></div>
+                </article><div class="pause"><h4>需要本人补充时暂停</h4><ul><li><div><strong>林（合成） · 访客离开后的公共桌面</strong>
+            <p>杯子、零食袋和公共桌面应由谁在什么时候收好？</p></div><span class="badge green">明确保留未知</span></li><li><div><strong>周（合成） · 访客离开后的公共桌面</strong>
+            <p>邀请访客的一方应承担哪些收尾，公共物品又该怎么处理？</p></div><span class="badge green">明确保留未知</span></li></ul><p class="fine">公开报告只记录“谁已回答、是否允许本轮使用”；本人补充原文和被追问的私人资料不会出现在其他 Agent 的上下文里。</p></div>
+            </section>
+      </div>
+    </section>
+    <section class="band tinted">
+      <div class="inner">
+        <div class="section-head"><div><p class="eyebrow">03 · 公开协商</p>
+        <h2>双方 Agent 先交换顾虑、追问和方案</h2></div>
+        <p>这些消息是公开表达，不是私人画像同步。Agent 可以提出和回应，但不能代替本人批准规则或作出真实承诺。</p></div>
+        <ol class="message-list"><li class="message">
+          <div class="message-meta"><strong>林（合成）</strong>
+          <span class="badge plain">披露本人允许的补充</span>
+          <small>第 1 轮 · invite_scope</small></div>
+          <p>我本人的补充已明确允许用于本轮模拟：这次最多接受一位访客，22:30 前离开；不表示以后自动接受。</p>
+          
+        </li><li class="message">
+          <div class="message-meta"><strong>林（合成）</strong>
+          <span class="badge plain">表达顾虑</span>
+          <small>第 2 轮 · movie_end</small></div>
+          <p>如果第二天有早课，我希望先确认结束时间，不想把“看到很晚”当作默认安排。</p>
+          
+        </li><li class="message">
+          <div class="message-meta"><strong>周（合成）</strong>
+          <span class="badge plain">披露本人允许的补充</span>
+          <small>第 3 轮 · quiet_after_movie</small></div>
+          <p>我本人的补充已明确允许用于本轮模拟：散场后先停止播放；23:00 后不在公共区域大声说话。</p>
+          
+        </li><li class="message">
+          <div class="message-meta"><strong>周（合成）</strong>
+          <span class="badge plain">披露本人允许的补充</span>
+          <small>第 4 轮 · invite_scope</small></div>
+          <p>我本人的补充已明确允许用于本轮模拟：需要先知道来访人数、开始与结束时间，再由周本人确认这一次。</p>
+          
+        </li><li class="message">
+          <div class="message-meta"><strong>周（合成）</strong>
+          <span class="badge plain">回应对方</span>
+          <small>第 5 轮 · movie_end</small></div>
+          <p>我听到了对方关于「movie_end」的公开表达。是否可以把有早课的晚上约定在 22:30 前结束，其他晚上当次再商量？</p>
+          <small>回应 message-002</small>
+        </li><li class="message">
+          <div class="message-meta"><strong>周（合成）</strong>
+          <span class="badge blue">公开追问</span>
+          <small>第 6 轮 · quiet_after_movie</small></div>
+          <p>散场后你希望安静到哪种程度，是停止播放还是连收拾声音也要降低？</p>
+          
+        </li></ol>
+      </div>
+    </section>
+    <section class="band">
+      <div class="inner compare-grid">
+        <div><p class="eyebrow">04 · 比较重演结果</p><h2>规则改变了什么，一眼看见</h2>
+        <p>比较只统计公开主题的待沟通数量，不生成“契合度分数”。仍然开放的事项继续保留。</p></div>
+        <div class="numbers">
+          <div><strong>3 → 1</strong><span>待沟通主题</span></div>
+          <div><strong>1 → 3</strong><span>公开一致主题</span></div>
+          <div class="wide"><span>新变为一致</span><b>invite_scope、movie_end</b></div>
+          <div class="wide"><span>仍然开放</span><b>quiet_after_movie</b></div>
+        </div>
+      </div>
+    </section>
+    <section class="band tinted">
+      <div class="inner">
+        <div class="section-head"><div><p class="eyebrow">05 · 真人确认与版本</p>
+        <h2>Agent 拟草案，真人决定是否写入关系协议</h2></div>
+        <p>一方批准不生效；任何修改都会生成新版本并让旧批准失效。</p></div>
+        <div class="rules"><article class="rule-card">
+              <div class="rule-head"><div><span>rule-001 · v2</span>
+              <h3>有早课时的观影结束与例外</h3></div><span class="badge green">双方已确认</span></div>
+              <blockquote>若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日无早课时由当次另行商量，不自动顺延本次规则。</blockquote>
+              <p class="fine">周补充无法达成一致时的处理，并明确不自动顺延。</p>
+              <details><summary>查看版本与修改记录（3 次本人操作）</summary>
+              <ol class="version-list"><li><b>v2 · 有早课时的观影结束与例外</b><span>若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日无早课时由当次另行商量，不自动顺延本次规则。</span><small>周（合成）</small></li><li><b>v1 · 有早课时的观影结束安排</b><span>若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静；若次日无早课，当次另行商量，不从本次推演推定长期规则。</span><small>合成协调器</small></li></ol></details>
+            </article><article class="rule-card">
+              <div class="rule-head"><div><span>rule-002 · v1</span>
+              <h3>非室友来访前的逐项确认</h3></div><span class="badge green">双方已确认</span></div>
+              <blockquote>邀请非室友进入宿舍前，先说明来访人数、时段和离开时间，并由在场每位室友针对这一次确认；本次确认不授权以后自动来访。</blockquote>
+              <p class="fine">合成协调器结合双方公开立场与澄清给出的草案；已参考双方公开协商消息</p>
+              <details><summary>查看版本与修改记录（2 次本人操作）</summary>
+              <ol class="version-list"><li><b>v1 · 非室友来访前的逐项确认</b><span>邀请非室友进入宿舍前，先说明来访人数、时段和离开时间，并由在场每位室友针对这一次确认；本次确认不授权以后自动来访。</span><small>合成协调器</small></li></ol></details>
+            </article></div>
+      </div>
+    </section>
+    <section class="band">
+      <div class="inner manual">
+        <div class="manual-title"><p class="eyebrow">06 · 可带走的关系说明</p>
+        <h2>关系使用说明书 <small>草案</small></h2>
+        <p>由当前双方确认规则与尚未解决的问题组成。它不改写现实关系，也不替任何人发出消息。</p></div>
+        <div class="manual-grid">
+          <article><h3>已确认的模拟条款</h3><ol><li><strong>有早课时的观影结束与例外</strong><span>若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日无早课时由当次另行商量，不自动顺延本次规则。</span><small>rule-001@v2 · 仅用于模拟</small></li><li><strong>非室友来访前的逐项确认</strong><span>邀请非室友进入宿舍前，先说明来访人数、时段和离开时间，并由在场每位室友针对这一次确认；本次确认不授权以后自动来访。</span><small>rule-002@v1 · 仅用于模拟</small></li></ol></article>
+          <article><h3>还需要真人沟通</h3><ul><li><strong>访客离开后的公共桌面</strong><span>双方都未确认「访客离开后的公共桌面」；先澄清真实偏好，不能直接写成共识。</span></li></ul></article>
+          <article><h3>回到现实前</h3><ul><li>以上规则仅是双方真人确认过的模拟安排，不自动成为现实承诺。</li><li>是否把任何条款带入现实沟通、何时开始以及如何退出，由两位真人另行决定。</li><li>Agent 不发送消息、不代替本人答应，也不替本人建立现实关系。</li></ul><p class="fine">待审画像候选 0 条；即使本人同意进入正式画像流程，本版本也不会自动写入个人 Agent。</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="band audit-band">
+      <div class="inner split">
+        <div><p class="eyebrow">07 · 可追溯与退出</p><h2>每一次提议、补充、修改和重演都有记录</h2>
+        <ol class="audit"><li><span>1</span><div><strong>event_registered</strong>
+        <p>登记公开事件：周五晚间的电影与访客想法</p><small>离线编排器 · 2026-12-19T03:40:27+00:00</small></div></li><li><span>2</span><div><strong>event_registered</strong>
+        <p>登记公开事件：次日早晨的收尾与访客物品</p><small>离线编排器 · 2026-12-19T03:40:27+00:00</small></div></li><li><span>3</span><div><strong>simulation_initiated</strong>
+        <p>initiative-001：先预演一次观影访客安排及其次日收尾，等待双方真人决定是否参加</p><small>周（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>4</span><div><strong>initiative_vote</strong>
+        <p>initiative-001：参加</p><small>林（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>5</span><div><strong>initiative_vote</strong>
+        <p>initiative-001：参加</p><small>周（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>6</span><div><strong>gap_paused</strong>
+        <p>clarification-001：就「这次访客的范围」等待本人回答或保留未知</p><small>林（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>7</span><div><strong>gap_paused</strong>
+        <p>clarification-002：就「散场后的安静」等待本人回答或保留未知</p><small>周（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>8</span><div><strong>gap_paused</strong>
+        <p>clarification-003：就「这次访客的范围」等待本人回答或保留未知</p><small>周（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>9</span><div><strong>initial_round</strong>
+        <p>双方分别表达：synthetic-dorm-friday-movie</p><small>离线编排器 · 2026-12-19T03:40:27+00:00</small></div></li><li><span>10</span><div><strong>gap_answered</strong>
+        <p>clarification-001 已由本人回答；允许自己的 Agent 在本轮模拟中使用。</p><small>林（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>11</span><div><strong>profile_candidate_created</strong>
+        <p>candidate-001 等待本人审核；不会自动写入画像</p><small>林（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>12</span><div><strong>gap_answered</strong>
+        <p>clarification-002 已由本人回答；允许自己的 Agent 在本轮模拟中使用。</p><small>周（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>13</span><div><strong>gap_answered</strong>
+        <p>clarification-003 已由本人回答；允许自己的 Agent 在本轮模拟中使用。</p><small>周（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>14</span><div><strong>public_negotiation</strong>
+        <p>synthetic-dorm-friday-movie 新增 6 条公开消息；只含公开表达及本人明确允许用于模拟的补充</p><small>双方合成 Agent · 2026-12-19T03:40:27+00:00</small></div></li><li><span>15</span><div><strong>rule_proposed</strong>
+        <p>rule-001 v1 等待双方真人确认</p><small>合成协调器 · 2026-12-19T03:40:27+00:00</small></div></li><li><span>16</span><div><strong>rule_proposed</strong>
+        <p>rule-002 v1 等待双方真人确认</p><small>合成协调器 · 2026-12-19T03:40:27+00:00</small></div></li><li><span>17</span><div><strong>rule_approve</strong>
+        <p>rule-001 v1 -&gt; partially_approved</p><small>林（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>18</span><div><strong>rule_edited</strong>
+        <p>rule-001 从 v1 改为 v2，旧批准失效</p><small>周（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>19</span><div><strong>rule_approve</strong>
+        <p>rule-001 v2 -&gt; partially_approved</p><small>林（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>20</span><div><strong>rule_approve</strong>
+        <p>rule-001 v2 -&gt; confirmed</p><small>周（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>21</span><div><strong>rule_approve</strong>
+        <p>rule-002 v1 -&gt; partially_approved</p><small>林（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>22</span><div><strong>rule_approve</strong>
+        <p>rule-002 v1 -&gt; confirmed</p><small>周（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>23</span><div><strong>reenactment</strong>
+        <p>synthetic-dorm-friday-movie 按确认规则重演：rule-001@v2, rule-002@v1</p><small>离线编排器 · 2026-12-19T03:40:27+00:00</small></div></li><li><span>24</span><div><strong>gap_paused</strong>
+        <p>clarification-004：就「访客离开后的公共桌面」等待本人回答或保留未知</p><small>林（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>25</span><div><strong>gap_paused</strong>
+        <p>clarification-005：就「访客离开后的公共桌面」等待本人回答或保留未知</p><small>周（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>26</span><div><strong>initial_round</strong>
+        <p>双方分别表达：synthetic-dorm-next-morning-cleanup</p><small>离线编排器 · 2026-12-19T03:40:27+00:00</small></div></li><li><span>27</span><div><strong>gap_kept_unknown</strong>
+        <p>clarification-004 保留未知：这次只保留待讨论问题，不替本人补写默认责任。</p><small>林（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>28</span><div><strong>gap_kept_unknown</strong>
+        <p>clarification-005 保留未知：这次只保留待讨论问题，不替本人补写默认责任。</p><small>周（合成） · 2026-12-19T03:40:27+00:00</small></div></li><li><span>29</span><div><strong>profile_candidate_reviewed</strong>
+        <p>candidate-001 -&gt; approved_for_profile_workflow；仍需正式画像流程，本次不自动应用</p><small>林（合成） · 2026-12-19T03:40:27+00:00</small></div></li></ol></div>
+        <aside class="exit"><h3>始终保留退出权</h3><p>任意一方都可说明原因退出。退出后停止新的澄清、协商、修改和重演，既有记录不删除。</p></aside>
+      </div>
+    </section></main>
+  <footer><div class="inner">v1 验证主动发起、连续事件、暂停澄清、公开协商、画像候选边界和协议手册的状态机接线；没有接入真实个人 Agent、实际多人身份认证或外部模型。</div></footer>
+</body></html>

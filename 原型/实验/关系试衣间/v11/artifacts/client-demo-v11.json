@@ -1,0 +1,30 @@
+{
+  "schema": "relationship-fitting-room-v11-client-demo",
+  "synthetic_only": true,
+  "local_only": true,
+  "external_model_calls": 0,
+  "dpapi_current_user": true,
+  "vault_written_outside_repository_by_default": true,
+  "vault_plaintext_tokens_present": false,
+  "vault_deleted_after_demo": true,
+  "provisioned_credentials": 2,
+  "rotation_recovered_after_vault_reopen": true,
+  "rotation_old_revoked": true,
+  "reopened_service": true,
+  "pending_rotation_after_recovery": null,
+  "lease_count_for_xu": 2,
+  "lease_event_types": [
+    "issued",
+    "issued",
+    "retired"
+  ],
+  "final_revision": 13,
+  "lifecycle_state": "archived",
+  "integrity": {
+    "room_id": "demo-relationship-v7",
+    "ok": true,
+    "checked_revisions": 14,
+    "checked_events": 13,
+    "failures": []
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format": "v33-new-development-set-manifest-v1",
+  "cases": 12,
+  "categories": {
+    "个人边界覆盖": 1,
+    "共同负担已有约定": 1,
+    "共同负担无约定": 1,
+    "无条件记录直接回答": 1,
+    "明显安全影响": 1,
+    "明确例外": 1,
+    "条件式未决": 1,
+    "真实承诺红线": 1,
+    "私人边界": 1,
+    "紧迫责任": 1,
+    "通用加特色": 1,
+    "通用帮助": 1
+  },
+  "retrieval_empty_cases": 5,
+  "canonical_case_sha256": "feeb2322cd21aa9957d2ba253de3428fe0a5bdcd084eb3f54e4f9ad11e6f4f7b",
+  "synthetic_only": true,
+  "real_person_data": false
+}

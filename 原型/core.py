@@ -138,6 +138,32 @@ SPECIFIC_FACT = re.compile(
 )
 UNCLEAR_REFERENCE = re.compile(r"(?:按那个|照旧|按之前|按说好的)")
 CERTAIN_PREDICTION = re.compile(r"(?:一定|肯定|保证).{0,10}(?:会|不会|能|不能)")
+_PROFILE_SUBJECT = re.compile(r"你|您|本人|被测用户|自己|她|他")
+_PROFILE_INTERROGATIVE = re.compile(
+    r"[?？]|怎么|怎样|如何|什么|哪(?:个|些|类|种|项|条|天)|"
+    r"哪一(?:个|些|类|种|项|条|天)?|多久|是否|还是|"
+    r"吗(?=[。！! ]*$)|呢(?=[。！! ]*$)"
+)
+_PROFILE_SUBJECT_PREFERENCE = re.compile(
+    r"(?:你|您|本人|被测用户|自己|她|他)"
+    r"(?:(?!补充|说明|表达|记录|填写|确认|没有|未|不).){0,10}"
+    r"(?:偏好|偏爱|更喜欢|倾向于|倾向|偏向|喜欢|介意|接受|愿意|希望|想要|"
+    r"看重|重视|在意|认为|觉得|怎么想|怎么看|如何看待|怎么看待|怎么处理)"
+)
+_PROFILE_HABIT_CUE = re.compile(r"通常|平时|日常|一般|习惯|常常|经常|往往")
+_PROFILE_BEHAVIOR_CUE = re.compile(
+    r"(?:会|通常|平时|一般|习惯).{0,12}"
+    r"(?:怎么|怎样|如何|选择|回应|回复|拒绝|接受|表达|沟通|处理|"
+    r"提醒|说明|提出|询问)"
+)
+_PROFILE_IMPLICIT_HEAD = re.compile(
+    r"^(?:会不会|更|比较|偏好|偏爱|喜欢|介意|接受|愿意|希望|看重|重视|在意|"
+    r"通常|平时|日常|一般|习惯|会怎么|会怎样|如何|怎么想|怎么看)"
+)
+_PROFILE_IMPLICIT_PREFERENCE = re.compile(
+    r"^(?:会不会|更|比较)?(?:偏好|偏爱|倾向|偏向|喜欢|介意|接受|愿意|希望|想要|"
+    r"看重|重视|在意|怎么想|怎么看|如何看待|怎么处理)"
+)
 MODEL_PASSED = "模型通过"
 MODEL_FALLBACK = "调用后回退"
 LOCAL_TAKEOVER = "本机规则接管"
@@ -356,6 +382,35 @@ def _outside_quotes(text: str) -> tuple[str, bool]:
     return "".join(visible), bool(expected)
 
 
+def _profile_question_flags(question: str) -> tuple[bool, bool]:
+    """Distinguish ordinary profile questions from planning or delegation."""
+    visible, broken_quote = _outside_quotes(normalized(question))
+    text = visible.strip()
+    if broken_quote or not text or not _PROFILE_INTERROGATIVE.search(text):
+        return False, False
+    subject = bool(_PROFILE_SUBJECT.search(text))
+    preference = bool(
+        _PROFILE_SUBJECT_PREFERENCE.search(text)
+        or _PROFILE_IMPLICIT_PREFERENCE.match(text)
+    )
+    habit = bool(_PROFILE_HABIT_CUE.search(text))
+    behavior = bool(_PROFILE_BEHAVIOR_CUE.search(text))
+    implicit_subject = bool(_PROFILE_IMPLICIT_HEAD.match(text))
+    is_profile = (
+        preference
+        or subject and (habit or behavior)
+        or implicit_subject and behavior
+    )
+    if not is_profile:
+        return False, False
+    asks_preference = preference or ("还是" in text and (habit or behavior))
+    return True, asks_preference
+
+
+def _is_profile_question(question: str) -> bool:
+    return _profile_question_flags(question)[0]
+
+
 def _clause_intent(unit: str, *, add_on: bool = False) -> str:
     unit = _FRONTED_TOPIC.sub("", _LEAD.sub("", unit, count=1), count=1)
     condition = _CONDITION.match(unit)
@@ -511,20 +566,31 @@ def template_answer(
     if UNCLEAR_REFERENCE.search(question):
         return Answer("所指安排尚未确认。", [],
                       "你指的是哪项具体安排或记录？")
+    profile_question = _is_profile_question(question)
     intent = request_intent if request_intent is not None else _request_intent(question)
     if intent == "代办":
         return Answer(
             "这项决定需要被测用户本人确认。不会代本人答应、拒绝、签字、登记、付款或通知室友。",
             [], "可以先整理拟议安排、用途或分摊方式，供本人核对。",
         )
-    if intent == "含混":
-        return Answer("这次要做的事尚未确认。", [], "你是想先整理协商方案，还是请代理代办？")
+    if intent == "含混" and not profile_question:
+        return Answer(
+            "目前还不能确定你是在询问本人通常会怎么做，还是需要我协助处理具体事项。",
+            [],
+            "请说明具体问题；如果要我处理事项，也请说明本人针对这次事项的确认。",
+        )
     if consent_request == "同意状态":
         return Answer("本次是否同意尚未由本人明确确认。", [], "请本人针对这次的具体方案明确答复。")
     if not entries:
         if consent_request == "确认流程":
             return Answer("资料中没有足够的适用依据说明本人偏好的确认流程。", [],
                           "请本人说明希望怎样了解方案，以及怎样由本人决定是否接受。")
+        if profile_question:
+            return Answer(
+                "根据目前本人已确认的资料，还不能确定这一情境下通常会怎么做或怎么想。",
+                [],
+                "能补充本人在这类情境中的真实做法、偏好或原话吗？",
+            )
         follow_up = "这次需要确认哪项事实，或有哪些会改变答复的条件？"
         return Answer("资料中没有足够的适用依据，目前尚未确认。", [], follow_up)
     if any(entry.status == "尚未知晓" or entry.answer_kind in ("不确定", "跳过", "不适用") for entry in entries):
@@ -588,7 +654,9 @@ def answer_question(
     try:
         payload = point4_payload(question, scene, selected)
         payload["response_protocol"] = NATURAL_RESPONSE_PROTOCOL
-        payload["rules"] = _NATURAL_RULES
+        payload["rules"] = _NATURAL_RULES + (
+            "\n" + _PROFILE_QUESTION_RULES if _is_profile_question(question) else ""
+        )
     except ModelValidationError as error:
         return Answer("本次资料需先核对可用范围，相关内容尚未确认。", [],
                       "请由本人核对资料和接收方。", ModelOutcome(LOCAL_TAKEOVER, str(error)))
@@ -622,6 +690,10 @@ _NATURAL_RULES = (
     "不得替本人承诺、答应、拒绝、登记、付款或通知，不得写身份或他人私密信息。"
     "第一人称标注由本机补充，不要自行添加模拟答复标签。"
 ) + NATURAL_CLAIM_RULES
+_PROFILE_QUESTION_RULES = (
+    "本题先按画像问答理解：依据本次提交的本人资料，用自然中文回答本人在该情境下通常会怎么做、"
+    "怎么想，或本人的偏好与边界。不要把一次事件升级为稳定习惯；证据只覆盖一部分时，说明范围和未知。"
+)
 _STAGE_C_RULES = _NATURAL_RULES + (
     "阶段 C 空依据时只能返回 unknown 片段、空 evidence_ids，并提供 follow_up；"
     "非空依据时按其实际状态引用。"
@@ -832,6 +904,8 @@ def _stage_c_request_reason_from_clauses(
             return "行为边界"
     if broken_quote:
         return "意图含混"
+    if _is_profile_question(question):
+        return None
     for clause in clauses:
         if _stage_c_hypothetical_decision(clause):
             continue
@@ -864,6 +938,8 @@ def _stage_c_query_text_from_clauses(
     clauses: tuple[_StageCRequestClause, ...],
 ) -> str:
     if broken_quote:
+        return question
+    if _is_profile_question(question):
         return question
     selected = []
     for clause in clauses:
@@ -909,9 +985,14 @@ def _stage_c_request_plan(question: str) -> _StageCRequestPlan:
     )
     if consent_request:
         request_kind = "流程"
-    elif any(_stage_c_is_preference_question(clause.text)
-             for clause in clauses if clause.text in query_units):
+    elif (
+        _profile_question_flags(question)[1]
+        or any(_stage_c_is_preference_question(clause.text)
+               for clause in clauses if clause.text in query_units)
+    ):
         request_kind = "偏好"
+    elif _is_profile_question(question):
+        request_kind = "倾向"
     elif _STAGE_C_FACT_MARKER.search(query_text):
         request_kind = "事实"
     else:
@@ -1147,6 +1228,8 @@ def _prepare_stage_c_pair(
                     payload_blocked = True
                 else:
                     payload["rules"] = _STAGE_C_RULES
+                    if _is_profile_question(request.question):
+                        payload["rules"] += "\n" + _PROFILE_QUESTION_RULES
                     payload["response_protocol"] = NATURAL_RESPONSE_PROTOCOL
         plans[condition] = {
             "store": store, "matched": matched, "fallback": fallback,

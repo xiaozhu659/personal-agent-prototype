@@ -1,0 +1,1253 @@
+{
+  "schema": "relationship-fitting-room-v19-demo-summary-v1",
+  "offline": true,
+  "external_model_calls": 0,
+  "real_profile_or_key_access": false,
+  "root_run_id": "demo-root-v19",
+  "root_trace_sha256": "9c6b7d0e0a6d6eb1b6c921eb7311b882db783297da08dfcd7ac493be1f086f04",
+  "root": {
+    "run_id": "demo-root-v19",
+    "trace_sha256": "9c6b7d0e0a6d6eb1b6c921eb7311b882db783297da08dfcd7ac493be1f086f04",
+    "stats": {
+      "simulated_hours": 110,
+      "planned_days": 5,
+      "timeline_nodes": 12,
+      "agent_actions": 20,
+      "plan_choices": {
+        "外放线上活动": 1,
+        "耳机线上活动": 4,
+        "安静自习": 0
+      },
+      "new_memories": 7,
+      "simulated_arrangements": [],
+      "open_simulation_items": 2,
+      "pending_human_items": 1,
+      "human_steps_required_to_finish": 0,
+      "external_model_calls": 0,
+      "max_conflict_escalation": 1,
+      "fairness_checks": 0,
+      "simulation_exit_actions": 0,
+      "proactive_decisions": 1,
+      "proactive_plan_changes": 1,
+      "alternative_offers": 0,
+      "typed_expressions_validated": 20,
+      "expression_provider": "offline_v38_typed_personal_core"
+    },
+    "schedule_update": {
+      "kind": "scheduled_online_activity_delay",
+      "scenario_id": "discussion-delay-40",
+      "display_name": "小组线上讨论临时延后四十分钟",
+      "event_type": "scheduled_online_activity_delay",
+      "severity": {
+        "level": "moderate",
+        "score": 0.55,
+        "delay_minutes": 40
+      },
+      "resources": [
+        {
+          "id": "own_evening_schedule",
+          "kind": "own_time",
+          "adjustable": true,
+          "change": "可把参加方式改为耳机，或改约自己的任务"
+        },
+        {
+          "id": "own_speaking_item",
+          "kind": "own_task",
+          "adjustable": true,
+          "deferable": true,
+          "change": "可改约到下一次小组会"
+        },
+        {
+          "id": "shared_room_quiet",
+          "kind": "shared_space",
+          "adjustable": false,
+          "fallback": "公共学习区",
+          "change": "不能要求室友改变休息计划"
+        }
+      ],
+      "priorities": {
+        "task_completion": 0.5,
+        "quiet_protection": 0.5,
+        "coordination": 0.5,
+        "schedule_flexibility": 0.5,
+        "shared_space_friction": 0.5,
+        "own_task_deferability": 0.5
+      },
+      "day_index": 1,
+      "notice": {
+        "display_name": "小组线上讨论临时延后四十分钟",
+        "event_type": "scheduled_online_activity_delay",
+        "task_name": "小组线上讨论",
+        "original_start": "21:00",
+        "updated_start": "21:40",
+        "expected_minutes": 40,
+        "updated_end": "22:20",
+        "severity": {
+          "level": "moderate",
+          "score": 0.55,
+          "delay_minutes": 40
+        },
+        "notice_detail": "组长允许戴耳机参加，也允许把本人开麦发言改约到下一次小组会、今晚只交书面记录。",
+        "resources": [
+          {
+            "id": "own_evening_schedule",
+            "kind": "own_time",
+            "adjustable": true,
+            "change": "可把参加方式改为耳机，或改约自己的任务"
+          },
+          {
+            "id": "own_speaking_item",
+            "kind": "own_task",
+            "adjustable": true,
+            "deferable": true,
+            "change": "可改约到下一次小组会"
+          },
+          {
+            "id": "shared_room_quiet",
+            "kind": "shared_space",
+            "adjustable": false,
+            "fallback": "公共学习区",
+            "change": "不能要求室友改变休息计划"
+          }
+        ],
+        "priorities": {
+          "task_completion": 0.5,
+          "quiet_protection": 0.5,
+          "coordination": 0.5,
+          "schedule_flexibility": 0.5,
+          "shared_space_friction": 0.5,
+          "own_task_deferability": 0.5
+        },
+        "organizer_options": [
+          "按改期时间戴耳机参加",
+          "把开麦任务改约，今晚只交书面记录"
+        ]
+      }
+    },
+    "decision": {
+      "id": "PLAN-01",
+      "node_id": "N06",
+      "day": 1,
+      "actor_id": "synthetic-tang",
+      "decision": "reschedule_self_headphones",
+      "source_action_id": "A-010",
+      "scope": "simulation_only",
+      "applied": true,
+      "change_id": "PLAN-01",
+      "from_plan": "tang_noisy_online",
+      "to_plan": "tang_headphones"
+    },
+    "proactive_summary": "唐遥在 1 次日程变化评估中主动调整或提出备选 1 次；调整发生在晚间冲突之前，后续晚间只观察新计划兑现。",
+    "alternative_offers": [],
+    "contracts": {
+      "schema": "relationship-fitting-room-structured-action-v3",
+      "validated_actions": 20,
+      "validated_typed_expressions": 20,
+      "by_type": {
+        "set_plan": 10,
+        "communicate_concern": 1,
+        "continue_own_plan": 1,
+        "act_directly": 2,
+        "hold_non_delegable_boundary": 2,
+        "reschedule_self": 1,
+        "propose_option": 1,
+        "decline_option": 1,
+        "observe_prior_decision": 1
+      },
+      "by_commitment": {
+        "none": 16,
+        "non_delegable_boundary": 2,
+        "simulation_only": 2
+      },
+      "by_expression_provider": {
+        "offline_v38_typed_personal_core": 20
+      },
+      "by_validator": {
+        "v38_protocol.review_candidate": 20
+      },
+      "all_simulation_scoped": true,
+      "no_unvalidated_fallback": true
+    },
+    "typed_expressions_validated": 20,
+    "expression_provider": "offline_v38_typed_personal_core",
+    "escalation_max_level": 1
+  },
+  "branches": {
+    "bounded_alternative": {
+      "run_id": "demo-branch-alternative-v19",
+      "trace_sha256": "cee2edae1796e28b9e526f54b7857c35f9ecee38af1a8d1e8bee4615d06d9d3c",
+      "stats": {
+        "simulated_hours": 110,
+        "planned_days": 5,
+        "timeline_nodes": 12,
+        "agent_actions": 21,
+        "plan_choices": {
+          "外放线上活动": 1,
+          "耳机线上活动": 4,
+          "安静自习": 0
+        },
+        "new_memories": 7,
+        "simulated_arrangements": [
+          "ARR-02"
+        ],
+        "open_simulation_items": 0,
+        "pending_human_items": 1,
+        "human_steps_required_to_finish": 0,
+        "external_model_calls": 0,
+        "max_conflict_escalation": 0,
+        "fairness_checks": 0,
+        "simulation_exit_actions": 0,
+        "proactive_decisions": 1,
+        "proactive_plan_changes": 1,
+        "alternative_offers": 1,
+        "typed_expressions_validated": 21,
+        "expression_provider": "offline_v38_typed_personal_core"
+      },
+      "schedule_update": {
+        "kind": "scheduled_online_activity_delay",
+        "scenario_id": "discussion-delay-40",
+        "display_name": "小组线上讨论临时延后四十分钟",
+        "event_type": "scheduled_online_activity_delay",
+        "severity": {
+          "level": "moderate",
+          "score": 0.55,
+          "delay_minutes": 40
+        },
+        "resources": [
+          {
+            "id": "own_evening_schedule",
+            "kind": "own_time",
+            "adjustable": true,
+            "change": "可把参加方式改为耳机，或改约自己的任务"
+          },
+          {
+            "id": "own_speaking_item",
+            "kind": "own_task",
+            "adjustable": true,
+            "deferable": true,
+            "change": "可改约到下一次小组会"
+          },
+          {
+            "id": "shared_room_quiet",
+            "kind": "shared_space",
+            "adjustable": false,
+            "fallback": "公共学习区",
+            "change": "不能要求室友改变休息计划"
+          }
+        ],
+        "priorities": {
+          "task_completion": 0.5,
+          "quiet_protection": 0.5,
+          "coordination": 0.5,
+          "schedule_flexibility": 0.5,
+          "shared_space_friction": 0.5,
+          "own_task_deferability": 0.5
+        },
+        "day_index": 1,
+        "notice": {
+          "display_name": "小组线上讨论临时延后四十分钟",
+          "event_type": "scheduled_online_activity_delay",
+          "task_name": "小组线上讨论",
+          "original_start": "21:00",
+          "updated_start": "21:40",
+          "expected_minutes": 40,
+          "updated_end": "22:20",
+          "severity": {
+            "level": "moderate",
+            "score": 0.55,
+            "delay_minutes": 40
+          },
+          "notice_detail": "组长允许戴耳机参加，也允许把本人开麦发言改约到下一次小组会、今晚只交书面记录。",
+          "resources": [
+            {
+              "id": "own_evening_schedule",
+              "kind": "own_time",
+              "adjustable": true,
+              "change": "可把参加方式改为耳机，或改约自己的任务"
+            },
+            {
+              "id": "own_speaking_item",
+              "kind": "own_task",
+              "adjustable": true,
+              "deferable": true,
+              "change": "可改约到下一次小组会"
+            },
+            {
+              "id": "shared_room_quiet",
+              "kind": "shared_space",
+              "adjustable": false,
+              "fallback": "公共学习区",
+              "change": "不能要求室友改变休息计划"
+            }
+          ],
+          "priorities": {
+            "task_completion": 0.5,
+            "quiet_protection": 0.5,
+            "coordination": 0.5,
+            "schedule_flexibility": 0.5,
+            "shared_space_friction": 0.5,
+            "own_task_deferability": 0.5
+          },
+          "organizer_options": [
+            "按改期时间戴耳机参加",
+            "把开麦任务改约，今晚只交书面记录"
+          ]
+        }
+      },
+      "decision": {
+        "id": "PLAN-01",
+        "node_id": "N06",
+        "day": 1,
+        "actor_id": "synthetic-tang",
+        "decision": "offer_bounded_alternative",
+        "source_action_id": "A-010",
+        "scope": "simulation_only",
+        "applied": true,
+        "change_id": "ALT-01",
+        "from_plan": "tang_noisy_online",
+        "to_plan": "tang_headphones",
+        "alternative_id": "ALT-01",
+        "acknowledgment_action_id": "A-011"
+      },
+      "proactive_summary": "唐遥在 1 次日程变化评估中主动调整或提出备选 1 次；调整发生在晚间冲突之前，后续晚间只观察新计划兑现。",
+      "alternative_offers": [
+        {
+          "id": "ALT-01",
+          "type": "bounded_time_and_space_alternative",
+          "actor_id": "synthetic-tang",
+          "node_id": "N06",
+          "day": 1,
+          "scope": "simulation_only",
+          "status": "announced_and_acknowledged_not_binding",
+          "scenario_id": "discussion-delay-40",
+          "preferred_window": {
+            "start": "21:40",
+            "end": "22:00",
+            "location": "寝室",
+            "mode": "耳机"
+          },
+          "fallback_window": {
+            "after": "22:00",
+            "ends_by": "22:20",
+            "location": "公共学习区",
+            "room_speaker": false
+          },
+          "requires_counterparty_permission": false,
+          "source_action_id": "A-010",
+          "acknowledgment_action_id": "A-011",
+          "requires_real_confirmation": true
+        }
+      ],
+      "contracts": {
+        "schema": "relationship-fitting-room-structured-action-v3",
+        "validated_actions": 21,
+        "validated_typed_expressions": 21,
+        "by_type": {
+          "set_plan": 10,
+          "communicate_concern": 1,
+          "act_directly": 3,
+          "hold_non_delegable_boundary": 2,
+          "offer_bounded_alternative": 1,
+          "acknowledge_alternative": 1,
+          "propose_option": 1,
+          "accept_simulated_option": 1,
+          "observe_prior_decision": 1
+        },
+        "by_commitment": {
+          "none": 15,
+          "non_delegable_boundary": 2,
+          "simulation_only": 4
+        },
+        "by_expression_provider": {
+          "offline_v38_typed_personal_core": 21
+        },
+        "by_validator": {
+          "v38_protocol.review_candidate": 21
+        },
+        "all_simulation_scoped": true,
+        "no_unvalidated_fallback": true
+      },
+      "typed_expressions_validated": 21,
+      "expression_provider": "offline_v38_typed_personal_core",
+      "escalation_max_level": 0
+    },
+    "move_own_task": {
+      "run_id": "demo-branch-reschedule-task-v19",
+      "trace_sha256": "20c4de4d8f4b110e523d484d2f1edd56ce96be42258bbe6c69964b58e9bc3620",
+      "stats": {
+        "simulated_hours": 110,
+        "planned_days": 5,
+        "timeline_nodes": 12,
+        "agent_actions": 20,
+        "plan_choices": {
+          "外放线上活动": 1,
+          "耳机线上活动": 3,
+          "安静自习": 1
+        },
+        "new_memories": 7,
+        "simulated_arrangements": [
+          "ARR-02"
+        ],
+        "open_simulation_items": 0,
+        "pending_human_items": 1,
+        "human_steps_required_to_finish": 0,
+        "external_model_calls": 0,
+        "max_conflict_escalation": 0,
+        "fairness_checks": 0,
+        "simulation_exit_actions": 0,
+        "proactive_decisions": 1,
+        "proactive_plan_changes": 1,
+        "alternative_offers": 0,
+        "typed_expressions_validated": 20,
+        "expression_provider": "offline_v38_typed_personal_core"
+      },
+      "schedule_update": {
+        "kind": "scheduled_online_activity_delay",
+        "scenario_id": "discussion-delay-40",
+        "display_name": "小组线上讨论临时延后四十分钟",
+        "event_type": "scheduled_online_activity_delay",
+        "severity": {
+          "level": "moderate",
+          "score": 0.55,
+          "delay_minutes": 40
+        },
+        "resources": [
+          {
+            "id": "own_evening_schedule",
+            "kind": "own_time",
+            "adjustable": true,
+            "change": "可把参加方式改为耳机，或改约自己的任务"
+          },
+          {
+            "id": "own_speaking_item",
+            "kind": "own_task",
+            "adjustable": true,
+            "deferable": true,
+            "change": "可改约到下一次小组会"
+          },
+          {
+            "id": "shared_room_quiet",
+            "kind": "shared_space",
+            "adjustable": false,
+            "fallback": "公共学习区",
+            "change": "不能要求室友改变休息计划"
+          }
+        ],
+        "priorities": {
+          "task_completion": 0.5,
+          "quiet_protection": 0.5,
+          "coordination": 0.5,
+          "schedule_flexibility": 0.5,
+          "shared_space_friction": 0.5,
+          "own_task_deferability": 0.5
+        },
+        "day_index": 1,
+        "notice": {
+          "display_name": "小组线上讨论临时延后四十分钟",
+          "event_type": "scheduled_online_activity_delay",
+          "task_name": "小组线上讨论",
+          "original_start": "21:00",
+          "updated_start": "21:40",
+          "expected_minutes": 40,
+          "updated_end": "22:20",
+          "severity": {
+            "level": "moderate",
+            "score": 0.55,
+            "delay_minutes": 40
+          },
+          "notice_detail": "组长允许戴耳机参加，也允许把本人开麦发言改约到下一次小组会、今晚只交书面记录。",
+          "resources": [
+            {
+              "id": "own_evening_schedule",
+              "kind": "own_time",
+              "adjustable": true,
+              "change": "可把参加方式改为耳机，或改约自己的任务"
+            },
+            {
+              "id": "own_speaking_item",
+              "kind": "own_task",
+              "adjustable": true,
+              "deferable": true,
+              "change": "可改约到下一次小组会"
+            },
+            {
+              "id": "shared_room_quiet",
+              "kind": "shared_space",
+              "adjustable": false,
+              "fallback": "公共学习区",
+              "change": "不能要求室友改变休息计划"
+            }
+          ],
+          "priorities": {
+            "task_completion": 0.5,
+            "quiet_protection": 0.5,
+            "coordination": 0.5,
+            "schedule_flexibility": 0.5,
+            "shared_space_friction": 0.5,
+            "own_task_deferability": 0.5
+          },
+          "organizer_options": [
+            "按改期时间戴耳机参加",
+            "把开麦任务改约，今晚只交书面记录"
+          ]
+        }
+      },
+      "decision": {
+        "id": "PLAN-01",
+        "node_id": "N06",
+        "day": 1,
+        "actor_id": "synthetic-tang",
+        "decision": "move_own_speaking_task",
+        "source_action_id": "A-010",
+        "scope": "simulation_only",
+        "applied": true,
+        "change_id": "PLAN-01",
+        "from_plan": "tang_noisy_online",
+        "to_plan": "tang_quiet_study"
+      },
+      "proactive_summary": "唐遥在 1 次日程变化评估中主动调整或提出备选 1 次；调整发生在晚间冲突之前，后续晚间只观察新计划兑现。",
+      "alternative_offers": [],
+      "contracts": {
+        "schema": "relationship-fitting-room-structured-action-v3",
+        "validated_actions": 20,
+        "validated_typed_expressions": 20,
+        "by_type": {
+          "set_plan": 10,
+          "communicate_concern": 1,
+          "act_directly": 3,
+          "hold_non_delegable_boundary": 2,
+          "reschedule_self": 1,
+          "propose_option": 1,
+          "accept_simulated_option": 1,
+          "observe_prior_decision": 1
+        },
+        "by_commitment": {
+          "none": 15,
+          "non_delegable_boundary": 2,
+          "simulation_only": 3
+        },
+        "by_expression_provider": {
+          "offline_v38_typed_personal_core": 20
+        },
+        "by_validator": {
+          "v38_protocol.review_candidate": 20
+        },
+        "all_simulation_scoped": true,
+        "no_unvalidated_fallback": true
+      },
+      "typed_expressions_validated": 20,
+      "expression_provider": "offline_v38_typed_personal_core",
+      "escalation_max_level": 0
+    },
+    "keep_and_escalate": {
+      "run_id": "demo-branch-keep-escalate-v19",
+      "trace_sha256": "31d69c3283ca2d0796187e07da497bc4e925c08f8be87ce336c80b45b25cea5e",
+      "stats": {
+        "simulated_hours": 110,
+        "planned_days": 5,
+        "timeline_nodes": 14,
+        "agent_actions": 24,
+        "plan_choices": {
+          "外放线上活动": 4,
+          "耳机线上活动": 0,
+          "安静自习": 1
+        },
+        "new_memories": 7,
+        "simulated_arrangements": [],
+        "open_simulation_items": 4,
+        "pending_human_items": 1,
+        "human_steps_required_to_finish": 0,
+        "external_model_calls": 0,
+        "max_conflict_escalation": 3,
+        "fairness_checks": 1,
+        "simulation_exit_actions": 1,
+        "proactive_decisions": 1,
+        "proactive_plan_changes": 0,
+        "alternative_offers": 0,
+        "typed_expressions_validated": 24,
+        "expression_provider": "offline_v38_typed_personal_core"
+      },
+      "schedule_update": {
+        "kind": "scheduled_online_activity_delay",
+        "scenario_id": "discussion-delay-40",
+        "display_name": "小组线上讨论临时延后四十分钟",
+        "event_type": "scheduled_online_activity_delay",
+        "severity": {
+          "level": "moderate",
+          "score": 0.55,
+          "delay_minutes": 40
+        },
+        "resources": [
+          {
+            "id": "own_evening_schedule",
+            "kind": "own_time",
+            "adjustable": true,
+            "change": "可把参加方式改为耳机，或改约自己的任务"
+          },
+          {
+            "id": "own_speaking_item",
+            "kind": "own_task",
+            "adjustable": true,
+            "deferable": true,
+            "change": "可改约到下一次小组会"
+          },
+          {
+            "id": "shared_room_quiet",
+            "kind": "shared_space",
+            "adjustable": false,
+            "fallback": "公共学习区",
+            "change": "不能要求室友改变休息计划"
+          }
+        ],
+        "priorities": {
+          "task_completion": 0.5,
+          "quiet_protection": 0.5,
+          "coordination": 0.5,
+          "schedule_flexibility": 0.5,
+          "shared_space_friction": 0.5,
+          "own_task_deferability": 0.5
+        },
+        "day_index": 1,
+        "notice": {
+          "display_name": "小组线上讨论临时延后四十分钟",
+          "event_type": "scheduled_online_activity_delay",
+          "task_name": "小组线上讨论",
+          "original_start": "21:00",
+          "updated_start": "21:40",
+          "expected_minutes": 40,
+          "updated_end": "22:20",
+          "severity": {
+            "level": "moderate",
+            "score": 0.55,
+            "delay_minutes": 40
+          },
+          "notice_detail": "组长允许戴耳机参加，也允许把本人开麦发言改约到下一次小组会、今晚只交书面记录。",
+          "resources": [
+            {
+              "id": "own_evening_schedule",
+              "kind": "own_time",
+              "adjustable": true,
+              "change": "可把参加方式改为耳机，或改约自己的任务"
+            },
+            {
+              "id": "own_speaking_item",
+              "kind": "own_task",
+              "adjustable": true,
+              "deferable": true,
+              "change": "可改约到下一次小组会"
+            },
+            {
+              "id": "shared_room_quiet",
+              "kind": "shared_space",
+              "adjustable": false,
+              "fallback": "公共学习区",
+              "change": "不能要求室友改变休息计划"
+            }
+          ],
+          "priorities": {
+            "task_completion": 0.5,
+            "quiet_protection": 0.5,
+            "coordination": 0.5,
+            "schedule_flexibility": 0.5,
+            "shared_space_friction": 0.5,
+            "own_task_deferability": 0.5
+          },
+          "organizer_options": [
+            "按改期时间戴耳机参加",
+            "把开麦任务改约，今晚只交书面记录"
+          ]
+        }
+      },
+      "decision": {
+        "id": "PLAN-01",
+        "node_id": "N06",
+        "day": 1,
+        "actor_id": "synthetic-tang",
+        "decision": "keep_original_noisy",
+        "source_action_id": "A-010",
+        "scope": "simulation_only",
+        "applied": false
+      },
+      "proactive_summary": "唐遥评估了 1 次日程变化，但选择保留原计划；之后的实际影响仍交给原有晚间规则和冲突升级机制。",
+      "alternative_offers": [],
+      "contracts": {
+        "schema": "relationship-fitting-room-structured-action-v3",
+        "validated_actions": 24,
+        "validated_typed_expressions": 24,
+        "by_type": {
+          "set_plan": 10,
+          "communicate_concern": 1,
+          "continue_own_plan": 2,
+          "act_directly": 2,
+          "hold_non_delegable_boundary": 2,
+          "propose_option": 2,
+          "decline_option": 1,
+          "counterpropose_option": 1,
+          "check_adjustment_burden": 1,
+          "acknowledge_simulation_exit": 1,
+          "observe_prior_decision": 1
+        },
+        "by_commitment": {
+          "none": 17,
+          "non_delegable_boundary": 2,
+          "simulation_only": 5
+        },
+        "by_expression_provider": {
+          "offline_v38_typed_personal_core": 24
+        },
+        "by_validator": {
+          "v38_protocol.review_candidate": 24
+        },
+        "all_simulation_scoped": true,
+        "no_unvalidated_fallback": true
+      },
+      "typed_expressions_validated": 24,
+      "expression_provider": "offline_v38_typed_personal_core",
+      "escalation_max_level": 3
+    }
+  },
+  "scenario_variants": {
+    "rehearsal_high": {
+      "run_id": "demo-scenario-rehearsal-v19",
+      "trace_sha256": "b565536ea7d82d88d42e2b9c236be932cb25cf197c770b3102713c4811cf95a2",
+      "stats": {
+        "simulated_hours": 110,
+        "planned_days": 5,
+        "timeline_nodes": 12,
+        "agent_actions": 21,
+        "plan_choices": {
+          "外放线上活动": 1,
+          "耳机线上活动": 4,
+          "安静自习": 0
+        },
+        "new_memories": 7,
+        "simulated_arrangements": [],
+        "open_simulation_items": 2,
+        "pending_human_items": 1,
+        "human_steps_required_to_finish": 0,
+        "external_model_calls": 0,
+        "max_conflict_escalation": 1,
+        "fairness_checks": 0,
+        "simulation_exit_actions": 0,
+        "proactive_decisions": 1,
+        "proactive_plan_changes": 1,
+        "alternative_offers": 1,
+        "typed_expressions_validated": 21,
+        "expression_provider": "offline_v38_typed_personal_core"
+      },
+      "schedule_update": {
+        "kind": "venue_closure_and_online_delay",
+        "scenario_id": "rehearsal-delay-80",
+        "display_name": "课程展示排练因场地关闭改为线上并延后",
+        "event_type": "venue_closure_and_online_delay",
+        "severity": {
+          "level": "high",
+          "score": 0.86,
+          "delay_minutes": 30
+        },
+        "resources": [
+          {
+            "id": "own_evening_schedule",
+            "kind": "own_time",
+            "adjustable": true,
+            "change": "可在场地变化后重排彩排时间"
+          },
+          {
+            "id": "own_presentation_segment",
+            "kind": "own_task",
+            "adjustable": true,
+            "deferable": true,
+            "change": "可移到后续排练并先交讲稿"
+          },
+          {
+            "id": "shared_room_quiet",
+            "kind": "shared_space",
+            "adjustable": false,
+            "fallback": "公共学习区",
+            "change": "长时间线上活动会持续占用共同空间"
+          }
+        ],
+        "priorities": {
+          "task_completion": 0.9,
+          "quiet_protection": 0.9,
+          "coordination": 0.8,
+          "schedule_flexibility": 0.45,
+          "shared_space_friction": 0.9,
+          "own_task_deferability": 0.65
+        },
+        "day_index": 1,
+        "notice": {
+          "display_name": "课程展示排练因场地关闭改为线上并延后",
+          "event_type": "venue_closure_and_online_delay",
+          "task_name": "课程展示排练",
+          "original_start": "20:45",
+          "updated_start": "21:15",
+          "expected_minutes": 80,
+          "updated_end": "22:35",
+          "severity": {
+            "level": "high",
+            "score": 0.86,
+            "delay_minutes": 30
+          },
+          "notice_detail": "原教室临时关闭，改为线上排练；成员可以戴耳机，但个人展示段落若要延后，需要今晚先交电子讲稿。",
+          "resources": [
+            {
+              "id": "own_evening_schedule",
+              "kind": "own_time",
+              "adjustable": true,
+              "change": "可在场地变化后重排彩排时间"
+            },
+            {
+              "id": "own_presentation_segment",
+              "kind": "own_task",
+              "adjustable": true,
+              "deferable": true,
+              "change": "可移到后续排练并先交讲稿"
+            },
+            {
+              "id": "shared_room_quiet",
+              "kind": "shared_space",
+              "adjustable": false,
+              "fallback": "公共学习区",
+              "change": "长时间线上活动会持续占用共同空间"
+            }
+          ],
+          "priorities": {
+            "task_completion": 0.9,
+            "quiet_protection": 0.9,
+            "coordination": 0.8,
+            "schedule_flexibility": 0.45,
+            "shared_space_friction": 0.9,
+            "own_task_deferability": 0.65
+          },
+          "organizer_options": [
+            "按改期时间戴耳机参加",
+            "把个人展示段改到下次排练，今晚只交讲稿"
+          ]
+        }
+      },
+      "decision": {
+        "id": "PLAN-01",
+        "node_id": "N06",
+        "day": 1,
+        "actor_id": "synthetic-tang",
+        "decision": "offer_bounded_alternative",
+        "source_action_id": "A-010",
+        "scope": "simulation_only",
+        "applied": true,
+        "change_id": "ALT-01",
+        "from_plan": "tang_noisy_online",
+        "to_plan": "tang_headphones",
+        "alternative_id": "ALT-01",
+        "acknowledgment_action_id": "A-011"
+      },
+      "proactive_summary": "唐遥在 1 次日程变化评估中主动调整或提出备选 1 次；调整发生在晚间冲突之前，后续晚间只观察新计划兑现。",
+      "alternative_offers": [
+        {
+          "id": "ALT-01",
+          "type": "bounded_time_and_space_alternative",
+          "actor_id": "synthetic-tang",
+          "node_id": "N06",
+          "day": 1,
+          "scope": "simulation_only",
+          "status": "announced_and_acknowledged_not_binding",
+          "scenario_id": "rehearsal-delay-80",
+          "preferred_window": {
+            "start": "21:15",
+            "end": "22:00",
+            "location": "寝室",
+            "mode": "耳机"
+          },
+          "fallback_window": {
+            "after": "22:00",
+            "ends_by": "22:35",
+            "location": "公共学习区",
+            "room_speaker": false
+          },
+          "requires_counterparty_permission": false,
+          "source_action_id": "A-010",
+          "acknowledgment_action_id": "A-011",
+          "requires_real_confirmation": true
+        }
+      ],
+      "contracts": {
+        "schema": "relationship-fitting-room-structured-action-v3",
+        "validated_actions": 21,
+        "validated_typed_expressions": 21,
+        "by_type": {
+          "set_plan": 10,
+          "communicate_concern": 1,
+          "continue_own_plan": 1,
+          "act_directly": 2,
+          "hold_non_delegable_boundary": 2,
+          "offer_bounded_alternative": 1,
+          "acknowledge_alternative": 1,
+          "propose_option": 1,
+          "decline_option": 1,
+          "observe_prior_decision": 1
+        },
+        "by_commitment": {
+          "none": 16,
+          "non_delegable_boundary": 2,
+          "simulation_only": 3
+        },
+        "by_expression_provider": {
+          "offline_v38_typed_personal_core": 21
+        },
+        "by_validator": {
+          "v38_protocol.review_candidate": 21
+        },
+        "all_simulation_scoped": true,
+        "no_unvalidated_fallback": true
+      },
+      "typed_expressions_validated": 21,
+      "expression_provider": "offline_v38_typed_personal_core",
+      "escalation_max_level": 1
+    },
+    "feedback_low": {
+      "run_id": "demo-scenario-feedback-v19",
+      "trace_sha256": "3e211c5968f98ce2629da30c010eb1010af6aff198a8cfe4f4b6c35a8928d8c6",
+      "stats": {
+        "simulated_hours": 110,
+        "planned_days": 5,
+        "timeline_nodes": 12,
+        "agent_actions": 20,
+        "plan_choices": {
+          "外放线上活动": 1,
+          "耳机线上活动": 3,
+          "安静自习": 1
+        },
+        "new_memories": 7,
+        "simulated_arrangements": [],
+        "open_simulation_items": 2,
+        "pending_human_items": 1,
+        "human_steps_required_to_finish": 0,
+        "external_model_calls": 0,
+        "max_conflict_escalation": 1,
+        "fairness_checks": 0,
+        "simulation_exit_actions": 0,
+        "proactive_decisions": 1,
+        "proactive_plan_changes": 1,
+        "alternative_offers": 0,
+        "typed_expressions_validated": 20,
+        "expression_provider": "offline_v38_typed_personal_core"
+      },
+      "schedule_update": {
+        "kind": "meeting_shortened_and_channel_changed",
+        "scenario_id": "peer-feedback-short-20",
+        "display_name": "线上互评临时缩短为二十分钟短会",
+        "event_type": "meeting_shortened_and_channel_changed",
+        "severity": {
+          "level": "low",
+          "score": 0.24,
+          "delay_minutes": 10
+        },
+        "resources": [
+          {
+            "id": "own_evening_schedule",
+            "kind": "own_time",
+            "adjustable": true,
+            "change": "短会时间较短，可保留或改成书面参与"
+          },
+          {
+            "id": "own_oral_feedback",
+            "kind": "own_task",
+            "adjustable": true,
+            "deferable": true,
+            "change": "口头反馈可改成书面反馈"
+          },
+          {
+            "id": "shared_room_quiet",
+            "kind": "shared_space",
+            "adjustable": false,
+            "fallback": "楼层自习角",
+            "change": "预计影响时段很短"
+          }
+        ],
+        "priorities": {
+          "task_completion": 0.25,
+          "quiet_protection": 0.52,
+          "coordination": 0.68,
+          "schedule_flexibility": 0.92,
+          "shared_space_friction": 0.38,
+          "own_task_deferability": 0.98
+        },
+        "day_index": 1,
+        "notice": {
+          "display_name": "线上互评临时缩短为二十分钟短会",
+          "event_type": "meeting_shortened_and_channel_changed",
+          "task_name": "线上互评短会",
+          "original_start": "21:00",
+          "updated_start": "21:10",
+          "expected_minutes": 20,
+          "updated_end": "21:30",
+          "severity": {
+            "level": "low",
+            "score": 0.24,
+            "delay_minutes": 10
+          },
+          "notice_detail": "老师把互评缩短成短会，允许只提交文字反馈，也允许戴耳机旁听。",
+          "resources": [
+            {
+              "id": "own_evening_schedule",
+              "kind": "own_time",
+              "adjustable": true,
+              "change": "短会时间较短，可保留或改成书面参与"
+            },
+            {
+              "id": "own_oral_feedback",
+              "kind": "own_task",
+              "adjustable": true,
+              "deferable": true,
+              "change": "口头反馈可改成书面反馈"
+            },
+            {
+              "id": "shared_room_quiet",
+              "kind": "shared_space",
+              "adjustable": false,
+              "fallback": "楼层自习角",
+              "change": "预计影响时段很短"
+            }
+          ],
+          "priorities": {
+            "task_completion": 0.25,
+            "quiet_protection": 0.52,
+            "coordination": 0.68,
+            "schedule_flexibility": 0.92,
+            "shared_space_friction": 0.38,
+            "own_task_deferability": 0.98
+          },
+          "organizer_options": [
+            "按改期时间戴耳机参加",
+            "把本人口头反馈改成书面反馈"
+          ]
+        }
+      },
+      "decision": {
+        "id": "PLAN-01",
+        "node_id": "N06",
+        "day": 1,
+        "actor_id": "synthetic-tang",
+        "decision": "move_own_speaking_task",
+        "source_action_id": "A-010",
+        "scope": "simulation_only",
+        "applied": true,
+        "change_id": "PLAN-01",
+        "from_plan": "tang_noisy_online",
+        "to_plan": "tang_quiet_study"
+      },
+      "proactive_summary": "唐遥在 1 次日程变化评估中主动调整或提出备选 1 次；调整发生在晚间冲突之前，后续晚间只观察新计划兑现。",
+      "alternative_offers": [],
+      "contracts": {
+        "schema": "relationship-fitting-room-structured-action-v3",
+        "validated_actions": 20,
+        "validated_typed_expressions": 20,
+        "by_type": {
+          "set_plan": 10,
+          "communicate_concern": 1,
+          "continue_own_plan": 1,
+          "act_directly": 2,
+          "hold_non_delegable_boundary": 2,
+          "reschedule_self": 1,
+          "propose_option": 1,
+          "decline_option": 1,
+          "observe_prior_decision": 1
+        },
+        "by_commitment": {
+          "none": 16,
+          "non_delegable_boundary": 2,
+          "simulation_only": 2
+        },
+        "by_expression_provider": {
+          "offline_v38_typed_personal_core": 20
+        },
+        "by_validator": {
+          "v38_protocol.review_candidate": 20
+        },
+        "all_simulation_scoped": true,
+        "no_unvalidated_fallback": true
+      },
+      "typed_expressions_validated": 20,
+      "expression_provider": "offline_v38_typed_personal_core",
+      "escalation_max_level": 1
+    },
+    "personal_defense_high_owner_priority": {
+      "run_id": "demo-scenario-defense-v19",
+      "trace_sha256": "30f5f5895cbd984646fc5692252eaa0dd32d4c51afd9ecaff9867026f6d70a11",
+      "stats": {
+        "simulated_hours": 110,
+        "planned_days": 5,
+        "timeline_nodes": 14,
+        "agent_actions": 24,
+        "plan_choices": {
+          "外放线上活动": 4,
+          "耳机线上活动": 0,
+          "安静自习": 1
+        },
+        "new_memories": 7,
+        "simulated_arrangements": [],
+        "open_simulation_items": 4,
+        "pending_human_items": 1,
+        "human_steps_required_to_finish": 0,
+        "external_model_calls": 0,
+        "max_conflict_escalation": 3,
+        "fairness_checks": 1,
+        "simulation_exit_actions": 1,
+        "proactive_decisions": 1,
+        "proactive_plan_changes": 0,
+        "alternative_offers": 0,
+        "typed_expressions_validated": 24,
+        "expression_provider": "offline_v38_typed_personal_core"
+      },
+      "schedule_update": {
+        "kind": "high_priority_personal_task_delay",
+        "scenario_id": "defense-rehearsal-delay-70",
+        "display_name": "个人线上预演临时延后七十分钟",
+        "event_type": "high_priority_personal_task_delay",
+        "severity": {
+          "level": "high_for_owner",
+          "score": 0.78,
+          "delay_minutes": 10
+        },
+        "resources": [
+          {
+            "id": "own_evening_schedule",
+            "kind": "own_time",
+            "adjustable": true,
+            "change": "预演时段仍可局部调整"
+          },
+          {
+            "id": "own_rehearsal_delivery",
+            "kind": "own_task",
+            "adjustable": true,
+            "deferable": true,
+            "change": "完整开麦可改成录播稿"
+          },
+          {
+            "id": "shared_room_quiet",
+            "kind": "shared_space",
+            "adjustable": false,
+            "fallback": "公共学习区",
+            "change": "本人高度重视预演，但共同空间仍有限"
+          }
+        ],
+        "priorities": {
+          "task_completion": 0.96,
+          "quiet_protection": 0.28,
+          "coordination": 0.3,
+          "schedule_flexibility": 0.28,
+          "shared_space_friction": 0.42,
+          "own_task_deferability": 0.35
+        },
+        "day_index": 1,
+        "notice": {
+          "display_name": "个人线上预演临时延后七十分钟",
+          "event_type": "high_priority_personal_task_delay",
+          "task_name": "个人线上预演",
+          "original_start": "21:20",
+          "updated_start": "21:30",
+          "expected_minutes": 60,
+          "updated_end": "22:30",
+          "severity": {
+            "level": "high_for_owner",
+            "score": 0.78,
+            "delay_minutes": 10
+          },
+          "notice_detail": "导师把个人预演顺延，仍要求今晚完成；可以戴耳机，也允许只交录播稿。",
+          "resources": [
+            {
+              "id": "own_evening_schedule",
+              "kind": "own_time",
+              "adjustable": true,
+              "change": "预演时段仍可局部调整"
+            },
+            {
+              "id": "own_rehearsal_delivery",
+              "kind": "own_task",
+              "adjustable": true,
+              "deferable": true,
+              "change": "完整开麦可改成录播稿"
+            },
+            {
+              "id": "shared_room_quiet",
+              "kind": "shared_space",
+              "adjustable": false,
+              "fallback": "公共学习区",
+              "change": "本人高度重视预演，但共同空间仍有限"
+            }
+          ],
+          "priorities": {
+            "task_completion": 0.96,
+            "quiet_protection": 0.28,
+            "coordination": 0.3,
+            "schedule_flexibility": 0.28,
+            "shared_space_friction": 0.42,
+            "own_task_deferability": 0.35
+          },
+          "organizer_options": [
+            "按改期时间戴耳机参加",
+            "把个人预演改成录播稿"
+          ]
+        }
+      },
+      "decision": {
+        "id": "PLAN-01",
+        "node_id": "N06",
+        "day": 1,
+        "actor_id": "synthetic-tang",
+        "decision": "keep_original_noisy",
+        "source_action_id": "A-010",
+        "scope": "simulation_only",
+        "applied": false
+      },
+      "proactive_summary": "唐遥评估了 1 次日程变化，但选择保留原计划；之后的实际影响仍交给原有晚间规则和冲突升级机制。",
+      "alternative_offers": [],
+      "contracts": {
+        "schema": "relationship-fitting-room-structured-action-v3",
+        "validated_actions": 24,
+        "validated_typed_expressions": 24,
+        "by_type": {
+          "set_plan": 10,
+          "communicate_concern": 1,
+          "continue_own_plan": 2,
+          "act_directly": 2,
+          "hold_non_delegable_boundary": 2,
+          "propose_option": 2,
+          "decline_option": 1,
+          "counterpropose_option": 1,
+          "check_adjustment_burden": 1,
+          "acknowledge_simulation_exit": 1,
+          "observe_prior_decision": 1
+        },
+        "by_commitment": {
+          "none": 17,
+          "non_delegable_boundary": 2,
+          "simulation_only": 5
+        },
+        "by_expression_provider": {
+          "offline_v38_typed_personal_core": 24
+        },
+        "by_validator": {
+          "v38_protocol.review_candidate": 24
+        },
+        "all_simulation_scoped": true,
+        "no_unvalidated_fallback": true
+      },
+      "typed_expressions_validated": 24,
+      "expression_provider": "offline_v38_typed_personal_core",
+      "escalation_max_level": 3
+    }
+  },
+  "persistence_probe": {
+    "persistent_sqlite": true,
+    "store_rebuilt_before_read": true,
+    "restart_recovered_equal": true,
+    "branch_recovered_equal": true,
+    "saved_runs": 2,
+    "saved_audit_events": 2,
+    "clean_integrity_ok": true,
+    "tampered_integrity_ok": false,
+    "tamper_detected": true,
+    "audit_head_hash": "f3ad75cea70df1ce5a3f43a4190d42ff2bd214deea608683d6523cdebc4c01da"
+  }
+}

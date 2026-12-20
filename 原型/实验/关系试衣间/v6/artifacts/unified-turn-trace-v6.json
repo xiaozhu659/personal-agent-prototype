@@ -1,0 +1,238 @@
+{
+  "trace_schema": "relationship-fitting-room-v6-unified-turn-trace",
+  "turn_contract": "dorm-agent-negotiation-turn-v6",
+  "synthetic_only": true,
+  "external_model_calls": 0,
+  "typed_validator": "v38_protocol.review_candidate",
+  "entries": [
+    {
+      "schema": "dorm-agent-negotiation-turn-v6",
+      "event_id": "v6-common-power-strip",
+      "turn_index": 0,
+      "speaker_id": "synthetic-xu",
+      "candidate": {
+        "claims": [
+          {
+            "type": "quote",
+            "evidence_id": "xu-power-1",
+            "field": "content",
+            "quote": "我担心公共插线板同时接入多个大功率充电器会过热。"
+          }
+        ],
+        "follow_up": null,
+        "turn": {
+          "topic": "power_strip_use",
+          "kind": "preference",
+          "stance": "concern",
+          "reply_to": "",
+          "ready_for_rules": false,
+          "terms": null
+        }
+      },
+      "claim_types": [
+        "quote"
+      ],
+      "rendered_statuses": [
+        {
+          "text": "我担心公共插线板同时接入多个大功率充电器会过热。",
+          "status": "confirmed",
+          "evidence_ids": [
+            "xu-power-1"
+          ],
+          "principle_ids": []
+        }
+      ],
+      "source_refs": [
+        "xu-power-1"
+      ],
+      "conditions": [],
+      "expression_summary": "我担心公共插线板同时接入多个大功率充电器会过热。"
+    },
+    {
+      "schema": "dorm-agent-negotiation-turn-v6",
+      "event_id": "v6-common-power-strip",
+      "turn_index": 1,
+      "speaker_id": "synthetic-lu",
+      "candidate": {
+        "claims": [
+          {
+            "type": "quote",
+            "evidence_id": "lu-power-1",
+            "field": "content",
+            "quote": "我常在公共桌给笔记本电脑充电到23:00。"
+          },
+          {
+            "type": "proposal",
+            "action": "给公共插线板设定学习充电时段",
+            "principle_ids": [
+              "G06"
+            ]
+          }
+        ],
+        "follow_up": null,
+        "turn": {
+          "topic": "power_strip_use",
+          "kind": "proposal",
+          "stance": "support",
+          "reply_to": "expression-001",
+          "ready_for_rules": true,
+          "terms": {
+            "title": "公共插线板学习时段与收线安排",
+            "trigger": "工作日晚间公共桌只剩笔记本电脑充电时。",
+            "action": "允许使用到23:00；23:00由最后使用者拔掉笔记本电源，之后如需继续充电先询问对方。",
+            "exception": "手机、移动电源等多个设备同时充电须先询问；本次同意不自动延续到其他晚上。",
+            "scope": "仅用于本轮宿舍模拟，不自动成为现实承诺。"
+          }
+        }
+      },
+      "claim_types": [
+        "quote",
+        "proposal"
+      ],
+      "rendered_statuses": [
+        {
+          "text": "我常在公共桌给笔记本电脑充电到23:00。",
+          "status": "confirmed",
+          "evidence_ids": [
+            "lu-power-1"
+          ],
+          "principle_ids": []
+        },
+        {
+          "text": "可以先提议给公共插线板设定学习充电时段一次，之后再根据本人意愿调整。",
+          "status": "general_norm",
+          "evidence_ids": [],
+          "principle_ids": [
+            "G06"
+          ]
+        }
+      ],
+      "source_refs": [
+        "lu-power-1"
+      ],
+      "conditions": [],
+      "expression_summary": "我常在公共桌给笔记本电脑充电到23:00。 可以先提议给公共插线板设定学习充电时段一次，之后再根据本人意愿调整。 这是固定表达的通用默认，不是本人已确认的特色或现实决定。"
+    },
+    {
+      "schema": "dorm-agent-negotiation-turn-v6",
+      "event_id": "v6-common-power-strip",
+      "turn_index": 2,
+      "speaker_id": "synthetic-xu",
+      "candidate": {
+        "claims": [
+          {
+            "type": "quote",
+            "evidence_id": "xu-power-1",
+            "field": "condition",
+            "quote": "若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。"
+          }
+        ],
+        "follow_up": null,
+        "turn": {
+          "topic": "power_strip_use",
+          "kind": "response",
+          "stance": "support",
+          "reply_to": "expression-002",
+          "ready_for_rules": true,
+          "terms": null
+        }
+      },
+      "claim_types": [
+        "quote"
+      ],
+      "rendered_statuses": [
+        {
+          "text": "若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。",
+          "status": "confirmed",
+          "evidence_ids": [
+            "xu-power-1"
+          ],
+          "principle_ids": []
+        }
+      ],
+      "source_refs": [
+        "xu-power-1"
+      ],
+      "conditions": [
+        "若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。"
+      ],
+      "expression_summary": "若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。"
+    }
+  ],
+  "sessions": [
+    {
+      "event_id": "v6-common-power-strip",
+      "status": "converged",
+      "stop_reason": "both_ready_with_supported_proposal",
+      "ready_by": [
+        "synthetic-xu",
+        "synthetic-lu"
+      ],
+      "max_turns": 8,
+      "expressions": [
+        {
+          "expression_id": "expression-001",
+          "turn": 1,
+          "event_id": "v6-common-power-strip",
+          "speaker_id": "synthetic-xu",
+          "topic": "power_strip_use",
+          "kind": "preference",
+          "stance": "concern",
+          "summary": "我担心公共插线板同时接入多个大功率充电器会过热。",
+          "reply_to": "",
+          "conditions": [],
+          "proposal": null,
+          "source_refs": [
+            "xu-power-1"
+          ],
+          "ready_for_rules": false,
+          "created_at": "2026-12-19T04:31:09+00:00"
+        },
+        {
+          "expression_id": "expression-002",
+          "turn": 2,
+          "event_id": "v6-common-power-strip",
+          "speaker_id": "synthetic-lu",
+          "topic": "power_strip_use",
+          "kind": "proposal",
+          "stance": "support",
+          "summary": "我常在公共桌给笔记本电脑充电到23:00。 可以先提议给公共插线板设定学习充电时段一次，之后再根据本人意愿调整。 这是固定表达的通用默认，不是本人已确认的特色或现实决定。",
+          "reply_to": "expression-001",
+          "conditions": [],
+          "proposal": {
+            "title": "公共插线板学习时段与收线安排",
+            "trigger": "工作日晚间公共桌只剩笔记本电脑充电时。",
+            "action": "允许使用到23:00；23:00由最后使用者拔掉笔记本电源，之后如需继续充电先询问对方。",
+            "exception": "手机、移动电源等多个设备同时充电须先询问；本次同意不自动延续到其他晚上。",
+            "scope": "仅用于本轮宿舍模拟，不自动成为现实承诺。"
+          },
+          "source_refs": [
+            "lu-power-1"
+          ],
+          "ready_for_rules": true,
+          "created_at": "2026-12-19T04:31:09+00:00"
+        },
+        {
+          "expression_id": "expression-003",
+          "turn": 3,
+          "event_id": "v6-common-power-strip",
+          "speaker_id": "synthetic-xu",
+          "topic": "power_strip_use",
+          "kind": "response",
+          "stance": "support",
+          "summary": "若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。",
+          "reply_to": "expression-002",
+          "conditions": [
+            "若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。"
+          ],
+          "proposal": null,
+          "source_refs": [
+            "xu-power-1"
+          ],
+          "ready_for_rules": true,
+          "created_at": "2026-12-19T04:31:09+00:00"
+        }
+      ]
+    }
+  ]
+}

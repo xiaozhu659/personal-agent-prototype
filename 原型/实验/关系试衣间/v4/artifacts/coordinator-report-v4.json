@@ -1,0 +1,64 @@
+{
+  "report_schema": "relationship-fitting-room-v4-coordinator-reports",
+  "synthetic_only": true,
+  "external_model_calls": 0,
+  "reports": [
+    {
+      "event_id": "v4-workday-night-laundry",
+      "session_status": "converged",
+      "considered_expression_ids": [
+        "expression-001",
+        "expression-002",
+        "expression-003"
+      ],
+      "rule_ids": [
+        "rule-001"
+      ],
+      "proposals": [
+        {
+          "topic": "night_finish",
+          "title": "工作日夜间洗衣时段与急件例外",
+          "trigger": "工作日使用宿舍洗衣机，且次日有早课。",
+          "action": "常规洗涤在22:30前结束；确有急件时先询问对方，只在对方当次明确同意后使用快洗，并在22:45前结束。",
+          "exception": "急件仅在对方当次明确同意时适用，不自动沿用；有早课的工作日应在22:30前结束洗涤；确有急件时先询问对方，只用快洗并在22:45前结束",
+          "scope": "仅用于本轮宿舍模拟，不自动成为现实承诺。",
+          "rationale": "依据公开表达 expression-001、expression-002、expression-003：提案 expression-002 得到另一方 expression-003 的明确支持，并合并了 1 条公开条件。",
+          "source_expression_ids": [
+            "expression-001",
+            "expression-002",
+            "expression-003"
+          ],
+          "source_refs": [
+            "clarification-001",
+            "tang-laundry-1"
+          ]
+        }
+      ],
+      "open_items": []
+    },
+    {
+      "event_id": "v4-weekend-aircon",
+      "session_status": "max_turns_reached",
+      "considered_expression_ids": [
+        "expression-004",
+        "expression-005",
+        "expression-006",
+        "expression-007"
+      ],
+      "rule_ids": [],
+      "proposals": [],
+      "open_items": [
+        {
+          "topic": "aircon_setting",
+          "reason": "协商在有限轮数内没有收敛；不能替双方选择规则。",
+          "expression_ids": [
+            "expression-004",
+            "expression-005",
+            "expression-006",
+            "expression-007"
+          ]
+        }
+      ]
+    }
+  ]
+}

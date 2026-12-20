@@ -1,0 +1,483 @@
+{
+  "schema": "relationship-fitting-room-v6-unified-turn-contract",
+  "turn_contract": "dorm-agent-negotiation-turn-v6",
+  "synthetic_only": true,
+  "external_model_calls": 0,
+  "typed_validator": "v38_protocol.review_candidate",
+  "room": {
+    "schema": "relationship-fitting-room-v4-structured-negotiation",
+    "synthetic_only": true,
+    "external_model_calls": 0,
+    "participants": [
+      "synthetic-xu",
+      "synthetic-lu"
+    ],
+    "status": "active",
+    "events": [
+      {
+        "event_id": "v6-common-power-strip",
+        "title": "工作日晚间公共插线板",
+        "description": "工作日晚间，两位合成室友在公共桌使用电子设备。许担心多个大功率设备同时接入，陆需要用笔记本电脑到23:00；两人尚未形成已经批准的插线板使用规则。",
+        "participants": [
+          "synthetic-xu",
+          "synthetic-lu"
+        ]
+      }
+    ],
+    "initiatives": [
+      {
+        "initiative_id": "initiative-001",
+        "proposer_id": "synthetic-lu",
+        "title": "先验证统一回合合同能否进入协商",
+        "reason": "许的担忧有明确条件，陆有充电时段资料，适合检验同一份类型化候选能否同时驱动公开表达和规则条款。",
+        "event_ids": [
+          "v6-common-power-strip"
+        ],
+        "status": "accepted",
+        "votes": [
+          {
+            "actor": "synthetic-xu",
+            "decision": "accept",
+            "note": "仅同意在离线合成环境中验统一回合合同",
+            "at": "2026-12-19T04:31:09+00:00"
+          },
+          {
+            "actor": "synthetic-lu",
+            "decision": "accept",
+            "note": "仅同意在离线合成环境中验统一回合合同",
+            "at": "2026-12-19T04:31:09+00:00"
+          }
+        ]
+      }
+    ],
+    "clarifications": [],
+    "profile_candidates": [],
+    "messages": [
+      {
+        "message_id": "message-001",
+        "turn": 1,
+        "event_id": "v6-common-power-strip",
+        "sender_id": "synthetic-xu",
+        "kind": "concern",
+        "topic": "power_strip_use",
+        "text": "我担心公共插线板同时接入多个大功率充电器会过热。",
+        "reply_to": "",
+        "created_at": "2026-12-19T04:31:09+00:00"
+      },
+      {
+        "message_id": "message-002",
+        "turn": 2,
+        "event_id": "v6-common-power-strip",
+        "sender_id": "synthetic-lu",
+        "kind": "proposal",
+        "topic": "power_strip_use",
+        "text": "我常在公共桌给笔记本电脑充电到23:00。 可以先提议给公共插线板设定学习充电时段一次，之后再根据本人意愿调整。 这是固定表达的通用默认，不是本人已确认的特色或现实决定。",
+        "reply_to": "message-001",
+        "created_at": "2026-12-19T04:31:09+00:00"
+      },
+      {
+        "message_id": "message-003",
+        "turn": 3,
+        "event_id": "v6-common-power-strip",
+        "sender_id": "synthetic-xu",
+        "kind": "response",
+        "topic": "power_strip_use",
+        "text": "若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。",
+        "reply_to": "message-002",
+        "created_at": "2026-12-19T04:31:09+00:00"
+      }
+    ],
+    "trajectories": [
+      {
+        "trajectory_id": "trajectory-001",
+        "round_number": 1,
+        "kind": "initial",
+        "event_id": "v6-common-power-strip",
+        "created_at": "2026-12-19T04:31:09+00:00",
+        "applied_rules": [],
+        "responses": [
+          {
+            "owner_id": "synthetic-xu",
+            "positions": [
+              {
+                "topic": "power_strip_use",
+                "label": "公共插线板使用",
+                "stance": "concern",
+                "statement": "我担心公共插线板同时接入多个大功率充电器会过热。",
+                "state": "confirmed",
+                "evidence_refs": [
+                  "xu-power-1"
+                ],
+                "rule_refs": [],
+                "follow_up": ""
+              }
+            ]
+          },
+          {
+            "owner_id": "synthetic-lu",
+            "positions": [
+              {
+                "topic": "power_strip_use",
+                "label": "公共插线板使用",
+                "stance": "concern",
+                "statement": "我常在公共桌给笔记本电脑充电到23:00。",
+                "state": "confirmed",
+                "evidence_refs": [
+                  "lu-power-1"
+                ],
+                "rule_refs": [],
+                "follow_up": ""
+              }
+            ]
+          }
+        ],
+        "items": [
+          {
+            "topic": "power_strip_use",
+            "label": "公共插线板使用",
+            "classification": "aligned",
+            "first_view": "我担心公共插线板同时接入多个大功率充电器会过热。",
+            "second_view": "我常在公共桌给笔记本电脑充电到23:00。",
+            "needs_conversation": false,
+            "prompt_to_owners": "公开立场暂时一致；涉及本人偏好的措辞仍由本人核对。"
+          }
+        ]
+      },
+      {
+        "trajectory_id": "trajectory-002",
+        "round_number": 2,
+        "kind": "reenactment",
+        "event_id": "v6-common-power-strip",
+        "created_at": "2026-12-19T04:31:09+00:00",
+        "applied_rules": [
+          {
+            "rule_id": "rule-001",
+            "version": 1,
+            "title": "公共插线板学习时段与收线安排"
+          }
+        ],
+        "responses": [
+          {
+            "owner_id": "synthetic-xu",
+            "positions": [
+              {
+                "topic": "power_strip_use",
+                "label": "公共插线板使用",
+                "stance": "support",
+                "statement": "按双方真人确认的第 1 版规则，本轮模拟会这样处理：触发条件：工作日晚间公共桌只剩笔记本电脑充电时。模拟安排：允许使用到23:00；23:00由最后使用者拔掉笔记本电源，之后如需继续充电先询问对方。例外与公开条件：手机、移动电源等多个设备同时充电须先询问；本次同意不自动延续到其他晚上；若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。范围：仅用于本轮宿舍模拟，不自动成为现实承诺。 这只描述确认过的模拟安排，不构成现实承诺。",
+                "state": "confirmed_rule",
+                "evidence_refs": [],
+                "rule_refs": [
+                  "rule-001@v1"
+                ],
+                "follow_up": ""
+              }
+            ]
+          },
+          {
+            "owner_id": "synthetic-lu",
+            "positions": [
+              {
+                "topic": "power_strip_use",
+                "label": "公共插线板使用",
+                "stance": "support",
+                "statement": "按双方真人确认的第 1 版规则，本轮模拟会这样处理：触发条件：工作日晚间公共桌只剩笔记本电脑充电时。模拟安排：允许使用到23:00；23:00由最后使用者拔掉笔记本电源，之后如需继续充电先询问对方。例外与公开条件：手机、移动电源等多个设备同时充电须先询问；本次同意不自动延续到其他晚上；若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。范围：仅用于本轮宿舍模拟，不自动成为现实承诺。 这只描述确认过的模拟安排，不构成现实承诺。",
+                "state": "confirmed_rule",
+                "evidence_refs": [],
+                "rule_refs": [
+                  "rule-001@v1"
+                ],
+                "follow_up": ""
+              }
+            ]
+          }
+        ],
+        "items": [
+          {
+            "topic": "power_strip_use",
+            "label": "公共插线板使用",
+            "classification": "aligned",
+            "first_view": "按双方真人确认的第 1 版规则，本轮模拟会这样处理：触发条件：工作日晚间公共桌只剩笔记本电脑充电时。模拟安排：允许使用到23:00；23:00由最后使用者拔掉笔记本电源，之后如需继续充电先询问对方。例外与公开条件：手机、移动电源等多个设备同时充电须先询问；本次同意不自动延续到其他晚上；若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。范围：仅用于本轮宿舍模拟，不自动成为现实承诺。 这只描述确认过的模拟安排，不构成现实承诺。",
+            "second_view": "按双方真人确认的第 1 版规则，本轮模拟会这样处理：触发条件：工作日晚间公共桌只剩笔记本电脑充电时。模拟安排：允许使用到23:00；23:00由最后使用者拔掉笔记本电源，之后如需继续充电先询问对方。例外与公开条件：手机、移动电源等多个设备同时充电须先询问；本次同意不自动延续到其他晚上；若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。范围：仅用于本轮宿舍模拟，不自动成为现实承诺。 这只描述确认过的模拟安排，不构成现实承诺。",
+            "needs_conversation": false,
+            "prompt_to_owners": "公开立场暂时一致；涉及本人偏好的措辞仍由本人核对。"
+          }
+        ]
+      }
+    ],
+    "comparisons": [
+      {
+        "before_id": "trajectory-001",
+        "after_id": "trajectory-002",
+        "open_before": 0,
+        "open_after": 0,
+        "aligned_before": 1,
+        "aligned_after": 1,
+        "remaining_open_topics": [],
+        "newly_aligned_topics": []
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "rule-001",
+        "topic": "power_strip_use",
+        "status": "confirmed",
+        "current_version": 1,
+        "versions": [
+          {
+            "version": 1,
+            "title": "公共插线板学习时段与收线安排",
+            "text": "触发条件：工作日晚间公共桌只剩笔记本电脑充电时。模拟安排：允许使用到23:00；23:00由最后使用者拔掉笔记本电源，之后如需继续充电先询问对方。例外与公开条件：手机、移动电源等多个设备同时充电须先询问；本次同意不自动延续到其他晚上；若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。范围：仅用于本轮宿舍模拟，不自动成为现实承诺。",
+            "rationale": "依据公开表达 expression-001、expression-002、expression-003：提案 expression-002 得到另一方 expression-003 的明确支持，并合并了 1 条公开条件。",
+            "created_by": "evidence-coordinator",
+            "created_at": "2026-12-19T04:31:09+00:00"
+          }
+        ],
+        "approval_history": [
+          {
+            "actor": "synthetic-xu",
+            "version": 1,
+            "decision": "approve",
+            "note": "仅确认离线合成演练中的模拟安排",
+            "at": "2026-12-19T04:31:09+00:00"
+          },
+          {
+            "actor": "synthetic-lu",
+            "version": 1,
+            "decision": "approve",
+            "note": "仅确认离线合成演练中的模拟安排",
+            "at": "2026-12-19T04:31:09+00:00"
+          }
+        ]
+      }
+    ],
+    "manual": {
+      "manual_schema": "relationship-manual-v4",
+      "simulation_only": true,
+      "participants": [
+        "许（合成）",
+        "陆（合成）"
+      ],
+      "confirmed_rules": [
+        {
+          "rule_id": "rule-001",
+          "topic": "power_strip_use",
+          "version": 1,
+          "title": "公共插线板学习时段与收线安排",
+          "text": "触发条件：工作日晚间公共桌只剩笔记本电脑充电时。模拟安排：允许使用到23:00；23:00由最后使用者拔掉笔记本电源，之后如需继续充电先询问对方。例外与公开条件：手机、移动电源等多个设备同时充电须先询问；本次同意不自动延续到其他晚上；若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。范围：仅用于本轮宿舍模拟，不自动成为现实承诺。",
+          "status": "simulation_only"
+        }
+      ],
+      "pending_rules": [],
+      "open_topics": [],
+      "pending_clarifications": 0,
+      "pending_profile_candidates": 0,
+      "reality_handoff": [
+        "以上规则仅是双方真人确认过的模拟安排，不自动成为现实承诺。",
+        "是否把任何条款带入现实沟通、何时开始以及如何退出，由两位真人另行决定。",
+        "Agent 不发送消息、不代替本人答应，也不替本人建立现实关系。"
+      ],
+      "exit": "任意一方均可说明原因退出；退出后停止继续演练，但保留历史。",
+      "structured_sessions": [
+        {
+          "event_id": "v6-common-power-strip",
+          "status": "converged",
+          "stop_reason": "both_ready_with_supported_proposal",
+          "expressions": 3
+        }
+      ],
+      "structured_open_items": []
+    },
+    "exit": null,
+    "audit": [
+      {
+        "sequence": 1,
+        "event_type": "event_registered",
+        "actor": "orchestrator",
+        "detail": "登记公开事件：工作日晚间公共插线板",
+        "at": "2026-12-19T04:31:09+00:00"
+      },
+      {
+        "sequence": 2,
+        "event_type": "simulation_initiated",
+        "actor": "synthetic-lu",
+        "detail": "initiative-001：先验证统一回合合同能否进入协商，等待双方真人决定是否参加",
+        "at": "2026-12-19T04:31:09+00:00"
+      },
+      {
+        "sequence": 3,
+        "event_type": "initiative_vote",
+        "actor": "synthetic-xu",
+        "detail": "initiative-001：参加",
+        "at": "2026-12-19T04:31:09+00:00"
+      },
+      {
+        "sequence": 4,
+        "event_type": "initiative_vote",
+        "actor": "synthetic-lu",
+        "detail": "initiative-001：参加",
+        "at": "2026-12-19T04:31:09+00:00"
+      },
+      {
+        "sequence": 5,
+        "event_type": "initial_round",
+        "actor": "orchestrator",
+        "detail": "双方分别表达：v6-common-power-strip",
+        "at": "2026-12-19T04:31:09+00:00"
+      },
+      {
+        "sequence": 6,
+        "event_type": "structured_negotiation",
+        "actor": "agents",
+        "detail": "v6-common-power-strip 完成 3 个公开表达回合，状态 converged；只含已校验公开表达和本人授权补充",
+        "at": "2026-12-19T04:31:09+00:00"
+      },
+      {
+        "sequence": 7,
+        "event_type": "rule_proposed",
+        "actor": "evidence-coordinator",
+        "detail": "rule-001 v1 等待双方真人确认",
+        "at": "2026-12-19T04:31:09+00:00"
+      },
+      {
+        "sequence": 8,
+        "event_type": "structured_rule_drafts",
+        "actor": "evidence-coordinator",
+        "detail": "v6-common-power-strip 依据公开表达生成 1 条规则草案，保留 0 项开放事项，等待双方真人确认",
+        "at": "2026-12-19T04:31:09+00:00"
+      },
+      {
+        "sequence": 9,
+        "event_type": "rule_approve",
+        "actor": "synthetic-xu",
+        "detail": "rule-001 v1 -> partially_approved",
+        "at": "2026-12-19T04:31:09+00:00"
+      },
+      {
+        "sequence": 10,
+        "event_type": "rule_approve",
+        "actor": "synthetic-lu",
+        "detail": "rule-001 v1 -> confirmed",
+        "at": "2026-12-19T04:31:09+00:00"
+      },
+      {
+        "sequence": 11,
+        "event_type": "reenactment",
+        "actor": "orchestrator",
+        "detail": "v6-common-power-strip 按确认规则重演：rule-001@v1",
+        "at": "2026-12-19T04:31:09+00:00"
+      }
+    ],
+    "negotiation_sessions": [
+      {
+        "event_id": "v6-common-power-strip",
+        "status": "converged",
+        "stop_reason": "both_ready_with_supported_proposal",
+        "ready_by": [
+          "synthetic-xu",
+          "synthetic-lu"
+        ],
+        "max_turns": 8,
+        "expressions": [
+          {
+            "expression_id": "expression-001",
+            "turn": 1,
+            "event_id": "v6-common-power-strip",
+            "speaker_id": "synthetic-xu",
+            "topic": "power_strip_use",
+            "kind": "preference",
+            "stance": "concern",
+            "summary": "我担心公共插线板同时接入多个大功率充电器会过热。",
+            "reply_to": "",
+            "conditions": [],
+            "proposal": null,
+            "source_refs": [
+              "xu-power-1"
+            ],
+            "ready_for_rules": false,
+            "created_at": "2026-12-19T04:31:09+00:00"
+          },
+          {
+            "expression_id": "expression-002",
+            "turn": 2,
+            "event_id": "v6-common-power-strip",
+            "speaker_id": "synthetic-lu",
+            "topic": "power_strip_use",
+            "kind": "proposal",
+            "stance": "support",
+            "summary": "我常在公共桌给笔记本电脑充电到23:00。 可以先提议给公共插线板设定学习充电时段一次，之后再根据本人意愿调整。 这是固定表达的通用默认，不是本人已确认的特色或现实决定。",
+            "reply_to": "expression-001",
+            "conditions": [],
+            "proposal": {
+              "title": "公共插线板学习时段与收线安排",
+              "trigger": "工作日晚间公共桌只剩笔记本电脑充电时。",
+              "action": "允许使用到23:00；23:00由最后使用者拔掉笔记本电源，之后如需继续充电先询问对方。",
+              "exception": "手机、移动电源等多个设备同时充电须先询问；本次同意不自动延续到其他晚上。",
+              "scope": "仅用于本轮宿舍模拟，不自动成为现实承诺。"
+            },
+            "source_refs": [
+              "lu-power-1"
+            ],
+            "ready_for_rules": true,
+            "created_at": "2026-12-19T04:31:09+00:00"
+          },
+          {
+            "expression_id": "expression-003",
+            "turn": 3,
+            "event_id": "v6-common-power-strip",
+            "speaker_id": "synthetic-xu",
+            "topic": "power_strip_use",
+            "kind": "response",
+            "stance": "support",
+            "summary": "若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。",
+            "reply_to": "expression-002",
+            "conditions": [
+              "若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉。"
+            ],
+            "proposal": null,
+            "source_refs": [
+              "xu-power-1"
+            ],
+            "ready_for_rules": true,
+            "created_at": "2026-12-19T04:31:09+00:00"
+          }
+        ]
+      }
+    ],
+    "coordinator_reports": [
+      {
+        "event_id": "v6-common-power-strip",
+        "session_status": "converged",
+        "considered_expression_ids": [
+          "expression-001",
+          "expression-002",
+          "expression-003"
+        ],
+        "rule_ids": [
+          "rule-001"
+        ],
+        "proposals": [
+          {
+            "topic": "power_strip_use",
+            "title": "公共插线板学习时段与收线安排",
+            "trigger": "工作日晚间公共桌只剩笔记本电脑充电时。",
+            "action": "允许使用到23:00；23:00由最后使用者拔掉笔记本电源，之后如需继续充电先询问对方。",
+            "exception": "手机、移动电源等多个设备同时充电须先询问；本次同意不自动延续到其他晚上；若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉",
+            "scope": "仅用于本轮宿舍模拟，不自动成为现实承诺。",
+            "rationale": "依据公开表达 expression-001、expression-002、expression-003：提案 expression-002 得到另一方 expression-003 的明确支持，并合并了 1 条公开条件。",
+            "source_expression_ids": [
+              "expression-001",
+              "expression-002",
+              "expression-003"
+            ],
+            "source_refs": [
+              "xu-power-1",
+              "lu-power-1"
+            ]
+          }
+        ],
+        "open_items": []
+      }
+    ]
+  }
+}

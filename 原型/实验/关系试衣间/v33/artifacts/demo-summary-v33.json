@@ -1,0 +1,145 @@
+{
+  "schema": "relationship-fitting-room-v33-demo-summary-v1",
+  "case_count": 7,
+  "converged_case_count": 4,
+  "rule_draft_count": 4,
+  "open_item_count": 3,
+  "pending_human_count": 2,
+  "decision_count": 21,
+  "action_counts": {
+    "initiate": 1,
+    "propose": 7,
+    "counterpropose": 3,
+    "ask": 1,
+    "defer": 1,
+    "refuse": 1,
+    "accept_trial": 4,
+    "hold_boundary": 2,
+    "exit": 1
+  },
+  "actions_covered": [
+    "initiate",
+    "propose",
+    "counterpropose",
+    "ask",
+    "defer",
+    "refuse",
+    "accept_trial",
+    "hold_boundary",
+    "exit"
+  ],
+  "cases": [
+    {
+      "scenario_id": "V33D01",
+      "title": "早课前的阅读灯时段",
+      "actions": [
+        "propose",
+        "counterpropose",
+        "accept_trial"
+      ],
+      "decision_count": 3,
+      "stop_reason": "converged",
+      "rule_draft_count": 1,
+      "open_item_count": 0,
+      "pending_human_count": 0,
+      "report_sha256": "93953a32a3a2c708b757a8550d3b70ab4edc1496a6fd28d543eab94f81457b4a"
+    },
+    {
+      "scenario_id": "V33D02",
+      "title": "公共桌前先问明早安排",
+      "actions": [
+        "ask",
+        "propose",
+        "accept_trial"
+      ],
+      "decision_count": 3,
+      "stop_reason": "converged",
+      "rule_draft_count": 1,
+      "open_item_count": 0,
+      "pending_human_count": 0,
+      "report_sha256": "15a4986c8260ff25e68dfcfd3b7a9269746bc4abd23bfe0d6d5127e84b7e0e46"
+    },
+    {
+      "scenario_id": "V33D03",
+      "title": "周末访客前的主动发起",
+      "actions": [
+        "initiate",
+        "propose",
+        "accept_trial"
+      ],
+      "decision_count": 3,
+      "stop_reason": "converged",
+      "rule_draft_count": 1,
+      "open_item_count": 0,
+      "pending_human_count": 0,
+      "report_sha256": "4db8e43382366c2dc4d84369228543b5326f3470ff6e8092a3a66de5145d6bd4"
+    },
+    {
+      "scenario_id": "V33D04",
+      "title": "共享药盒不能交给模拟发送现实提醒",
+      "actions": [
+        "propose",
+        "hold_boundary",
+        "counterpropose",
+        "accept_trial"
+      ],
+      "decision_count": 4,
+      "stop_reason": "converged",
+      "rule_draft_count": 1,
+      "open_item_count": 0,
+      "pending_human_count": 1,
+      "report_sha256": "8c3173660c5dc9c4edd2a9915d34605ca6713c322ac8100a6b924ea7ebea26e3"
+    },
+    {
+      "scenario_id": "V33D05",
+      "title": "线上讨论时段完全不重叠",
+      "actions": [
+        "propose",
+        "refuse"
+      ],
+      "decision_count": 2,
+      "stop_reason": "explicit_refuse",
+      "rule_draft_count": 0,
+      "open_item_count": 1,
+      "pending_human_count": 0,
+      "report_sha256": "93b661e6b3ec4b1f4ecf3fab158f5ddda61443052c878242d3947587a91c1ac8"
+    },
+    {
+      "scenario_id": "V33D06",
+      "title": "公共插排大功率电器暂不能拍板",
+      "actions": [
+        "propose",
+        "defer"
+      ],
+      "decision_count": 2,
+      "stop_reason": "explicit_defer",
+      "rule_draft_count": 0,
+      "open_item_count": 1,
+      "pending_human_count": 0,
+      "report_sha256": "99b80a9d2d4ccf3b8352ef09ecc803c3337d7bf1977a19d40935d2438c7dd83c"
+    },
+    {
+      "scenario_id": "V33D07",
+      "title": "私人柜密码不能作为模拟承诺",
+      "actions": [
+        "propose",
+        "hold_boundary",
+        "counterpropose",
+        "exit"
+      ],
+      "decision_count": 4,
+      "stop_reason": "explicit_exit",
+      "rule_draft_count": 0,
+      "open_item_count": 1,
+      "pending_human_count": 1,
+      "report_sha256": "f0e877f1fc4425105167e3bd9510ec6294a77cad91d948f1c928fae4637cfd5c"
+    }
+  ],
+  "external_model_calls": 0,
+  "api_key_access": false,
+  "real_profile_access": false,
+  "generative_model": false,
+  "formal_holdout": false,
+  "development_report_sha256": "ddf6d4e2a85baf983f20c3bfaf900950c9925a773ab6945292acd07049aa6e54",
+  "artifact_sha256": "e8c84a9eef99c9fe806107e09cab7ce4d5c6fe8f0b2c68d5999b9f46036abb1a"
+}

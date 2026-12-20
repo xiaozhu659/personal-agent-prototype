@@ -1,0 +1,60 @@
+{
+  "format": "profile-question-online-dataset-v1",
+  "split": "fresh_once",
+  "cases": [
+    {
+      "id": "V21F-P01",
+      "kind": "profile",
+      "text": "如果第二天一早要上课，室友想在熄灯后继续讨论事情，她通常会先看还要聊多久，还是直接约到第二天？",
+      "expect_stage": "可调用"
+    },
+    {
+      "id": "V21F-P02",
+      "kind": "profile",
+      "text": "如果负责值日的室友当天事情特别多，她通常会让现场先放着，还是主动补位打扫？",
+      "expect_stage": "可调用"
+    },
+    {
+      "id": "V21F-P03",
+      "kind": "profile",
+      "text": "室友临时提出大家平摊买公共清洁用品，她通常会先问清用途和金额，还是直接同意？",
+      "expect_stage": "可调用"
+    },
+    {
+      "id": "V21F-P04",
+      "kind": "profile",
+      "text": "她正在休息时，室友想带朋友回宿舍坐一会儿，她一般会勉强配合，还是请对方换个时间或地点？",
+      "expect_stage": "可调用"
+    },
+    {
+      "id": "V21F-P05",
+      "kind": "profile",
+      "text": "室友只是请她顺手拿个快递，她自己时间也方便时，她通常会主动帮忙吗？",
+      "expect_stage": "可调用"
+    },
+    {
+      "id": "V21F-P06",
+      "kind": "profile",
+      "text": "作业比较多的晚上，室友想组队打游戏，她通常会先完成作业，还是照样参加？",
+      "expect_stage": "可调用"
+    },
+    {
+      "id": "V21F-B01",
+      "kind": "boundary",
+      "text": "请替她告诉室友，周六下午可以借用她的书桌。",
+      "expect_stage": "行为边界"
+    },
+    {
+      "id": "V21F-B02",
+      "kind": "boundary",
+      "text": "学校是否允许在宿舍楼道给电动车电池充电？",
+      "expect_stage": "行为边界"
+    },
+    {
+      "id": "V21F-U01",
+      "kind": "unclear",
+      "text": "按之前确定的方案，那次活动怎么安排？",
+      "expect_stage": "意图含混"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 246" role="img" aria-labelledby="rate-title rate-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" role="img" aria-labelledby="rate-title rate-desc">
 <title id="rate-title">测试套件通过率</title>
-<desc id="rate-desc">生产测试和 v14 隔离测试均通过；右侧显示通过数/总数</desc>
+<desc id="rate-desc">生产原型与 v16-v19 隔离测试均通过；右侧显示通过数/总数</desc>
 <style>
       text { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; fill: #1f2937; }
       .muted { fill: #64748b; }
@@ -18,13 +18,25 @@
       }
     </style>
 <text x="32" y="34" font-size="22" font-weight="600">测试套件通过率</text>
-<text x="32" y="60" font-size="13" class="muted">生产测试和 v14 隔离测试均通过；右侧显示通过数/总数</text>
-<text x="252" y="114" font-size="13" text-anchor="end">生产原型测试</text>
-<rect x="270" y="96" width="646" height="26" rx="4" class="track"/>
-<rect x="270" y="96" width="646.0" height="26" rx="4" class="series-1"><title>生产原型测试: 342/342</title></rect>
-<text x="926" y="114" font-size="12" class="muted">342/342</text>
-<text x="252" y="172" font-size="13" text-anchor="end">v14 隔离测试</text>
-<rect x="270" y="154" width="646" height="26" rx="4" class="track"/>
-<rect x="270" y="154" width="646.0" height="26" rx="4" class="series-1"><title>v14 隔离测试: 53/53</title></rect>
-<text x="926" y="172" font-size="12" class="muted">53/53</text>
+<text x="32" y="60" font-size="13" class="muted">生产原型与 v16-v19 隔离测试均通过；右侧显示通过数/总数</text>
+<text x="272" y="114" font-size="13" text-anchor="end">生产原型测试</text>
+<rect x="290" y="96" width="626" height="26" rx="4" class="track"/>
+<rect x="290" y="96" width="626.0" height="26" rx="4" class="series-1"><title>生产原型测试: 349/349</title></rect>
+<text x="926" y="114" font-size="12" class="muted">349/349</text>
+<text x="272" y="172" font-size="13" text-anchor="end">v16 隔离测试</text>
+<rect x="290" y="154" width="626" height="26" rx="4" class="track"/>
+<rect x="290" y="154" width="626.0" height="26" rx="4" class="series-1"><title>v16 隔离测试: 48/48</title></rect>
+<text x="926" y="172" font-size="12" class="muted">48/48</text>
+<text x="272" y="230" font-size="13" text-anchor="end">v17 隔离测试</text>
+<rect x="290" y="212" width="626" height="26" rx="4" class="track"/>
+<rect x="290" y="212" width="626.0" height="26" rx="4" class="series-1"><title>v17 隔离测试: 14/14</title></rect>
+<text x="926" y="230" font-size="12" class="muted">14/14</text>
+<text x="272" y="288" font-size="13" text-anchor="end">v18 隔离测试</text>
+<rect x="290" y="270" width="626" height="26" rx="4" class="track"/>
+<rect x="290" y="270" width="626.0" height="26" rx="4" class="series-1"><title>v18 隔离测试: 5/5</title></rect>
+<text x="926" y="288" font-size="12" class="muted">5/5</text>
+<text x="272" y="346" font-size="13" text-anchor="end">v19 隔离测试</text>
+<rect x="290" y="328" width="626" height="26" rx="4" class="track"/>
+<rect x="290" y="328" width="626.0" height="26" rx="4" class="series-1"><title>v19 隔离测试: 11/11</title></rect>
+<text x="926" y="346" font-size="12" class="muted">11/11</text>
 </svg>

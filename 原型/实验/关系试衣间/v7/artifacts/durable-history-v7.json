@@ -1,0 +1,143 @@
+{
+  "schema": "relationship-fitting-room-v7-history",
+  "room_id": "demo-relationship-v7",
+  "events": [
+    {
+      "revision": 1,
+      "command_id": "demo-r001-synthetic-xu-lifecycle.activate",
+      "event_type": "lifecycle.activate",
+      "actor_id": "synthetic-xu",
+      "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "event_hash": "861fa1b3f2a5197152f41a99873ceed85b4b97012696adcd85f29dd4e598c7af",
+      "state_digest": "279404f66ea73c65ce75df57863b8402f5f3e43fd8baaf61b97787c50d7f83eb",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    },
+    {
+      "revision": 2,
+      "command_id": "demo-r002-synthetic-lu-lifecycle.activate",
+      "event_type": "lifecycle.activate",
+      "actor_id": "synthetic-lu",
+      "previous_hash": "861fa1b3f2a5197152f41a99873ceed85b4b97012696adcd85f29dd4e598c7af",
+      "event_hash": "e856d90f1421fc28f49135b479e30e726c70526a1e777196f6a1f10ca904dfb5",
+      "state_digest": "269d0c5db9d02d5b293c7b3da24b6d8182bb9f5a83675cbd919860c0afbbb4eb",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    },
+    {
+      "revision": 3,
+      "command_id": "demo-r003-synthetic-xu-initiative.decide",
+      "event_type": "initiative.decide",
+      "actor_id": "synthetic-xu",
+      "previous_hash": "e856d90f1421fc28f49135b479e30e726c70526a1e777196f6a1f10ca904dfb5",
+      "event_hash": "7a9ec1b3f5cf3e33d2229fd787cb0dd7ffa495cf919e3fcb94bd09b337077629",
+      "state_digest": "0908ea95b42ce1d4cf2bab7ebc6774080b321c1dc9ec2912c40846ae42b15ad5",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    },
+    {
+      "revision": 4,
+      "command_id": "demo-r004-synthetic-lu-initiative.decide",
+      "event_type": "initiative.decide",
+      "actor_id": "synthetic-lu",
+      "previous_hash": "7a9ec1b3f5cf3e33d2229fd787cb0dd7ffa495cf919e3fcb94bd09b337077629",
+      "event_hash": "ffb5cc345049fbee684e7027aca25595799bdfada6782c24eb5019f1e05e5cbb",
+      "state_digest": "10ccb9a9c76f685336ab87e633de8ef3915068b064dd9bdff6c94dafa872f0a1",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    },
+    {
+      "revision": 5,
+      "command_id": "demo-r005-synthetic-xu-event.run",
+      "event_type": "event.run",
+      "actor_id": "synthetic-xu",
+      "previous_hash": "ffb5cc345049fbee684e7027aca25595799bdfada6782c24eb5019f1e05e5cbb",
+      "event_hash": "88dda6753309356765e0bdb2ab6df1ce66fdf116113ba703bc0d9549f8f6a7cc",
+      "state_digest": "999f39e4ea64d781e0437dd18ce3ca11ee8caec0d099c02fca298ea299485b13",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    },
+    {
+      "revision": 6,
+      "command_id": "demo-r006-synthetic-xu-negotiation.run",
+      "event_type": "negotiation.run",
+      "actor_id": "synthetic-xu",
+      "previous_hash": "88dda6753309356765e0bdb2ab6df1ce66fdf116113ba703bc0d9549f8f6a7cc",
+      "event_hash": "bb295f1f72a21b49a00c985f11d5822ddca836ab913030678ff9391d8c5a1056",
+      "state_digest": "646523f4be5ac27d6d40960adcfc7070becb1a84eb4e4f34bf06e7a894a6d186",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    },
+    {
+      "revision": 7,
+      "command_id": "demo-r007-synthetic-xu-rules.propose",
+      "event_type": "rules.propose",
+      "actor_id": "synthetic-xu",
+      "previous_hash": "bb295f1f72a21b49a00c985f11d5822ddca836ab913030678ff9391d8c5a1056",
+      "event_hash": "d25c7955ec9b4fc05dca19b947b84b3a2a898b5c88ebc9496bfb1f4ee675c56a",
+      "state_digest": "eeec54d5d6543e9e261f368dcb08fcae8e447c2ab37956e3ea129f8e3f8eebca",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    },
+    {
+      "revision": 8,
+      "command_id": "demo-r008-synthetic-xu-rule.approve",
+      "event_type": "rule.approve",
+      "actor_id": "synthetic-xu",
+      "previous_hash": "d25c7955ec9b4fc05dca19b947b84b3a2a898b5c88ebc9496bfb1f4ee675c56a",
+      "event_hash": "99c154576dae685f25bc9f7d5aa9ce4271cfd7bbbd68169c6efe53c26b2d4b3a",
+      "state_digest": "259f03dc894173a97b2d4c036f18132f58c4368ac93ddb720a422d8654f443c9",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    },
+    {
+      "revision": 9,
+      "command_id": "demo-r009-synthetic-lu-rule.approve",
+      "event_type": "rule.approve",
+      "actor_id": "synthetic-lu",
+      "previous_hash": "99c154576dae685f25bc9f7d5aa9ce4271cfd7bbbd68169c6efe53c26b2d4b3a",
+      "event_hash": "8e3f9bd199572ed376ba10087c7c2d560ff070e66c872ac3b7903d624533c4a4",
+      "state_digest": "b2c08182c132c643232eeaf8a81cfeb97c14741a7be3284ef9a8a05fc2b0b35f",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    },
+    {
+      "revision": 10,
+      "command_id": "demo-r010-synthetic-lu-reenact",
+      "event_type": "reenact",
+      "actor_id": "synthetic-lu",
+      "previous_hash": "8e3f9bd199572ed376ba10087c7c2d560ff070e66c872ac3b7903d624533c4a4",
+      "event_hash": "b33bd1b04eddf0e08b29437f1ba81872ad6be55f2d9c461991ea3b5f983727fa",
+      "state_digest": "be6bef91e3102bba1d64b32e749f136fcb0e96b49d820dffa74f62d6388ce863",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    },
+    {
+      "revision": 11,
+      "command_id": "demo-r011-synthetic-xu-lifecycle.complete",
+      "event_type": "lifecycle.complete",
+      "actor_id": "synthetic-xu",
+      "previous_hash": "b33bd1b04eddf0e08b29437f1ba81872ad6be55f2d9c461991ea3b5f983727fa",
+      "event_hash": "feec5d94c7b354800f0b3e6fbae5d4beebd0c16ef6ff8f3569f9f06ce671d6ba",
+      "state_digest": "0ef2a6d3ce632752f15597ffc3a285b366f4daa0c0af95a7208dda101ff7918f",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    },
+    {
+      "revision": 12,
+      "command_id": "demo-r012-synthetic-lu-lifecycle.complete",
+      "event_type": "lifecycle.complete",
+      "actor_id": "synthetic-lu",
+      "previous_hash": "feec5d94c7b354800f0b3e6fbae5d4beebd0c16ef6ff8f3569f9f06ce671d6ba",
+      "event_hash": "4968492ae05880e751dac093a104fc2b21bab5fa24f847ae669f655124b96c85",
+      "state_digest": "b6a7b0b6a297c1d5ea1273d12a0d57fa19bebe75d72a522645ee37318fcf9556",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    },
+    {
+      "revision": 13,
+      "command_id": "demo-r013-synthetic-xu-lifecycle.archive",
+      "event_type": "lifecycle.archive",
+      "actor_id": "synthetic-xu",
+      "previous_hash": "4968492ae05880e751dac093a104fc2b21bab5fa24f847ae669f655124b96c85",
+      "event_hash": "5ce89d6010b42f7d3ccee01b6c94871a0ad3bbab5daa83723df1a414321520f4",
+      "state_digest": "6f2f9bafc1c2e068cd6a18c6b0d2b4baa38bbec420067314733848c8828e8940",
+      "occurred_at": "2026-12-19T04:37:45+00:00"
+    }
+  ],
+  "history_count": 13,
+  "integrity": {
+    "ok": true,
+    "checked_revisions": 14,
+    "checked_events": 13,
+    "failures": []
+  }
+}

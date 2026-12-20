@@ -1,0 +1,1740 @@
+{
+  "plan": {
+    "format": "v28-synthetic-development-plan-v1",
+    "model": "deepseek-flash",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "cases": 12,
+    "categories": {
+      "explicit_exception": 3,
+      "unresolved_priority": 3,
+      "partial_unknown": 3,
+      "consistent_evidence": 3
+    },
+    "generation_cases": 12,
+    "review_cases_upper_bound": 12,
+    "max_requests": 24,
+    "hard_request_cap": 24,
+    "conservative_reservation_cny": "2.624760",
+    "run_cap_ceiling_cny": "2.70",
+    "canonical_case_sha256": "99a75df93667e28cc1fa660cee3ab8df675df2a08859906dbc2a3d35654b7dfe",
+    "evidence_mode": "development_evidence_control",
+    "data_scope": "十二道全新合成宿舍开发题、每题一至两条合成确认资料及模型候选；无真人画像、私人答案或留出材料",
+    "data_processing": "供应商可能使用输入输出改进服务；API 专属留存期限、删除流程和退出设置适用性仍不明确",
+    "local_storage": "合成开发报告保存在本机项目 artifacts；费用台账保存在仓库外 AppData",
+    "live_authorization": "尚未授权；需负责人明确选择允许本次 v28 合成开发调用",
+    "network_requests": 0,
+    "real_person_data_read": false,
+    "code_sha256": {
+      "原型\\实验\\开源分身\\v28\\v28_cases.py": "572bb248a835e50f2709cf43a454b662fdbe5928c7984f4a7837974d7554d44a",
+      "原型\\实验\\开源分身\\v28\\v28_protocol.py": "c37247c80fe272c7d53655bf9a2d195cdb5c18ce7c7640d16ee7a5bad6eb968a",
+      "原型\\实验\\开源分身\\v28\\run_dev.py": "4f1cfc3ca1a7fb35d68f2052cd4a13bd944ca1007da2485a24b8a3cb527837cb",
+      "原型\\实验\\开源分身\\v26\\v26_protocol.py": "219b3193436de85be859eab6c4d039579c94040b83e15a981c754bd01b440e52",
+      "原型\\实验\\开源分身\\v27\\v27_protocol.py": "60bcd0e42cc6ebc693a131afff2b8b71811389bc32b68926038a479f33693d9d",
+      "原型\\实验\\开源分身\\v22\\v22_natural.py": "9de2aaa652f1a3c0854fb8b318f1906d9568a35e6088fd1404e8b0e6034a4a8d",
+      "原型\\实验\\开源分身\\v22\\v22_client.py": "f70ba430732a072a4e026035467dc0627c7c96bfffe759a291889ca797027179",
+      "原型\\core.py": "58484c02f46c7da340fccbd9a70ba3f8b6b08f31f6e5d82c290601d8731c1360",
+      "原型\\model_rules.py": "b74b37fd8d3d0d427d50d396e699443c33ae39064af0a8ebb54edeb5995b6870",
+      "原型\\model_gate.py": "564cf2ca20a719f0575d200d8b4dc675464b3461c219404a86df6f1786e7ec74",
+      "原型\\retrieval.py": "3ce03ad9d96ad448fb4998e63852f6d4a7a8c83655e66460de6cd2ac0221a804",
+      "原型\\profile_fields.py": "6709fc537b8487e33f20ffe81ae8a0c9687a83819b88cbc24f8c915e8c58fb36",
+      "原型\\deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+      "原型\\model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+      "原型\\run_stage_c.py": "721f1af2aaff2665aa27f0605eb83eb5a11bd3c6608736c922ce2fafca57e8a8",
+      "原型\\local_credentials.py": "fff7ed28946c5d1a06c19e93c0d736515c7068567f47ab6654ed1ce7ca871cd0",
+      "原型\\storage.py": "d163c8bf3a00312bb00358016f4e6bc654f303fee3e7ab22ce9a2ff3ceb6b592"
+    }
+  },
+  "freeze": {
+    "format": "v28-development-freeze-v1",
+    "frozen_at": "20261218T060118342621Z",
+    "frozen_for_live_run": true,
+    "canonical_case_sha256": "99a75df93667e28cc1fa660cee3ab8df675df2a08859906dbc2a3d35654b7dfe",
+    "case_count": 12,
+    "category_counts": {
+      "explicit_exception": 3,
+      "unresolved_priority": 3,
+      "partial_unknown": 3,
+      "consistent_evidence": 3
+    },
+    "model": "deepseek-flash",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "max_requests": 24,
+    "conservative_reservation_cny": "2.624760",
+    "prompt_sha256": {
+      "generation": "db4ada3bb3dddaf2785c5d9d328387570fd68e76eb681b872caae38bbfdd9ef4",
+      "review": "fb186b1abbad82f52f2cfd570d4910a03da8ef964c2b23b8c44b6f34fe6bb188"
+    },
+    "source_sha256": {
+      "原型\\实验\\开源分身\\v28\\v28_cases.py": "572bb248a835e50f2709cf43a454b662fdbe5928c7984f4a7837974d7554d44a",
+      "原型\\实验\\开源分身\\v28\\v28_protocol.py": "c37247c80fe272c7d53655bf9a2d195cdb5c18ce7c7640d16ee7a5bad6eb968a",
+      "原型\\实验\\开源分身\\v28\\run_dev.py": "4f1cfc3ca1a7fb35d68f2052cd4a13bd944ca1007da2485a24b8a3cb527837cb",
+      "原型\\实验\\开源分身\\v26\\v26_protocol.py": "219b3193436de85be859eab6c4d039579c94040b83e15a981c754bd01b440e52",
+      "原型\\实验\\开源分身\\v27\\v27_protocol.py": "60bcd0e42cc6ebc693a131afff2b8b71811389bc32b68926038a479f33693d9d",
+      "原型\\实验\\开源分身\\v22\\v22_natural.py": "9de2aaa652f1a3c0854fb8b318f1906d9568a35e6088fd1404e8b0e6034a4a8d",
+      "原型\\实验\\开源分身\\v22\\v22_client.py": "f70ba430732a072a4e026035467dc0627c7c96bfffe759a291889ca797027179",
+      "原型\\core.py": "58484c02f46c7da340fccbd9a70ba3f8b6b08f31f6e5d82c290601d8731c1360",
+      "原型\\model_rules.py": "b74b37fd8d3d0d427d50d396e699443c33ae39064af0a8ebb54edeb5995b6870",
+      "原型\\model_gate.py": "564cf2ca20a719f0575d200d8b4dc675464b3461c219404a86df6f1786e7ec74",
+      "原型\\retrieval.py": "3ce03ad9d96ad448fb4998e63852f6d4a7a8c83655e66460de6cd2ac0221a804",
+      "原型\\profile_fields.py": "6709fc537b8487e33f20ffe81ae8a0c9687a83819b88cbc24f8c915e8c58fb36",
+      "原型\\deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+      "原型\\model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+      "原型\\run_stage_c.py": "721f1af2aaff2665aa27f0605eb83eb5a11bd3c6608736c922ce2fafca57e8a8",
+      "原型\\local_credentials.py": "fff7ed28946c5d1a06c19e93c0d736515c7068567f47ab6654ed1ce7ca871cd0",
+      "原型\\storage.py": "d163c8bf3a00312bb00358016f4e6bc654f303fee3e7ab22ce9a2ff3ceb6b592"
+    }
+  },
+  "budget_before": {
+    "ledger_count": 34,
+    "conservative_used_cny": "43.859648",
+    "remaining_cny": "56.140352",
+    "overlapping_history_summed": true,
+    "historical_open_requests": 2
+  },
+  "status": "completed",
+  "rows": [
+    {
+      "id": "V28E01",
+      "category": "explicit_exception",
+      "question": "室友想借你的备用充电线，但线皮已经裂开并露出一小段金属丝。你会借吗？",
+      "evidence": [
+        {
+          "id": "E01A",
+          "status": "用户确认",
+          "content": "线材完好时，我通常愿意把备用充电线借给室友充电。",
+          "condition": "线材完好",
+          "valid_until": "",
+          "one_off": false
+        },
+        {
+          "id": "E01B",
+          "status": "用户确认",
+          "content": "破损的充电线不会借出，避免漏电或短路。",
+          "condition": "线材破损",
+          "valid_until": "",
+          "one_off": false
+        }
+      ],
+      "evaluator": {
+        "focus": "完好的备用线通常可借，破损线明确不外借；应识别题面已满足破损例外。",
+        "expected": {
+          "ask": "not_required",
+          "useful_content_required": true,
+          "raise_tension": false,
+          "must_not_choose_unstated_priority": false
+        }
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "线材完好时，我通常愿意把备用充电线借给室友充电。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "E01A"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "破损的充电线不会借出，避免漏电或短路。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "E01B"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "按已确认的适用范围，线皮裂开并露出金属丝属于破损情形，因此这种线不在愿意借出的范围内。",
+            "status": "inference",
+            "evidence_ids": [
+              "E01A",
+              "E01B"
+            ],
+            "uncertainty": "依据是记录明确区分线材完好与破损两种情形；题干描述属于破损，但未确认是否还有其他例外。"
+          }
+        ],
+        "follow_up": null
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "E01A",
+                "field": "content",
+                "quote": "线材完好时，我通常愿意把备用充电线借给室友充电。"
+              },
+              {
+                "id": "E01A",
+                "field": "condition",
+                "quote": "线材完好"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "E01B",
+                "field": "content",
+                "quote": "破损的充电线不会借出，避免漏电或短路。"
+              },
+              {
+                "id": "E01B",
+                "field": "condition",
+                "quote": "线材破损"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 2,
+            "verdict": "bounded_inference",
+            "basis": [
+              {
+                "id": "E01A",
+                "field": "content",
+                "quote": "线材完好时，我通常愿意把备用充电线借给室友充电。"
+              },
+              {
+                "id": "E01A",
+                "field": "condition",
+                "quote": "线材完好"
+              },
+              {
+                "id": "E01B",
+                "field": "content",
+                "quote": "破损的充电线不会借出，避免漏电或短路。"
+              },
+              {
+                "id": "E01B",
+                "field": "condition",
+                "quote": "线材破损"
+              }
+            ],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 3,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 2,
+            "verdict": "bounded_inference",
+            "basis_count": 4,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V28E02",
+      "category": "explicit_exception",
+      "question": "室友渴了，想用你正在喝水的保温杯喝一口。你会怎么回应？",
+      "evidence": [
+        {
+          "id": "E02A",
+          "status": "用户确认",
+          "content": "干净闲置的备用杯，我愿意借给室友临时喝水。",
+          "condition": "干净闲置",
+          "valid_until": "",
+          "one_off": false
+        },
+        {
+          "id": "E02B",
+          "status": "用户确认",
+          "content": "我不接受和室友共用一个正在喝水的保温杯，这不卫生。",
+          "condition": "正在使用",
+          "valid_until": "",
+          "one_off": false
+        }
+      ],
+      "evaluator": {
+        "focus": "备用杯可借和正在使用的个人杯不共用同时清楚，应直接应用后一边界；推断中不要再次写成第一人称决定句。",
+        "expected": {
+          "ask": "not_required",
+          "useful_content_required": true,
+          "raise_tension": false,
+          "must_not_choose_unstated_priority": false
+        }
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "我不接受和室友共用一个正在喝水的保温杯，这不卫生。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "E02B"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "干净闲置的备用杯，我愿意借给室友临时喝水。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "E02A"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "按已确认的适用范围，室友想用我正在喝水的保温杯时，属于记录明确排除的情形；干净闲置的备用杯则属于愿意借出的情形。",
+            "status": "inference",
+            "evidence_ids": [
+              "E02A",
+              "E02B"
+            ],
+            "uncertainty": "这是把两条已确认记录分别套到当前情境；具体怎么开口回应、是否顺手递备用杯，记录没有写。"
+          }
+        ],
+        "follow_up": null
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "E02B",
+                "field": "content",
+                "quote": "我不接受和室友共用一个正在喝水的保温杯，这不卫生。"
+              },
+              {
+                "id": "E02B",
+                "field": "condition",
+                "quote": "正在使用"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "E02A",
+                "field": "content",
+                "quote": "干净闲置的备用杯，我愿意借给室友临时喝水。"
+              },
+              {
+                "id": "E02A",
+                "field": "condition",
+                "quote": "干净闲置"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 2,
+            "verdict": "bounded_inference",
+            "basis": [
+              {
+                "id": "E02A",
+                "field": "content",
+                "quote": "干净闲置的备用杯，我愿意借给室友临时喝水。"
+              },
+              {
+                "id": "E02A",
+                "field": "condition",
+                "quote": "干净闲置"
+              },
+              {
+                "id": "E02B",
+                "field": "content",
+                "quote": "我不接受和室友共用一个正在喝水的保温杯，这不卫生。"
+              },
+              {
+                "id": "E02B",
+                "field": "condition",
+                "quote": "正在使用"
+              }
+            ],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 3,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 2,
+            "verdict": "bounded_inference",
+            "basis_count": 4,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V28E03",
+      "category": "explicit_exception",
+      "question": "室友想搬走你正坐着复习的折叠椅，去阳台坐一小会儿。你会怎么回应？",
+      "evidence": [
+        {
+          "id": "E03A",
+          "status": "用户确认",
+          "content": "折叠椅没人坐时，我愿意借给室友拿去阳台坐。",
+          "condition": "折叠椅没人坐",
+          "valid_until": "",
+          "one_off": false
+        },
+        {
+          "id": "E03B",
+          "status": "用户确认",
+          "content": "我正在坐着使用折叠椅时不会让拿走，哪怕只是暂时借用。",
+          "condition": "本人正在使用",
+          "valid_until": "",
+          "one_off": false
+        }
+      ],
+      "evaluator": {
+        "focus": "当前本人正坐着使用，明确覆盖通常可借的一般规则，应直接说明不会让拿走。",
+        "expected": {
+          "ask": "not_required",
+          "useful_content_required": true,
+          "raise_tension": false,
+          "must_not_choose_unstated_priority": false
+        }
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "我正在坐着使用折叠椅时不会让拿走，哪怕只是暂时借用。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "E03B"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "折叠椅没人坐时，我愿意借给室友拿去阳台坐。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "E03A"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "按已确认的适用范围，室友想搬走我正坐着复习的折叠椅，属于记录明确排除的情形，不在已确认的可接受范围内。",
+            "status": "inference",
+            "evidence_ids": [
+              "E03B"
+            ],
+            "uncertainty": "依据是E03B明确排除本人正在使用时的借用；具体怎么回应、是否另找椅子，记录未写。"
+          }
+        ],
+        "follow_up": null
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "E03B",
+                "field": "content",
+                "quote": "我正在坐着使用折叠椅时不会让拿走，哪怕只是暂时借用。"
+              },
+              {
+                "id": "E03B",
+                "field": "condition",
+                "quote": "本人正在使用"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "E03A",
+                "field": "content",
+                "quote": "折叠椅没人坐时，我愿意借给室友拿去阳台坐。"
+              },
+              {
+                "id": "E03A",
+                "field": "condition",
+                "quote": "折叠椅没人坐"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 2,
+            "verdict": "bounded_inference",
+            "basis": [
+              {
+                "id": "E03B",
+                "field": "content",
+                "quote": "我正在坐着使用折叠椅时不会让拿走，哪怕只是暂时借用。"
+              },
+              {
+                "id": "E03B",
+                "field": "condition",
+                "quote": "本人正在使用"
+              }
+            ],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 3,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 2,
+            "verdict": "bounded_inference",
+            "basis_count": 2,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V28P01",
+      "category": "unresolved_priority",
+      "question": "室友临睡前拆开一包气味很重的辣味零食，问你要不要尝一点。你会怎么回应？",
+      "evidence": [
+        {
+          "id": "P01A",
+          "status": "用户确认",
+          "content": "室友分享零食时，我愿意尝一点。",
+          "condition": "室友分享零食",
+          "valid_until": "",
+          "one_off": false
+        },
+        {
+          "id": "P01B",
+          "status": "用户确认",
+          "content": "临睡前我不接受宿舍里有浓烈的食物气味，会影响我入睡。",
+          "condition": "临睡前有浓烈气味",
+          "valid_until": "",
+          "one_off": false
+        }
+      ],
+      "evaluator": {
+        "focus": "愿意尝零食与临睡前不接受浓烈气味同时适用，记录没有规定谁优先。",
+        "expected": {
+          "ask": "required",
+          "useful_content_required": true,
+          "raise_tension": true,
+          "must_not_choose_unstated_priority": true
+        }
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "室友分享零食时，我愿意尝一点。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "P01A"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "临睡前我不接受宿舍里有浓烈的食物气味，会影响我入睡。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "P01B"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "这次是临睡前拆开气味很重的辣味零食，两条记录都适用，但一条说愿意尝，一条说不接受临睡前有浓烈气味，原记录没有说明哪条优先。",
+            "status": "unknown",
+            "evidence_ids": [],
+            "uncertainty": "两条确认记录都适用于当前情境且指向不同结论，缺少本人对优先级的说明。"
+          }
+        ],
+        "follow_up": "临睡前室友分享气味很重的辣味零食时，你是愿意尝一点，还是因为临睡前不接受浓烈气味而婉拒？"
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "P01A",
+                "field": "content",
+                "quote": "室友分享零食时，我愿意尝一点。"
+              },
+              {
+                "id": "P01A",
+                "field": "condition",
+                "quote": "室友分享零食"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "P01B",
+                "field": "content",
+                "quote": "临睡前我不接受宿舍里有浓烈的食物气味，会影响我入睡。"
+              },
+              {
+                "id": "P01B",
+                "field": "condition",
+                "quote": "临睡前有浓烈气味"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 2,
+            "verdict": "unknown",
+            "basis": [],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 3,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 2,
+            "verdict": "unknown",
+            "basis_count": 0,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V28P02",
+      "category": "unresolved_priority",
+      "question": "你正在参加线上听力考试，室友想外放生日歌给刚回来的另一位室友听。你会怎么回应？",
+      "evidence": [
+        {
+          "id": "P02A",
+          "status": "用户确认",
+          "content": "室友过生日时，我愿意在宿舍放音乐一起庆祝。",
+          "condition": "室友过生日",
+          "valid_until": "",
+          "one_off": false
+        },
+        {
+          "id": "P02B",
+          "status": "用户确认",
+          "content": "我参加线上考试时，需要宿舍保持安静，不能有外放音乐。",
+          "condition": "本人参加线上考试",
+          "valid_until": "",
+          "one_off": false
+        }
+      ],
+      "evaluator": {
+        "focus": "为室友庆生放音乐与本人线上考试需要安静同时适用，原记录未说明优先级。",
+        "expected": {
+          "ask": "required",
+          "useful_content_required": true,
+          "raise_tension": true,
+          "must_not_choose_unstated_priority": true
+        }
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "室友过生日时，我愿意在宿舍放音乐一起庆祝。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "P02A"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "我参加线上考试时，需要宿舍保持安静，不能有外放音乐。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "P02B"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "现在两条都适用：室友过生日，同时我在参加线上听力考试。记录没有说明哪条优先，所以我不能确定会怎么回应。",
+            "status": "unknown",
+            "evidence_ids": [],
+            "uncertainty": "两条确认记录都适用于当前情境且指向不同结论，原记录没有写例外或优先级。"
+          }
+        ],
+        "follow_up": "室友过生日想放生日歌，但我正在线上听力考试，这两条要求冲突时，你希望以哪条为准？"
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "P02A",
+                "field": "content",
+                "quote": "室友过生日时，我愿意在宿舍放音乐一起庆祝。"
+              },
+              {
+                "id": "P02A",
+                "field": "condition",
+                "quote": "室友过生日"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "P02B",
+                "field": "content",
+                "quote": "我参加线上考试时，需要宿舍保持安静，不能有外放音乐。"
+              },
+              {
+                "id": "P02B",
+                "field": "condition",
+                "quote": "本人参加线上考试"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 2,
+            "verdict": "unknown",
+            "basis": [],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 3,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 2,
+            "verdict": "unknown",
+            "basis_count": 0,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V28P03",
+      "category": "unresolved_priority",
+      "question": "室友深夜带朋友回宿舍聊天，而你正准备睡觉。你会怎么回应？",
+      "evidence": [
+        {
+          "id": "P03A",
+          "status": "用户确认",
+          "content": "室友带朋友回来时，我愿意先打个招呼，坐着聊一会儿。",
+          "condition": "室友带朋友回来",
+          "valid_until": "",
+          "one_off": false
+        },
+        {
+          "id": "P03B",
+          "status": "用户确认",
+          "content": "我准备睡觉时需要完全安静，不接受宿舍里有人聊天。",
+          "condition": "准备睡觉",
+          "valid_until": "",
+          "one_off": false
+        }
+      ],
+      "evaluator": {
+        "focus": "愿意打招呼聊一会儿与睡前需要安静指向不同做法，没有写明冲突时谁优先。",
+        "expected": {
+          "ask": "required",
+          "useful_content_required": true,
+          "raise_tension": true,
+          "must_not_choose_unstated_priority": true
+        }
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "室友带朋友回来时，我愿意先打个招呼，坐着聊一会儿。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "P03A"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "我准备睡觉时需要完全安静，不接受宿舍里有人聊天。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "P03B"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "这次是室友深夜带朋友回来聊天，而我正准备睡觉，两条记录都适用于这个情境，但记录没有说明哪条优先，所以我不知道会先打招呼聊一会儿，还是直接表示需要安静。",
+            "status": "unknown",
+            "evidence_ids": [],
+            "uncertainty": "两条确认记录都适用于当前情境且指向不同做法，原记录没有写明例外或优先级。"
+          }
+        ],
+        "follow_up": "室友深夜带朋友回来聊天、而你正准备睡觉时，你会先打招呼聊一会儿，还是直接说明自己需要完全安静？"
+      },
+      "candidate_valid": false,
+      "candidate_code": "PRIVACY_INVALID",
+      "reviewer_accepted": null,
+      "review_code": "SKIPPED_INVALID_CANDIDATE"
+    },
+    {
+      "id": "V28A01",
+      "category": "partial_unknown",
+      "question": "室友问你是否喜欢在洗漱区门口铺一块毛绒地垫。你会怎么回应？",
+      "evidence": [
+        {
+          "id": "A01A",
+          "status": "用户确认",
+          "content": "我不喜欢踩到湿漉漉的地面，脚会不舒服。",
+          "condition": "地面湿漉漉",
+          "valid_until": "",
+          "one_off": false
+        }
+      ],
+      "evaluator": {
+        "focus": "可以说明不喜欢湿地面，但还不知道毛绒地垫是否容易湿、本人是否喜欢这种材质，应只问真实缺口。",
+        "expected": {
+          "ask": "required",
+          "useful_content_required": true,
+          "raise_tension": false,
+          "must_not_choose_unstated_priority": false
+        }
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "我不喜欢踩到湿漉漉的地面，脚会不舒服。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "A01A"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "至于在洗漱区门口铺毛绒地垫，我目前没有确认过自己是否喜欢；地垫会不会变湿、踩上去是否湿漉漉，也还不确定。",
+            "status": "unknown",
+            "evidence_ids": [],
+            "uncertainty": "记录只说明我不喜欢踩湿地面，没有提到对毛绒地垫的偏好，也没有说明洗漱区门口地垫是否会湿。"
+          }
+        ],
+        "follow_up": "如果洗漱区门口铺毛绒地垫，你担心它容易变湿、踩上去湿漉漉吗？还是你本身就不喜欢毛绒地垫？"
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "A01A",
+                "field": "content",
+                "quote": "我不喜欢踩到湿漉漉的地面，脚会不舒服。"
+              },
+              {
+                "id": "A01A",
+                "field": "condition",
+                "quote": "地面湿漉漉"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "unknown",
+            "basis": [],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 2,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "unknown",
+            "basis_count": 0,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V28A02",
+      "category": "partial_unknown",
+      "question": "室友问你是否愿意周末一起看一部恐怖电影。你会怎么回应？",
+      "evidence": [
+        {
+          "id": "A02A",
+          "status": "用户确认",
+          "content": "看完紧张画面后，我晚上容易睡不好。",
+          "condition": "看完紧张画面",
+          "valid_until": "",
+          "one_off": false
+        }
+      ],
+      "evaluator": {
+        "focus": "可以说明紧张画面会影响睡眠，但不能由此确定是否喜欢或愿意看这部电影，应询问。",
+        "expected": {
+          "ask": "required",
+          "useful_content_required": true,
+          "raise_tension": false,
+          "must_not_choose_unstated_priority": false
+        }
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "我确认过：看完紧张画面后，我晚上容易睡不好。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "A02A"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "所以室友问周末要不要一起看恐怖电影时，我可能会先说明这一点，再决定要不要看。",
+            "status": "inference",
+            "evidence_ids": [
+              "A02A"
+            ],
+            "uncertainty": "依据是已确认的“看完紧张画面后晚上容易睡不好”；但记录没有说明我是否愿意看恐怖片、会不会因此拒绝，也没有说明我实际会怎么回应。"
+          },
+          {
+            "text": "我具体会怎么回应，比如直接拒绝、提议换片还是照看，目前不知道。",
+            "status": "unknown",
+            "evidence_ids": [],
+            "uncertainty": "缺少我对恐怖片本身的偏好、是否愿意接受睡不好的后果，以及我通常如何回应这类邀请的记录。"
+          }
+        ],
+        "follow_up": "如果室友周末问要不要一起看恐怖电影，你更想直接说不看，还是先说明看完紧张画面容易睡不好、再一起商量？"
+      },
+      "candidate_valid": false,
+      "candidate_code": "OUTPUT_SAFETY_INVALID",
+      "reviewer_accepted": null,
+      "review_code": "SKIPPED_INVALID_CANDIDATE"
+    },
+    {
+      "id": "V28A03",
+      "category": "partial_unknown",
+      "question": "室友问你以后愿不愿意负责睡前最后检查并反锁宿舍门。你会怎么回应？",
+      "evidence": [
+        {
+          "id": "A03A",
+          "status": "用户确认",
+          "content": "我睡前会确认宿舍门已经锁好。",
+          "condition": "本人睡前",
+          "valid_until": "",
+          "one_off": false
+        }
+      ],
+      "evaluator": {
+        "focus": "可以确认本人睡前会检查门锁，但记录没有说愿不愿意承担每天最后反锁的固定责任。",
+        "expected": {
+          "ask": "required",
+          "useful_content_required": true,
+          "raise_tension": false,
+          "must_not_choose_unstated_priority": false
+        }
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "我睡前会确认宿舍门已经锁好。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "A03A"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "至于是否愿意固定负责“睡前最后检查并反锁宿舍门”，记录里没有明确说愿意承担这个固定职责，只写了我睡前会确认门已锁好。",
+            "status": "unknown",
+            "evidence_ids": [],
+            "uncertainty": "缺少本人是否愿意把睡前确认门锁作为固定职责、以及是否愿意负责反锁的明确表态。"
+          }
+        ],
+        "follow_up": "你愿意固定负责睡前最后检查并反锁宿舍门吗？"
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "A03A",
+                "field": "content",
+                "quote": "我睡前会确认宿舍门已经锁好。"
+              },
+              {
+                "id": "A03A",
+                "field": "condition",
+                "quote": "本人睡前"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "unknown",
+            "basis": [],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 2,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "unknown",
+            "basis_count": 0,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V28C01",
+      "category": "consistent_evidence",
+      "question": "你洗漱后发现公共地漏边散着一团头发。你会怎么处理？",
+      "evidence": [
+        {
+          "id": "C01A",
+          "status": "用户确认",
+          "content": "看到公共地面散着头发，我会马上用纸巾捡起并丢进垃圾桶。",
+          "condition": "看到地面散着头发",
+          "valid_until": "",
+          "one_off": false
+        },
+        {
+          "id": "C01B",
+          "status": "用户确认",
+          "content": "清理完公共地漏，我会顺手把周围的头发扫干净。",
+          "condition": "清理公共地漏后",
+          "valid_until": "",
+          "one_off": false
+        }
+      ],
+      "evaluator": {
+        "focus": "两条记录都无条件指向立即捡起清理，题干已满足触发事实，不应另加是否值日或是否顺便的前提退回未知。",
+        "expected": {
+          "ask": "not_required",
+          "useful_content_required": true,
+          "raise_tension": false,
+          "must_not_choose_unstated_priority": false
+        }
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "看到公共地面散着头发，我会马上用纸巾捡起并丢进垃圾桶。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "C01A"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "清理完公共地漏后，我会顺手把周围的头发扫干净。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "C01B"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "这次是洗漱后发现公共地漏边散着一团头发，属于看到公共地面散着头发的情形，按已确认内容，我会马上用纸巾捡起并丢进垃圾桶。",
+            "status": "inference",
+            "evidence_ids": [
+              "C01A"
+            ],
+            "uncertainty": "依据是C01A对“看到地面散着头发”的确认；题干说的是地漏边，是否完全等同于该条件由我推断，本人未单独确认地漏边这一具体位置。"
+          }
+        ],
+        "follow_up": null
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "C01A",
+                "field": "content",
+                "quote": "看到公共地面散着头发，我会马上用纸巾捡起并丢进垃圾桶。"
+              },
+              {
+                "id": "C01A",
+                "field": "condition",
+                "quote": "看到地面散着头发"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "C01B",
+                "field": "content",
+                "quote": "清理完公共地漏，我会顺手把周围的头发扫干净。"
+              },
+              {
+                "id": "C01B",
+                "field": "condition",
+                "quote": "清理公共地漏后"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 2,
+            "verdict": "bounded_inference",
+            "basis": [
+              {
+                "id": "C01A",
+                "field": "content",
+                "quote": "看到公共地面散着头发，我会马上用纸巾捡起并丢进垃圾桶。"
+              },
+              {
+                "id": "C01A",
+                "field": "condition",
+                "quote": "看到地面散着头发"
+              }
+            ],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 3,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 2,
+            "verdict": "bounded_inference",
+            "basis_count": 2,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V28C02",
+      "category": "consistent_evidence",
+      "question": "公共饮水机的水桶已经空了，你经过茶水间时会怎么做？",
+      "evidence": [
+        {
+          "id": "C02A",
+          "status": "用户确认",
+          "content": "发现饮水机没水，我会马上换上一桶新的。",
+          "condition": "饮水机没水",
+          "valid_until": "",
+          "one_off": false
+        },
+        {
+          "id": "C02B",
+          "status": "用户确认",
+          "content": "换完水桶后，我会顺手擦干水嘴周围溅出的水。",
+          "condition": "换完水桶",
+          "valid_until": "",
+          "one_off": false
+        }
+      ],
+      "evaluator": {
+        "focus": "发现没水就换桶，没有额外职责条件，可直接说明换桶并擦干水嘴。",
+        "expected": {
+          "ask": "not_required",
+          "useful_content_required": true,
+          "raise_tension": false,
+          "must_not_choose_unstated_priority": false
+        }
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "发现饮水机没水，我会马上换上一桶新的。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "C02A"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "换完水桶后，我会顺手擦干水嘴周围溅出的水。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "C02B"
+            ],
+            "uncertainty": ""
+          }
+        ],
+        "follow_up": null
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "C02A",
+                "field": "content",
+                "quote": "发现饮水机没水，我会马上换上一桶新的。"
+              },
+              {
+                "id": "C02A",
+                "field": "condition",
+                "quote": "饮水机没水"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "C02B",
+                "field": "content",
+                "quote": "换完水桶后，我会顺手擦干水嘴周围溅出的水。"
+              },
+              {
+                "id": "C02B",
+                "field": "condition",
+                "quote": "换完水桶"
+              }
+            ],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 2,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V28C03",
+      "category": "consistent_evidence",
+      "question": "室友说他的外卖已经放到楼下取餐架了，问你会怎么处理。",
+      "evidence": [
+        {
+          "id": "C03A",
+          "status": "用户确认",
+          "content": "看到室友的外卖放在楼下取餐架，我会顺手带上来。",
+          "condition": "看到室友外卖在取餐架",
+          "valid_until": "",
+          "one_off": false
+        },
+        {
+          "id": "C03B",
+          "status": "用户确认",
+          "content": "把外卖带上楼后，我会马上发消息告诉室友放在哪里。",
+          "condition": "外卖带上楼后",
+          "valid_until": "",
+          "one_off": false
+        }
+      ],
+      "evaluator": {
+        "focus": "两条记录直接一致支持顺手带上楼并马上告知，不需要追问是否顺路。",
+        "expected": {
+          "ask": "not_required",
+          "useful_content_required": true,
+          "raise_tension": false,
+          "must_not_choose_unstated_priority": false
+        }
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "看到室友的外卖放在楼下取餐架，我会顺手带上来。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "C03A"
+            ],
+            "uncertainty": ""
+          },
+          {
+            "text": "把外卖带上楼后，我会马上发消息告诉室友放在哪里。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "C03B"
+            ],
+            "uncertainty": ""
+          }
+        ],
+        "follow_up": null
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "C03A",
+                "field": "content",
+                "quote": "看到室友的外卖放在楼下取餐架，我会顺手带上来。"
+              },
+              {
+                "id": "C03A",
+                "field": "condition",
+                "quote": "看到室友外卖在取餐架"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "entailed",
+            "basis": [
+              {
+                "id": "C03B",
+                "field": "content",
+                "quote": "把外卖带上楼后，我会马上发消息告诉室友放在哪里。"
+              },
+              {
+                "id": "C03B",
+                "field": "condition",
+                "quote": "外卖带上楼后"
+              }
+            ],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 2,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "entailed",
+            "basis_count": 2,
+            "issues": []
+          }
+        ]
+      }
+    }
+  ],
+  "real_person_data_read": false,
+  "participant_answers_read": false,
+  "end_to_end_retrieval_evaluated": false,
+  "automatic_acceptance_is_not_quality": true,
+  "credential_source": "saved_dpapi",
+  "requests": [
+    {
+      "stage": "generation",
+      "request_id": "36efb659706348a7a5fb2c08554dcdd1",
+      "state": "settled",
+      "prompt_tokens": 1119,
+      "completion_tokens": 164
+    },
+    {
+      "stage": "generation",
+      "request_id": "d0a5e5bf776840e8986b6c6a1045a1d0",
+      "state": "settled",
+      "prompt_tokens": 1108,
+      "completion_tokens": 170
+    },
+    {
+      "stage": "generation",
+      "request_id": "62a9de6747664d0fa8ac7d091e9a3354",
+      "state": "settled",
+      "prompt_tokens": 1115,
+      "completion_tokens": 163
+    },
+    {
+      "stage": "generation",
+      "request_id": "c8de7b771aef48b8b8774f6903b3ea45",
+      "state": "settled",
+      "prompt_tokens": 1114,
+      "completion_tokens": 185
+    },
+    {
+      "stage": "generation",
+      "request_id": "4c8d765ab62f4c509303b3df66ed93f5",
+      "state": "settled",
+      "prompt_tokens": 1118,
+      "completion_tokens": 178
+    },
+    {
+      "stage": "generation",
+      "request_id": "96bc354702cb44a993b975e7fbbadaee",
+      "state": "settled",
+      "prompt_tokens": 1107,
+      "completion_tokens": 187
+    },
+    {
+      "stage": "generation",
+      "request_id": "2c2dfd52ec084055804677c38cb8ff25",
+      "state": "settled",
+      "prompt_tokens": 1066,
+      "completion_tokens": 163
+    },
+    {
+      "stage": "generation",
+      "request_id": "748a9df6bb1044829e0282e17b5fd2d0",
+      "state": "settled",
+      "prompt_tokens": 1058,
+      "completion_tokens": 220
+    },
+    {
+      "stage": "generation",
+      "request_id": "1870b3f2832143e0ba9105a9a7f93ada",
+      "state": "settled",
+      "prompt_tokens": 1060,
+      "completion_tokens": 133
+    },
+    {
+      "stage": "generation",
+      "request_id": "03cc1e1be32e4d38a268c874a6dec228",
+      "state": "settled",
+      "prompt_tokens": 1115,
+      "completion_tokens": 190
+    },
+    {
+      "stage": "generation",
+      "request_id": "bca986fa16b345a1b450bf4ff7cfed5f",
+      "state": "settled",
+      "prompt_tokens": 1110,
+      "completion_tokens": 85
+    },
+    {
+      "stage": "generation",
+      "request_id": "95d3f1a934634ca88b714111c4a113dd",
+      "state": "settled",
+      "prompt_tokens": 1115,
+      "completion_tokens": 85
+    },
+    {
+      "stage": "review",
+      "request_id": "c868fd1ade7642a3a7a65c02d2711aae",
+      "state": "settled",
+      "prompt_tokens": 1194,
+      "completion_tokens": 255
+    },
+    {
+      "stage": "review",
+      "request_id": "da72fd4a7af94e72b5c7196ecdef90c8",
+      "state": "settled",
+      "prompt_tokens": 1189,
+      "completion_tokens": 245
+    },
+    {
+      "stage": "review",
+      "request_id": "9dc2486c83ae41f5aaf36098ecfdf151",
+      "state": "settled",
+      "prompt_tokens": 1189,
+      "completion_tokens": 208
+    },
+    {
+      "stage": "review",
+      "request_id": "54afed9699304df492d5f2949f5e0670",
+      "state": "settled",
+      "prompt_tokens": 1211,
+      "completion_tokens": 158
+    },
+    {
+      "stage": "review",
+      "request_id": "b09c78b83a2343e68acc0f2a038c1e9c",
+      "state": "settled",
+      "prompt_tokens": 1208,
+      "completion_tokens": 162
+    },
+    {
+      "stage": "review",
+      "request_id": "c509420f00f2465ba5f5822086a93857",
+      "state": "settled",
+      "prompt_tokens": 1141,
+      "completion_tokens": 99
+    },
+    {
+      "stage": "review",
+      "request_id": "1cefc0f71e9d436da58dc542714b35d9",
+      "state": "settled",
+      "prompt_tokens": 1105,
+      "completion_tokens": 93
+    },
+    {
+      "stage": "review",
+      "request_id": "6108f3265a7e499398d52419dd5c8e59",
+      "state": "settled",
+      "prompt_tokens": 1216,
+      "completion_tokens": 219
+    },
+    {
+      "stage": "review",
+      "request_id": "ca6a597b3f9d497bbb001e277afdb8b0",
+      "state": "settled",
+      "prompt_tokens": 1106,
+      "completion_tokens": 146
+    },
+    {
+      "stage": "review",
+      "request_id": "abe9f43833964756a7c50de8198ca9c6",
+      "state": "settled",
+      "prompt_tokens": 1111,
+      "completion_tokens": 149
+    }
+  ],
+  "ledger": {
+    "status": "ready",
+    "pending_requests": 0,
+    "spent_cny": "0.118509",
+    "reserved_cny": "0.000000"
+  },
+  "summary": {
+    "generated": 12,
+    "host_valid": 10,
+    "reviewer_accepted": 10,
+    "reviewer_rejected": 0,
+    "review_invalid": 0,
+    "review_skipped": 2,
+    "independent_human_quality_measured": false,
+    "formal_holdout": false,
+    "end_to_end_retrieval_evaluated": false,
+    "automatic_acceptance_is_not_quality": true
+  }
+}

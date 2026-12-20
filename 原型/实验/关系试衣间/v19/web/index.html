@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>关系试衣间 · 类型化个人表达与自主生活时间线</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/lucide.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="关系试衣间首页">
+      <span class="brand-mark" aria-hidden="true"><i data-lucide="door-open"></i></span>
+      <span>
+        <strong>关系试衣间</strong>
+        <small>类型化个人表达与 v38 复核 · v19</small>
+      </span>
+    </a>
+    <div class="topbar-meta">
+      <span class="offline-badge"><i data-lucide="shield-check"></i>离线合成</span>
+      <span class="local-badge">仅本机</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="launch-view" class="launch-view" aria-labelledby="launch-title">
+      <div class="launch-copy">
+        <p class="eyebrow">大学宿舍 · 五天连续生活</p>
+        <h1 id="launch-title">一次启动，看看日程变化时 Agent 会主动怎样调整。</h1>
+        <p class="launch-lead">两位 Agent 每天自主选择晚间计划。遇到临时改期，唐遥会结合自己的画像、记忆与室友已经公开的计划，主动改方式、提出有边界的备选或保留原计划；当天决定写回当日计划，晚间只观察它怎样兑现。重复冲突升级与可逆模拟退出仍然保留。</p>
+        <label class="scenario-picker" for="scenario-select">
+          <span>本次外部日程变化</span>
+          <select id="scenario-select">
+            <option value="discussion-delay-40">讨论延后 40 分钟 · 中等</option>
+            <option value="rehearsal-delay-80">排练改线上并延后 · 高</option>
+            <option value="peer-feedback-short-20">互评缩短为 20 分钟 · 低</option>
+            <option value="defense-rehearsal-delay-70">个人预演延后 · 本人高度重视</option>
+          </select>
+        </label>
+        <button id="start-button" class="primary-button" type="button">
+          <i data-lucide="play"></i>
+          <span>开始模拟</span>
+        </button>
+        <p id="launch-status" class="launch-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="scene-board" aria-label="模拟设定">
+        <div class="scene-heading">
+          <div>
+            <p class="eyebrow">本轮设定</p>
+            <h2>共同寝室 · 5 天</h2>
+          </div>
+          <span class="scene-clock"><i data-lucide="clock-3"></i>自动结束</span>
+        </div>
+        <div class="people-row">
+          <article class="person">
+            <span class="avatar avatar-shen" aria-hidden="true">沈</span>
+            <div>
+              <strong>沈宁</strong>
+              <small>合成人物 · 私人 Agent</small>
+            </div>
+          </article>
+          <div class="connection" aria-hidden="true"><span></span><i data-lucide="repeat-2"></i><span></span></div>
+          <article class="person">
+            <span class="avatar avatar-tang" aria-hidden="true">唐</span>
+            <div>
+              <strong>唐遥</strong>
+              <small>合成人物 · 私人 Agent</small>
+            </div>
+          </article>
+        </div>
+        <dl class="scene-facts">
+          <div><dt>运行方式</dt><dd>机制决定 + 类型化表达</dd></div>
+          <div><dt>结束条件</dt><dd>模拟时长到达</dd></div>
+          <div><dt>外部模型</dt><dd>0 次调用</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="run-view" class="run-view" hidden aria-labelledby="run-title">
+      <div class="run-header">
+        <div>
+          <div class="run-kicker">
+            <span class="synthetic-pill">合成机制原型</span>
+            <span id="branch-label" class="branch-pill" hidden>对比分支</span>
+          </div>
+          <h1 id="run-title">自主生活时间线</h1>
+          <p id="run-period" class="run-period"></p>
+        </div>
+        <div class="run-actions">
+          <button id="back-root" class="secondary-button" type="button" hidden><i data-lucide="undo-2"></i>返回原轨迹</button>
+          <button id="new-run" class="secondary-button" type="button"><i data-lucide="rotate-ccw"></i>重新运行</button>
+        </div>
+      </div>
+
+      <section class="outcome-hero" aria-labelledby="outcome-headline">
+        <div class="outcome-main">
+          <p class="eyebrow">整体成果</p>
+          <h2 id="outcome-headline"></h2>
+          <p id="outcome-overview"></p>
+          <div id="plan-mix" class="plan-mix" aria-label="唐遥五天的晚间计划分布"></div>
+        </div>
+        <div id="stats-grid" class="stats-grid"></div>
+      </section>
+
+      <div class="view-toolbar">
+        <div class="segment" role="group" aria-label="详情层级">
+          <button id="mode-simple" class="segment-button is-active" type="button" aria-pressed="true"><i data-lucide="list"></i>简明成果</button>
+          <button id="mode-owner" class="segment-button" type="button" aria-pressed="false"><i data-lucide="scan-text"></i>负责人详情</button>
+        </div>
+        <p id="mode-note" class="mode-note"></p>
+      </div>
+
+      <div class="run-layout">
+        <section class="timeline-section" aria-labelledby="timeline-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">发生了什么</p>
+              <h2 id="timeline-heading">时间线</h2>
+            </div>
+            <span id="trace-digest" class="digest" title="保存轨迹的 SHA-256"></span>
+          </div>
+          <div id="timeline" class="timeline"></div>
+        </section>
+
+        <aside class="result-sidebar" aria-label="模拟结果">
+          <section class="result-panel">
+            <div class="panel-title"><i data-lucide="handshake"></i><h2>模拟内形成</h2><span id="arrangement-count"></span></div>
+            <div id="arrangements"></div>
+          </section>
+          <section class="result-panel proactive-panel">
+            <div class="panel-title"><i data-lucide="calendar-clock"></i><h2>主动改期与备选</h2><span id="proactive-count"></span></div>
+            <div id="proactive-activity"></div>
+          </section>
+          <section class="result-panel escalation-panel">
+            <div class="panel-title"><i data-lucide="shield-alert"></i><h2>升级与保护性退出</h2><span id="escalation-count"></span></div>
+            <div id="escalation"></div>
+          </section>
+          <section class="result-panel pending-panel">
+            <div class="panel-title"><i data-lucide="user-round-check"></i><h2>运行后待本人确认</h2><span id="pending-count"></span></div>
+            <div id="pending-human"></div>
+          </section>
+          <section class="result-panel">
+            <div class="panel-title"><i data-lucide="circle-dashed"></i><h2>仍开放</h2><span id="open-count"></span></div>
+            <div id="open-items"></div>
+          </section>
+          <p id="reality-boundary" class="boundary-note"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

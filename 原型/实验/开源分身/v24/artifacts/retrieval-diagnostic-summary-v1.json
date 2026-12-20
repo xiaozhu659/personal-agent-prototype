@@ -1,0 +1,165 @@
+{
+  "format": "v24-retrieval-diagnostic-summary-v1",
+  "api_requests": 0,
+  "same_inputs_verified": {
+    "question_bundle": true,
+    "profile": true,
+    "profile_path": true,
+    "code_sha256": true,
+    "all_payloads_equal": true
+  },
+  "live_preparation_sha256": "394f2a01005d2f4e67f3d345b1dd43182d62d43349a9511e7df34a762eb4a712",
+  "retrieval_preparation_sha256": "9e5a5f786ffed4a9b33922acd9c8372924a7486d5c76f7d6c676259b41f60931",
+  "model_report_sha256": "5398e20e5ea4dd522cee124a49d1f62dc88420a4cd6b7414a8f7516ecf0f8779",
+  "scope": "Diagnostic overlap with manually selected relevant background, not exhaustive gold evidence or retrieval accuracy. No generated answers from retrieved evidence.",
+  "summary": {
+    "questions": 12,
+    "all_background_found": 1,
+    "at_least_one_background_found": 8,
+    "empty_top3": 2,
+    "background_occurrences": 25,
+    "matched_background_occurrences": 9,
+    "missing_background_occurrences": 16,
+    "other_selected_occurrences": 20,
+    "missing_background_stages": {
+      "applicability_gate": 10,
+      "support_rerank": 1,
+      "embedding_recall": 4,
+      "accepted": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "V24D01",
+      "selected_background_count": 2,
+      "retrieved_top3_count": 3,
+      "matched_background_count": 1,
+      "missing_background_count": 1,
+      "other_selected_count": 2,
+      "missing_background_stages": {
+        "applicability_gate": 1
+      }
+    },
+    {
+      "id": "V24D02",
+      "selected_background_count": 2,
+      "retrieved_top3_count": 2,
+      "matched_background_count": 0,
+      "missing_background_count": 2,
+      "other_selected_count": 2,
+      "missing_background_stages": {
+        "applicability_gate": 2
+      }
+    },
+    {
+      "id": "V24D03",
+      "selected_background_count": 2,
+      "retrieved_top3_count": 3,
+      "matched_background_count": 1,
+      "missing_background_count": 1,
+      "other_selected_count": 2,
+      "missing_background_stages": {
+        "support_rerank": 1
+      }
+    },
+    {
+      "id": "V24D04",
+      "selected_background_count": 3,
+      "retrieved_top3_count": 3,
+      "matched_background_count": 2,
+      "missing_background_count": 1,
+      "other_selected_count": 1,
+      "missing_background_stages": {
+        "embedding_recall": 1
+      }
+    },
+    {
+      "id": "V24D05",
+      "selected_background_count": 3,
+      "retrieved_top3_count": 3,
+      "matched_background_count": 1,
+      "missing_background_count": 2,
+      "other_selected_count": 2,
+      "missing_background_stages": {
+        "applicability_gate": 2
+      }
+    },
+    {
+      "id": "V24D06",
+      "selected_background_count": 2,
+      "retrieved_top3_count": 3,
+      "matched_background_count": 1,
+      "missing_background_count": 1,
+      "other_selected_count": 2,
+      "missing_background_stages": {
+        "embedding_recall": 1
+      }
+    },
+    {
+      "id": "V24D07",
+      "selected_background_count": 1,
+      "retrieved_top3_count": 3,
+      "matched_background_count": 1,
+      "missing_background_count": 0,
+      "other_selected_count": 2,
+      "missing_background_stages": {}
+    },
+    {
+      "id": "V24D08",
+      "selected_background_count": 3,
+      "retrieved_top3_count": 3,
+      "matched_background_count": 1,
+      "missing_background_count": 2,
+      "other_selected_count": 2,
+      "missing_background_stages": {
+        "applicability_gate": 1,
+        "embedding_recall": 1
+      }
+    },
+    {
+      "id": "V24D09",
+      "selected_background_count": 2,
+      "retrieved_top3_count": 3,
+      "matched_background_count": 0,
+      "missing_background_count": 2,
+      "other_selected_count": 3,
+      "missing_background_stages": {
+        "embedding_recall": 1,
+        "applicability_gate": 1
+      }
+    },
+    {
+      "id": "V24D10",
+      "selected_background_count": 1,
+      "retrieved_top3_count": 0,
+      "matched_background_count": 0,
+      "missing_background_count": 1,
+      "other_selected_count": 0,
+      "missing_background_stages": {
+        "applicability_gate": 1
+      }
+    },
+    {
+      "id": "V24D11",
+      "selected_background_count": 2,
+      "retrieved_top3_count": 3,
+      "matched_background_count": 1,
+      "missing_background_count": 1,
+      "other_selected_count": 2,
+      "missing_background_stages": {
+        "accepted": 1
+      }
+    },
+    {
+      "id": "V24D12",
+      "selected_background_count": 2,
+      "retrieved_top3_count": 0,
+      "matched_background_count": 0,
+      "missing_background_count": 2,
+      "other_selected_count": 0,
+      "missing_background_stages": {
+        "applicability_gate": 2
+      }
+    }
+  ]
+}

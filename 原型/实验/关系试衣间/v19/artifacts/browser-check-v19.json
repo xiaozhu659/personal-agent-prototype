@@ -1,0 +1,27 @@
+{
+  "schema": "relationship-fitting-room-v19-browser-check-v1",
+  "base": "http://127.0.0.1:8787",
+  "view": "owner-detail",
+  "expanded_node_id": "N06",
+  "mobile": {
+    "reported_viewport_width": 390,
+    "inner_width": 390,
+    "document_client_width": 375,
+    "document_scroll_width": 375,
+    "horizontal_overflow": false,
+    "visible_controls_outside_viewport": 0,
+    "visible_text_clips": 0,
+    "verified_markers": {
+      "v38_review_passed": true,
+      "validator": "v38_protocol.review_candidate",
+      "evidence_ids": [
+        "T-F06",
+        "T-F03"
+      ],
+      "decision_digest_visible": true,
+      "validation_digest_visible": true,
+      "typed_claim_status_inference": true
+    }
+  },
+  "external_model_calls": 0
+}

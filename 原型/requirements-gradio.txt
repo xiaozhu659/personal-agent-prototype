@@ -1,0 +1,4 @@
+# Local chat companion. Keep the Hub version compatible with the existing
+# transformers pin in requirements-embedding.txt.
+gradio==5.50.0
+huggingface-hub==0.36.2

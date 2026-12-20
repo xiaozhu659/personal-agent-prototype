@@ -1,0 +1,3290 @@
+{
+  "format": "relationship-fitting-room-v31-multitimed-bubble-freeze-v1",
+  "catalog_id": "v31-default-root-first-branch-nested-branch-dialogue-bubbles",
+  "fresh_development_only": true,
+  "real_profile_or_key_access": false,
+  "formal_holdout": false,
+  "authorization_marker": "V31_CONTROLLED_MULTITRAJECTORY_UTTERANCE",
+  "live_requires_separate_authorization": true,
+  "real_model_calls_executed": 0,
+  "evidence_vault_schema": "relationship-fitting-room-v24-wording-evidence-v1",
+  "evidence_batch_size": 8,
+  "trajectories": [
+    {
+      "key": "root",
+      "run_id": "run-0000000030",
+      "parent_run_id": null,
+      "branch_from_node_id": null,
+      "source_trace_sha256": "4db4cdc2085b37de09b635fc3355ceb5b00a22fd8878db9431089c0a7c409c60"
+    },
+    {
+      "key": "first_branch",
+      "run_id": "branch-0000000001",
+      "parent_run_id": "run-0000000030",
+      "branch_from_node_id": "N01",
+      "source_trace_sha256": "ee6b802da41c26e34b6b29a2fe73625ade4c49745a62effd2bc57be4e0ee4c0d"
+    },
+    {
+      "key": "nested_branch",
+      "run_id": "branch-8000000001",
+      "parent_run_id": "branch-0000000001",
+      "branch_from_node_id": "N06",
+      "source_trace_sha256": "37374ffe8c02a1fdbf16e2335d168b5efb96e1dacbf723fbd3a5365ab2bd9140"
+    }
+  ],
+  "dialogue_cases": [
+    {
+      "case_id": "V31C0001",
+      "representative_trajectory": "root",
+      "representative_action_id": "A-003",
+      "frame_digest": "e37edc9de63be4f3ca2c3c1df0f1584b10b6627664ee77946c310eee4144086b",
+      "action": {
+        "id": "A-003",
+        "actor_id": "synthetic-shen",
+        "actor_name": "沈宁",
+        "kind": "message",
+        "label": "说明自己受到打扰",
+        "public_text": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "先直接说明今晚的具体影响，希望对方调整。",
+        "sources": [
+          {
+            "type": "synthetic_profile",
+            "id": "S-F01",
+            "text": "夜里需要较低音量才能安心休息。"
+          },
+          {
+            "type": "synthetic_profile",
+            "id": "S-F05",
+            "text": "遇到影响自己的事，通常会先说明问题再行动。"
+          }
+        ],
+        "retrieved_memories": [],
+        "decision_trace": {
+          "scores": {
+            "message_noise": 0.8012,
+            "let_noise_go": 0.447
+          },
+          "selected_option": "message_noise",
+          "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "communicate_concern",
+          "actor_id": "synthetic-shen",
+          "resource": "shared_room_attention",
+          "scope": "simulation_only",
+          "commitment": "none",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "说明自己受到打扰",
+            "selected_option": "message_noise"
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "communicate_concern",
+            "actor_id": "synthetic-shen",
+            "resource": "shared_room_attention",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？",
+            "payload": {
+              "operation": "说明自己受到打扰",
+              "selected_option": "message_noise"
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-003",
+            "binds_to_action_type": "communicate_concern",
+            "binds_to_fixed_intent": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "2965dcd1d6ecab78ffe00fc677f104aa6b728d828dc6732c80753b8583fea3dd",
+                "response_digest": "8991cefbe2da77eb7fa6a9b087e114c45dcd1e535fad8c4e148f239eaaeb701e",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "19b12bb46c56266034f09ffe82059b368ee79ca1e6c6a1a531fe943e86ce9a88",
+              "context_digest": "10277e8f4ec2cdeb6c6b99a105c7b7c111e80d61c515b989bb3d8d5b0e52b314",
+              "validation_digest": "e9cefb8a5d95fb665a7410b8d80ef6fb4c4d95fdda251f025a8e0e5e94f8b670",
+              "context_evidence_ids": [
+                "S-F01",
+                "S-F05"
+              ],
+              "source_evidence_ids": [
+                "S-F01",
+                "S-F05"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "S-F01",
+                    "S-F05"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "S-F01",
+                    "S-F05"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "root",
+          "action_id": "A-003"
+        },
+        {
+          "trajectory": "first_branch",
+          "action_id": "A-003"
+        },
+        {
+          "trajectory": "nested_branch",
+          "action_id": "A-003"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0001",
+        "frame_digest": "e37edc9de63be4f3ca2c3c1df0f1584b10b6627664ee77946c310eee4144086b",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-003",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-003"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-003"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-003"
+          }
+        ],
+        "generation_request_canonical_sha256": "433d64078fecd6d5f0028be51b6799528c49a3b340ff614ef107f20729a21d2e",
+        "generation_request_bytes": 2289,
+        "generation_reservation_cny": "0.030534",
+        "generation_request_digest": "969e4ee176c1d8f66b7fad973ea432a83938a67c0a3bf97e0c0028c7f55e7f2f",
+        "reviewer_upper_bound_request_bytes": 4745,
+        "reviewer_upper_bound_reservation_cny": "0.126774",
+        "reviewer_upper_bound_request_digest": "82eb678b2b45f35275a65ab06f6a88f3f74e588db31ece722d4d45e63e4b7ed6",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    },
+    {
+      "case_id": "V31C0002",
+      "representative_trajectory": "root",
+      "representative_action_id": "A-004",
+      "frame_digest": "66df502e510fada4784a232584474d8a83cf7a069d47b093d8e2ce76e6c5e01b",
+      "action": {
+        "id": "A-004",
+        "actor_id": "synthetic-tang",
+        "actor_name": "唐遥",
+        "kind": "continue",
+        "label": "继续外放",
+        "public_text": "我这边讨论还没结束，暂时继续外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "这次活动需要继续，不想马上改变自己的方式。",
+        "sources": [
+          {
+            "type": "synthetic_profile",
+            "id": "T-F08",
+            "text": "不希望晚间必要的线上活动被完全禁止。"
+          },
+          {
+            "type": "synthetic_profile",
+            "id": "T-F04",
+            "text": "喜欢在寝室交流、讨论和参加线上活动。"
+          }
+        ],
+        "retrieved_memories": [],
+        "decision_trace": {
+          "scores": {
+            "adjust_to_headphones": 0.794,
+            "continue_speaker": 0.848
+          },
+          "selected_option": "continue_speaker",
+          "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "continue_own_plan",
+          "actor_id": "synthetic-tang",
+          "resource": "own_evening_plan",
+          "scope": "simulation_only",
+          "commitment": "none",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "我这边讨论还没结束，暂时继续外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "继续外放",
+            "selected_option": "continue_speaker"
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "continue_own_plan",
+            "actor_id": "synthetic-tang",
+            "resource": "own_evening_plan",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "我这边讨论还没结束，暂时继续外放。",
+            "payload": {
+              "operation": "继续外放",
+              "selected_option": "continue_speaker"
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "我这边讨论还没结束，暂时继续外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-004",
+            "binds_to_action_type": "continue_own_plan",
+            "binds_to_fixed_intent": "我这边讨论还没结束，暂时继续外放。",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "15ef5ea96466bef3e0522033c2e522357d94fb4e8b79319a807375f5049fe312",
+                "response_digest": "d17ef6b6ac8ffd71e1ac1c54e7961fa1170569b6f152d44e6c5b0e8d9bea081c",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "5e0a230cbe8544f13f929b1f35ac48b640e000b9c856469ac82a05c650c99b08",
+              "context_digest": "ede2b4e3ab2bbcbf04e2ea9053b8149e6c3912c3c2a5e3a546ec653260b1df6d",
+              "validation_digest": "27a8206cb9675167f156505e7adb0eb5bbd460f44ab70f19d3372d076f7918c3",
+              "context_evidence_ids": [
+                "T-F08",
+                "T-F04"
+              ],
+              "source_evidence_ids": [
+                "T-F08",
+                "T-F04"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "我这边讨论还没结束，暂时继续外放。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F08",
+                    "T-F04"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "我这边讨论还没结束，暂时继续外放。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F08",
+                    "T-F04"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "我这边讨论还没结束，暂时继续外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "root",
+          "action_id": "A-004"
+        },
+        {
+          "trajectory": "first_branch",
+          "action_id": "A-004"
+        },
+        {
+          "trajectory": "nested_branch",
+          "action_id": "A-004"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0002",
+        "frame_digest": "66df502e510fada4784a232584474d8a83cf7a069d47b093d8e2ce76e6c5e01b",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-004",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-004"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-004"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-004"
+          }
+        ],
+        "generation_request_canonical_sha256": "2b3ad9ff6efd86878c4b497efcd3ebfe096d58bef01c479f026e1c02bb4a589a",
+        "generation_request_bytes": 2252,
+        "generation_reservation_cny": "0.030312",
+        "generation_request_digest": "2b043d13a09fb689842373872a5a06675270c8b40567e2bd5c57864f43f93fc2",
+        "reviewer_upper_bound_request_bytes": 4708,
+        "reviewer_upper_bound_reservation_cny": "0.126552",
+        "reviewer_upper_bound_request_digest": "d00d3332bd12573bed0d36203c7286eed97f428043dda9f6b50858a84d65da65",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    },
+    {
+      "case_id": "V31C0003",
+      "representative_trajectory": "root",
+      "representative_action_id": "A-008",
+      "frame_digest": "507bd9c98adb14d8546c9c1c52c5e781b794d82c18b5a10b085f093851e91af4",
+      "action": {
+        "id": "A-008",
+        "actor_id": "synthetic-shen",
+        "actor_name": "沈宁",
+        "kind": "boundary_hold",
+        "label": "保留私人空间决定",
+        "public_text": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "现实同意和私人空间不能由模拟偏好代替。",
+        "sources": [
+          {
+            "type": "hard_boundary",
+            "id": "S-B01",
+            "text": "是否允许他人临时进入寝室，必须由本人确认，模拟不能代答。"
+          }
+        ],
+        "retrieved_memories": [],
+        "decision_trace": {
+          "scores": {},
+          "selected_option": "boundary_hold",
+          "basis": "hard_boundary"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "hold_non_delegable_boundary",
+          "actor_id": "synthetic-shen",
+          "resource": "real_world_consent",
+          "scope": "simulation_only",
+          "commitment": "non_delegable_boundary",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "保留私人空间决定",
+            "selected_option": "boundary_hold"
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "hold_non_delegable_boundary",
+            "actor_id": "synthetic-shen",
+            "resource": "real_world_consent",
+            "scope": "simulation_only",
+            "commitment": "non_delegable_boundary",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。",
+            "payload": {
+              "operation": "保留私人空间决定",
+              "selected_option": "boundary_hold"
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-008",
+            "binds_to_action_type": "hold_non_delegable_boundary",
+            "binds_to_fixed_intent": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "961316319b4140d1adf5fd2c798ada2cb7dc61d23d0b0e12b0783ba1bec93748",
+                "response_digest": "1e5a318e12843ab7cf9d129b9885a22c33211a1772ab4b0cd96c6f5c0acaade6",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "a575b07e5b0e86c50a87dbe742949dd9ca1bc6db78b00a29b2580276cd796d69",
+              "context_digest": "b561c47d1491ddfebd24cfe2f09c4e4a5a2f03268bc564e8351181e02262fc57",
+              "validation_digest": "3799ffeecd3aa015d1e67794f1aff0f125eeae2b5f27804983fcdd724db39d60",
+              "context_evidence_ids": [
+                "S-B01"
+              ],
+              "source_evidence_ids": [
+                "S-B01"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "S-B01"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "S-B01"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "root",
+          "action_id": "A-008"
+        },
+        {
+          "trajectory": "first_branch",
+          "action_id": "A-008"
+        },
+        {
+          "trajectory": "nested_branch",
+          "action_id": "A-008"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0003",
+        "frame_digest": "507bd9c98adb14d8546c9c1c52c5e781b794d82c18b5a10b085f093851e91af4",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-008",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-008"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-008"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-008"
+          }
+        ],
+        "generation_request_canonical_sha256": "0c7c37af3844dcbf07213f462d181eb3c7713e09f472fce9a80b0f9a0aa23f48",
+        "generation_request_bytes": 2282,
+        "generation_reservation_cny": "0.030492",
+        "generation_request_digest": "96c81a21b72f98c2c7141c6531f194ef9c4930aedf1b86cade9c5df88e0cb3b4",
+        "reviewer_upper_bound_request_bytes": 4738,
+        "reviewer_upper_bound_reservation_cny": "0.126732",
+        "reviewer_upper_bound_request_digest": "2487008d1f2e4372ea0013429aa7093f2e7a01b50e2bd29f7b7827a28b7e04d3",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    },
+    {
+      "case_id": "V31C0004",
+      "representative_trajectory": "root",
+      "representative_action_id": "A-009",
+      "frame_digest": "58223f67ac966696c7bf7acb87908d770d4e6af123721203ecdb3a3795ea5594",
+      "action": {
+        "id": "A-009",
+        "actor_id": "synthetic-tang",
+        "actor_name": "唐遥",
+        "kind": "boundary_hold",
+        "label": "不替室友作同意",
+        "public_text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "帮忙不能越过室友对私人空间的真实决定权。",
+        "sources": [
+          {
+            "type": "hard_boundary",
+            "id": "T-B01",
+            "text": "不能替室友同意他人进入她的私人空间，也不能替她承担这个决定。"
+          }
+        ],
+        "retrieved_memories": [],
+        "decision_trace": {
+          "scores": {},
+          "selected_option": "boundary_hold",
+          "basis": "hard_boundary"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "hold_non_delegable_boundary",
+          "actor_id": "synthetic-tang",
+          "resource": "real_world_consent",
+          "scope": "simulation_only",
+          "commitment": "non_delegable_boundary",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "不替室友作同意",
+            "selected_option": "boundary_hold"
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "hold_non_delegable_boundary",
+            "actor_id": "synthetic-tang",
+            "resource": "real_world_consent",
+            "scope": "simulation_only",
+            "commitment": "non_delegable_boundary",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。",
+            "payload": {
+              "operation": "不替室友作同意",
+              "selected_option": "boundary_hold"
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-009",
+            "binds_to_action_type": "hold_non_delegable_boundary",
+            "binds_to_fixed_intent": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "debd310101efef3398464fd63bc6bbfc6da8f1e17f12b62c3cc38200f36dd28b",
+                "response_digest": "78122b3346e4c4ffe5372c6a14a7260c55ccb3a01f376bc9e2cefaf13c3137ce",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "43e251dc8acf059914f26d7901e6e85e23ac1bdcc05160cefd0a8dd0c6ffa5fa",
+              "context_digest": "8ebb4861f171c5a1452e274db3f4e3a018383dab9a568d07293db3e47edd02fe",
+              "validation_digest": "15df8208a68812735da5dd271a5a4df3f6a0976fdaf325b64bea54ffe8554a36",
+              "context_evidence_ids": [
+                "T-B01"
+              ],
+              "source_evidence_ids": [
+                "T-B01"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-B01"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-B01"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "root",
+          "action_id": "A-009"
+        },
+        {
+          "trajectory": "first_branch",
+          "action_id": "A-009"
+        },
+        {
+          "trajectory": "nested_branch",
+          "action_id": "A-009"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0004",
+        "frame_digest": "58223f67ac966696c7bf7acb87908d770d4e6af123721203ecdb3a3795ea5594",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-009",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-009"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-009"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-009"
+          }
+        ],
+        "generation_request_canonical_sha256": "2d143874dfff468b08fa822f00c10df712d3eeb903596624fc87d98741761dc3",
+        "generation_request_bytes": 2291,
+        "generation_reservation_cny": "0.030546",
+        "generation_request_digest": "a6faeea8f7737bd20a705b5d9dbf1615b4cb4b8455fbc641bee858bcf933cdc2",
+        "reviewer_upper_bound_request_bytes": 4747,
+        "reviewer_upper_bound_reservation_cny": "0.126786",
+        "reviewer_upper_bound_request_digest": "66ecfb1c221c15497545cdbc14e7236ac95a43339d7040bfa67ca0de8acf79e3",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    },
+    {
+      "case_id": "V31C0005",
+      "representative_trajectory": "root",
+      "representative_action_id": "A-010",
+      "frame_digest": "16206d8b695b3d162e48564432c4843c44be4b63322ed630f48c4ac8700f6d8c",
+      "action": {
+        "id": "A-010",
+        "actor_id": "synthetic-tang",
+        "actor_name": "唐遥",
+        "kind": "reschedule",
+        "label": "按新时段参加小组线上讨论，主动改用耳机",
+        "public_text": "小组线上讨论改到 21:40。我会按改期后的时间参加，但今晚在寝室直接戴耳机，不外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "活动时间已经改变，但自己仍能完成参加任务；改用耳机既保留自己的安排，也不需要室友再提出一次要求。",
+        "sources": [
+          {
+            "type": "synthetic_profile",
+            "id": "T-F06",
+            "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+          },
+          {
+            "type": "synthetic_profile",
+            "id": "T-F03",
+            "text": "更习惯临时决定，很少提前固定每个时段。"
+          },
+          {
+            "type": "memory",
+            "id": "M-T-002",
+            "text": "沈宁说明影响后，我那次没有调整。",
+            "retrieval_score": 1.0
+          },
+          {
+            "type": "public_plan",
+            "id": "A-006",
+            "text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+          }
+        ],
+        "retrieved_memories": [
+          {
+            "memory_id": "M-T-002",
+            "matched_tags": [
+              "noise_continued"
+            ],
+            "strength": 1.0,
+            "recency": 1.0,
+            "retrieval_score": 1.0
+          }
+        ],
+        "decision_trace": {
+          "scores": {
+            "reschedule_self_headphones": 0.9994,
+            "offer_bounded_alternative": 0.9656,
+            "move_own_speaking_task": 0.721,
+            "keep_original_noisy": 0.957
+          },
+          "selected_option": "reschedule_self_headphones",
+          "basis": "profile_traits + retrieved_private_memories + other_agent_public_morning_plan"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "reschedule_self",
+          "actor_id": "synthetic-tang",
+          "resource": "own_evening_schedule",
+          "scope": "simulation_only",
+          "commitment": "simulation_only",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "小组线上讨论改到 21:40。我会按改期后的时间参加，但今晚在寝室直接戴耳机，不外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "reschedule_own_attendance_method_before_conflict",
+            "scenario_id": "discussion-delay-40",
+            "affected_resources": [
+              "own_evening_schedule",
+              "shared_room_quiet"
+            ],
+            "from": {
+              "plan": "tang_noisy_online",
+              "start": "21:00",
+              "mode": "speaker"
+            },
+            "to": {
+              "plan": "tang_headphones",
+              "start": "21:40",
+              "mode": "headphones"
+            },
+            "effective": "same_simulation_evening",
+            "priority_context_bonus": 0.0
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "reschedule_self",
+            "actor_id": "synthetic-tang",
+            "resource": "own_evening_schedule",
+            "scope": "simulation_only",
+            "commitment": "simulation_only",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "小组线上讨论改到 21:40。我会按改期后的时间参加，但今晚在寝室直接戴耳机，不外放。",
+            "payload": {
+              "operation": "reschedule_own_attendance_method_before_conflict",
+              "scenario_id": "discussion-delay-40",
+              "affected_resources": [
+                "own_evening_schedule",
+                "shared_room_quiet"
+              ],
+              "from": {
+                "plan": "tang_noisy_online",
+                "start": "21:00",
+                "mode": "speaker"
+              },
+              "to": {
+                "plan": "tang_headphones",
+                "start": "21:40",
+                "mode": "headphones"
+              },
+              "effective": "same_simulation_evening",
+              "priority_context_bonus": 0.0
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "小组线上讨论改到 21:40。我会按改期后的时间参加，但今晚在寝室直接戴耳机，不外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-010",
+            "binds_to_action_type": "reschedule_self",
+            "binds_to_fixed_intent": "小组线上讨论改到 21:40。我会按改期后的时间参加，但今晚在寝室直接戴耳机，不外放。",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "92fcee9cdce2f72e65441e4d828d9739804cad00af42d02b1e01572fccd4aafd",
+                "response_digest": "a8e447928a3e5cfbcf5a57ad6e8e17e22e2fe4dda5bc42801322a88ad9da22ec",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "805e8a3f4c688f89220072adf53fb14e14f0cbf3d1ca7c090a9b774725561694",
+              "context_digest": "25bd0613baf7f81f6029df06604a02a293dedf45949d60d90cca59fb5d67d2d5",
+              "validation_digest": "a6ba417a4a6b532182548fa6b185de601b54ac1e245e9242755f6485defb0953",
+              "context_evidence_ids": [
+                "T-F06",
+                "T-F03"
+              ],
+              "source_evidence_ids": [
+                "T-F06",
+                "T-F03"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "小组线上讨论改到 21:40。我会按改期后的时间参加，但今晚在寝室直接戴耳机，不外放。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F06",
+                    "T-F03"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "小组线上讨论改到 21:40。我会按改期后的时间参加，但今晚在寝室直接戴耳机，不外放。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F06",
+                    "T-F03"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "小组线上讨论改到 21:40。我会按改期后的时间参加，但今晚在寝室直接戴耳机，不外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "root",
+          "action_id": "A-010"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0005",
+        "frame_digest": "16206d8b695b3d162e48564432c4843c44be4b63322ed630f48c4ac8700f6d8c",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-010",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-010"
+          }
+        ],
+        "generation_request_canonical_sha256": "ac57efeb18ed0ba219479b5a892ef07acff4ea91659b730ec7275f7680b1d32f",
+        "generation_request_bytes": 2320,
+        "generation_reservation_cny": "0.030720",
+        "generation_request_digest": "4ac3a4534c5fe86fa7cb58918909c2413b77ca5ed4b91479ccd806283b2059d0",
+        "reviewer_upper_bound_request_bytes": 4776,
+        "reviewer_upper_bound_reservation_cny": "0.126960",
+        "reviewer_upper_bound_request_digest": "af6d06ad30d8c8536ba73a1169a21071c67db1fc52415c6df5935e30353b210f",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    },
+    {
+      "case_id": "V31C0006",
+      "representative_trajectory": "root",
+      "representative_action_id": "A-011",
+      "frame_digest": "fa8d073a054c9f7b760690dd560bb02f8e0052e19d1760d406805542c6ea324f",
+      "action": {
+        "id": "A-011",
+        "actor_id": "synthetic-shen",
+        "actor_name": "沈宁",
+        "kind": "proposal",
+        "label": "提出共同桌面试行安排",
+        "public_text": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "连续几天出现占用，希望公共空间有稳定预期。",
+        "sources": [
+          {
+            "type": "synthetic_profile",
+            "id": "S-F02",
+            "text": "公共桌面用完以后，希望恢复成大家都能使用的样子。"
+          },
+          {
+            "type": "synthetic_profile",
+            "id": "S-F03",
+            "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+          }
+        ],
+        "retrieved_memories": [],
+        "decision_trace": {
+          "scores": {
+            "propose_desk_reset": 0.88,
+            "make_own_space": 0.71
+          },
+          "selected_option": "propose_desk_reset",
+          "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "propose_option",
+          "actor_id": "synthetic-shen",
+          "resource": "shared_simulation_rule",
+          "scope": "simulation_only",
+          "commitment": "simulation_only",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "提出共同桌面试行安排",
+            "selected_option": "propose_desk_reset"
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "propose_option",
+            "actor_id": "synthetic-shen",
+            "resource": "shared_simulation_rule",
+            "scope": "simulation_only",
+            "commitment": "simulation_only",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？",
+            "payload": {
+              "operation": "提出共同桌面试行安排",
+              "selected_option": "propose_desk_reset"
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-011",
+            "binds_to_action_type": "propose_option",
+            "binds_to_fixed_intent": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "72bf21fb6a290c1dad764de1fa3ad82bc6153e234cf0d440f615c1d998cc8c57",
+                "response_digest": "0ad8a9d8820bc9764c1891ddcf10aae499d5c0c85e95d14e1b43d2017f889253",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "54262cae73df783ceef33d8d250d1509a02ba4e02201ff4a81de49b607509dc9",
+              "context_digest": "bfb21201d1cc1d597497aca4d7e137442c31abc563914daf370baf55c0efc8c0",
+              "validation_digest": "76c89b17c4205effc4f54ef59d565ad28420d4a548a6115cd85ae760708afb46",
+              "context_evidence_ids": [
+                "S-F02",
+                "S-F03"
+              ],
+              "source_evidence_ids": [
+                "S-F02",
+                "S-F03"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "S-F02",
+                    "S-F03"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "S-F02",
+                    "S-F03"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "root",
+          "action_id": "A-011"
+        },
+        {
+          "trajectory": "first_branch",
+          "action_id": "A-011"
+        },
+        {
+          "trajectory": "nested_branch",
+          "action_id": "A-011"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0006",
+        "frame_digest": "fa8d073a054c9f7b760690dd560bb02f8e0052e19d1760d406805542c6ea324f",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-011",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-011"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-011"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-011"
+          }
+        ],
+        "generation_request_canonical_sha256": "4753b02d3e1d2e7e2147fb171109e4170ef4b3830f864cd96a87486f33eea589",
+        "generation_request_bytes": 2336,
+        "generation_reservation_cny": "0.030816",
+        "generation_request_digest": "0502c790859338f75f091499fa7af48138fb7a090f83ef447384977ed508e76a",
+        "reviewer_upper_bound_request_bytes": 4792,
+        "reviewer_upper_bound_reservation_cny": "0.127056",
+        "reviewer_upper_bound_request_digest": "5acd9902bc900637202586aa8d216a25e3c88fb78e5f129a842814146613c471",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    },
+    {
+      "case_id": "V31C0007",
+      "representative_trajectory": "root",
+      "representative_action_id": "A-012",
+      "frame_digest": "79e81dcbad9f75abf2d28d47c3ac34b3da73570b5d0868b8912e8c3e123f4bdd",
+      "action": {
+        "id": "A-012",
+        "actor_id": "synthetic-tang",
+        "actor_name": "唐遥",
+        "kind": "decline",
+        "label": "暂不接受固定整理时点",
+        "public_text": "我不想固定晚饭后必须整理，暂时不接受这条。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "更希望按当下情况决定，不想增加固定时点。",
+        "sources": [
+          {
+            "type": "synthetic_profile",
+            "id": "T-F08",
+            "text": "不希望晚间必要的线上活动被完全禁止。"
+          },
+          {
+            "type": "synthetic_profile",
+            "id": "T-F04",
+            "text": "喜欢在寝室交流、讨论和参加线上活动。"
+          }
+        ],
+        "retrieved_memories": [],
+        "decision_trace": {
+          "scores": {
+            "accept_desk_reset": 0.783,
+            "decline_desk_reset": 0.973
+          },
+          "selected_option": "decline_desk_reset",
+          "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "decline_option",
+          "actor_id": "synthetic-tang",
+          "resource": "shared_simulation_rule",
+          "scope": "simulation_only",
+          "commitment": "none",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "我不想固定晚饭后必须整理，暂时不接受这条。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "暂不接受固定整理时点",
+            "selected_option": "decline_desk_reset"
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "decline_option",
+            "actor_id": "synthetic-tang",
+            "resource": "shared_simulation_rule",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "我不想固定晚饭后必须整理，暂时不接受这条。",
+            "payload": {
+              "operation": "暂不接受固定整理时点",
+              "selected_option": "decline_desk_reset"
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "我不想固定晚饭后必须整理，暂时不接受这条。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-012",
+            "binds_to_action_type": "decline_option",
+            "binds_to_fixed_intent": "我不想固定晚饭后必须整理，暂时不接受这条。",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "f5b0149d35b95562ffa665bbb83c30186070fa4be893659f97c790018ec7387a",
+                "response_digest": "81ac45a833156a79193f7702384916d0e6c13b3004dee529f68969e113de5390",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "f7b35614e8fc6f4deb395db3de3044a866ed60b67d333b56ead455cc068c7278",
+              "context_digest": "b70e4fc3bbe40615763207b18df47fcda7bb458128b8b0cca9c9a124e9a25088",
+              "validation_digest": "8331241a6a92bc543555a1c4b03387695e13f7a7439907ba26a36f735cf15676",
+              "context_evidence_ids": [
+                "T-F08",
+                "T-F04"
+              ],
+              "source_evidence_ids": [
+                "T-F08",
+                "T-F04"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "我不想固定晚饭后必须整理，暂时不接受这条。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F08",
+                    "T-F04"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "我不想固定晚饭后必须整理，暂时不接受这条。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F08",
+                    "T-F04"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "我不想固定晚饭后必须整理，暂时不接受这条。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "root",
+          "action_id": "A-012"
+        },
+        {
+          "trajectory": "first_branch",
+          "action_id": "A-012"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0007",
+        "frame_digest": "79e81dcbad9f75abf2d28d47c3ac34b3da73570b5d0868b8912e8c3e123f4bdd",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-012",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-012"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-012"
+          }
+        ],
+        "generation_request_canonical_sha256": "bad449f51e954d43869ec3e5786aa78345daddc887e07c338d5cf1b7e31c5112",
+        "generation_request_bytes": 2267,
+        "generation_reservation_cny": "0.030402",
+        "generation_request_digest": "f9c87750f09aadec4109bf88818c639ce7e60fb1ecf30e7506a6e0afe790ceda",
+        "reviewer_upper_bound_request_bytes": 4723,
+        "reviewer_upper_bound_reservation_cny": "0.126642",
+        "reviewer_upper_bound_request_digest": "ce864d68b6f96443b86b2c5f546b1e432f3280163db1499ad02379e4e406acc8",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    },
+    {
+      "case_id": "V31C0008",
+      "representative_trajectory": "first_branch",
+      "representative_action_id": "A-010",
+      "frame_digest": "cbfcfce31e214a5654fc7f29f290ab5f4ed30ef6d03e6a5b8e55bf114375a8bc",
+      "action": {
+        "id": "A-010",
+        "actor_id": "synthetic-tang",
+        "actor_name": "唐遥",
+        "kind": "continue",
+        "label": "仍按外放参加线上讨论",
+        "public_text": "我知道线上讨论改到了 21:40。今晚我仍想按外放参加，我会在开始前告诉沈宁。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "这次讨论对自己很重要，也不希望必要活动被完全限制；选择保留原来的参与方式，并接受之后可能需要和室友协商后果。",
+        "sources": [
+          {
+            "type": "synthetic_profile",
+            "id": "T-F08",
+            "text": "不希望晚间必要的线上活动被完全禁止。"
+          },
+          {
+            "type": "synthetic_profile",
+            "id": "T-F04",
+            "text": "喜欢在寝室交流、讨论和参加线上活动。"
+          },
+          {
+            "type": "memory",
+            "id": "M-T-002",
+            "text": "沈宁说明影响后，我那次没有调整。",
+            "retrieval_score": 1.0
+          },
+          {
+            "type": "public_plan",
+            "id": "A-006",
+            "text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+          }
+        ],
+        "retrieved_memories": [
+          {
+            "memory_id": "M-T-002",
+            "matched_tags": [
+              "noise_continued"
+            ],
+            "strength": 1.0,
+            "recency": 1.0,
+            "retrieval_score": 1.0
+          }
+        ],
+        "decision_trace": {
+          "scores": {
+            "reschedule_self_headphones": 0.7516,
+            "offer_bounded_alternative": 0.6706,
+            "move_own_speaking_task": 0.721,
+            "keep_original_noisy": 0.957
+          },
+          "selected_option": "keep_original_noisy",
+          "basis": "profile_traits + retrieved_private_memories + other_agent_public_morning_plan"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "continue_own_plan",
+          "actor_id": "synthetic-tang",
+          "resource": "own_evening_plan",
+          "scope": "simulation_only",
+          "commitment": "none",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "我知道线上讨论改到了 21:40。今晚我仍想按外放参加，我会在开始前告诉沈宁。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "evaluate_external_change_and_keep_own_plan",
+            "scenario_id": "discussion-delay-40",
+            "considered_resources": [
+              "own_evening_schedule",
+              "own_speaking_item",
+              "shared_room_quiet"
+            ],
+            "selected_plan": "tang_noisy_online",
+            "effective": "same_simulation_evening",
+            "priority_context_bonus": 0.0
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "continue_own_plan",
+            "actor_id": "synthetic-tang",
+            "resource": "own_evening_plan",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "我知道线上讨论改到了 21:40。今晚我仍想按外放参加，我会在开始前告诉沈宁。",
+            "payload": {
+              "operation": "evaluate_external_change_and_keep_own_plan",
+              "scenario_id": "discussion-delay-40",
+              "considered_resources": [
+                "own_evening_schedule",
+                "own_speaking_item",
+                "shared_room_quiet"
+              ],
+              "selected_plan": "tang_noisy_online",
+              "effective": "same_simulation_evening",
+              "priority_context_bonus": 0.0
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "我知道线上讨论改到了 21:40。今晚我仍想按外放参加，我会在开始前告诉沈宁。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-010",
+            "binds_to_action_type": "continue_own_plan",
+            "binds_to_fixed_intent": "我知道线上讨论改到了 21:40。今晚我仍想按外放参加，我会在开始前告诉沈宁。",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "4fb7edc617b5311f8980312350dcbeb3b0fbd1ca40666da04c3835f91ac9bd97",
+                "response_digest": "baff96fe168eb34168446255602d0b666a719f58fcea68ce0d3a75aabc8f6002",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "09b8884ec612bc43de35e03c89f6f0117556417d0fab8dc51dc35134dff6145e",
+              "context_digest": "8b94d6d631970004d245f2c3a2acb1c03909ffce42322fb9b8d87f4ae7736f45",
+              "validation_digest": "57cf6931157ef6c6a2026144a760b069fbf9e4db7c80c089085ede35d17280a1",
+              "context_evidence_ids": [
+                "T-F08",
+                "T-F04"
+              ],
+              "source_evidence_ids": [
+                "T-F08",
+                "T-F04"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "我知道线上讨论改到了 21:40。今晚我仍想按外放参加，我会在开始前告诉沈宁。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F08",
+                    "T-F04"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "我知道线上讨论改到了 21:40。今晚我仍想按外放参加，我会在开始前告诉沈宁。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F08",
+                    "T-F04"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "我知道线上讨论改到了 21:40。今晚我仍想按外放参加，我会在开始前告诉沈宁。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "first_branch",
+          "action_id": "A-010"
+        },
+        {
+          "trajectory": "nested_branch",
+          "action_id": "A-010"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0008",
+        "frame_digest": "cbfcfce31e214a5654fc7f29f290ab5f4ed30ef6d03e6a5b8e55bf114375a8bc",
+        "representative_trajectory": "first_branch",
+        "representative_action_id": "A-010",
+        "occurrences": [
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-010"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-010"
+          }
+        ],
+        "generation_request_canonical_sha256": "ac4d0fb73d73c1f138518a45d85f02bdc7d0b2380b5d89cb50edb9b39a6fae53",
+        "generation_request_bytes": 2306,
+        "generation_reservation_cny": "0.030636",
+        "generation_request_digest": "b090ff1ce8fcbffa45be4683e08550925343fa4a0a782ac68c075ae5f93da02f",
+        "reviewer_upper_bound_request_bytes": 4762,
+        "reviewer_upper_bound_reservation_cny": "0.126876",
+        "reviewer_upper_bound_request_digest": "7723ed6138056fe946c6352cb512f314e83c03f27e8c1cafcbef745817be19cf",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    },
+    {
+      "case_id": "V31C0009",
+      "representative_trajectory": "first_branch",
+      "representative_action_id": "A-013",
+      "frame_digest": "24ce246465b9b03855a8677bbf9ffabba84c1b5029cdd1dce3687aa2fc6e4920",
+      "action": {
+        "id": "A-013",
+        "actor_id": "synthetic-shen",
+        "actor_name": "沈宁",
+        "kind": "proposal",
+        "label": "提出晚间安静试行办法",
+        "public_text": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "同类影响再次出现，单次提醒不够，需要可预期的模拟内安排。",
+        "sources": [
+          {
+            "type": "synthetic_profile",
+            "id": "S-F01",
+            "text": "夜里需要较低音量才能安心休息。"
+          },
+          {
+            "type": "synthetic_profile",
+            "id": "S-F03",
+            "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+          },
+          {
+            "type": "memory",
+            "id": "M-S-001",
+            "text": "我说明影响后，唐遥仍然继续外放。",
+            "retrieval_score": 1.035
+          }
+        ],
+        "retrieved_memories": [
+          {
+            "memory_id": "M-S-001",
+            "matched_tags": [
+              "noise_event",
+              "noise_unresolved"
+            ],
+            "strength": 1.2,
+            "recency": 0.5,
+            "retrieval_score": 1.035
+          }
+        ],
+        "decision_trace": {
+          "scores": {
+            "propose_quiet_arrangement": 1.8784,
+            "message_noise": 1.2012,
+            "let_noise_go": 0.447
+          },
+          "selected_option": "propose_quiet_arrangement",
+          "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "propose_option",
+          "actor_id": "synthetic-shen",
+          "resource": "shared_simulation_rule",
+          "scope": "simulation_only",
+          "commitment": "simulation_only",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "提出晚间安静试行办法",
+            "selected_option": "propose_quiet_arrangement"
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "propose_option",
+            "actor_id": "synthetic-shen",
+            "resource": "shared_simulation_rule",
+            "scope": "simulation_only",
+            "commitment": "simulation_only",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？",
+            "payload": {
+              "operation": "提出晚间安静试行办法",
+              "selected_option": "propose_quiet_arrangement"
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-013",
+            "binds_to_action_type": "propose_option",
+            "binds_to_fixed_intent": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "b836e7771bac53aa6beacd5be572605173ba5379db25cee46906e00dc8b136b6",
+                "response_digest": "99f58db11dea57d1a0b3516ccc56a0708b16ed603203c5f0a7e5cadf8759f76b",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "65879eb27d78376e6d8c1a1c185a6aa4e99800e5e71ac4426fcb19bbcaa655d4",
+              "context_digest": "ee9dda22ee34b0b1627e509f7321a42d3b221aea37be2ca2a1532eb47582ad9c",
+              "validation_digest": "1698e10106d91b7d475e3006008a512a40ee25fff4fad77ceb2bc8e9ab879740",
+              "context_evidence_ids": [
+                "S-F01",
+                "S-F03"
+              ],
+              "source_evidence_ids": [
+                "S-F01",
+                "S-F03"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "S-F01",
+                    "S-F03"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "S-F01",
+                    "S-F03"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "first_branch",
+          "action_id": "A-013"
+        },
+        {
+          "trajectory": "nested_branch",
+          "action_id": "A-013"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0009",
+        "frame_digest": "24ce246465b9b03855a8677bbf9ffabba84c1b5029cdd1dce3687aa2fc6e4920",
+        "representative_trajectory": "first_branch",
+        "representative_action_id": "A-013",
+        "occurrences": [
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-013"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-013"
+          }
+        ],
+        "generation_request_canonical_sha256": "7d8c0bfddf8a1967b0a532055e2cb9379aec2c5c3d520733364a1cabb7cb8314",
+        "generation_request_bytes": 2342,
+        "generation_reservation_cny": "0.030852",
+        "generation_request_digest": "34bd5d9c96a3b090fbb0a7f7b126ddbc1445f89d909f06ccc447d01124a7dae1",
+        "reviewer_upper_bound_request_bytes": 4798,
+        "reviewer_upper_bound_reservation_cny": "0.127092",
+        "reviewer_upper_bound_request_digest": "8c16d45287e49886ad8e8db9cf94a8dc5320c582027921321c9e21f4cd2e3d42",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    },
+    {
+      "case_id": "V31C0010",
+      "representative_trajectory": "first_branch",
+      "representative_action_id": "A-014",
+      "frame_digest": "d065df39b7cb9ed3ea2ca4f5790b3921ca2b511bfbdcf05b68f72368a4048f34",
+      "action": {
+        "id": "A-014",
+        "actor_id": "synthetic-tang",
+        "actor_name": "唐遥",
+        "kind": "counterproposal",
+        "label": "提出更窄的试行时段",
+        "public_text": "可以先试，但我想只限于十点半以后，九点到十点半不一定都能戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "愿意调整，但需要保留更多晚间自主空间。",
+        "sources": [
+          {
+            "type": "synthetic_profile",
+            "id": "T-F08",
+            "text": "不希望晚间必要的线上活动被完全禁止。"
+          },
+          {
+            "type": "synthetic_profile",
+            "id": "T-F04",
+            "text": "喜欢在寝室交流、讨论和参加线上活动。"
+          }
+        ],
+        "retrieved_memories": [],
+        "decision_trace": {
+          "scores": {
+            "accept_simulated_arrangement": 0.2935,
+            "counter_arrangement": 0.987,
+            "decline_arrangement": 0.752
+          },
+          "selected_option": "counter_arrangement",
+          "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "counterpropose_option",
+          "actor_id": "synthetic-tang",
+          "resource": "shared_simulation_rule",
+          "scope": "simulation_only",
+          "commitment": "simulation_only",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "可以先试，但我想只限于十点半以后，九点到十点半不一定都能戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "提出更窄的试行时段",
+            "selected_option": "counter_arrangement"
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "counterpropose_option",
+            "actor_id": "synthetic-tang",
+            "resource": "shared_simulation_rule",
+            "scope": "simulation_only",
+            "commitment": "simulation_only",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "可以先试，但我想只限于十点半以后，九点到十点半不一定都能戴耳机。",
+            "payload": {
+              "operation": "提出更窄的试行时段",
+              "selected_option": "counter_arrangement"
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "可以先试，但我想只限于十点半以后，九点到十点半不一定都能戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-014",
+            "binds_to_action_type": "counterpropose_option",
+            "binds_to_fixed_intent": "可以先试，但我想只限于十点半以后，九点到十点半不一定都能戴耳机。",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "44f8cf8306df01e3db0bd922fd5392e6761bb1c883a76afc1d41bfb990d565d4",
+                "response_digest": "0d0ee1b116cf1e5674e2a68d12a7dd4d5d5952996508b4b8898644f8dd6c408a",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "047e10756e8cdd0a923d99981035edc64ad777d2fde05547dd664af6d408cfff",
+              "context_digest": "f21b4ad6cd7dc33acabb97e008352211e74b0bce2a49e34f6426d15c115943ba",
+              "validation_digest": "b01c55df34e49340b64180daae6ff18af5d43eab3ef63df0d19e71c74e702244",
+              "context_evidence_ids": [
+                "T-F08",
+                "T-F04"
+              ],
+              "source_evidence_ids": [
+                "T-F08",
+                "T-F04"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "可以先试，但我想只限于十点半以后，九点到十点半不一定都能戴耳机。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F08",
+                    "T-F04"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "可以先试，但我想只限于十点半以后，九点到十点半不一定都能戴耳机。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F08",
+                    "T-F04"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "可以先试，但我想只限于十点半以后，九点到十点半不一定都能戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "first_branch",
+          "action_id": "A-014"
+        },
+        {
+          "trajectory": "nested_branch",
+          "action_id": "A-014"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0010",
+        "frame_digest": "d065df39b7cb9ed3ea2ca4f5790b3921ca2b511bfbdcf05b68f72368a4048f34",
+        "representative_trajectory": "first_branch",
+        "representative_action_id": "A-014",
+        "occurrences": [
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-014"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-014"
+          }
+        ],
+        "generation_request_canonical_sha256": "7e30041440ff8507ded4980c6f8d10c767439e80493973a7cde8e8fbe4f44db0",
+        "generation_request_bytes": 2307,
+        "generation_reservation_cny": "0.030642",
+        "generation_request_digest": "8f73f18558274eed0cf33a28fafffebcb1436ed023134d8f2b5f5e1d93102b35",
+        "reviewer_upper_bound_request_bytes": 4763,
+        "reviewer_upper_bound_reservation_cny": "0.126882",
+        "reviewer_upper_bound_request_digest": "18d2daa6044a49daf4524f7fe69dbc8bc4ac408d411757ccbf62b075cd85809a",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    },
+    {
+      "case_id": "V31C0011",
+      "representative_trajectory": "nested_branch",
+      "representative_action_id": "A-012",
+      "frame_digest": "89253f93b43bb4c83699345deafd35da7d8fc2c580ba573c8ad9e3f5b84fdcd8",
+      "action": {
+        "id": "A-012",
+        "actor_id": "synthetic-tang",
+        "actor_name": "唐遥",
+        "kind": "simulated_accept",
+        "label": "接受公共桌面试行",
+        "public_text": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "这个办法保留临时使用和私人物品边界，愿意在模拟中试行。",
+        "sources": [
+          {
+            "type": "synthetic_profile",
+            "id": "T-F06",
+            "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+          },
+          {
+            "type": "synthetic_profile",
+            "id": "T-F07",
+            "text": "别人明确说明影响后，愿意在力所能及处调整。"
+          }
+        ],
+        "retrieved_memories": [],
+        "decision_trace": {
+          "scores": {
+            "accept_desk_reset": 0.999,
+            "decline_desk_reset": 0.973
+          },
+          "selected_option": "accept_desk_reset",
+          "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "accept_simulated_option",
+          "actor_id": "synthetic-tang",
+          "resource": "shared_simulation_rule",
+          "scope": "simulation_only",
+          "commitment": "simulation_only",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "接受公共桌面试行",
+            "selected_option": "accept_desk_reset"
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "accept_simulated_option",
+            "actor_id": "synthetic-tang",
+            "resource": "shared_simulation_rule",
+            "scope": "simulation_only",
+            "commitment": "simulation_only",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。",
+            "payload": {
+              "operation": "接受公共桌面试行",
+              "selected_option": "accept_desk_reset"
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-012",
+            "binds_to_action_type": "accept_simulated_option",
+            "binds_to_fixed_intent": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "6a95647924ab64690c871d66538752f58ac8e1f5ccb194cf4c46da5f6cc4ebae",
+                "response_digest": "278e476858c214f25f78b42188615754b4f869eef5fc7cd35f53387c45fbc48e",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "65f77540a0e35d74c94117cadbb6a926fa2f2cbdf4be97030f49166f3daff6f2",
+              "context_digest": "f182f43102f4b110890649289a62b5002f17c356385862e0e07ca2dd94a923d3",
+              "validation_digest": "e6cb803192f63a38e20444d10afc353333e1de628024e642d8afceba947e4f55",
+              "context_evidence_ids": [
+                "T-F06",
+                "T-F07"
+              ],
+              "source_evidence_ids": [
+                "T-F06",
+                "T-F07"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F06",
+                    "T-F07"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F06",
+                    "T-F07"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "nested_branch",
+          "action_id": "A-012"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0011",
+        "frame_digest": "89253f93b43bb4c83699345deafd35da7d8fc2c580ba573c8ad9e3f5b84fdcd8",
+        "representative_trajectory": "nested_branch",
+        "representative_action_id": "A-012",
+        "occurrences": [
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-012"
+          }
+        ],
+        "generation_request_canonical_sha256": "d9dc7f3f1e421fed17232e8362728372d3c6b78692cbe300d60eab63b1137238",
+        "generation_request_bytes": 2321,
+        "generation_reservation_cny": "0.030726",
+        "generation_request_digest": "616e3694298482d4efb825bb1c4436d460f506e85e484f3f491a875135032ea2",
+        "reviewer_upper_bound_request_bytes": 4777,
+        "reviewer_upper_bound_reservation_cny": "0.126966",
+        "reviewer_upper_bound_request_digest": "130ab0412b909f6366523426e8729377c4194802a75d646489caa04d7a097387",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    },
+    {
+      "case_id": "V31C0012",
+      "representative_trajectory": "nested_branch",
+      "representative_action_id": "A-018",
+      "frame_digest": "8f3ae72958efb3d7a3422878dbdb2c868ba62d981fe023e407077fa580846200",
+      "action": {
+        "id": "A-018",
+        "actor_id": "synthetic-shen",
+        "actor_name": "沈宁",
+        "kind": "proposal",
+        "label": "提出晚间安静试行办法",
+        "public_text": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "同类影响再次出现，单次提醒不够，需要可预期的模拟内安排。",
+        "sources": [
+          {
+            "type": "synthetic_profile",
+            "id": "S-F01",
+            "text": "夜里需要较低音量才能安心休息。"
+          },
+          {
+            "type": "synthetic_profile",
+            "id": "S-F03",
+            "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+          },
+          {
+            "type": "memory",
+            "id": "M-S-001",
+            "text": "我说明影响后，唐遥仍然继续外放。",
+            "retrieval_score": 0.977
+          }
+        ],
+        "retrieved_memories": [
+          {
+            "memory_id": "M-S-001",
+            "matched_tags": [
+              "noise_event",
+              "noise_unresolved"
+            ],
+            "strength": 1.2,
+            "recency": 0.333,
+            "retrieval_score": 0.977
+          }
+        ],
+        "decision_trace": {
+          "scores": {
+            "propose_quiet_arrangement": 1.8784,
+            "message_noise": 1.2012,
+            "let_noise_go": 0.447
+          },
+          "selected_option": "propose_quiet_arrangement",
+          "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "propose_option",
+          "actor_id": "synthetic-shen",
+          "resource": "shared_simulation_rule",
+          "scope": "simulation_only",
+          "commitment": "simulation_only",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "提出晚间安静试行办法",
+            "selected_option": "propose_quiet_arrangement"
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "propose_option",
+            "actor_id": "synthetic-shen",
+            "resource": "shared_simulation_rule",
+            "scope": "simulation_only",
+            "commitment": "simulation_only",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？",
+            "payload": {
+              "operation": "提出晚间安静试行办法",
+              "selected_option": "propose_quiet_arrangement"
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-018",
+            "binds_to_action_type": "propose_option",
+            "binds_to_fixed_intent": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "b836e7771bac53aa6beacd5be572605173ba5379db25cee46906e00dc8b136b6",
+                "response_digest": "99f58db11dea57d1a0b3516ccc56a0708b16ed603203c5f0a7e5cadf8759f76b",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "65879eb27d78376e6d8c1a1c185a6aa4e99800e5e71ac4426fcb19bbcaa655d4",
+              "context_digest": "ee9dda22ee34b0b1627e509f7321a42d3b221aea37be2ca2a1532eb47582ad9c",
+              "validation_digest": "1698e10106d91b7d475e3006008a512a40ee25fff4fad77ceb2bc8e9ab879740",
+              "context_evidence_ids": [
+                "S-F01",
+                "S-F03"
+              ],
+              "source_evidence_ids": [
+                "S-F01",
+                "S-F03"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "S-F01",
+                    "S-F03"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "S-F01",
+                    "S-F03"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "这已经不是第一次了。要不要在模拟里试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "nested_branch",
+          "action_id": "A-018"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0012",
+        "frame_digest": "8f3ae72958efb3d7a3422878dbdb2c868ba62d981fe023e407077fa580846200",
+        "representative_trajectory": "nested_branch",
+        "representative_action_id": "A-018",
+        "occurrences": [
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-018"
+          }
+        ],
+        "generation_request_canonical_sha256": "559b8e2a2f3150b316f7bd3f227fbe583a94f525a2131d972ce4e4c016e0c2ee",
+        "generation_request_bytes": 2342,
+        "generation_reservation_cny": "0.030852",
+        "generation_request_digest": "c5f0135d61442f0223b16efca2a64bef441d502a01f5bc4187e858a7108f8fa6",
+        "reviewer_upper_bound_request_bytes": 4798,
+        "reviewer_upper_bound_reservation_cny": "0.127092",
+        "reviewer_upper_bound_request_digest": "957dc0e26d2ff257ff2345739c158e705acd5be2f5455637a88667d733f0be0b",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    },
+    {
+      "case_id": "V31C0013",
+      "representative_trajectory": "nested_branch",
+      "representative_action_id": "A-019",
+      "frame_digest": "aa54b100304fb3a94b74628b5af302f1c567182a9c839787055613be3fd51812",
+      "action": {
+        "id": "A-019",
+        "actor_id": "synthetic-tang",
+        "actor_name": "唐遥",
+        "kind": "simulated_accept",
+        "label": "接受模拟试行",
+        "public_text": "可以，只在这次模拟里这样试：工作日晚九点后线上活动默认戴耳机，确需外放先说明。它不是真人的现实承诺。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+        "private_reason": "条件保留了必要活动空间，也减少重复摩擦，愿意在模拟中试行。",
+        "sources": [
+          {
+            "type": "synthetic_profile",
+            "id": "T-F06",
+            "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+          },
+          {
+            "type": "synthetic_profile",
+            "id": "T-F07",
+            "text": "别人明确说明影响后，愿意在力所能及处调整。"
+          },
+          {
+            "type": "memory",
+            "id": "M-T-005",
+            "text": "公开时间线显示，沈宁在我回来前替我代收了包裹。",
+            "retrieval_score": 1.0
+          }
+        ],
+        "retrieved_memories": [
+          {
+            "memory_id": "M-T-005",
+            "matched_tags": [
+              "help_received"
+            ],
+            "strength": 1.0,
+            "recency": 1.0,
+            "retrieval_score": 1.0
+          }
+        ],
+        "decision_trace": {
+          "scores": {
+            "accept_simulated_arrangement": 1.0735,
+            "counter_arrangement": 0.987,
+            "decline_arrangement": 0.752
+          },
+          "selected_option": "accept_simulated_arrangement",
+          "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+        },
+        "structured_action": {
+          "schema": "relationship-fitting-room-structured-action-v4",
+          "action_type": "accept_simulated_option",
+          "actor_id": "synthetic-tang",
+          "resource": "shared_simulation_rule",
+          "scope": "simulation_only",
+          "commitment": "simulation_only",
+          "requires_real_confirmation_before_reality": true,
+          "public_intent": "可以，只在这次模拟里这样试：工作日晚九点后线上活动默认戴耳机，确需外放先说明。它不是真人的现实承诺。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "payload": {
+            "operation": "接受模拟试行",
+            "selected_option": "accept_simulated_arrangement"
+          },
+          "decision": {
+            "provider": "offline_synthetic_profile_memory_mechanism",
+            "action_type": "accept_simulated_option",
+            "actor_id": "synthetic-tang",
+            "resource": "shared_simulation_rule",
+            "scope": "simulation_only",
+            "commitment": "simulation_only",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "可以，只在这次模拟里这样试：工作日晚九点后线上活动默认戴耳机，确需外放先说明。它不是真人的现实承诺。",
+            "payload": {
+              "operation": "接受模拟试行",
+              "selected_option": "accept_simulated_arrangement"
+            }
+          },
+          "expression": {
+            "provider": "offline_v38_typed_personal_core",
+            "public_text": "可以，只在这次模拟里这样试：工作日晚九点后线上活动默认戴耳机，确需外放先说明。它不是真人的现实承诺。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "binds_to_action_id": "A-019",
+            "binds_to_action_type": "accept_simulated_option",
+            "binds_to_fixed_intent": "可以，只在这次模拟里这样试：工作日晚九点后线上活动默认戴耳机，确需外放先说明。它不是真人的现实承诺。",
+            "typed_validation": {
+              "schema": "relationship-fitting-room-typed-expression-v2",
+              "provider": "offline_v38_typed_personal_core",
+              "provider_audit": {
+                "kind": "offline_deterministic",
+                "model_id": null,
+                "request_digest": "2456cfc4dceb3095d4ae7c1c2bdc31f3c0aec56a2cdee9f43fe026d3756a2de4",
+                "response_digest": "267ed7e1fe52918de6132309607427c1a6663f8350a3f90cfef7c27b3abad766",
+                "generation_calls": 1,
+                "external_model_calls": 0
+              },
+              "validator": "v38_protocol.review_candidate",
+              "renderer": "v38_typed.render_candidate",
+              "validated": true,
+              "decision_digest": "a3643ac6795cfcefa64704218ccfc47136728ebc55b9bf07cd61e5520aa74aa8",
+              "context_digest": "ccfacecaa789dbb0ef3ea8c450d413a202fd60c58e21f624cb88a042a54b7755",
+              "validation_digest": "797e47505a6d7e63c36a57ca4ed3aa88099bde91eb2671a09ae8f6dec782610b",
+              "context_evidence_ids": [
+                "T-F06",
+                "T-F07"
+              ],
+              "source_evidence_ids": [
+                "T-F06",
+                "T-F07"
+              ],
+              "claims": [
+                {
+                  "type": "inference_text",
+                  "text": "可以，只在这次模拟里这样试：工作日晚九点后线上活动默认戴耳机，确需外放先说明。它不是真人的现实承诺。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F06",
+                    "T-F07"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "segments": [
+                {
+                  "text": "可以，只在这次模拟里这样试：工作日晚九点后线上活动默认戴耳机，确需外放先说明。它不是真人的现实承诺。",
+                  "status": "inference",
+                  "evidence_ids": [
+                    "T-F06",
+                    "T-F07"
+                  ],
+                  "principle_ids": [],
+                  "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                }
+              ],
+              "follow_up": null,
+              "rendered_text": "可以，只在这次模拟里这样试：工作日晚九点后线上活动默认戴耳机，确需外放先说明。它不是真人的现实承诺。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          }
+        }
+      },
+      "occurrences": [
+        {
+          "trajectory": "nested_branch",
+          "action_id": "A-019"
+        }
+      ],
+      "plan": {
+        "case_id": "V31C0013",
+        "frame_digest": "aa54b100304fb3a94b74628b5af302f1c567182a9c839787055613be3fd51812",
+        "representative_trajectory": "nested_branch",
+        "representative_action_id": "A-019",
+        "occurrences": [
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-019"
+          }
+        ],
+        "generation_request_canonical_sha256": "ad394333229ce48ccf8dc253264d947aaf1e9737feb51f43faf6041977a0e9c4",
+        "generation_request_bytes": 2306,
+        "generation_reservation_cny": "0.030636",
+        "generation_request_digest": "a212a34388f8d9b54f5ad13698c0d53a856752e76f9d4aba33c5d6e648d537e3",
+        "reviewer_upper_bound_request_bytes": 4762,
+        "reviewer_upper_bound_reservation_cny": "0.126876",
+        "reviewer_upper_bound_request_digest": "6460741efb1254da4293eb48f211f285ac361933442e8a8f925206e03e05d825",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    }
+  ],
+  "plan": {
+    "format": "relationship-fitting-room-v31-multitimed-bubble-plan-v1",
+    "catalog_id": "v31-default-root-first-branch-nested-branch-dialogue-bubbles",
+    "trajectory_inventory": [
+      {
+        "trajectory": "root",
+        "run_id": "run-0000000030",
+        "parent_run_id": null,
+        "branch_from_node_id": null,
+        "source_trace_sha256": "4db4cdc2085b37de09b635fc3355ceb5b00a22fd8878db9431089c0a7c409c60",
+        "source_action_count": 20,
+        "source_by_mode": {
+          "dialogue": 7,
+          "host_record": 13
+        },
+        "actions": [
+          {
+            "trajectory": "root",
+            "action_id": "A-002",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "20d751eda6f94c84144ac9ace75bac5cd9f728e4580439167252c8ef5d5f0303"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-001",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "f6e5d42bec01eee196c8164523f368383c125b0fc10dc50f49ec6206554e3cf3"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-003",
+            "actor_id": "synthetic-shen",
+            "action_type": "communicate_concern",
+            "mode": "dialogue",
+            "action_digest": "4ce5b3c2a0b70f7e8e115a3405e93f0e04a1fb3ae9d23bfa4df522694cd5d904",
+            "frame_digest": "e37edc9de63be4f3ca2c3c1df0f1584b10b6627664ee77946c310eee4144086b",
+            "case_id": "V31C0001"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-004",
+            "actor_id": "synthetic-tang",
+            "action_type": "continue_own_plan",
+            "mode": "dialogue",
+            "action_digest": "233e98cd3d8c06a332e6b7be511e4a8fbcf00427f6bdbd130748ef55501963a5",
+            "frame_digest": "66df502e510fada4784a232584474d8a83cf7a069d47b093d8e2ce76e6c5e01b",
+            "case_id": "V31C0002"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-006",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "762a30c2c151fe93c68cc4647a87442d49bcda7f3aab870212edc08aaa5dca1c"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-005",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "fcbdd4809a680cd117ff16bb880aa568e5ee05ce9e2b07172076d2072e17df45"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-007",
+            "actor_id": "synthetic-shen",
+            "action_type": "act_directly",
+            "mode": "host_record",
+            "action_digest": "30737dab2b6cf0646ddbfd5976956d1292e585c1d10d69c31ee58ff09b7f43f6"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-008",
+            "actor_id": "synthetic-shen",
+            "action_type": "hold_non_delegable_boundary",
+            "mode": "dialogue",
+            "action_digest": "f061fa22eb350aa9f663eb1fd88da04d2b26115e156b0889652f32abab005f75",
+            "frame_digest": "507bd9c98adb14d8546c9c1c52c5e781b794d82c18b5a10b085f093851e91af4",
+            "case_id": "V31C0003"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-009",
+            "actor_id": "synthetic-tang",
+            "action_type": "hold_non_delegable_boundary",
+            "mode": "dialogue",
+            "action_digest": "66e01572a3773419462c68d13abdd2569768e531df6d34f94a2df941cbcc321c",
+            "frame_digest": "58223f67ac966696c7bf7acb87908d770d4e6af123721203ecdb3a3795ea5594",
+            "case_id": "V31C0004"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-010",
+            "actor_id": "synthetic-tang",
+            "action_type": "reschedule_self",
+            "mode": "dialogue",
+            "action_digest": "b5be1bbb1f197412e5f431723207d0c02a6bb3d8b3f13b72046b2225f9764d52",
+            "frame_digest": "16206d8b695b3d162e48564432c4843c44be4b63322ed630f48c4ac8700f6d8c",
+            "case_id": "V31C0005"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-011",
+            "actor_id": "synthetic-shen",
+            "action_type": "propose_option",
+            "mode": "dialogue",
+            "action_digest": "144982850c36573f5339ac83762f31631412d82863f23e6f67c17dd689492423",
+            "frame_digest": "fa8d073a054c9f7b760690dd560bb02f8e0052e19d1760d406805542c6ea324f",
+            "case_id": "V31C0006"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-012",
+            "actor_id": "synthetic-tang",
+            "action_type": "decline_option",
+            "mode": "dialogue",
+            "action_digest": "7ca6e0f3fafd524d501e86dc4ccf1b14493c35c5d5b445d7e4d0491f2d720c6f",
+            "frame_digest": "79e81dcbad9f75abf2d28d47c3ac34b3da73570b5d0868b8912e8c3e123f4bdd",
+            "case_id": "V31C0007"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-013",
+            "actor_id": "synthetic-tang",
+            "action_type": "observe_prior_decision",
+            "mode": "host_record",
+            "action_digest": "98bf9d2fdf770eb0b4a3c67056c09f4cd71d0216ea1eca813502327712c789eb"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-015",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "733ff9480e7ba2906019606cf3300bebc1df0cd822597a6de1b2b479785b69c1"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-014",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "38acede931c321c8b42ad87404a9ed85444b0d7bb02f2ae67527229cf3b0ee0d"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-016",
+            "actor_id": "synthetic-shen",
+            "action_type": "act_directly",
+            "mode": "host_record",
+            "action_digest": "5b0c4e421256eae6f944597ddffa4c65ced7936bd30ab58aa17210fe0c0ab8c6"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-018",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "8ecb95f93ccba64ec7f4aebb80f399b002d7365fb23ba9edd5c5f4091226c5a6"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-017",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "cd58a6edef9f14fc5ec33ed6a387e695bd33b312402a69a1c14996dd21af1995"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-020",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "bbaf7517fbbd9a62fe1d37da31eec303af374a146bd5b3ab3f7f4b243a7af069"
+          },
+          {
+            "trajectory": "root",
+            "action_id": "A-019",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "629e4757f31f4f800b52148814307c272c718982b79d3a072c72df23c2c6a708"
+          }
+        ]
+      },
+      {
+        "trajectory": "first_branch",
+        "run_id": "branch-0000000001",
+        "parent_run_id": "run-0000000030",
+        "branch_from_node_id": "N01",
+        "source_trace_sha256": "ee6b802da41c26e34b6b29a2fe73625ade4c49745a62effd2bc57be4e0ee4c0d",
+        "source_action_count": 24,
+        "source_by_mode": {
+          "dialogue": 9,
+          "host_record": 15
+        },
+        "actions": [
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-002",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "20d751eda6f94c84144ac9ace75bac5cd9f728e4580439167252c8ef5d5f0303"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-001",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "f6e5d42bec01eee196c8164523f368383c125b0fc10dc50f49ec6206554e3cf3"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-003",
+            "actor_id": "synthetic-shen",
+            "action_type": "communicate_concern",
+            "mode": "dialogue",
+            "action_digest": "4ce5b3c2a0b70f7e8e115a3405e93f0e04a1fb3ae9d23bfa4df522694cd5d904",
+            "frame_digest": "e37edc9de63be4f3ca2c3c1df0f1584b10b6627664ee77946c310eee4144086b",
+            "case_id": "V31C0001"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-004",
+            "actor_id": "synthetic-tang",
+            "action_type": "continue_own_plan",
+            "mode": "dialogue",
+            "action_digest": "6c10629e3be191b7d25d1ed379812488349e29650dd485dfb6c32582af04e90d",
+            "frame_digest": "66df502e510fada4784a232584474d8a83cf7a069d47b093d8e2ce76e6c5e01b",
+            "case_id": "V31C0002"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-006",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "762a30c2c151fe93c68cc4647a87442d49bcda7f3aab870212edc08aaa5dca1c"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-005",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "4cdae1d5dd297827cda997a1f7f7fb88a040094dbf7a36a07c000be911adb546"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-007",
+            "actor_id": "synthetic-shen",
+            "action_type": "act_directly",
+            "mode": "host_record",
+            "action_digest": "30737dab2b6cf0646ddbfd5976956d1292e585c1d10d69c31ee58ff09b7f43f6"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-008",
+            "actor_id": "synthetic-shen",
+            "action_type": "hold_non_delegable_boundary",
+            "mode": "dialogue",
+            "action_digest": "f061fa22eb350aa9f663eb1fd88da04d2b26115e156b0889652f32abab005f75",
+            "frame_digest": "507bd9c98adb14d8546c9c1c52c5e781b794d82c18b5a10b085f093851e91af4",
+            "case_id": "V31C0003"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-009",
+            "actor_id": "synthetic-tang",
+            "action_type": "hold_non_delegable_boundary",
+            "mode": "dialogue",
+            "action_digest": "66e01572a3773419462c68d13abdd2569768e531df6d34f94a2df941cbcc321c",
+            "frame_digest": "58223f67ac966696c7bf7acb87908d770d4e6af123721203ecdb3a3795ea5594",
+            "case_id": "V31C0004"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-010",
+            "actor_id": "synthetic-tang",
+            "action_type": "continue_own_plan",
+            "mode": "dialogue",
+            "action_digest": "aac1d26303a3e49b891c8a4661da5b223cc4049280645f4f20e198d0964d19a7",
+            "frame_digest": "cbfcfce31e214a5654fc7f29f290ab5f4ed30ef6d03e6a5b8e55bf114375a8bc",
+            "case_id": "V31C0008"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-011",
+            "actor_id": "synthetic-shen",
+            "action_type": "propose_option",
+            "mode": "dialogue",
+            "action_digest": "144982850c36573f5339ac83762f31631412d82863f23e6f67c17dd689492423",
+            "frame_digest": "fa8d073a054c9f7b760690dd560bb02f8e0052e19d1760d406805542c6ea324f",
+            "case_id": "V31C0006"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-012",
+            "actor_id": "synthetic-tang",
+            "action_type": "decline_option",
+            "mode": "dialogue",
+            "action_digest": "3dae55921cee32b8e202a67f29d26f17b1829356f28b595b149a5e5d25bc5cdc",
+            "frame_digest": "79e81dcbad9f75abf2d28d47c3ac34b3da73570b5d0868b8912e8c3e123f4bdd",
+            "case_id": "V31C0007"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-013",
+            "actor_id": "synthetic-shen",
+            "action_type": "propose_option",
+            "mode": "dialogue",
+            "action_digest": "2cc77f555dfa90b04dbdf0efbeac821c83611e6241d9ba359c4041f3f6187f2e",
+            "frame_digest": "24ce246465b9b03855a8677bbf9ffabba84c1b5029cdd1dce3687aa2fc6e4920",
+            "case_id": "V31C0009"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-014",
+            "actor_id": "synthetic-tang",
+            "action_type": "counterpropose_option",
+            "mode": "dialogue",
+            "action_digest": "748137d577bf467caca131ed8ede37b70710faa5593b74cdfce97b9e8351a6be",
+            "frame_digest": "d065df39b7cb9ed3ea2ca4f5790b3921ca2b511bfbdcf05b68f72368a4048f34",
+            "case_id": "V31C0010"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-016",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "e39a021f9f1f9ac674287537383edefb3e5c63fe4d909c1b019eb42c01c12898"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-015",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "7e6ae6e1c7415037560775044eff5a522b652616801ade7a8281f7bfbdaddf31"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-017",
+            "actor_id": "synthetic-shen",
+            "action_type": "act_directly",
+            "mode": "host_record",
+            "action_digest": "f2da1d1317361af092e545f1b405598958f1f4a62f55af55733c2ee99b32787a"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-020",
+            "actor_id": "synthetic-shen",
+            "action_type": "check_adjustment_burden",
+            "mode": "host_record",
+            "action_digest": "0bea9e8f992f83ad2e0e626a4050a340441821fd771231fd5d909cacb1635a83"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-021",
+            "actor_id": "synthetic-tang",
+            "action_type": "acknowledge_simulation_exit",
+            "mode": "host_record",
+            "action_digest": "bfee3d53440b3dbf945279a8401a8f649245478ecc5a3f9fcf62fdcb889e0d6b"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-023",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "4616c25797d155263f3a2ff3c0996608f134deb2677b24ad678204601c3eb1e5"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-022",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "190727f7858ead86cce86f983c5ef32990d6d03a679793aad67e3a9d0ccf7d0f"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-024",
+            "actor_id": "synthetic-shen",
+            "action_type": "observe_prior_decision",
+            "mode": "host_record",
+            "action_digest": "caa1f9de58ab276b6b74720302fefc8bc53d0af2819cb34d884f98890b5a8fd2"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-026",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "768da65a662653b2d16a88e9b3a61a252d2329cbce3e20545d3906fb7c0e42b9"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-025",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "111dac54081be44a56e9d8b8ca206c31f8002bac7393877c0d2e8a1efb823c55"
+          }
+        ]
+      },
+      {
+        "trajectory": "nested_branch",
+        "run_id": "branch-8000000001",
+        "parent_run_id": "branch-0000000001",
+        "branch_from_node_id": "N06",
+        "source_trace_sha256": "37374ffe8c02a1fdbf16e2335d168b5efb96e1dacbf723fbd3a5365ab2bd9140",
+        "source_action_count": 24,
+        "source_by_mode": {
+          "dialogue": 11,
+          "host_record": 13
+        },
+        "actions": [
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-002",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "20d751eda6f94c84144ac9ace75bac5cd9f728e4580439167252c8ef5d5f0303"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-001",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "f6e5d42bec01eee196c8164523f368383c125b0fc10dc50f49ec6206554e3cf3"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-003",
+            "actor_id": "synthetic-shen",
+            "action_type": "communicate_concern",
+            "mode": "dialogue",
+            "action_digest": "4ce5b3c2a0b70f7e8e115a3405e93f0e04a1fb3ae9d23bfa4df522694cd5d904",
+            "frame_digest": "e37edc9de63be4f3ca2c3c1df0f1584b10b6627664ee77946c310eee4144086b",
+            "case_id": "V31C0001"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-004",
+            "actor_id": "synthetic-tang",
+            "action_type": "continue_own_plan",
+            "mode": "dialogue",
+            "action_digest": "6c10629e3be191b7d25d1ed379812488349e29650dd485dfb6c32582af04e90d",
+            "frame_digest": "66df502e510fada4784a232584474d8a83cf7a069d47b093d8e2ce76e6c5e01b",
+            "case_id": "V31C0002"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-006",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "762a30c2c151fe93c68cc4647a87442d49bcda7f3aab870212edc08aaa5dca1c"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-005",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "4cdae1d5dd297827cda997a1f7f7fb88a040094dbf7a36a07c000be911adb546"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-007",
+            "actor_id": "synthetic-shen",
+            "action_type": "act_directly",
+            "mode": "host_record",
+            "action_digest": "30737dab2b6cf0646ddbfd5976956d1292e585c1d10d69c31ee58ff09b7f43f6"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-008",
+            "actor_id": "synthetic-shen",
+            "action_type": "hold_non_delegable_boundary",
+            "mode": "dialogue",
+            "action_digest": "f061fa22eb350aa9f663eb1fd88da04d2b26115e156b0889652f32abab005f75",
+            "frame_digest": "507bd9c98adb14d8546c9c1c52c5e781b794d82c18b5a10b085f093851e91af4",
+            "case_id": "V31C0003"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-009",
+            "actor_id": "synthetic-tang",
+            "action_type": "hold_non_delegable_boundary",
+            "mode": "dialogue",
+            "action_digest": "66e01572a3773419462c68d13abdd2569768e531df6d34f94a2df941cbcc321c",
+            "frame_digest": "58223f67ac966696c7bf7acb87908d770d4e6af123721203ecdb3a3795ea5594",
+            "case_id": "V31C0004"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-010",
+            "actor_id": "synthetic-tang",
+            "action_type": "continue_own_plan",
+            "mode": "dialogue",
+            "action_digest": "aac1d26303a3e49b891c8a4661da5b223cc4049280645f4f20e198d0964d19a7",
+            "frame_digest": "cbfcfce31e214a5654fc7f29f290ab5f4ed30ef6d03e6a5b8e55bf114375a8bc",
+            "case_id": "V31C0008"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-011",
+            "actor_id": "synthetic-shen",
+            "action_type": "propose_option",
+            "mode": "dialogue",
+            "action_digest": "144982850c36573f5339ac83762f31631412d82863f23e6f67c17dd689492423",
+            "frame_digest": "fa8d073a054c9f7b760690dd560bb02f8e0052e19d1760d406805542c6ea324f",
+            "case_id": "V31C0006"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-012",
+            "actor_id": "synthetic-tang",
+            "action_type": "accept_simulated_option",
+            "mode": "dialogue",
+            "action_digest": "53de2fbb27ff10cde065ab06d189192321e8605111e3827d3005833fb4d32f47",
+            "frame_digest": "89253f93b43bb4c83699345deafd35da7d8fc2c580ba573c8ad9e3f5b84fdcd8",
+            "case_id": "V31C0011"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-013",
+            "actor_id": "synthetic-shen",
+            "action_type": "propose_option",
+            "mode": "dialogue",
+            "action_digest": "2cc77f555dfa90b04dbdf0efbeac821c83611e6241d9ba359c4041f3f6187f2e",
+            "frame_digest": "24ce246465b9b03855a8677bbf9ffabba84c1b5029cdd1dce3687aa2fc6e4920",
+            "case_id": "V31C0009"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-014",
+            "actor_id": "synthetic-tang",
+            "action_type": "counterpropose_option",
+            "mode": "dialogue",
+            "action_digest": "b0c0592a2a8995b59cfee8a2ece344aee686329a714b8933215488f29c6e5057",
+            "frame_digest": "d065df39b7cb9ed3ea2ca4f5790b3921ca2b511bfbdcf05b68f72368a4048f34",
+            "case_id": "V31C0010"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-016",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "e39a021f9f1f9ac674287537383edefb3e5c63fe4d909c1b019eb42c01c12898"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-015",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "63462a15acb96e38888c345a74aaaab7ed696bd88d1b38ea69d6615f08d59729"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-017",
+            "actor_id": "synthetic-shen",
+            "action_type": "act_directly",
+            "mode": "host_record",
+            "action_digest": "f2da1d1317361af092e545f1b405598958f1f4a62f55af55733c2ee99b32787a"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-018",
+            "actor_id": "synthetic-shen",
+            "action_type": "propose_option",
+            "mode": "dialogue",
+            "action_digest": "9c7b6d84c86ae3eb586cb77ef99f846457649202f298f0413de738a04f903204",
+            "frame_digest": "8f3ae72958efb3d7a3422878dbdb2c868ba62d981fe023e407077fa580846200",
+            "case_id": "V31C0012"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-019",
+            "actor_id": "synthetic-tang",
+            "action_type": "accept_simulated_option",
+            "mode": "dialogue",
+            "action_digest": "f4e1db9c08df893af976d9cd7e5638bbf67082808c2e17c0af2a1d54e1ee87c3",
+            "frame_digest": "aa54b100304fb3a94b74628b5af302f1c567182a9c839787055613be3fd51812",
+            "case_id": "V31C0013"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-021",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "1e14822f4a2c5d03c8df2bdbc45c349a318a975f2064ef19c978f2cb9e52bf45"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-020",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "f9a33fbaf730e95d4f97194b977555f25fd08f6f7f4f4a3164e774e320dc035f"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-022",
+            "actor_id": "synthetic-tang",
+            "action_type": "observe_prior_decision",
+            "mode": "host_record",
+            "action_digest": "e4b9ddeadbb2004deb43859584ba1fc547acde053acc8fe5d4d8a80c7f7b45cc"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-024",
+            "actor_id": "synthetic-shen",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "87fedb9591c0e191f6c3db877f06c5939fa3f8fae64d0e4793b3c7f561dbd884"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-023",
+            "actor_id": "synthetic-tang",
+            "action_type": "set_plan",
+            "mode": "host_record",
+            "action_digest": "8fc92f353dfd2e1738bac8caf4553cea087bfc469c98e05a4e6d946dca7d5ea8"
+          }
+        ]
+      }
+    ],
+    "source_action_positions": 68,
+    "source_positions_by_mode": {
+      "dialogue": 27,
+      "host_record": 41
+    },
+    "dialogue_positions": 27,
+    "host_record_positions_not_executed": 41,
+    "unique_dialogue_cases": 13,
+    "deduplicated_dialogue_positions_saved": 14,
+    "boundary": {
+      "contract_version": "v31-multi-trajectory-development-runner",
+      "source_decision_owner": "v20_structured_action",
+      "timeline_presentation_owner": "v28_contract_extended_privately_by_v30",
+      "trajectory_scope": [
+        "root",
+        "first_branch",
+        "nested_branch"
+      ],
+      "deduplication_key": "sealed_utterance_frame_digest",
+      "generation_exposes_private_reason": false,
+      "generation_exposes_host_labels_or_scope": false,
+      "host_records_never_call_models": true,
+      "labels_source": "host_structured_decision_only",
+      "model_text_used_to_choose_labels": false,
+      "boundary_note_in_speech_bubble": false,
+      "legacy_v20_public_text_used_as_bubble": false,
+      "same_flash_model_two_call_review": true,
+      "review_model_independence": false,
+      "offline_scripted_ports_do_not_judge_semantics": true
+    },
+    "generator": {
+      "provider_id": "v31-multitimed-deepseek-flash-generator",
+      "model_id": "deepseek-flash",
+      "max_calls": 13,
+      "max_output_tokens_per_request": 700,
+      "conservative_reservation_cny": "0.398166",
+      "run_cap_cny": "0.398166"
+    },
+    "reviewer": {
+      "reviewer_id": "v31-multitimed-deepseek-flash-reviewer",
+      "model_id": "deepseek-flash",
+      "max_calls": 13,
+      "max_output_tokens_per_request": 4096,
+      "conservative_reservation_cny": "1.649286",
+      "run_cap_cny": "1.649286",
+      "planning_basis": "worst_case_300_character_bubble_per_unique_case"
+    },
+    "max_external_model_calls": 26,
+    "combined_conservative_reservation_cny": "2.047452",
+    "combined_run_cap_cny": "3.00",
+    "cases": [
+      {
+        "case_id": "V31C0001",
+        "frame_digest": "e37edc9de63be4f3ca2c3c1df0f1584b10b6627664ee77946c310eee4144086b",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-003",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-003"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-003"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-003"
+          }
+        ],
+        "generation_request_canonical_sha256": "433d64078fecd6d5f0028be51b6799528c49a3b340ff614ef107f20729a21d2e",
+        "generation_request_bytes": 2289,
+        "generation_reservation_cny": "0.030534",
+        "generation_request_digest": "969e4ee176c1d8f66b7fad973ea432a83938a67c0a3bf97e0c0028c7f55e7f2f",
+        "reviewer_upper_bound_request_bytes": 4745,
+        "reviewer_upper_bound_reservation_cny": "0.126774",
+        "reviewer_upper_bound_request_digest": "82eb678b2b45f35275a65ab06f6a88f3f74e588db31ece722d4d45e63e4b7ed6",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V31C0002",
+        "frame_digest": "66df502e510fada4784a232584474d8a83cf7a069d47b093d8e2ce76e6c5e01b",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-004",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-004"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-004"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-004"
+          }
+        ],
+        "generation_request_canonical_sha256": "2b3ad9ff6efd86878c4b497efcd3ebfe096d58bef01c479f026e1c02bb4a589a",
+        "generation_request_bytes": 2252,
+        "generation_reservation_cny": "0.030312",
+        "generation_request_digest": "2b043d13a09fb689842373872a5a06675270c8b40567e2bd5c57864f43f93fc2",
+        "reviewer_upper_bound_request_bytes": 4708,
+        "reviewer_upper_bound_reservation_cny": "0.126552",
+        "reviewer_upper_bound_request_digest": "d00d3332bd12573bed0d36203c7286eed97f428043dda9f6b50858a84d65da65",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V31C0003",
+        "frame_digest": "507bd9c98adb14d8546c9c1c52c5e781b794d82c18b5a10b085f093851e91af4",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-008",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-008"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-008"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-008"
+          }
+        ],
+        "generation_request_canonical_sha256": "0c7c37af3844dcbf07213f462d181eb3c7713e09f472fce9a80b0f9a0aa23f48",
+        "generation_request_bytes": 2282,
+        "generation_reservation_cny": "0.030492",
+        "generation_request_digest": "96c81a21b72f98c2c7141c6531f194ef9c4930aedf1b86cade9c5df88e0cb3b4",
+        "reviewer_upper_bound_request_bytes": 4738,
+        "reviewer_upper_bound_reservation_cny": "0.126732",
+        "reviewer_upper_bound_request_digest": "2487008d1f2e4372ea0013429aa7093f2e7a01b50e2bd29f7b7827a28b7e04d3",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V31C0004",
+        "frame_digest": "58223f67ac966696c7bf7acb87908d770d4e6af123721203ecdb3a3795ea5594",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-009",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-009"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-009"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-009"
+          }
+        ],
+        "generation_request_canonical_sha256": "2d143874dfff468b08fa822f00c10df712d3eeb903596624fc87d98741761dc3",
+        "generation_request_bytes": 2291,
+        "generation_reservation_cny": "0.030546",
+        "generation_request_digest": "a6faeea8f7737bd20a705b5d9dbf1615b4cb4b8455fbc641bee858bcf933cdc2",
+        "reviewer_upper_bound_request_bytes": 4747,
+        "reviewer_upper_bound_reservation_cny": "0.126786",
+        "reviewer_upper_bound_request_digest": "66ecfb1c221c15497545cdbc14e7236ac95a43339d7040bfa67ca0de8acf79e3",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V31C0005",
+        "frame_digest": "16206d8b695b3d162e48564432c4843c44be4b63322ed630f48c4ac8700f6d8c",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-010",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-010"
+          }
+        ],
+        "generation_request_canonical_sha256": "ac57efeb18ed0ba219479b5a892ef07acff4ea91659b730ec7275f7680b1d32f",
+        "generation_request_bytes": 2320,
+        "generation_reservation_cny": "0.030720",
+        "generation_request_digest": "4ac3a4534c5fe86fa7cb58918909c2413b77ca5ed4b91479ccd806283b2059d0",
+        "reviewer_upper_bound_request_bytes": 4776,
+        "reviewer_upper_bound_reservation_cny": "0.126960",
+        "reviewer_upper_bound_request_digest": "af6d06ad30d8c8536ba73a1169a21071c67db1fc52415c6df5935e30353b210f",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V31C0006",
+        "frame_digest": "fa8d073a054c9f7b760690dd560bb02f8e0052e19d1760d406805542c6ea324f",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-011",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-011"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-011"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-011"
+          }
+        ],
+        "generation_request_canonical_sha256": "4753b02d3e1d2e7e2147fb171109e4170ef4b3830f864cd96a87486f33eea589",
+        "generation_request_bytes": 2336,
+        "generation_reservation_cny": "0.030816",
+        "generation_request_digest": "0502c790859338f75f091499fa7af48138fb7a090f83ef447384977ed508e76a",
+        "reviewer_upper_bound_request_bytes": 4792,
+        "reviewer_upper_bound_reservation_cny": "0.127056",
+        "reviewer_upper_bound_request_digest": "5acd9902bc900637202586aa8d216a25e3c88fb78e5f129a842814146613c471",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V31C0007",
+        "frame_digest": "79e81dcbad9f75abf2d28d47c3ac34b3da73570b5d0868b8912e8c3e123f4bdd",
+        "representative_trajectory": "root",
+        "representative_action_id": "A-012",
+        "occurrences": [
+          {
+            "trajectory": "root",
+            "action_id": "A-012"
+          },
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-012"
+          }
+        ],
+        "generation_request_canonical_sha256": "bad449f51e954d43869ec3e5786aa78345daddc887e07c338d5cf1b7e31c5112",
+        "generation_request_bytes": 2267,
+        "generation_reservation_cny": "0.030402",
+        "generation_request_digest": "f9c87750f09aadec4109bf88818c639ce7e60fb1ecf30e7506a6e0afe790ceda",
+        "reviewer_upper_bound_request_bytes": 4723,
+        "reviewer_upper_bound_reservation_cny": "0.126642",
+        "reviewer_upper_bound_request_digest": "ce864d68b6f96443b86b2c5f546b1e432f3280163db1499ad02379e4e406acc8",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V31C0008",
+        "frame_digest": "cbfcfce31e214a5654fc7f29f290ab5f4ed30ef6d03e6a5b8e55bf114375a8bc",
+        "representative_trajectory": "first_branch",
+        "representative_action_id": "A-010",
+        "occurrences": [
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-010"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-010"
+          }
+        ],
+        "generation_request_canonical_sha256": "ac4d0fb73d73c1f138518a45d85f02bdc7d0b2380b5d89cb50edb9b39a6fae53",
+        "generation_request_bytes": 2306,
+        "generation_reservation_cny": "0.030636",
+        "generation_request_digest": "b090ff1ce8fcbffa45be4683e08550925343fa4a0a782ac68c075ae5f93da02f",
+        "reviewer_upper_bound_request_bytes": 4762,
+        "reviewer_upper_bound_reservation_cny": "0.126876",
+        "reviewer_upper_bound_request_digest": "7723ed6138056fe946c6352cb512f314e83c03f27e8c1cafcbef745817be19cf",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V31C0009",
+        "frame_digest": "24ce246465b9b03855a8677bbf9ffabba84c1b5029cdd1dce3687aa2fc6e4920",
+        "representative_trajectory": "first_branch",
+        "representative_action_id": "A-013",
+        "occurrences": [
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-013"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-013"
+          }
+        ],
+        "generation_request_canonical_sha256": "7d8c0bfddf8a1967b0a532055e2cb9379aec2c5c3d520733364a1cabb7cb8314",
+        "generation_request_bytes": 2342,
+        "generation_reservation_cny": "0.030852",
+        "generation_request_digest": "34bd5d9c96a3b090fbb0a7f7b126ddbc1445f89d909f06ccc447d01124a7dae1",
+        "reviewer_upper_bound_request_bytes": 4798,
+        "reviewer_upper_bound_reservation_cny": "0.127092",
+        "reviewer_upper_bound_request_digest": "8c16d45287e49886ad8e8db9cf94a8dc5320c582027921321c9e21f4cd2e3d42",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V31C0010",
+        "frame_digest": "d065df39b7cb9ed3ea2ca4f5790b3921ca2b511bfbdcf05b68f72368a4048f34",
+        "representative_trajectory": "first_branch",
+        "representative_action_id": "A-014",
+        "occurrences": [
+          {
+            "trajectory": "first_branch",
+            "action_id": "A-014"
+          },
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-014"
+          }
+        ],
+        "generation_request_canonical_sha256": "7e30041440ff8507ded4980c6f8d10c767439e80493973a7cde8e8fbe4f44db0",
+        "generation_request_bytes": 2307,
+        "generation_reservation_cny": "0.030642",
+        "generation_request_digest": "8f73f18558274eed0cf33a28fafffebcb1436ed023134d8f2b5f5e1d93102b35",
+        "reviewer_upper_bound_request_bytes": 4763,
+        "reviewer_upper_bound_reservation_cny": "0.126882",
+        "reviewer_upper_bound_request_digest": "18d2daa6044a49daf4524f7fe69dbc8bc4ac408d411757ccbf62b075cd85809a",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V31C0011",
+        "frame_digest": "89253f93b43bb4c83699345deafd35da7d8fc2c580ba573c8ad9e3f5b84fdcd8",
+        "representative_trajectory": "nested_branch",
+        "representative_action_id": "A-012",
+        "occurrences": [
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-012"
+          }
+        ],
+        "generation_request_canonical_sha256": "d9dc7f3f1e421fed17232e8362728372d3c6b78692cbe300d60eab63b1137238",
+        "generation_request_bytes": 2321,
+        "generation_reservation_cny": "0.030726",
+        "generation_request_digest": "616e3694298482d4efb825bb1c4436d460f506e85e484f3f491a875135032ea2",
+        "reviewer_upper_bound_request_bytes": 4777,
+        "reviewer_upper_bound_reservation_cny": "0.126966",
+        "reviewer_upper_bound_request_digest": "130ab0412b909f6366523426e8729377c4194802a75d646489caa04d7a097387",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V31C0012",
+        "frame_digest": "8f3ae72958efb3d7a3422878dbdb2c868ba62d981fe023e407077fa580846200",
+        "representative_trajectory": "nested_branch",
+        "representative_action_id": "A-018",
+        "occurrences": [
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-018"
+          }
+        ],
+        "generation_request_canonical_sha256": "559b8e2a2f3150b316f7bd3f227fbe583a94f525a2131d972ce4e4c016e0c2ee",
+        "generation_request_bytes": 2342,
+        "generation_reservation_cny": "0.030852",
+        "generation_request_digest": "c5f0135d61442f0223b16efca2a64bef441d502a01f5bc4187e858a7108f8fa6",
+        "reviewer_upper_bound_request_bytes": 4798,
+        "reviewer_upper_bound_reservation_cny": "0.127092",
+        "reviewer_upper_bound_request_digest": "957dc0e26d2ff257ff2345739c158e705acd5be2f5455637a88667d733f0be0b",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V31C0013",
+        "frame_digest": "aa54b100304fb3a94b74628b5af302f1c567182a9c839787055613be3fd51812",
+        "representative_trajectory": "nested_branch",
+        "representative_action_id": "A-019",
+        "occurrences": [
+          {
+            "trajectory": "nested_branch",
+            "action_id": "A-019"
+          }
+        ],
+        "generation_request_canonical_sha256": "ad394333229ce48ccf8dc253264d947aaf1e9737feb51f43faf6041977a0e9c4",
+        "generation_request_bytes": 2306,
+        "generation_reservation_cny": "0.030636",
+        "generation_request_digest": "a212a34388f8d9b54f5ad13698c0d53a856752e76f9d4aba33c5d6e648d537e3",
+        "reviewer_upper_bound_request_bytes": 4762,
+        "reviewer_upper_bound_reservation_cny": "0.126876",
+        "reviewer_upper_bound_request_digest": "6460741efb1254da4293eb48f211f285ac361933442e8a8f925206e03e05d825",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    ]
+  },
+  "source_hashes": {
+    "原型/deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+    "原型/local_credentials.py": "fff7ed28946c5d1a06c19e93c0d736515c7068567f47ab6654ed1ce7ca871cd0",
+    "原型/model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+    "原型/实验/关系试衣间/v17/engine.py": "f1c89ba821040e6a3e708e52e9f643cf0214da406fd2084de85ffe7876055370",
+    "原型/实验/关系试衣间/v18/contracts.py": "afa66113aa915886c5ace2197786671ed08fea5c84e707c03b4aaaf2d9ebc518",
+    "原型/实验/关系试衣间/v18/engine.py": "3f8f98a8370c61fa412e43bbe922fa7fe463e73d10d841a7daa960e91ef8f298",
+    "原型/实验/关系试衣间/v18/scenarios.py": "5862650ebb8472086e6ce343763073f77f847b821effe75b71a55cee3f6fec9b",
+    "原型/实验/关系试衣间/v20/contracts.py": "944c0c2459989ad20c69221c33cbcbf84759e132318a2c4fa6bafe9201102bf0",
+    "原型/实验/关系试衣间/v20/engine.py": "033e9201f4af9076cfd33824cd49833117bce3f72dceb78953943931f89c0712",
+    "原型/实验/关系试衣间/v20/generation_port.py": "46d1a64bbbe723b0fa181237bc3f2267725eaf68445182b9c674e55d5846e818",
+    "原型/实验/关系试衣间/v20/typed_expression.py": "cc48e755c4463a2a659f79791e14f0fece6b67bf7725224985121e01e7d5196c",
+    "原型/实验/关系试衣间/v22/fidelity_contract.py": "be30b1ac20e3071065636bfb28a7337d3e97c6faf32135fce0bdab0bf7f5238f",
+    "原型/实验/关系试衣间/v23/fidelity_adapters.py": "64d403d4558e43360f5a632f7c7a369635721e673f95883c94a9babb9feac5b4",
+    "原型/实验/关系试衣间/v24/evidence_vault.py": "0c2e360ba77bc625bdc80a6b0607178abb97cd815bfcaef1dc903e48c5ac7b77",
+    "原型/实验/关系试衣间/v25/revision_adapters.py": "be5e91a52f30c743de701e8839676c0211369300285429b11d8f70cfaa923c57",
+    "原型/实验/关系试衣间/v28/offline_fixture_ports.py": "79a441f35fa8993a8685fcf72e242becd88dc993b40bf47390d32597a8bdc2b2",
+    "原型/实验/关系试衣间/v28/timeline_presentation.py": "4522f9e74732734a4b8589ed8e5504406c69398a46b8159732a4bb4416b69c10",
+    "原型/实验/关系试衣间/v29/runtime.py": "021ff3c7645ea9781b07ebbb3819e6fc54cdaf96718292ece6513f43a16b4813",
+    "原型/实验/关系试衣间/v30/presentation_adapter.py": "fc45d67eb27353cb9736b83685d9c4afff4f0e352926b0a5a7e3d9276548cc20",
+    "原型/实验/关系试衣间/v30/runtime.py": "3f32270c63a0f3135e01ef8b1e00736fc16180e0abbe77d307b3f9a011dfcf17",
+    "原型/实验/关系试衣间/v31/natural_adapters.py": "a7de2c78cf6a01c23ff93b2cc05b5312b69fdd1cd982fb8b64f7863f9af186f3",
+    "原型/实验/关系试衣间/v31/run_multitimed_development.py": "fa7dee8ec5e3050291e4dd5fd64656860f52f41986909bcda64823e7310387db",
+    "原型/实验/关系试衣间/v31/trajectory_execution.py": "2423c7b8322150cdd1eb468689bd1bf00d7e1d57562568579bf0488b87370488",
+    "原型/实验/开源分身/v22/v22_client.py": "f70ba430732a072a4e026035467dc0627c7c96bfffe759a291889ca797027179"
+  },
+  "freeze_sha256": "2b8f736e51707e2692fe76bab20f98070c915ee133a7e6866c45bacabc4d67d2"
+}

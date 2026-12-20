@@ -1,0 +1,143 @@
+{
+  "schema": "relationship-fitting-room-v16-demo-summary-v1",
+  "offline": true,
+  "external_model_calls": 0,
+  "root_run_id": "demo-root-v16",
+  "root_trace_sha256": "b1080a8dccbc1c732f3f92e66f7210f7010c3ba23934a5cc1253d87698ac342c",
+  "root": {
+    "simulated_hours": 110,
+    "planned_days": 5,
+    "timeline_nodes": 12,
+    "agent_actions": 22,
+    "plan_choices": {
+      "外放线上活动": 2,
+      "耳机线上活动": 3,
+      "安静自习": 0
+    },
+    "new_memories": 8,
+    "simulated_arrangements": [
+      "ARR-02",
+      "ARR-01"
+    ],
+    "open_simulation_items": 0,
+    "pending_human_items": 1,
+    "human_steps_required_to_finish": 0,
+    "external_model_calls": 0
+  },
+  "root_external_calendar": {
+    "description": "种子只安排外部联系、包裹和人物日程压力出现的日子；Agent 如何计划与回应仍由画像、记忆和边界计算。",
+    "tang_required_activity_days": [
+      0,
+      1
+    ],
+    "delivery_day": 0,
+    "guest_day": 2,
+    "tang_evening_pressure": {
+      "0": 0.066,
+      "1": -0.042,
+      "2": -0.071,
+      "3": 0.049,
+      "4": -0.056
+    },
+    "shen_rest_need": {
+      "0": 0.043,
+      "1": 0.004,
+      "2": -0.026,
+      "3": 0.016,
+      "4": 0.003
+    }
+  },
+  "branch": {
+    "simulated_hours": 110,
+    "planned_days": 5,
+    "timeline_nodes": 13,
+    "agent_actions": 25,
+    "plan_choices": {
+      "外放线上活动": 4,
+      "耳机线上活动": 0,
+      "安静自习": 1
+    },
+    "new_memories": 4,
+    "simulated_arrangements": [],
+    "open_simulation_items": 6,
+    "pending_human_items": 1,
+    "human_steps_required_to_finish": 0,
+    "external_model_calls": 0
+  },
+  "branch_parent": {
+    "run_id": "demo-root-v16",
+    "branch_from_node_id": "N01",
+    "condition_change_applied_after_node": true,
+    "changes": [
+      {
+        "actor_id": "synthetic-tang",
+        "traits": {
+          "fairness": 0.05,
+          "generosity": 0.05
+        }
+      }
+    ]
+  },
+  "changed_after_branch": [
+    {
+      "node_id": "N03",
+      "time": "第1天 21:00",
+      "root_status": "resolved",
+      "branch_status": "open"
+    },
+    {
+      "node_id": "N04",
+      "time": "第2天 09:00",
+      "root_status": "plan_recorded",
+      "branch_status": "plan_recorded"
+    },
+    {
+      "node_id": "N05",
+      "time": "第2天 09:00",
+      "root_status": "resolved",
+      "branch_status": "open"
+    },
+    {
+      "node_id": "N06",
+      "time": "第2天 18:00",
+      "root_status": "simulated_arrangement",
+      "branch_status": "open"
+    },
+    {
+      "node_id": "N07",
+      "time": "第2天 21:00",
+      "root_status": "simulated_arrangement",
+      "branch_status": "open"
+    },
+    {
+      "node_id": "N08",
+      "time": "第3天 09:00",
+      "root_status": "plan_recorded",
+      "branch_status": "plan_recorded"
+    },
+    {
+      "node_id": "N10",
+      "time": "第4天 09:00",
+      "root_status": "resolved_by_plan",
+      "branch_status": "plan_recorded"
+    },
+    {
+      "node_id": "N11",
+      "time": "第4天 21:00",
+      "root_status": "plan_recorded",
+      "branch_status": "open"
+    },
+    {
+      "node_id": "N12",
+      "time": "第5天 09:00",
+      "root_status": "plan_recorded",
+      "branch_status": "plan_recorded"
+    },
+    {
+      "node_id": "N13",
+      "time": "第5天 21:00",
+      "root_status": null,
+      "branch_status": "open"
+    }
+  ]
+}

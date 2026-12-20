@@ -1,0 +1,56 @@
+{
+  "schema": "relationship-fitting-room-v35-development-freeze-v1",
+  "source": {
+    "source_schema": "relationship-fitting-room-v34-development-run-v1",
+    "source_file_sha256": "5d7e54c1d4a50aa5062b8cd66cc2dcbcb62b554131503200d397f940a46181e2",
+    "source_artifact_sha256": "8b259783862dfc6db74f04685bba2ca72e159c98a684dd094a7039f13e1edb0a",
+    "source_case_count": 3
+  },
+  "bound_sources": {
+    "expression_contract.py": "ac6508c43161f49c79279370e2b42ac9c050bfa4432aea5453e9a01b7650d625",
+    "source_cases.py": "5635f849ba61020a6a3f9c8cc21d31ef373d25b522a9c4d0457382fefeb2e61d",
+    "offline_ports.py": "dd20de8d8435369f65282b15e29f9daf8ce093b613cfaaaa5fc06c5eed71bd30",
+    "run_expression.py": "7d1d1df2c13fc3bc4d1b153b6f4a63ff3e3326109ea2fa4dee578b2f7ef10a56",
+    "freeze_expression.py": "b32dcda6ada26ca1a0e49497155cd59f947a9aad8b21e44539ecdb86e974c848"
+  },
+  "projected_case_count": 18,
+  "projected_decision_count": 18,
+  "projected_cases_sha256": "dd677ce3bc85cf35987b3554d290f4ef29c0a2525755b3ffdc2c89e013717565",
+  "action_counts": {
+    "accept_trial": 3,
+    "counterpropose": 4,
+    "defer": 1,
+    "exit": 1,
+    "hold_boundary": 2,
+    "propose": 6,
+    "refuse": 1
+  },
+  "offline_rehearsal": {
+    "report_schema": "relationship-fitting-room-v35-controlled-expression-development-run-v1",
+    "report_artifact_sha256": "7fd6bdbac9d9782640c21ca4d49eb60eeda1295db3cb5fa0baaf27e56fae2264",
+    "summary_artifact_sha256": "0d6ccfe51478b8015ac2487cb926d371a209a99a892ae4a3da0cbc854ae67f9c",
+    "generation_calls": 18,
+    "review_calls": 18,
+    "accepted_count": 18,
+    "rejected_count": 0,
+    "external_model_calls": 0,
+    "offline_fixture_text": true,
+    "scripted_reviewer_judges_semantics": false
+  },
+  "future_real_validation": {
+    "authorized": false,
+    "live_execution_enabled": false,
+    "flash_adapter_implemented": false,
+    "allowed_model_if_separately_authorized": "deepseek-flash",
+    "required_generation_calls": 18,
+    "required_review_calls": 18,
+    "maximum_requests_for_one_pass": 36,
+    "new_explicit_cost_and_scope_authorization_required": true
+  },
+  "real_model_calls_executed": 0,
+  "api_key_access": false,
+  "network_access": false,
+  "real_profile_access": false,
+  "formal_holdout": false,
+  "freeze_sha256": "a9c3341b7096b974a5dd2b92972f963354ebc42ba3edd26da83645a0438075d9"
+}

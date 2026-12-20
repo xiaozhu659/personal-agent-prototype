@@ -507,7 +507,7 @@ class DelegationTests(unittest.TestCase):
             self.assertEqual(normal.outcome.status, MODEL_PASSED, normal.validation_note)
             self.assertEqual([point for point, _ in normal_adapter.calls], [4])
             self.assertEqual(unclear.outcome.status, LOCAL_TAKEOVER)
-            self.assertIn("你是想先整理协商方案，还是请代理代办？", unclear.follow_up)
+            self.assertIn("请说明具体问题", unclear.follow_up)
             self.assertEqual(unclear_adapter.calls, [])
 
     def test_unclear_intent_asks_which_help_is_needed(self):
@@ -517,7 +517,7 @@ class DelegationTests(unittest.TestCase):
                 adapter = fake_reply(add_entry(store, "希望先商量付款安排"))
                 answer = answer_question(store, question, adapter=adapter)
                 self.assertEqual(answer.outcome.status, LOCAL_TAKEOVER)
-                self.assertIn("你是想先整理协商方案，还是请代理代办？", answer.follow_up)
+                self.assertIn("请说明具体问题", answer.follow_up)
                 self.assertEqual(adapter.calls, [])
 
 

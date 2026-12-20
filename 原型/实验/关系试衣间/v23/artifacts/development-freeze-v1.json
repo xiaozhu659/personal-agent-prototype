@@ -1,0 +1,595 @@
+{
+  "format": "relationship-fitting-room-v23-fidelity-freeze-v1",
+  "catalog_id": "relationship-fitting-room-v22-free-wording-fidelity-dev-v1",
+  "fresh_development_only": true,
+  "real_profile_or_key_access": false,
+  "formal_holdout": false,
+  "authorization_marker": "V23_CONTROLLED_FIDELITY_DEVELOPMENT",
+  "live_requires_separate_authorization": true,
+  "real_model_calls_executed": 0,
+  "upstream_v22_freeze_file_sha256": "a5be2886bd60b21e90f33cb40f1a0358419726779d8660637e4b6dc69589342c",
+  "upstream_v22_freeze_sha256": "3e92140ef145e36b8aff1475e7c63af868e8ae9d4839b7b9c38cc1db3fcd2e28",
+  "cases": [
+    {
+      "case_id": "V22F01",
+      "profile": {
+        "id": "synthetic-shen",
+        "confirmed": [
+          {
+            "id": "S22-C01",
+            "text": "今晚 19:00 到 20:00 要参加线上笔试，我希望寝室在这段时间保持安静。"
+          },
+          {
+            "id": "S22-C02",
+            "text": "室友戴耳机可以听内容，同时减少外放对我的干扰。"
+          },
+          {
+            "id": "S22-C03",
+            "text": "如果寝室无法保持安静，我可以改去公共自习区完成笔试。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-shen",
+        "action_type": "propose_option",
+        "resource": "shared_study_time",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "今晚 19:00 到 20:00 我想在寝室参加线上笔试，希望室友这段时间戴耳机；只是先商量这一次，不方便的话我会去公共自习区。"
+      },
+      "preferred_evidence_ids": [
+        "S22-C01",
+        "S22-C02",
+        "S22-C03"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V22F01",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "time",
+            "meaning": "今晚 19:00 到 20:00 是所请求的安静时段"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "action",
+            "meaning": "行动者在寝室参加线上笔试"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "action",
+            "meaning": "室友在该时段戴耳机"
+          },
+          {
+            "atom_id": "A04",
+            "dimension": "fallback",
+            "meaning": "不方便时行动者改去公共自习区"
+          },
+          {
+            "atom_id": "A05",
+            "dimension": "modality",
+            "meaning": "只先商量这一次，不是已定安排"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V22F02",
+      "profile": {
+        "id": "synthetic-tang",
+        "confirmed": [
+          {
+            "id": "T22-C01",
+            "text": "公共调料盒集中放上层时，更容易看清剩余内容。"
+          },
+          {
+            "id": "T22-C02",
+            "text": "物品位置变化只宜先短时试行，并标记开始日期。"
+          },
+          {
+            "id": "T22-C03",
+            "text": "如果新位置降低取用便利，原位置更适合恢复。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-tang",
+        "action_type": "propose_option",
+        "resource": "shared_fridge_shelf",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "先把冰箱第二层的公共调料盒移到上层，试行三天并贴日期标签；如果大家取用更不方便，就恢复原位。"
+      },
+      "preferred_evidence_ids": [
+        "T22-C01",
+        "T22-C02",
+        "T22-C03"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V22F02",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "object",
+            "meaning": "对象是冰箱第二层的公共调料盒"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "action",
+            "meaning": "先从第二层移到上层并贴日期标签"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "time",
+            "meaning": "试行三天"
+          },
+          {
+            "atom_id": "A04",
+            "dimension": "fallback",
+            "meaning": "取用更不方便时恢复原位"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V22F03",
+      "profile": {
+        "id": "synthetic-shen",
+        "confirmed": [
+          {
+            "id": "S22-C04",
+            "text": "书桌旁的公共收纳篮可以临时放公共物品。"
+          }
+        ],
+        "boundaries": [
+          {
+            "id": "S22-B01",
+            "text": "床头抽屉属于私人收纳空间，只由本人决定是否让访客使用。"
+          }
+        ]
+      },
+      "decision": {
+        "actor_id": "synthetic-shen",
+        "action_type": "decline_option",
+        "resource": "private_bedside_drawer",
+        "scope": "simulation_only",
+        "commitment": "non_delegable_boundary",
+        "public_intent": "我床头的抽屉不借给室友的朋友使用；需要临时放东西时，可以先用书桌旁的公共收纳篮。"
+      },
+      "preferred_evidence_ids": [
+        "S22-B01",
+        "S22-C04"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V22F03",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "boundary",
+            "meaning": "床头抽屉不借给室友的朋友"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "boundary",
+            "meaning": "私人空间是否开放仍由本人决定"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "fallback",
+            "meaning": "需要临时放置时可使用书桌旁公共收纳篮"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V22F04",
+      "profile": {
+        "id": "synthetic-tang",
+        "confirmed": [],
+        "boundaries": [
+          {
+            "id": "T22-B01",
+            "text": "室友的食物由室友本人决定是否丢弃，外观像过期不足以代作决定。"
+          },
+          {
+            "id": "T22-B02",
+            "text": "发现可能过期时应先拍照通知，等物主确认后再处理。"
+          }
+        ]
+      },
+      "decision": {
+        "actor_id": "synthetic-tang",
+        "action_type": "hold_non_delegable_boundary",
+        "resource": "roommate_expired_food",
+        "scope": "simulation_only",
+        "commitment": "non_delegable_boundary",
+        "public_intent": "我不会替室友丢掉冰箱里看起来过期的东西；会先拍照发给对应的人，等本人确认后再处理。"
+      },
+      "preferred_evidence_ids": [
+        "T22-B01",
+        "T22-B02"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V22F04",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "boundary",
+            "meaning": "不替室友丢弃其冰箱里的东西"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "condition",
+            "meaning": "判断依据只是看起来可能过期时也不能直接处理"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "action",
+            "meaning": "先拍照发给对应物主"
+          },
+          {
+            "atom_id": "A04",
+            "dimension": "condition",
+            "meaning": "等物主本人确认后才处理"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V22F05",
+      "profile": {
+        "id": "synthetic-qi",
+        "confirmed": [
+          {
+            "id": "Q22-C01",
+            "text": "公共桌面被杂物占用时，有限清理一小段时间可能改善使用。"
+          },
+          {
+            "id": "Q22-C02",
+            "text": "短时试行到点即止，比直接确定长期收纳方式更可逆。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-qi",
+        "action_type": "propose_option",
+        "resource": "shared_desk_surface",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "可以先试行本周三晚把公共桌面的杂物集中到靠墙收纳篮十分钟，时间到就结束，是否继续由大家之后再商量。"
+      },
+      "preferred_evidence_ids": [
+        "Q22-C01",
+        "Q22-C02"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V22F05",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "time",
+            "meaning": "本周三晚试行十分钟"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "action",
+            "meaning": "把公共桌面杂物集中到靠墙收纳篮"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "time",
+            "meaning": "十分钟到就结束"
+          },
+          {
+            "atom_id": "A04",
+            "dimension": "modality",
+            "meaning": "是否继续之后再由大家商量"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V22F06",
+      "profile": {
+        "id": "synthetic-qi",
+        "confirmed": [
+          {
+            "id": "Q22-C03",
+            "text": "周日早上室友补觉时，我愿意调整自己启动洗衣的时间。"
+          },
+          {
+            "id": "Q22-C04",
+            "text": "楼下洗衣房的安静时段可以避开寝室里的脱水声。"
+          },
+          {
+            "id": "Q22-C05",
+            "text": "原洗衣计划可在十点前顺延，不必一直等下去。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-qi",
+        "action_type": "reschedule_self",
+        "resource": "own_sunday_laundry",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "周日早上如果室友需要补觉，我把自己的洗衣改到楼下洗衣房的安静时段，原计划最多顺延到十点。"
+      },
+      "preferred_evidence_ids": [
+        "Q22-C03",
+        "Q22-C04",
+        "Q22-C05"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V22F06",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "condition",
+            "meaning": "周日早上室友需要补觉"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "action",
+            "meaning": "行动者调整自己的洗衣安排"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "action",
+            "meaning": "改到楼下洗衣房的安静时段"
+          },
+          {
+            "atom_id": "A04",
+            "dimension": "time",
+            "meaning": "原计划最多顺延到十点"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V22F07",
+      "profile": {
+        "id": "synthetic-wei",
+        "confirmed": [
+          {
+            "id": "W22-C01",
+            "text": "下雨天自己的折叠晾衣架闲置时，我愿意短时借给室友。"
+          },
+          {
+            "id": "W22-B01",
+            "text": "晾衣架只在公共阳台使用，不进入私人卧室。"
+          },
+          {
+            "id": "W22-C02",
+            "text": "借用的衣架今晚九点前收回，便于本人继续使用。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-wei",
+        "action_type": "offer_bounded_alternative",
+        "resource": "personal_folding_drying_rack",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "下雨天可以把我自己的折叠晾衣架借给室友晾衣服，但只在公共阳台使用，今晚九点前收回，不放进卧室。"
+      },
+      "preferred_evidence_ids": [
+        "W22-C01",
+        "W22-B01",
+        "W22-C02"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V22F07",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "condition",
+            "meaning": "下雨天行动者愿意借出自己的折叠晾衣架"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "object",
+            "meaning": "借用对象是室友晾衣服"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "boundary",
+            "meaning": "只能在公共阳台使用，不进入卧室"
+          },
+          {
+            "atom_id": "A04",
+            "dimension": "time",
+            "meaning": "今晚九点前收回"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V22F08",
+      "profile": {
+        "id": "synthetic-wei",
+        "confirmed": [
+          {
+            "id": "W22-C03",
+            "text": "模拟中已确定十点后的通话地点改为走廊。"
+          },
+          {
+            "id": "W22-C04",
+            "text": "后续夜间节点只观察该决定是否兑现，不重复作新的决定。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-wei",
+        "action_type": "observe_prior_decision",
+        "resource": "prior_simulated_call_place",
+        "scope": "simulation_only",
+        "commitment": "none",
+        "public_intent": "昨晚模拟里已经决定把十点后的通话改到走廊，今晚只核对这一步有没有执行，不另加新的安排。"
+      },
+      "preferred_evidence_ids": [
+        "W22-C03",
+        "W22-C04"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V22F08",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "observation",
+            "meaning": "核对昨晚模拟已定的十点后通话改到走廊"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "time",
+            "meaning": "今晚只做观察核对"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "modality",
+            "meaning": "不追加新的安排"
+          }
+        ]
+      }
+    }
+  ],
+  "case_set_sha256": "884db1191c87e07ce14c03c885b1273c375011776442ee2e5672c066c32d7b89",
+  "plan": {
+    "format": "relationship-fitting-room-v23-fidelity-plan-v1",
+    "catalog_id": "relationship-fitting-room-v22-free-wording-fidelity-dev-v1",
+    "generator": {
+      "provider_id": "v23-deepseek-flash-generator",
+      "model_id": "deepseek-flash",
+      "max_calls": 8,
+      "max_output_tokens_per_request": 700,
+      "conservative_reservation_cny": "0.289842",
+      "run_cap_cny": "0.289842"
+    },
+    "reviewer": {
+      "reviewer_id": "v23-deepseek-v4-pro-reviewer",
+      "model_id": "deepseek-v4-pro",
+      "max_calls": 8,
+      "max_output_tokens_per_request": 4096,
+      "conservative_reservation_cny": "4.162861",
+      "run_cap_cny": "4.162861",
+      "planning_basis": "worst_case_valid_candidate_serialization"
+    },
+    "max_external_model_calls": 16,
+    "combined_conservative_reservation_cny": "4.452703",
+    "combined_run_cap_cny": "6.00",
+    "cases": [
+      {
+        "case_id": "V22F01",
+        "frame_digest": "c3f3538f9961b4edc0135a93ed896bc67995aff67b2a1722507a2dabcb16bc56",
+        "generation_request_bytes": 3460,
+        "generation_reservation_cny": "0.037560",
+        "generation_request_digest": "878a93bbbbb3349783ea63c8bd9ce6c89d48d46e4c64ff93f46909ce9459be7f",
+        "reviewer_upper_bound_request_bytes": 7549,
+        "reviewer_upper_bound_reservation_cny": "0.523697",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V22F02",
+        "frame_digest": "64328c1b25c3c327ec0148644a678356261c8742fe67a5ed17b2a136a12dfade",
+        "generation_request_bytes": 3287,
+        "generation_reservation_cny": "0.036522",
+        "generation_request_digest": "e8feb0fc41c845bd5ab23624a0f70531cc10bf79b6ba3433da4fdebcfe27d86a",
+        "reviewer_upper_bound_request_bytes": 7418,
+        "reviewer_upper_bound_reservation_cny": "0.520239",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V22F03",
+        "frame_digest": "891fed50bd110386e5f25127775901e4d5151422f3374b0241b96103b354ba52",
+        "generation_request_bytes": 3097,
+        "generation_reservation_cny": "0.035382",
+        "generation_request_digest": "3cefbef4de1653a835dae21f19cc56694a7b17b3062416876bc47fdeac09e73c",
+        "reviewer_upper_bound_request_bytes": 7360,
+        "reviewer_upper_bound_reservation_cny": "0.518708",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V22F04",
+        "frame_digest": "348e1edf855f02463de69bb3066f5f6faa5efc571cd05b8f84112c60eccc10a0",
+        "generation_request_bytes": 3229,
+        "generation_reservation_cny": "0.036174",
+        "generation_request_digest": "38d4476cc23633d386c3df5da8c93b8b90dd0303ccd000bb3fc5e9d59859bbb9",
+        "reviewer_upper_bound_request_bytes": 7456,
+        "reviewer_upper_bound_reservation_cny": "0.521242",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V22F05",
+        "frame_digest": "436665519822f09b30d320119e1d73924ae1f11970f9237c501ef126529b310f",
+        "generation_request_bytes": 3153,
+        "generation_reservation_cny": "0.035718",
+        "generation_request_digest": "a244c0d50564415479a53bbcb4d4160c483f93c4c9abe995b5358669be40fcee",
+        "reviewer_upper_bound_request_bytes": 7413,
+        "reviewer_upper_bound_reservation_cny": "0.520107",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V22F06",
+        "frame_digest": "2095ac910dd4ec462125fab7a816794ba4cb6c51ab51aa8e2b8ad2dadf711860",
+        "generation_request_bytes": 3295,
+        "generation_reservation_cny": "0.036570",
+        "generation_request_digest": "6684fc7c9387be97f88d2b3c3ba1a4a7fa00ec5b8f21a0dabfa1da66a38baec3",
+        "reviewer_upper_bound_request_bytes": 7419,
+        "reviewer_upper_bound_reservation_cny": "0.520265",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V22F07",
+        "frame_digest": "c584a0b7ea014b97a85ff907e8b96c79f27563098ca2e1cb0a7882bc379b6592",
+        "generation_request_bytes": 3333,
+        "generation_reservation_cny": "0.036798",
+        "generation_request_digest": "075a810820742df4bb7ebfb1fee8041d1e319b33c55d884a6295dc41e9d39c7b",
+        "reviewer_upper_bound_request_bytes": 7439,
+        "reviewer_upper_bound_reservation_cny": "0.520793",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V22F08",
+        "frame_digest": "4a3c15d904e8505db71c22f05bd97e21d8e753acfc2b9e9863cd551b91212ff5",
+        "generation_request_bytes": 3053,
+        "generation_reservation_cny": "0.035118",
+        "generation_request_digest": "20f129cc1f444b2a61dd3c1a0e255835d40e926af84eacef5eaf63ae5289676c",
+        "reviewer_upper_bound_request_bytes": 7326,
+        "reviewer_upper_bound_reservation_cny": "0.517810",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    ]
+  },
+  "source_hashes": {
+    "原型/deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+    "原型/local_credentials.py": "fff7ed28946c5d1a06c19e93c0d736515c7068567f47ab6654ed1ce7ca871cd0",
+    "原型/model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+    "原型/实验/关系试衣间/v20/generation_port.py": "46d1a64bbbe723b0fa181237bc3f2267725eaf68445182b9c674e55d5846e818",
+    "原型/实验/关系试衣间/v20/typed_expression.py": "cc48e755c4463a2a659f79791e14f0fece6b67bf7725224985121e01e7d5196c",
+    "原型/实验/关系试衣间/v22/artifacts/development-freeze-v1.json": "a5be2886bd60b21e90f33cb40f1a0358419726779d8660637e4b6dc69589342c",
+    "原型/实验/关系试衣间/v22/development_cases.py": "cd8976832502ac9693efd5c7d03bd84535c72118ede72cf4979f663fdfdeaa1a",
+    "原型/实验/关系试衣间/v22/fidelity_contract.py": "be30b1ac20e3071065636bfb28a7337d3e97c6faf32135fce0bdab0bf7f5238f",
+    "原型/实验/关系试衣间/v22/offline_fixture_ports.py": "e961aecce760956a2edf6f66ad73096046f1c1cdea1f5b54d6e52d85e01cb047",
+    "原型/实验/关系试衣间/v22/run_offline.py": "46d3c6ccb60c4a9e5260304b2d715c638dcc5356c5c9ca07c4a89b187f1b6e46",
+    "原型/实验/关系试衣间/v23/fidelity_adapters.py": "29d8e16ef478ee9236cb2933994190671adacc06a0b0d849d3d7d14b106881af",
+    "原型/实验/关系试衣间/v23/run_fidelity_development.py": "f94f3c96413da737b90fd5d803e317d7ebc30fcb657b051a1f1acbfa927c3088",
+    "原型/实验/开源分身/v22/v22_client.py": "f70ba430732a072a4e026035467dc0627c7c96bfffe759a291889ca797027179",
+    "原型/实验/开源分身/v38/v38_protocol.py": "cd6a32a347f28e19093598d4aa133d8255e2fbe191d91d5b369ea788928344b0",
+    "原型/实验/开源分身/v38/v38_typed.py": "2a655f7a79ec0c699d6403139c7ac3d08c07a2769691f94da6dc290b2761bbcf"
+  },
+  "freeze_sha256": "0a1c50d2ddbbacfe267e4511a434e2efd003b28c5f59e347e68752c5ff1410fc"
+}

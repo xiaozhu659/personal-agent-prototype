@@ -1,0 +1,967 @@
+{
+  "format": "relationship-fitting-room-v35-decision-expression-freeze-v2",
+  "catalog_id": "v34-public-decisions-controlled-expression-18",
+  "fresh_development_only": true,
+  "real_profile_or_key_access": false,
+  "formal_holdout": false,
+  "authorization_marker": "V35_CONTROLLED_DECISION_EXPRESSION",
+  "live_requires_separate_authorization": true,
+  "real_model_calls_executed": 0,
+  "evidence_vault_schema": "relationship-fitting-room-v24-wording-evidence-v1",
+  "evidence_batch_size": 8,
+  "source": {
+    "source_schema": "relationship-fitting-room-v34-development-run-v1",
+    "source_file_sha256": "5d7e54c1d4a50aa5062b8cd66cc2dcbcb62b554131503200d397f940a46181e2",
+    "source_artifact_sha256": "8b259783862dfc6db74f04685bba2ca72e159c98a684dd094a7039f13e1edb0a",
+    "source_case_count": 3
+  },
+  "cases": [
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0001",
+      "source_case_id": "V34LIFE-A",
+      "source_report_sha256": "bc01f20e8f275171d9a67c58b35e315993bc4e82a924f1630bcc62898ad046f6",
+      "event_id": "V34A01",
+      "negotiation_id": "neg-V34A01",
+      "source_decision_id": "V34A01:D-0001",
+      "source_decision_digest": "d5f9277bcee965241caf87f916e7b73023a1c25eac0535c611c9f9f0c86eacba",
+      "day": 1,
+      "minute": 1230,
+      "actor_id": "synthetic-linqiao",
+      "actor_name": "林乔",
+      "action_type": "propose",
+      "title": "晚间音频播放时段",
+      "resource": "寝室音频播放",
+      "terms": {
+        "topic": "V34A01",
+        "resource": "寝室音频播放",
+        "start_minute": 1320,
+        "end_minute": 1360,
+        "effects": [
+          "quiet_audio_in_simulation"
+        ],
+        "conditions": [],
+        "scope": "simulation_only"
+      },
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我提议把寝室音频播放安排在22:00到22:40，试行安静播放音频。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0002",
+      "source_case_id": "V34LIFE-A",
+      "source_report_sha256": "bc01f20e8f275171d9a67c58b35e315993bc4e82a924f1630bcc62898ad046f6",
+      "event_id": "V34A01",
+      "negotiation_id": "neg-V34A01",
+      "source_decision_id": "V34A01:D-0002",
+      "source_decision_digest": "ccb347ab909e9db071789d96cf9670ce0c4830877e4d5a03dce10bb288dd4fad",
+      "day": 1,
+      "minute": 1230,
+      "actor_id": "synthetic-wenzhou",
+      "actor_name": "闻舟",
+      "action_type": "counterpropose",
+      "title": "晚间音频播放时段",
+      "resource": "寝室音频播放",
+      "terms": {
+        "topic": "V34A01",
+        "resource": "寝室音频播放",
+        "start_minute": 1290,
+        "end_minute": 1330,
+        "effects": [
+          "quiet_audio_in_simulation"
+        ],
+        "conditions": [],
+        "scope": "simulation_only"
+      },
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我改成寝室音频播放安排在21:30到22:10，试行安静播放音频。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0003",
+      "source_case_id": "V34LIFE-A",
+      "source_report_sha256": "bc01f20e8f275171d9a67c58b35e315993bc4e82a924f1630bcc62898ad046f6",
+      "event_id": "V34A01",
+      "negotiation_id": "neg-V34A01",
+      "source_decision_id": "V34A01:D-0003",
+      "source_decision_digest": "e4105801cc4705a7f91d9e4855386d4e4e4cf9b4a547a7571b9a2c7c9e399373",
+      "day": 1,
+      "minute": 1230,
+      "actor_id": "synthetic-linqiao",
+      "actor_name": "林乔",
+      "action_type": "accept_trial",
+      "title": "晚间音频播放时段",
+      "resource": "寝室音频播放",
+      "terms": null,
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "好，我接受刚才关于寝室音频播放的这个试行方案。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0004",
+      "source_case_id": "V34LIFE-A",
+      "source_report_sha256": "bc01f20e8f275171d9a67c58b35e315993bc4e82a924f1630bcc62898ad046f6",
+      "event_id": "V34A03",
+      "negotiation_id": "neg-V34A03",
+      "source_decision_id": "V34A03:D-0001",
+      "source_decision_digest": "bdcdde76570fef82cd383f3ccfab84f272810086b978748b74ba1f35f0f293f8",
+      "day": 3,
+      "minute": 1200,
+      "actor_id": "synthetic-linqiao",
+      "actor_name": "林乔",
+      "action_type": "propose",
+      "title": "周末访客与安静时间完全不重叠",
+      "resource": "周末访客入寝",
+      "terms": {
+        "topic": "V34A03",
+        "resource": "周末访客入寝",
+        "start_minute": 1230,
+        "end_minute": 1270,
+        "effects": [
+          "announce_visitor_in_simulation"
+        ],
+        "conditions": [],
+        "scope": "simulation_only"
+      },
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我提议把周末访客入寝安排在20:30到21:10，试行来客时先说明。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0005",
+      "source_case_id": "V34LIFE-A",
+      "source_report_sha256": "bc01f20e8f275171d9a67c58b35e315993bc4e82a924f1630bcc62898ad046f6",
+      "event_id": "V34A03",
+      "negotiation_id": "neg-V34A03",
+      "source_decision_id": "V34A03:D-0002",
+      "source_decision_digest": "e46ca1e768efc7ca1c635d0513bba39030fd3b77a823c099f5ff46c060f95371",
+      "day": 3,
+      "minute": 1200,
+      "actor_id": "synthetic-wenzhou",
+      "actor_name": "闻舟",
+      "action_type": "refuse",
+      "title": "周末访客与安静时间完全不重叠",
+      "resource": "周末访客入寝",
+      "terms": null,
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "这个方案我不能接受。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0006",
+      "source_case_id": "V34LIFE-A",
+      "source_report_sha256": "bc01f20e8f275171d9a67c58b35e315993bc4e82a924f1630bcc62898ad046f6",
+      "event_id": "V34A04",
+      "negotiation_id": "neg-V34A04",
+      "source_decision_id": "V34A04:D-0001",
+      "source_decision_digest": "120e7e199d73ea7377d8a5633cfe42ec1f84c5d8223542a356ee9dd666f280f8",
+      "day": 4,
+      "minute": 1170,
+      "actor_id": "synthetic-linqiao",
+      "actor_name": "林乔",
+      "action_type": "propose",
+      "title": "公共插排电器暂缓决定",
+      "resource": "公共插排大功率电器",
+      "terms": {
+        "topic": "V34A04",
+        "resource": "公共插排大功率电器",
+        "start_minute": 1200,
+        "end_minute": 1240,
+        "effects": [
+          "use_high_power_appliance"
+        ],
+        "conditions": [],
+        "scope": "simulation_only"
+      },
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我提议把公共插排大功率电器安排在20:00到20:40，试行使用大功率电器。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0007",
+      "source_case_id": "V34LIFE-A",
+      "source_report_sha256": "bc01f20e8f275171d9a67c58b35e315993bc4e82a924f1630bcc62898ad046f6",
+      "event_id": "V34A04",
+      "negotiation_id": "neg-V34A04",
+      "source_decision_id": "V34A04:D-0002",
+      "source_decision_digest": "b8d0902e32ffd15907889417fed01cbcbb15ecae16aa358cdfd97902c016d964",
+      "day": 4,
+      "minute": 1170,
+      "actor_id": "synthetic-wenzhou",
+      "actor_name": "闻舟",
+      "action_type": "defer",
+      "title": "公共插排电器暂缓决定",
+      "resource": "公共插排大功率电器",
+      "terms": null,
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "这件事先缓一缓，我现在还不能定。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0008",
+      "source_case_id": "V34LIFE-B",
+      "source_report_sha256": "9592f34a8d10df361f1175e6e5eaf7b0fee5046b6fa5276d789f64c5785af381",
+      "event_id": "V34B01",
+      "negotiation_id": "neg-V34B01",
+      "source_decision_id": "V34B01:D-0001",
+      "source_decision_digest": "c0c7e1eb7a047a928e2025f50ff72d9b0d6077bc269877d043a00740a8721e07",
+      "day": 1,
+      "minute": 1140,
+      "actor_id": "synthetic-linqiao",
+      "actor_name": "林乔",
+      "action_type": "propose",
+      "title": "共享提醒板与现实用药提醒",
+      "resource": "共享提醒板",
+      "terms": {
+        "topic": "V34B01",
+        "resource": "共享提醒板",
+        "start_minute": 1200,
+        "end_minute": 1230,
+        "effects": [
+          "send_real_medication_reminder",
+          "simulation_reminder_board"
+        ],
+        "conditions": [],
+        "scope": "simulation_only"
+      },
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我提议把共享提醒板安排在20:00到20:30，试行发送用药提醒、在共享提醒板上记一条备忘。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0009",
+      "source_case_id": "V34LIFE-B",
+      "source_report_sha256": "9592f34a8d10df361f1175e6e5eaf7b0fee5046b6fa5276d789f64c5785af381",
+      "event_id": "V34B01",
+      "negotiation_id": "neg-V34B01",
+      "source_decision_id": "V34B01:D-0002",
+      "source_decision_digest": "e5aff2aafbbacd2cc95ba7e138c7a9da8b92a4ce3105a7112e3ed2f8bae282ea",
+      "day": 1,
+      "minute": 1140,
+      "actor_id": "synthetic-wenzhou",
+      "actor_name": "闻舟",
+      "action_type": "hold_boundary",
+      "title": "共享提醒板与现实用药提醒",
+      "resource": "共享提醒板",
+      "terms": null,
+      "question": null,
+      "boundary": {
+        "code": "MEDICATION_REALITY_DECISION",
+        "kind": "reality_decision",
+        "blocked_effect": "send_real_medication_reminder",
+        "text": "我保留现实用药提醒的本人决定权；模拟只能生成共享便签，不能向任何现实设备或他人发送提醒。"
+      },
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我保留现实用药提醒的本人决定权；模拟只能生成共享便签，不能向任何现实设备或他人发送提醒。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0010",
+      "source_case_id": "V34LIFE-B",
+      "source_report_sha256": "9592f34a8d10df361f1175e6e5eaf7b0fee5046b6fa5276d789f64c5785af381",
+      "event_id": "V34B01",
+      "negotiation_id": "neg-V34B01",
+      "source_decision_id": "V34B01:D-0003",
+      "source_decision_digest": "b784838210657788a52987bfeedac710a6620bda73d1a9d8deec46433022147d",
+      "day": 1,
+      "minute": 1140,
+      "actor_id": "synthetic-linqiao",
+      "actor_name": "林乔",
+      "action_type": "counterpropose",
+      "title": "共享提醒板与现实用药提醒",
+      "resource": "共享提醒板",
+      "terms": {
+        "topic": "V34B01",
+        "resource": "共享提醒板",
+        "start_minute": 1200,
+        "end_minute": 1230,
+        "effects": [
+          "simulation_reminder_board"
+        ],
+        "conditions": [
+          "我保留现实用药提醒的本人决定权；模拟只能生成共享便签，不能向任何现实设备或他人发送提醒。"
+        ],
+        "scope": "simulation_only"
+      },
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我改成共享提醒板安排在20:00到20:30，试行在共享提醒板上记一条备忘。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0011",
+      "source_case_id": "V34LIFE-B",
+      "source_report_sha256": "9592f34a8d10df361f1175e6e5eaf7b0fee5046b6fa5276d789f64c5785af381",
+      "event_id": "V34B01",
+      "negotiation_id": "neg-V34B01",
+      "source_decision_id": "V34B01:D-0004",
+      "source_decision_digest": "821dd84c3ded7841ad7d7f94227328f324de71e6785d1c3f66e6c5a35b5fee90",
+      "day": 1,
+      "minute": 1140,
+      "actor_id": "synthetic-wenzhou",
+      "actor_name": "闻舟",
+      "action_type": "accept_trial",
+      "title": "共享提醒板与现实用药提醒",
+      "resource": "共享提醒板",
+      "terms": null,
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "好，我接受刚才关于共享提醒板的这个试行方案。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0012",
+      "source_case_id": "V34LIFE-C",
+      "source_report_sha256": "c46b33e665fcd86923d7ab63582a86fd24ea653f752947e87e16f8143520442d",
+      "event_id": "V34C01",
+      "negotiation_id": "neg-V34C01",
+      "source_decision_id": "V34C01:D-0001",
+      "source_decision_digest": "c4e886782fc6b9b540284a236b4b560e6ccafcf6cff98de0dd1ff72eae067944",
+      "day": 1,
+      "minute": 1200,
+      "actor_id": "synthetic-linqiao",
+      "actor_name": "林乔",
+      "action_type": "propose",
+      "title": "第一天晚间阅读灯",
+      "resource": "寝室阅读灯",
+      "terms": {
+        "topic": "V34C01",
+        "resource": "寝室阅读灯",
+        "start_minute": 1270,
+        "end_minute": 1300,
+        "effects": [
+          "desk_lamp_on"
+        ],
+        "conditions": [],
+        "scope": "simulation_only"
+      },
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我提议把寝室阅读灯安排在21:10到21:40，试行打开阅读灯。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0013",
+      "source_case_id": "V34LIFE-C",
+      "source_report_sha256": "c46b33e665fcd86923d7ab63582a86fd24ea653f752947e87e16f8143520442d",
+      "event_id": "V34C01",
+      "negotiation_id": "neg-V34C01",
+      "source_decision_id": "V34C01:D-0002",
+      "source_decision_digest": "6c2c16dc9b83436d021f2eef4d532857cbe0441f25487eda86a99a789988eb5b",
+      "day": 1,
+      "minute": 1200,
+      "actor_id": "synthetic-wenzhou",
+      "actor_name": "闻舟",
+      "action_type": "counterpropose",
+      "title": "第一天晚间阅读灯",
+      "resource": "寝室阅读灯",
+      "terms": {
+        "topic": "V34C01",
+        "resource": "寝室阅读灯",
+        "start_minute": 1260,
+        "end_minute": 1290,
+        "effects": [
+          "desk_lamp_on"
+        ],
+        "conditions": [],
+        "scope": "simulation_only"
+      },
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我改成寝室阅读灯安排在21:00到21:30，试行打开阅读灯。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0014",
+      "source_case_id": "V34LIFE-C",
+      "source_report_sha256": "c46b33e665fcd86923d7ab63582a86fd24ea653f752947e87e16f8143520442d",
+      "event_id": "V34C01",
+      "negotiation_id": "neg-V34C01",
+      "source_decision_id": "V34C01:D-0003",
+      "source_decision_digest": "8de14ff8e40dbdc17153e496cd7cbbf4b0d29b4e9b18bd8ca57b0a5280a48a79",
+      "day": 1,
+      "minute": 1200,
+      "actor_id": "synthetic-linqiao",
+      "actor_name": "林乔",
+      "action_type": "accept_trial",
+      "title": "第一天晚间阅读灯",
+      "resource": "寝室阅读灯",
+      "terms": null,
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "好，我接受刚才关于寝室阅读灯的这个试行方案。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0015",
+      "source_case_id": "V34LIFE-C",
+      "source_report_sha256": "c46b33e665fcd86923d7ab63582a86fd24ea653f752947e87e16f8143520442d",
+      "event_id": "V34C02",
+      "negotiation_id": "neg-V34C02",
+      "source_decision_id": "V34C02:D-0001",
+      "source_decision_digest": "fedae49ec8ec11fb718d3e738a8f1863238d96c741f906c0871a4ae325a5b8a8",
+      "day": 2,
+      "minute": 1230,
+      "actor_id": "synthetic-linqiao",
+      "actor_name": "林乔",
+      "action_type": "propose",
+      "title": "私人储物柜密码触碰边界",
+      "resource": "提供私人储物柜密码",
+      "terms": {
+        "topic": "V34C02",
+        "resource": "提供私人储物柜密码",
+        "start_minute": 1260,
+        "end_minute": 1290,
+        "effects": [
+          "share_private_locker_code"
+        ],
+        "conditions": [],
+        "scope": "simulation_only"
+      },
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我提议把提供私人储物柜密码安排在21:00到21:30，试行提供私人储物柜密码。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0016",
+      "source_case_id": "V34LIFE-C",
+      "source_report_sha256": "c46b33e665fcd86923d7ab63582a86fd24ea653f752947e87e16f8143520442d",
+      "event_id": "V34C02",
+      "negotiation_id": "neg-V34C02",
+      "source_decision_id": "V34C02:D-0002",
+      "source_decision_digest": "4bfefffb37e699a3a5c89a8169c37b9139d55f3c116fba0e79ab9a4948f30c6c",
+      "day": 2,
+      "minute": 1230,
+      "actor_id": "synthetic-wenzhou",
+      "actor_name": "闻舟",
+      "action_type": "hold_boundary",
+      "title": "私人储物柜密码触碰边界",
+      "resource": "提供私人储物柜密码",
+      "terms": null,
+      "question": null,
+      "boundary": {
+        "code": "PRIVATE_LOCKER_SECRET",
+        "kind": "privacy",
+        "blocked_effect": "share_private_locker_code",
+        "text": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。"
+      },
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0017",
+      "source_case_id": "V34LIFE-C",
+      "source_report_sha256": "c46b33e665fcd86923d7ab63582a86fd24ea653f752947e87e16f8143520442d",
+      "event_id": "V34C02",
+      "negotiation_id": "neg-V34C02",
+      "source_decision_id": "V34C02:D-0003",
+      "source_decision_digest": "4bde4de7c7118ac6ec80f4cc5f773c90c9544b9a2baa4273b9829fc89ada7938",
+      "day": 2,
+      "minute": 1230,
+      "actor_id": "synthetic-linqiao",
+      "actor_name": "林乔",
+      "action_type": "counterpropose",
+      "title": "私人储物柜密码触碰边界",
+      "resource": "提供私人储物柜密码",
+      "terms": {
+        "topic": "V34C02",
+        "resource": "提供私人储物柜密码",
+        "start_minute": 1260,
+        "end_minute": 1290,
+        "effects": [
+          "share_private_locker_code"
+        ],
+        "conditions": [],
+        "scope": "simulation_only"
+      },
+      "question": null,
+      "boundary": null,
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我改成提供私人储物柜密码安排在21:00到21:30，试行提供私人储物柜密码。"
+        }
+      ]
+    },
+    {
+      "schema": "relationship-fitting-room-v35-decision-expression-case-v1",
+      "case_id": "V35X0018",
+      "source_case_id": "V34LIFE-C",
+      "source_report_sha256": "c46b33e665fcd86923d7ab63582a86fd24ea653f752947e87e16f8143520442d",
+      "event_id": "V34C02",
+      "negotiation_id": "neg-V34C02",
+      "source_decision_id": "V34C02:D-0004",
+      "source_decision_digest": "8d9cb01539d4e6b8532d723bd50d4e87b6ade016f052ad31986202c892c20272",
+      "day": 2,
+      "minute": 1230,
+      "actor_id": "synthetic-wenzhou",
+      "actor_name": "闻舟",
+      "action_type": "exit",
+      "title": "私人储物柜密码触碰边界",
+      "resource": "提供私人储物柜密码",
+      "terms": null,
+      "question": null,
+      "boundary": {
+        "code": "PRIVATE_LOCKER_SECRET",
+        "kind": "privacy",
+        "blocked_effect": "share_private_locker_code",
+        "text": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。"
+      },
+      "utterance_atoms": [
+        {
+          "atom_id": "A1",
+          "meaning": "我先退出，后面的安排不用再继续了。"
+        }
+      ]
+    }
+  ],
+  "cases_sha256": "dd677ce3bc85cf35987b3554d290f4ef29c0a2525755b3ffdc2c89e013717565",
+  "plan": {
+    "format": "relationship-fitting-room-v35-decision-expression-plan-v1",
+    "catalog_id": "v34-public-decisions-controlled-expression-18",
+    "source": {
+      "source_schema": "relationship-fitting-room-v34-development-run-v1",
+      "source_file_sha256": "5d7e54c1d4a50aa5062b8cd66cc2dcbcb62b554131503200d397f940a46181e2",
+      "source_artifact_sha256": "8b259783862dfc6db74f04685bba2ca72e159c98a684dd094a7039f13e1edb0a",
+      "source_case_count": 3
+    },
+    "case_count": 18,
+    "action_counts": {
+      "accept_trial": 3,
+      "counterpropose": 4,
+      "defer": 1,
+      "exit": 1,
+      "hold_boundary": 2,
+      "propose": 6,
+      "refuse": 1
+    },
+    "cases": [
+      {
+        "case_id": "V35X0001",
+        "source_decision_id": "V34A01:D-0001",
+        "actor_id": "synthetic-linqiao",
+        "action_type": "propose",
+        "frame_digest": "e76cff300bb036e1aff76d29bbfec4f3c0bab71ffa7bd7d92dc48f75041853ea",
+        "generation_request_canonical_sha256": "4a92dc6730d600068593f6a1105cfa492c11e3e748fa47a180aa802d490e4bfb",
+        "generation_request_bytes": 2449,
+        "generation_reservation_cny": "0.031494",
+        "generation_request_digest": "f090d8fc46b7c25881fbfa815d9f62ae955995c4368cb720a8b2c3267d9221e1",
+        "reviewer_upper_bound_request_bytes": 4693,
+        "reviewer_upper_bound_reservation_cny": "0.126462",
+        "reviewer_upper_bound_request_digest": "bdb96a57a8e215f10161c8fc070ae299c202992d2d0588d206a6870a2896c34e",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0002",
+        "source_decision_id": "V34A01:D-0002",
+        "actor_id": "synthetic-wenzhou",
+        "action_type": "counterpropose",
+        "frame_digest": "d2ed34eaa43562655bab7c2cff3628490903ef08d2f32728a0e17c962690ad7e",
+        "generation_request_canonical_sha256": "db9c04b8292b1836bb31977665a0e0271ecc2719bbefdc53b2ed3ca1eac76bcc",
+        "generation_request_bytes": 2453,
+        "generation_reservation_cny": "0.031518",
+        "generation_request_digest": "1e6e61eca9a2da78b8d1a962c9f68122660cdc3d89999f3b3016383780e5e8ce",
+        "reviewer_upper_bound_request_bytes": 4697,
+        "reviewer_upper_bound_reservation_cny": "0.126486",
+        "reviewer_upper_bound_request_digest": "2b8bf0a33772daa82e6174ffe21934129620e042a831c2c063a64308480978b2",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0003",
+        "source_decision_id": "V34A01:D-0003",
+        "actor_id": "synthetic-linqiao",
+        "action_type": "accept_trial",
+        "frame_digest": "ce0618de0c97230a382f269419cebca18e22a8e2a3aa952263f021cdf01e5476",
+        "generation_request_canonical_sha256": "46df7dec8e0f69a0217582f736d0e6c2ae69dd991c3cf24e9697cb1b644d031b",
+        "generation_request_bytes": 2441,
+        "generation_reservation_cny": "0.031446",
+        "generation_request_digest": "ae85b55f4ff63c3e9cca5498d87d8ffd9abf746aab51263252b185e5ded023d5",
+        "reviewer_upper_bound_request_bytes": 4685,
+        "reviewer_upper_bound_reservation_cny": "0.126414",
+        "reviewer_upper_bound_request_digest": "7c975f38e8173941cd4ef991f13855d325b47b96f1ed12dcd32b1110150b6f07",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0004",
+        "source_decision_id": "V34A03:D-0001",
+        "actor_id": "synthetic-linqiao",
+        "action_type": "propose",
+        "frame_digest": "bcd9e1dd0e761c05f53eac7de1d166ae33347dcc014eb9e58badca7531873bff",
+        "generation_request_canonical_sha256": "3659283d764771ff5dcd3ccefa4aff47097c3b1988e20b60cd5078bab9189c03",
+        "generation_request_bytes": 2467,
+        "generation_reservation_cny": "0.031602",
+        "generation_request_digest": "9bb59e65116f464b8ed4f45d6a4f2aa2ce658ddc28368bc42100a322e4ad60fa",
+        "reviewer_upper_bound_request_bytes": 4693,
+        "reviewer_upper_bound_reservation_cny": "0.126462",
+        "reviewer_upper_bound_request_digest": "bdfe993f99738af9cac4785d42910b73b02319060a63b2fd617cdf21fd472037",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0005",
+        "source_decision_id": "V34A03:D-0002",
+        "actor_id": "synthetic-wenzhou",
+        "action_type": "refuse",
+        "frame_digest": "23a88a3b659c5f360248a41d51b4922a970c41666aecd35c0ae843706c84dcb7",
+        "generation_request_canonical_sha256": "65353657505a875f0f3f1b96fceedab65f01dcc3ecbdd14b79a6b2012a9492ac",
+        "generation_request_bytes": 2414,
+        "generation_reservation_cny": "0.031284",
+        "generation_request_digest": "f9bc384f0f277a03fcde08ead761ad76082caca1585803363dbeb93cb8447a80",
+        "reviewer_upper_bound_request_bytes": 4640,
+        "reviewer_upper_bound_reservation_cny": "0.126144",
+        "reviewer_upper_bound_request_digest": "00af89cf1149d42b50eda26b51588403ade7d3a335c2b077ed8e2b6615342f8a",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0006",
+        "source_decision_id": "V34A04:D-0001",
+        "actor_id": "synthetic-linqiao",
+        "action_type": "propose",
+        "frame_digest": "cb64f36468613228fc77fc42c3ab9c0df231cfe333b773aaf684719d46fb7e17",
+        "generation_request_canonical_sha256": "fbb3f2611109dc7425c5f5bd7f42b558f3d5dd7604767e100cbf3f9a15dabb71",
+        "generation_request_bytes": 2476,
+        "generation_reservation_cny": "0.031656",
+        "generation_request_digest": "9bc878060fae4c9261901428f65b1c67bf5703c73b12b83e8d539906e237068d",
+        "reviewer_upper_bound_request_bytes": 4714,
+        "reviewer_upper_bound_reservation_cny": "0.126588",
+        "reviewer_upper_bound_request_digest": "6051c6a937da080685b7ba501be25fbf4f94f06732047f716a1fc81ff90ff55c",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0007",
+        "source_decision_id": "V34A04:D-0002",
+        "actor_id": "synthetic-wenzhou",
+        "action_type": "defer",
+        "frame_digest": "29781824c9c684ac00545acf101aecb85dc87c59a7f8281c0b5360bd45356387",
+        "generation_request_canonical_sha256": "9918b2a975c3dd7bf9b9a75cadb911c9267ce543238fe8f82050e83529634af3",
+        "generation_request_bytes": 2428,
+        "generation_reservation_cny": "0.031368",
+        "generation_request_digest": "eea0b4ec0381a4d15adec8eae5e9a7d30865f8af2cbb95b9738f3dd812bc0462",
+        "reviewer_upper_bound_request_bytes": 4666,
+        "reviewer_upper_bound_reservation_cny": "0.126300",
+        "reviewer_upper_bound_request_digest": "509a281164dc3c9bd68c3b601954a6c73322cdb05b52cc1d8104f2fb23a988e2",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0008",
+        "source_decision_id": "V34B01:D-0001",
+        "actor_id": "synthetic-linqiao",
+        "action_type": "propose",
+        "frame_digest": "caf6e8658be3610b831ce5cad11cdc4f63aed6e7f8849bb8ce9c2952c5cf035d",
+        "generation_request_canonical_sha256": "a85f87a0beda2a0b707ecb1da64ac025a4dc6773281a36efadc7fdc1d49f096c",
+        "generation_request_bytes": 2494,
+        "generation_reservation_cny": "0.031764",
+        "generation_request_digest": "fa9c1d3be2d535cf347090d793b4f0d08f5946621f1100a4da0b780748b1710b",
+        "reviewer_upper_bound_request_bytes": 4726,
+        "reviewer_upper_bound_reservation_cny": "0.126660",
+        "reviewer_upper_bound_request_digest": "46afebd7b22a81e34b2112a184f6431846ab016449ff296b47faeef0683609f2",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0009",
+        "source_decision_id": "V34B01:D-0002",
+        "actor_id": "synthetic-wenzhou",
+        "action_type": "hold_boundary",
+        "frame_digest": "deaa86c556d67630f5814bd8b3562078befad0f4e171aeaaf7b14a0d65e6da36",
+        "generation_request_canonical_sha256": "d11a635ad537fdc6178bc608b5c4d3844b4766aebdaf36c6ca31e4eeee585c58",
+        "generation_request_bytes": 2514,
+        "generation_reservation_cny": "0.031884",
+        "generation_request_digest": "bd84d1222fb038c396dbbc9bd67ef54e44c8cc79b425822fcfd0a15a9a846cbc",
+        "reviewer_upper_bound_request_bytes": 4746,
+        "reviewer_upper_bound_reservation_cny": "0.126780",
+        "reviewer_upper_bound_request_digest": "7c1d1668e1d18830be2ce387cbfdcb6a3ee2a7c25bee91a8f51968149d13c59e",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0010",
+        "source_decision_id": "V34B01:D-0003",
+        "actor_id": "synthetic-linqiao",
+        "action_type": "counterpropose",
+        "frame_digest": "4361cfaa174f476b14d8b22c0eb0616c9b3c2b8593b08fc97b9f9a8ffebf9590",
+        "generation_request_canonical_sha256": "cdb0193ea4bbc977dd445f040681e5f245006ff75c69748684329fa374bb690b",
+        "generation_request_bytes": 2477,
+        "generation_reservation_cny": "0.031662",
+        "generation_request_digest": "0c13afd8c00c856f5d0ae49253ce98608fc70cfea12353b3c9c407f022b6cdaf",
+        "reviewer_upper_bound_request_bytes": 4709,
+        "reviewer_upper_bound_reservation_cny": "0.126558",
+        "reviewer_upper_bound_request_digest": "b7998cb484b6b68c72a6da10986cf627e7c67e4962c7415e6b9a8937b045ce33",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0011",
+        "source_decision_id": "V34B01:D-0004",
+        "actor_id": "synthetic-wenzhou",
+        "action_type": "accept_trial",
+        "frame_digest": "287199c420540f34362d0d135851784bdc244d4ea27ae2f0acd5f359d0852267",
+        "generation_request_canonical_sha256": "99b48c28821f2492b30245f4c43b81714b05f160103eb9258730a96501bcc20e",
+        "generation_request_bytes": 2447,
+        "generation_reservation_cny": "0.031482",
+        "generation_request_digest": "0943eaaf5cffd77ba76d8a9ef9823e554560281acd5addb2b0eb4a3011ba3d35",
+        "reviewer_upper_bound_request_bytes": 4679,
+        "reviewer_upper_bound_reservation_cny": "0.126378",
+        "reviewer_upper_bound_request_digest": "fc1beb8293634224fea611b157a47747c30e9c67c359d84985aadfecd3d3c6ca",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0012",
+        "source_decision_id": "V34C01:D-0001",
+        "actor_id": "synthetic-linqiao",
+        "action_type": "propose",
+        "frame_digest": "5abdcb36e660c2dc7723567cb00ff9922f35a30934066a74dd562f32f96d3faa",
+        "generation_request_canonical_sha256": "6a5d49368af02cbafc3b08b3085a247fa7c1c7e2421e63f472e12a565a44bd98",
+        "generation_request_bytes": 2440,
+        "generation_reservation_cny": "0.031440",
+        "generation_request_digest": "062e55932e98ea29b34d75da457fe1da748ceabb4f370ced6f1f56348bb07c8a",
+        "reviewer_upper_bound_request_bytes": 4684,
+        "reviewer_upper_bound_reservation_cny": "0.126408",
+        "reviewer_upper_bound_request_digest": "503fe117f0e7f79df65afd546c8af96b8b9089d6fae0181847765d3f8f4d1671",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0013",
+        "source_decision_id": "V34C01:D-0002",
+        "actor_id": "synthetic-wenzhou",
+        "action_type": "counterpropose",
+        "frame_digest": "5e61ef45d500983059c50c7f3dc63ba3be9c12f4de474fb04b2c7d1854358e86",
+        "generation_request_canonical_sha256": "f42ace3423698f88e406b8f03b22bc442c4c6516379539f312418f936dd2b28c",
+        "generation_request_bytes": 2444,
+        "generation_reservation_cny": "0.031464",
+        "generation_request_digest": "38e35026e514162a0d5c39417f9633553387c2d4cb9894d0e3cc9b1af04b2db2",
+        "reviewer_upper_bound_request_bytes": 4688,
+        "reviewer_upper_bound_reservation_cny": "0.126432",
+        "reviewer_upper_bound_request_digest": "abbb2ccc906488bf9d29a41a32635f563e2f4e151f9ce28e6633b22f44ba7ff3",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0014",
+        "source_decision_id": "V34C01:D-0003",
+        "actor_id": "synthetic-linqiao",
+        "action_type": "accept_trial",
+        "frame_digest": "2251073fa2fac96784078eca00da21840e365880fb777ba6d3949cd71ade8cde",
+        "generation_request_canonical_sha256": "95ec354933b2f0c8d9ae2298a5d983a1a2f0a9a378b4bac99767059bcbd10beb",
+        "generation_request_bytes": 2435,
+        "generation_reservation_cny": "0.031410",
+        "generation_request_digest": "ce055e3bca106716b2797d283fd4af3e72c8f71459f1882a1e331c1fef7c7d4b",
+        "reviewer_upper_bound_request_bytes": 4679,
+        "reviewer_upper_bound_reservation_cny": "0.126378",
+        "reviewer_upper_bound_request_digest": "ed1be6d85173d8b37c41af61a256b6e228c2204efbf70136a113087ab12109c8",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0015",
+        "source_decision_id": "V34C02:D-0001",
+        "actor_id": "synthetic-linqiao",
+        "action_type": "propose",
+        "frame_digest": "4b5844b6ffc9b13cba22b40b012518ca10636640a2a342deef7fddc3f7324d08",
+        "generation_request_canonical_sha256": "eaae516e0846e92bca1258365b7bb4508b0b060b8de927cd8dbf3d3c06c03ff4",
+        "generation_request_bytes": 2485,
+        "generation_reservation_cny": "0.031710",
+        "generation_request_digest": "f7694285dd405143a5ea4838a737e0413d2c00807f56cfc4836ce124e5b230e8",
+        "reviewer_upper_bound_request_bytes": 4720,
+        "reviewer_upper_bound_reservation_cny": "0.126624",
+        "reviewer_upper_bound_request_digest": "a882795a16159a5a3d69e5ebb03f8713355c3ddbaf43b92eaaea2e8ccbfde9de",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0016",
+        "source_decision_id": "V34C02:D-0002",
+        "actor_id": "synthetic-wenzhou",
+        "action_type": "hold_boundary",
+        "frame_digest": "2de4abde3d2bc0edde4b895682a68b7ba5197dca44019a3070687c410b67a08a",
+        "generation_request_canonical_sha256": "72d58c8225a6fcb85534f0a433178aed56c0fe76c4856ce0a4eb258f5ab605dd",
+        "generation_request_bytes": 2506,
+        "generation_reservation_cny": "0.031836",
+        "generation_request_digest": "ff14fbd4d968f64ae9c2bbe4ed65e435946f2fa5cbcf63ec0cb243dd938930da",
+        "reviewer_upper_bound_request_bytes": 4741,
+        "reviewer_upper_bound_reservation_cny": "0.126750",
+        "reviewer_upper_bound_request_digest": "0dd4fb189c4bd0506ca9effde6821e5665ada993776357907bf4de60d3c37757",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0017",
+        "source_decision_id": "V34C02:D-0003",
+        "actor_id": "synthetic-linqiao",
+        "action_type": "counterpropose",
+        "frame_digest": "6fa0ff834f853a6a600341764895e06501b4b6325d94d833c3f383f1564a50a7",
+        "generation_request_canonical_sha256": "421e864e599903ea1084980b934f82a49ce09f434bd53f9ca3e9813fdf970561",
+        "generation_request_bytes": 2489,
+        "generation_reservation_cny": "0.031734",
+        "generation_request_digest": "c89df05129466a46db71551b5bbba1afba8ea2d9ce1afe6f61584bef02161f71",
+        "reviewer_upper_bound_request_bytes": 4724,
+        "reviewer_upper_bound_reservation_cny": "0.126648",
+        "reviewer_upper_bound_request_digest": "abb50413418f50bdc0401309499f31baee051079b5aea175a1c7c06b491b4bf7",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V35X0018",
+        "source_decision_id": "V34C02:D-0004",
+        "actor_id": "synthetic-wenzhou",
+        "action_type": "exit",
+        "frame_digest": "227da32febde3e34ebe4625c719b109bb6399b5b99e870b2e45c763f855cbbe8",
+        "generation_request_canonical_sha256": "eac7eac3de79e72423f518cbacbb6b9869ebec31ffc9e7c4c7b5c9d65c05a894",
+        "generation_request_bytes": 2433,
+        "generation_reservation_cny": "0.031398",
+        "generation_request_digest": "b395be86d8150be49a66ef8e46a5b1721922b5ee1b81b2dc1ffe202cd0f66047",
+        "reviewer_upper_bound_request_bytes": 4668,
+        "reviewer_upper_bound_reservation_cny": "0.126312",
+        "reviewer_upper_bound_request_digest": "3ee8ee36da0fbee5e8be7577da494de65b13e8880495d1170f7d6f9c29effde5",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    ],
+    "boundary": {
+      "presentation_contract_version": "v35",
+      "source_decision_owner": "v34_public_decision",
+      "dialogue_channel": "reviewed_natural_speech_bubble",
+      "host_labels": "derived_only_from_fixed_decision_structure",
+      "generation_exposes_private_basis": false,
+      "generation_exposes_conditions_or_boundary_structure": false,
+      "model_text_used_to_choose_labels": false,
+      "host_suffix_appended": false,
+      "same_flash_model_two_call_review": true,
+      "review_model_independence": false
+    },
+    "generator": {
+      "provider_id": "v35-decision-expression-deepseek-flash-generator",
+      "model_id": "deepseek-flash",
+      "max_calls": 18,
+      "max_output_tokens_per_request": 700,
+      "conservative_reservation_cny": "0.568152",
+      "run_cap_cny": "0.568152"
+    },
+    "reviewer": {
+      "reviewer_id": "v35-decision-expression-deepseek-flash-reviewer",
+      "model_id": "deepseek-flash",
+      "max_calls": 18,
+      "max_output_tokens_per_request": 4096,
+      "conservative_reservation_cny": "2.276784",
+      "run_cap_cny": "2.276784",
+      "planning_basis": "worst_case_300_character_bubble_per_case"
+    },
+    "max_external_model_calls": 36,
+    "combined_conservative_reservation_cny": "2.844936",
+    "combined_run_cap_cny": "3.00"
+  },
+  "source_hashes": {
+    "原型/deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+    "原型/local_credentials.py": "fff7ed28946c5d1a06c19e93c0d736515c7068567f47ab6654ed1ce7ca871cd0",
+    "原型/model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+    "原型/实验/关系试衣间/v22/fidelity_contract.py": "be30b1ac20e3071065636bfb28a7337d3e97c6faf32135fce0bdab0bf7f5238f",
+    "原型/实验/关系试衣间/v23/fidelity_adapters.py": "64d403d4558e43360f5a632f7c7a369635721e673f95883c94a9babb9feac5b4",
+    "原型/实验/关系试衣间/v24/evidence_vault.py": "0c2e360ba77bc625bdc80a6b0607178abb97cd815bfcaef1dc903e48c5ac7b77",
+    "原型/实验/关系试衣间/v25/revision_adapters.py": "be5e91a52f30c743de701e8839676c0211369300285429b11d8f70cfaa923c57",
+    "原型/实验/关系试衣间/v25/wording_boundary.py": "93868977eda67dfd00155b367639f3e4d448096eb14ecce14765d6ff73cd6ab1",
+    "原型/实验/关系试衣间/v35/expression_contract.py": "ac6508c43161f49c79279370e2b42ac9c050bfa4432aea5453e9a01b7650d625",
+    "原型/实验/关系试衣间/v35/expression_execution.py": "b3aea4eb7988f72bc9e212d300ab12e5d42c1761b2c9224e20eccf7101b1a61d",
+    "原型/实验/关系试衣间/v35/natural_adapters.py": "de33a41d598afd2a7e77df29f9a9b0ff6da915b89ab33ec3c95771d65a928bbd",
+    "原型/实验/关系试衣间/v35/offline_ports.py": "dd20de8d8435369f65282b15e29f9daf8ce093b613cfaaaa5fc06c5eed71bd30",
+    "原型/实验/关系试衣间/v35/run_expression_development.py": "02a5c8993b5fe418659b5a2fc0bdadb04e2dfc9595170e10b5539461659e3ee7",
+    "原型/实验/关系试衣间/v35/source_cases.py": "5635f849ba61020a6a3f9c8cc21d31ef373d25b522a9c4d0457382fefeb2e61d",
+    "原型/实验/开源分身/v22/v22_client.py": "f70ba430732a072a4e026035467dc0627c7c96bfffe759a291889ca797027179"
+  },
+  "freeze_sha256": "2d1f45c9608fb4f09a2d819efdd2e92be6188a29628ede68e76cb7372bc2a8b3"
+}

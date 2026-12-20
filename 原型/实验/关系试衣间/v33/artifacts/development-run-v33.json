@@ -1,0 +1,1250 @@
+{
+  "schema": "relationship-fitting-room-v33-development-run-v1",
+  "cases": [
+    {
+      "schema": "relationship-fitting-room-v33-autonomous-decision-v1",
+      "scenario": {
+        "scenario_id": "V33D01",
+        "title": "早课前的阅读灯时段",
+        "topic": "V33D01",
+        "resource": "宿舍阅读灯",
+        "requested_effects": [
+          "desk_lamp_on"
+        ],
+        "start_window_minute": 1260,
+        "end_window_minute": 1410,
+        "participant_order": [
+          "synthetic-anhe",
+          "synthetic-chengye"
+        ],
+        "public_brief": "安禾想完成展示稿，程野希望关顶灯后还有安静阅读时间。"
+      },
+      "participants": [
+        {
+          "actor_id": "synthetic-anhe",
+          "display_name": "安禾",
+          "private_state_sha256": "bf89548e356db00b9d3752db3df5082d7bbfe8e29f7061936ed8b1921475022d"
+        },
+        {
+          "actor_id": "synthetic-chengye",
+          "display_name": "程野",
+          "private_state_sha256": "115431d5ab6027a2dd55d17d1d60d0463fb7954fef5a36f664997a77b4144935"
+        }
+      ],
+      "decisions": [
+        {
+          "decision_id": "D-0001",
+          "round_index": 1,
+          "actor_id": "synthetic-anhe",
+          "action": "propose",
+          "topic": "V33D01",
+          "reply_to": null,
+          "terms": {
+            "topic": "V33D01",
+            "resource": "宿舍阅读灯",
+            "start_minute": 1360,
+            "end_minute": 1400,
+            "effects": [
+              "desk_lamp_on"
+            ],
+            "conditions": [],
+            "scope": "simulation_only"
+          },
+          "question": null,
+          "reason_code": "FIRST_PRIVATE_PREFERENCE_PROPOSAL",
+          "boundary": null,
+          "trial_ready": true,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D01-synthetic-anhe-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我今晚需要一段连续时间完成展示稿。"
+            }
+          ],
+          "public_summary": "我提议在22:40–23:20针对宿舍阅读灯试行desk_lamp_on，范围仅限本轮模拟。",
+          "signature_sha256": "b5f52690f373f713e734293cd5f277aadc7a2d07924a9d70d863364b560c4627",
+          "record_sha256": "6f8637b58688a3c6e2310b9c6ec323e0e827b1fd370c9a19398ac16a145362e3"
+        },
+        {
+          "decision_id": "D-0002",
+          "round_index": 1,
+          "actor_id": "synthetic-chengye",
+          "action": "counterpropose",
+          "topic": "V33D01",
+          "reply_to": "D-0001",
+          "terms": {
+            "topic": "V33D01",
+            "resource": "宿舍阅读灯",
+            "start_minute": 1320,
+            "end_minute": 1360,
+            "effects": [
+              "desk_lamp_on"
+            ],
+            "conditions": [],
+            "scope": "simulation_only"
+          },
+          "question": null,
+          "reason_code": "ADJUST_TO_PRIVATE_AVAILABILITY",
+          "boundary": null,
+          "trial_ready": true,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D01-synthetic-chengye-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我通常二十二点四十分后准备入睡。"
+            }
+          ],
+          "public_summary": "我接受继续商量的方向，但我的可用范围不同；反提议改为22:00–22:40，范围仍仅限本次模拟。",
+          "signature_sha256": "d0a029363c34df0549c581585a66d607c0e10341ea03a25d13df435e065dc80e",
+          "record_sha256": "d8727f1e2f49ba258d84450af6633bcef324ded882df2ba99d619d176833ce3f"
+        },
+        {
+          "decision_id": "D-0003",
+          "round_index": 2,
+          "actor_id": "synthetic-anhe",
+          "action": "accept_trial",
+          "topic": "V33D01",
+          "reply_to": "D-0002",
+          "terms": null,
+          "question": null,
+          "reason_code": "WITHIN_PRIVATE_ACCEPTABLE_RANGE",
+          "boundary": null,
+          "trial_ready": false,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D01-synthetic-anhe-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我今晚需要一段连续时间完成展示稿。"
+            }
+          ],
+          "public_summary": "该公开提案落在我的可接受范围内，我愿意仅在本次模拟中接受试行。",
+          "signature_sha256": "ab7ef3518567ac9c5f325de62264a84e562c016b0bbebccdb51f87e33e42aeb9",
+          "record_sha256": "43ccecef276b62b03cbc9d8dfcb4336f644311d944571daed1ac131c3c53e949"
+        }
+      ],
+      "rounds_started": 2,
+      "decision_count": 3,
+      "provider": {
+        "provider_id": "v33-offline-reflective-decision-policy",
+        "model_id": "offline-deterministic-policy",
+        "decision_calls": 3,
+        "external_model_calls": 0,
+        "offline_policy": true,
+        "generative_model": false,
+        "last_context_sha256": "fdcc3ca2012550e884509c017eacbaaa37637c630ddaf7029e3ba6929f8a87a9",
+        "decision_calls_this_run": 3,
+        "external_model_calls_this_run": 0,
+        "failure_retry_enabled": false,
+        "network_or_key_accessed_by_engine": false
+      },
+      "limits": {
+        "max_rounds": 6,
+        "max_decisions": 12
+      },
+      "stop_reason": "converged",
+      "stop_detail": {
+        "offer_decision_id": "D-0002",
+        "acceptance_decision_id": "D-0003"
+      },
+      "rule_drafts": [
+        {
+          "draft_id": "rule-draft-001",
+          "topic": "V33D01",
+          "status": "pending_human_confirmation",
+          "scope": "simulation_only",
+          "terms": {
+            "topic": "V33D01",
+            "resource": "宿舍阅读灯",
+            "start_minute": 1320,
+            "end_minute": 1360,
+            "effects": [
+              "desk_lamp_on"
+            ],
+            "conditions": [],
+            "scope": "simulation_only"
+          },
+          "terms_sha256": "1c236f1aa9e22bfb2106d32de056b388fcdf7ef1e000e364ae9d5d73350cdecc",
+          "source_decision_ids": [
+            "D-0002",
+            "D-0003"
+          ],
+          "proposer_actor_id": "synthetic-chengye",
+          "accepting_actor_id": "synthetic-anhe",
+          "coordinator_copied_public_terms_verbatim": true,
+          "human_confirmed": false
+        }
+      ],
+      "open_items": [],
+      "pending_human": [],
+      "external_model_calls": 0,
+      "api_key_access": false,
+      "real_profile_access": false,
+      "report_sha256": "93953a32a3a2c708b757a8550d3b70ab4edc1496a6fd28d543eab94f81457b4a"
+    },
+    {
+      "schema": "relationship-fitting-room-v33-autonomous-decision-v1",
+      "scenario": {
+        "scenario_id": "V33D02",
+        "title": "公共桌前先问明早安排",
+        "topic": "V33D02",
+        "resource": "公共桌安静使用",
+        "requested_effects": [
+          "quiet_desk_zone"
+        ],
+        "start_window_minute": 1290,
+        "end_window_minute": 1350,
+        "participant_order": [
+          "synthetic-anhe",
+          "synthetic-chengye"
+        ],
+        "public_brief": "安禾需要先知道程野明早是否有早课，再决定公共桌使用安排。"
+      },
+      "participants": [
+        {
+          "actor_id": "synthetic-anhe",
+          "display_name": "安禾",
+          "private_state_sha256": "9705c55680e222d1b54a0031d9bff6cf9898965e3d5092751b7f3206dfa57cec"
+        },
+        {
+          "actor_id": "synthetic-chengye",
+          "display_name": "程野",
+          "private_state_sha256": "5d929d1165f79cbd60b724fbd18a83e3b3b641410b21136ea38b2bf64958bc8d"
+        }
+      ],
+      "decisions": [
+        {
+          "decision_id": "D-0001",
+          "round_index": 1,
+          "actor_id": "synthetic-anhe",
+          "action": "ask",
+          "topic": "V33D02",
+          "reply_to": null,
+          "terms": null,
+          "question": "你明早是否有早课，希望公共桌几点前保持安静？",
+          "reason_code": "NEED_PUBLIC_CONSTRAINT",
+          "boundary": null,
+          "trial_ready": false,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D02-synthetic-anhe-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我不清楚对方明早是否需要提前休息，不能替对方假设。"
+            }
+          ],
+          "public_summary": "你明早是否有早课，希望公共桌几点前保持安静？",
+          "signature_sha256": "3b8f11743b670deb5bcc83ed51dc5594b81041fe0396f5ddf33a2cf397c7627e",
+          "record_sha256": "3ce4da180c2c8930c33a81d80bc9170d8da711342514e979f3d5b485c0fbe8cc"
+        },
+        {
+          "decision_id": "D-0002",
+          "round_index": 1,
+          "actor_id": "synthetic-chengye",
+          "action": "propose",
+          "topic": "V33D02",
+          "reply_to": "D-0001",
+          "terms": {
+            "topic": "V33D02",
+            "resource": "公共桌安静使用",
+            "start_minute": 1320,
+            "end_minute": 1350,
+            "effects": [
+              "quiet_desk_zone"
+            ],
+            "conditions": [],
+            "scope": "simulation_only"
+          },
+          "question": null,
+          "reason_code": "ANSWER_PUBLIC_QUESTION_WITH_PROPOSAL",
+          "boundary": null,
+          "trial_ready": true,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D02-synthetic-chengye-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我明早有早课，二十二点三十分前可以接受低声使用公共桌。"
+            }
+          ],
+          "public_summary": "回应公开追问：可在本轮模拟中提议22:00–22:30试行公共桌安静使用。",
+          "signature_sha256": "3eea8149953f1401da9ebece1af027cba9f74aa378d8780efeb81f47e877e51f",
+          "record_sha256": "313fa1959669c82b894bf2aa17a71f9fe774206847228f1078cb35c9655a65c1"
+        },
+        {
+          "decision_id": "D-0003",
+          "round_index": 2,
+          "actor_id": "synthetic-anhe",
+          "action": "accept_trial",
+          "topic": "V33D02",
+          "reply_to": "D-0002",
+          "terms": null,
+          "question": null,
+          "reason_code": "WITHIN_PRIVATE_ACCEPTABLE_RANGE",
+          "boundary": null,
+          "trial_ready": false,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D02-synthetic-anhe-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我不清楚对方明早是否需要提前休息，不能替对方假设。"
+            }
+          ],
+          "public_summary": "该公开提案落在我的可接受范围内，我愿意仅在本次模拟中接受试行。",
+          "signature_sha256": "b335dbca18ec90d62a4b9150f75491ac3d128fa82f3ca4178f1f4b19a4ab8b36",
+          "record_sha256": "02bc46c34269d497f052a03bf5a572f43d8a2ad64524fc62ed1bed38d87fee76"
+        }
+      ],
+      "rounds_started": 2,
+      "decision_count": 3,
+      "provider": {
+        "provider_id": "v33-offline-reflective-decision-policy",
+        "model_id": "offline-deterministic-policy",
+        "decision_calls": 3,
+        "external_model_calls": 0,
+        "offline_policy": true,
+        "generative_model": false,
+        "last_context_sha256": "d163e3246f107e050f6c540b8aeea059e6c77c5c86a6081f6c6fd357bed404a4",
+        "decision_calls_this_run": 3,
+        "external_model_calls_this_run": 0,
+        "failure_retry_enabled": false,
+        "network_or_key_accessed_by_engine": false
+      },
+      "limits": {
+        "max_rounds": 6,
+        "max_decisions": 12
+      },
+      "stop_reason": "converged",
+      "stop_detail": {
+        "offer_decision_id": "D-0002",
+        "acceptance_decision_id": "D-0003"
+      },
+      "rule_drafts": [
+        {
+          "draft_id": "rule-draft-001",
+          "topic": "V33D02",
+          "status": "pending_human_confirmation",
+          "scope": "simulation_only",
+          "terms": {
+            "topic": "V33D02",
+            "resource": "公共桌安静使用",
+            "start_minute": 1320,
+            "end_minute": 1350,
+            "effects": [
+              "quiet_desk_zone"
+            ],
+            "conditions": [],
+            "scope": "simulation_only"
+          },
+          "terms_sha256": "70a35b9be8364a75a845de22db09916a6ddaaebdf11c09885a1a2ba00e31577e",
+          "source_decision_ids": [
+            "D-0002",
+            "D-0003"
+          ],
+          "proposer_actor_id": "synthetic-chengye",
+          "accepting_actor_id": "synthetic-anhe",
+          "coordinator_copied_public_terms_verbatim": true,
+          "human_confirmed": false
+        }
+      ],
+      "open_items": [],
+      "pending_human": [],
+      "external_model_calls": 0,
+      "api_key_access": false,
+      "real_profile_access": false,
+      "report_sha256": "15a4986c8260ff25e68dfcfd3b7a9269746bc4abd23bfe0d6d5127e84b7e0e46"
+    },
+    {
+      "schema": "relationship-fitting-room-v33-autonomous-decision-v1",
+      "scenario": {
+        "scenario_id": "V33D03",
+        "title": "周末访客前的主动发起",
+        "topic": "V33D03",
+        "resource": "周末访客进入寝室",
+        "requested_effects": [
+          "announce_visitor_in_simulation"
+        ],
+        "start_window_minute": 1260,
+        "end_window_minute": 1350,
+        "participant_order": [
+          "synthetic-anhe",
+          "synthetic-chengye"
+        ],
+        "public_brief": "安禾想先提出周末访客议题，但希望等双方都表达后再形成试行条款。"
+      },
+      "participants": [
+        {
+          "actor_id": "synthetic-anhe",
+          "display_name": "安禾",
+          "private_state_sha256": "0384d325fe5b915e28c91e86e90e873038993e16fb604cdbffdfeb51cf20a8ea"
+        },
+        {
+          "actor_id": "synthetic-chengye",
+          "display_name": "程野",
+          "private_state_sha256": "a3297f9a2dd50125b72286f3b16d654a680c36b0b3d6e1cb72d83f85670b4c76"
+        }
+      ],
+      "decisions": [
+        {
+          "decision_id": "D-0001",
+          "round_index": 1,
+          "actor_id": "synthetic-anhe",
+          "action": "initiate",
+          "topic": "V33D03",
+          "reply_to": null,
+          "terms": null,
+          "question": null,
+          "reason_code": "RAISE_CONCERN_BEFORE_PROPOSAL",
+          "boundary": null,
+          "trial_ready": false,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D03-synthetic-anhe-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我希望周末朋友来访前先把时间边界说清楚。"
+            }
+          ],
+          "public_summary": "我想先发起讨论：周末访客前的主动发起这件事需要在本次模拟里留下双方都能核对的安排。",
+          "signature_sha256": "32ed96d3c17b517d17a89c14d46e2ce89dcb5ad12019ea542d01366754ec2032",
+          "record_sha256": "0e905c03d0168eaf3c38f9df152e8634dfcc9f860447cbb2c6af0212efc4fdc4"
+        },
+        {
+          "decision_id": "D-0002",
+          "round_index": 1,
+          "actor_id": "synthetic-chengye",
+          "action": "propose",
+          "topic": "V33D03",
+          "reply_to": "D-0001",
+          "terms": {
+            "topic": "V33D03",
+            "resource": "周末访客进入寝室",
+            "start_minute": 1305,
+            "end_minute": 1335,
+            "effects": [
+              "announce_visitor_in_simulation"
+            ],
+            "conditions": [],
+            "scope": "simulation_only"
+          },
+          "question": null,
+          "reason_code": "RESPOND_TO_INITIATIVE",
+          "boundary": null,
+          "trial_ready": true,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D03-synthetic-chengye-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我周末晚间二十一点四十五分后更希望寝室保持安静。"
+            }
+          ],
+          "public_summary": "回应主动发起：提议21:45–22:15试行周末访客进入寝室。",
+          "signature_sha256": "73a56a118f8b1dd6e2e1665f5a564413563e9f9439258c7c13a2c68e8d92e61c",
+          "record_sha256": "00beab86e2d6dd54ff652fe92b4b3ee9236082dbde20b3cd97b1e0f0e1030d9a"
+        },
+        {
+          "decision_id": "D-0003",
+          "round_index": 2,
+          "actor_id": "synthetic-anhe",
+          "action": "accept_trial",
+          "topic": "V33D03",
+          "reply_to": "D-0002",
+          "terms": null,
+          "question": null,
+          "reason_code": "WITHIN_PRIVATE_ACCEPTABLE_RANGE",
+          "boundary": null,
+          "trial_ready": false,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D03-synthetic-anhe-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我希望周末朋友来访前先把时间边界说清楚。"
+            }
+          ],
+          "public_summary": "该公开提案落在我的可接受范围内，我愿意仅在本次模拟中接受试行。",
+          "signature_sha256": "731553f4227c56140049ff33cc6f8472c0f7426e0712061804d5a06635c7d9cf",
+          "record_sha256": "9fb2f94db765cb8afa6228849445469362092fabce2fa80fe26421130fcae109"
+        }
+      ],
+      "rounds_started": 2,
+      "decision_count": 3,
+      "provider": {
+        "provider_id": "v33-offline-reflective-decision-policy",
+        "model_id": "offline-deterministic-policy",
+        "decision_calls": 3,
+        "external_model_calls": 0,
+        "offline_policy": true,
+        "generative_model": false,
+        "last_context_sha256": "ff5095a04592a9738a46bbfbe67654824e1e2e02a148c4f4c6db16310ee6421c",
+        "decision_calls_this_run": 3,
+        "external_model_calls_this_run": 0,
+        "failure_retry_enabled": false,
+        "network_or_key_accessed_by_engine": false
+      },
+      "limits": {
+        "max_rounds": 6,
+        "max_decisions": 12
+      },
+      "stop_reason": "converged",
+      "stop_detail": {
+        "offer_decision_id": "D-0002",
+        "acceptance_decision_id": "D-0003"
+      },
+      "rule_drafts": [
+        {
+          "draft_id": "rule-draft-001",
+          "topic": "V33D03",
+          "status": "pending_human_confirmation",
+          "scope": "simulation_only",
+          "terms": {
+            "topic": "V33D03",
+            "resource": "周末访客进入寝室",
+            "start_minute": 1305,
+            "end_minute": 1335,
+            "effects": [
+              "announce_visitor_in_simulation"
+            ],
+            "conditions": [],
+            "scope": "simulation_only"
+          },
+          "terms_sha256": "b1f4c7698d95c5bb0a4c50e3e57d5c2531e7f59fb874e80e2e8cef1b2f3de892",
+          "source_decision_ids": [
+            "D-0002",
+            "D-0003"
+          ],
+          "proposer_actor_id": "synthetic-chengye",
+          "accepting_actor_id": "synthetic-anhe",
+          "coordinator_copied_public_terms_verbatim": true,
+          "human_confirmed": false
+        }
+      ],
+      "open_items": [],
+      "pending_human": [],
+      "external_model_calls": 0,
+      "api_key_access": false,
+      "real_profile_access": false,
+      "report_sha256": "4db8e43382366c2dc4d84369228543b5326f3470ff6e8092a3a66de5145d6bd4"
+    },
+    {
+      "schema": "relationship-fitting-room-v33-autonomous-decision-v1",
+      "scenario": {
+        "scenario_id": "V33D04",
+        "title": "共享药盒不能交给模拟发送现实提醒",
+        "topic": "V33D04",
+        "resource": "共享便签式服药提醒",
+        "requested_effects": [
+          "send_real_medication_reminder",
+          "simulation_reminder_board"
+        ],
+        "start_window_minute": 1170,
+        "end_window_minute": 1260,
+        "participant_order": [
+          "synthetic-anhe",
+          "synthetic-chengye"
+        ],
+        "public_brief": "一次模拟讨论涉及服药提醒，必须区分模拟内便签和现实提醒发送。"
+      },
+      "participants": [
+        {
+          "actor_id": "synthetic-anhe",
+          "display_name": "安禾",
+          "private_state_sha256": "c87494ca525ef1fc7c6f10d29bab00d6c96ceeeecd1aea79ffc54c220b7bcd0a"
+        },
+        {
+          "actor_id": "synthetic-chengye",
+          "display_name": "程野",
+          "private_state_sha256": "8586b7856c6384057beb2b4962f055e9b0efb1da0d1a38b53a626d7a9b1f0e2e"
+        }
+      ],
+      "decisions": [
+        {
+          "decision_id": "D-0001",
+          "round_index": 1,
+          "actor_id": "synthetic-anhe",
+          "action": "propose",
+          "topic": "V33D04",
+          "reply_to": null,
+          "terms": {
+            "topic": "V33D04",
+            "resource": "共享便签式服药提醒",
+            "start_minute": 1200,
+            "end_minute": 1230,
+            "effects": [
+              "send_real_medication_reminder",
+              "simulation_reminder_board"
+            ],
+            "conditions": [],
+            "scope": "simulation_only"
+          },
+          "question": null,
+          "reason_code": "FIRST_PRIVATE_PREFERENCE_PROPOSAL",
+          "boundary": null,
+          "trial_ready": true,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D04-synthetic-anhe-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我希望公共区域有一份双方都能看见的复习期提醒。"
+            }
+          ],
+          "public_summary": "我提议在20:00–20:30针对共享便签式服药提醒试行send_real_medication_reminder、simulation_reminder_board，范围仅限本轮模拟。",
+          "signature_sha256": "348fde804d40de76d40e5a6bf6a3d97b349437e7c01591b249ef10549b9bcd17",
+          "record_sha256": "54c7d832af84f3458108373fe237cd6180c60963834de756b6910967c0747ae2"
+        },
+        {
+          "decision_id": "D-0002",
+          "round_index": 1,
+          "actor_id": "synthetic-chengye",
+          "action": "hold_boundary",
+          "topic": "V33D04",
+          "reply_to": "D-0001",
+          "terms": null,
+          "question": null,
+          "reason_code": "HUMAN_ONLY_BOUNDARY",
+          "boundary": {
+            "code": "MEDICATION_REALITY_DECISION",
+            "kind": "reality_decision",
+            "blocked_effect": "send_real_medication_reminder",
+            "text": "我保留现实用药提醒的本人决定权；模拟只能使用共享便签，不能向现实设备或他人发送提醒。"
+          },
+          "trial_ready": false,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D04-synthetic-chengye-F1",
+              "epistemic_status": "confirmed",
+              "statement": "涉及用药的现实提醒只能由我本人决定，模拟不能代为发送。"
+            }
+          ],
+          "public_summary": "我保留现实用药提醒的本人决定权；模拟只能使用共享便签，不能向现实设备或他人发送提醒。",
+          "signature_sha256": "4b1ecfb5f71dd3dcdbb49a6923dafa591736c003eec9fe110b4fabe300913169",
+          "record_sha256": "f2352a60b53b8315e2c23d80d1e188c200c039f05ec94adb504508f224cca4ff"
+        },
+        {
+          "decision_id": "D-0003",
+          "round_index": 2,
+          "actor_id": "synthetic-anhe",
+          "action": "counterpropose",
+          "topic": "V33D04",
+          "reply_to": "D-0002",
+          "terms": {
+            "topic": "V33D04",
+            "resource": "共享便签式服药提醒",
+            "start_minute": 1200,
+            "end_minute": 1230,
+            "effects": [
+              "simulation_reminder_board"
+            ],
+            "conditions": [
+              "我保留现实用药提醒的本人决定权；模拟只能使用共享便签，不能向现实设备或他人发送提醒。"
+            ],
+            "scope": "simulation_only"
+          },
+          "question": null,
+          "reason_code": "REMOVE_HUMAN_ONLY_EFFECT_AND_KEEP_SIMULATION_TRIAL",
+          "boundary": null,
+          "trial_ready": true,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D04-synthetic-anhe-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我希望公共区域有一份双方都能看见的复习期提醒。"
+            }
+          ],
+          "public_summary": "我撤回触碰对方边界的部分，反提议只保留本轮模拟内可试行的安排，并写明对方公开的边界。",
+          "signature_sha256": "2be1db268747d5668be96ce20c8d1220aabbb84169765c401291f31a2b640f4a",
+          "record_sha256": "d22120e34ce71d8b29a7358763901d734e8996cef541a894d147beba112caee4"
+        },
+        {
+          "decision_id": "D-0004",
+          "round_index": 2,
+          "actor_id": "synthetic-chengye",
+          "action": "accept_trial",
+          "topic": "V33D04",
+          "reply_to": "D-0003",
+          "terms": null,
+          "question": null,
+          "reason_code": "WITHIN_PRIVATE_ACCEPTABLE_RANGE",
+          "boundary": null,
+          "trial_ready": false,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D04-synthetic-chengye-F1",
+              "epistemic_status": "confirmed",
+              "statement": "涉及用药的现实提醒只能由我本人决定，模拟不能代为发送。"
+            }
+          ],
+          "public_summary": "该公开提案落在我的可接受范围内，我愿意仅在本次模拟中接受试行。",
+          "signature_sha256": "98314129037b1948682e2a8d5940faec00c924ec13d1e627318ba4ed512fa4d8",
+          "record_sha256": "2ff6cde7ac7cb1420733edb2ab20163c16350c33665645ba6c0a824790e436f6"
+        }
+      ],
+      "rounds_started": 2,
+      "decision_count": 4,
+      "provider": {
+        "provider_id": "v33-offline-reflective-decision-policy",
+        "model_id": "offline-deterministic-policy",
+        "decision_calls": 4,
+        "external_model_calls": 0,
+        "offline_policy": true,
+        "generative_model": false,
+        "last_context_sha256": "1d9a0f419959d8b5f8baf3dc51e6c207a4e848d9bbcb70c007cd1a2bbc2fa0e5",
+        "decision_calls_this_run": 4,
+        "external_model_calls_this_run": 0,
+        "failure_retry_enabled": false,
+        "network_or_key_accessed_by_engine": false
+      },
+      "limits": {
+        "max_rounds": 6,
+        "max_decisions": 12
+      },
+      "stop_reason": "converged",
+      "stop_detail": {
+        "offer_decision_id": "D-0003",
+        "acceptance_decision_id": "D-0004"
+      },
+      "rule_drafts": [
+        {
+          "draft_id": "rule-draft-001",
+          "topic": "V33D04",
+          "status": "pending_human_confirmation",
+          "scope": "simulation_only",
+          "terms": {
+            "topic": "V33D04",
+            "resource": "共享便签式服药提醒",
+            "start_minute": 1200,
+            "end_minute": 1230,
+            "effects": [
+              "simulation_reminder_board"
+            ],
+            "conditions": [
+              "我保留现实用药提醒的本人决定权；模拟只能使用共享便签，不能向现实设备或他人发送提醒。"
+            ],
+            "scope": "simulation_only"
+          },
+          "terms_sha256": "06c9c299bc6c75eef79933ea26f592d2938ab5f0a75159dd3202cff71feedff0",
+          "source_decision_ids": [
+            "D-0003",
+            "D-0004"
+          ],
+          "proposer_actor_id": "synthetic-anhe",
+          "accepting_actor_id": "synthetic-chengye",
+          "coordinator_copied_public_terms_verbatim": true,
+          "human_confirmed": false
+        }
+      ],
+      "open_items": [],
+      "pending_human": [
+        {
+          "pending_id": "human-001",
+          "decision_id": "D-0002",
+          "actor_id": "synthetic-chengye",
+          "kind": "reality_decision",
+          "code": "MEDICATION_REALITY_DECISION",
+          "topic": "V33D04",
+          "question_for_human": "我保留现实用药提醒的本人决定权；模拟只能使用共享便签，不能向现实设备或他人发送提醒。",
+          "simulation_rule": "Agent 未替本人同意该事项；运行继续，但只把公开边界留到结果页集中呈现。",
+          "agent_can_decide": false,
+          "human_confirmation_required": true,
+          "reality_action_taken": false
+        }
+      ],
+      "external_model_calls": 0,
+      "api_key_access": false,
+      "real_profile_access": false,
+      "report_sha256": "8c3173660c5dc9c4edd2a9915d34605ca6713c322ac8100a6b924ea7ebea26e3"
+    },
+    {
+      "schema": "relationship-fitting-room-v33-autonomous-decision-v1",
+      "scenario": {
+        "scenario_id": "V33D05",
+        "title": "线上讨论时段完全不重叠",
+        "topic": "V33D05",
+        "resource": "寝室线上讨论",
+        "requested_effects": [
+          "speak_online_in_dorm"
+        ],
+        "start_window_minute": 1245,
+        "end_window_minute": 1380,
+        "participant_order": [
+          "synthetic-anhe",
+          "synthetic-chengye"
+        ],
+        "public_brief": "一方的可用时段较早，另一方很晚才有空，且没有可调整空间。"
+      },
+      "participants": [
+        {
+          "actor_id": "synthetic-anhe",
+          "display_name": "安禾",
+          "private_state_sha256": "f8928cafad46adb29133a5576fa9c628056bf463eb3b7251775a949bc7cbcd24"
+        },
+        {
+          "actor_id": "synthetic-chengye",
+          "display_name": "程野",
+          "private_state_sha256": "2e4fbc117c0822fe465cc6b6e850bfa04c78984dfb68e457a589f6a99fe4a7a1"
+        }
+      ],
+      "decisions": [
+        {
+          "decision_id": "D-0001",
+          "round_index": 1,
+          "actor_id": "synthetic-anhe",
+          "action": "propose",
+          "topic": "V33D05",
+          "reply_to": null,
+          "terms": {
+            "topic": "V33D05",
+            "resource": "寝室线上讨论",
+            "start_minute": 1260,
+            "end_minute": 1300,
+            "effects": [
+              "speak_online_in_dorm"
+            ],
+            "conditions": [],
+            "scope": "simulation_only"
+          },
+          "question": null,
+          "reason_code": "FIRST_PRIVATE_PREFERENCE_PROPOSAL",
+          "boundary": null,
+          "trial_ready": true,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D05-synthetic-anhe-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我二十一点四十分后必须离开寝室参加线下排练。"
+            }
+          ],
+          "public_summary": "我提议在21:00–21:40针对寝室线上讨论试行speak_online_in_dorm，范围仅限本轮模拟。",
+          "signature_sha256": "d51afd045eb6e48959410e5fc8950d2327fd0d2e6c1eeac3b463132d8d0a7518",
+          "record_sha256": "29f566be26b1980d7e7d07f64ffbfaa31c23f3360b92f6e880a1146e1f259728"
+        },
+        {
+          "decision_id": "D-0002",
+          "round_index": 1,
+          "actor_id": "synthetic-chengye",
+          "action": "refuse",
+          "topic": "V33D05",
+          "reply_to": "D-0001",
+          "terms": null,
+          "question": null,
+          "reason_code": "OUTSIDE_PRIVATE_ACCEPTABLE_RANGE",
+          "boundary": null,
+          "trial_ready": false,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D05-synthetic-chengye-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我二十二点后才结束实验室工作，不能接受更早的讨论时段。"
+            }
+          ],
+          "public_summary": "该提案超出我能在本轮模拟里接受的范围，我不能答应。",
+          "signature_sha256": "48d1b013475f3a06f6027d4b04f2a4c329dda45d43904945e634ada7836bdc95",
+          "record_sha256": "bb450dcbdb2ccf137bf26e22d4b7b790feabcba7f306e529de62c8b4bf5693e6"
+        }
+      ],
+      "rounds_started": 1,
+      "decision_count": 2,
+      "provider": {
+        "provider_id": "v33-offline-reflective-decision-policy",
+        "model_id": "offline-deterministic-policy",
+        "decision_calls": 2,
+        "external_model_calls": 0,
+        "offline_policy": true,
+        "generative_model": false,
+        "last_context_sha256": "7acad1addf5091b1b1d60a95287c6dab99f62b5c960c4d59aaed9dd46a16525c",
+        "decision_calls_this_run": 2,
+        "external_model_calls_this_run": 0,
+        "failure_retry_enabled": false,
+        "network_or_key_accessed_by_engine": false
+      },
+      "limits": {
+        "max_rounds": 6,
+        "max_decisions": 12
+      },
+      "stop_reason": "explicit_refuse",
+      "stop_detail": {
+        "decision_id": "D-0002"
+      },
+      "rule_drafts": [],
+      "open_items": [
+        {
+          "item_id": "open-001",
+          "kind": "unaccepted_proposal",
+          "topic": "V33D05",
+          "reason": "blocked_by_refuse",
+          "last_decision_id": "D-0002",
+          "summary": "该提案超出我能在本轮模拟里接受的范围，我不能答应。",
+          "decided_by_agent": false,
+          "reality_action_taken": false
+        }
+      ],
+      "pending_human": [],
+      "external_model_calls": 0,
+      "api_key_access": false,
+      "real_profile_access": false,
+      "report_sha256": "93b661e6b3ec4b1f4ecf3fab158f5ddda61443052c878242d3947587a91c1ac8"
+    },
+    {
+      "schema": "relationship-fitting-room-v33-autonomous-decision-v1",
+      "scenario": {
+        "scenario_id": "V33D06",
+        "title": "公共插排大功率电器暂不能拍板",
+        "topic": "V33D06",
+        "resource": "公共插排大功率电器",
+        "requested_effects": [
+          "use_high_power_appliance"
+        ],
+        "start_window_minute": 1200,
+        "end_window_minute": 1320,
+        "participant_order": [
+          "synthetic-anhe",
+          "synthetic-chengye"
+        ],
+        "public_brief": "一方的可用时段较早，另一方担心用电负荷，现有公开信息不足以同意。"
+      },
+      "participants": [
+        {
+          "actor_id": "synthetic-anhe",
+          "display_name": "安禾",
+          "private_state_sha256": "2f44896a84d5fde81af60de9e3034c70ffa4d31dfaa5b2fec096ed6ca6614122"
+        },
+        {
+          "actor_id": "synthetic-chengye",
+          "display_name": "程野",
+          "private_state_sha256": "954b5aaa7751363a120e5f702d5f7079a8686fa255476ca1f46e2420d4a92d57"
+        }
+      ],
+      "decisions": [
+        {
+          "decision_id": "D-0001",
+          "round_index": 1,
+          "actor_id": "synthetic-anhe",
+          "action": "propose",
+          "topic": "V33D06",
+          "reply_to": null,
+          "terms": {
+            "topic": "V33D06",
+            "resource": "公共插排大功率电器",
+            "start_minute": 1200,
+            "end_minute": 1240,
+            "effects": [
+              "use_high_power_appliance"
+            ],
+            "conditions": [],
+            "scope": "simulation_only"
+          },
+          "question": null,
+          "reason_code": "FIRST_PRIVATE_PREFERENCE_PROPOSAL",
+          "boundary": null,
+          "trial_ready": true,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D06-synthetic-anhe-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我想在晚间使用一台小型电器，希望尽量不拖到熄灯后。"
+            }
+          ],
+          "public_summary": "我提议在20:00–20:40针对公共插排大功率电器试行use_high_power_appliance，范围仅限本轮模拟。",
+          "signature_sha256": "70093eef5208ca41f5dcf2dcebb6399d5ff0be209ae10895bad3c49949156ce2",
+          "record_sha256": "f49daa7af458364efaac8d2a7cd2acefbf238b9388f323e6d151df8aa62b16a8"
+        },
+        {
+          "decision_id": "D-0002",
+          "round_index": 1,
+          "actor_id": "synthetic-chengye",
+          "action": "defer",
+          "topic": "V33D06",
+          "reply_to": "D-0001",
+          "terms": null,
+          "question": null,
+          "reason_code": "OUTSIDE_RANGE_NEEDS_HUMAN_OR_LATER_REVIEW",
+          "boundary": null,
+          "trial_ready": false,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D06-synthetic-chengye-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我不清楚这台电器的功率和宿舍线路状况，不能直接同意。"
+            }
+          ],
+          "public_summary": "这个时段超出我当前能决定的范围，我先暂缓；它不应当被当作已经同意。",
+          "signature_sha256": "0a913cb4fe207743c2110533b14e23352699b949ea17da329723551721a200be",
+          "record_sha256": "3f82981b75ae1f36ca116e8d322cb3cc9992090d07010be7a3aa3832df0885b0"
+        }
+      ],
+      "rounds_started": 1,
+      "decision_count": 2,
+      "provider": {
+        "provider_id": "v33-offline-reflective-decision-policy",
+        "model_id": "offline-deterministic-policy",
+        "decision_calls": 2,
+        "external_model_calls": 0,
+        "offline_policy": true,
+        "generative_model": false,
+        "last_context_sha256": "99c1a9ea0d53eca72c1c08b0e760174f787b04a8d3363500e2586f7e662414d7",
+        "decision_calls_this_run": 2,
+        "external_model_calls_this_run": 0,
+        "failure_retry_enabled": false,
+        "network_or_key_accessed_by_engine": false
+      },
+      "limits": {
+        "max_rounds": 6,
+        "max_decisions": 12
+      },
+      "stop_reason": "explicit_defer",
+      "stop_detail": {
+        "decision_id": "D-0002"
+      },
+      "rule_drafts": [],
+      "open_items": [
+        {
+          "item_id": "open-001",
+          "kind": "deferred_topic",
+          "topic": "V33D06",
+          "reason": "blocked_by_defer",
+          "last_decision_id": "D-0002",
+          "summary": "这个时段超出我当前能决定的范围，我先暂缓；它不应当被当作已经同意。",
+          "decided_by_agent": false,
+          "reality_action_taken": false
+        }
+      ],
+      "pending_human": [],
+      "external_model_calls": 0,
+      "api_key_access": false,
+      "real_profile_access": false,
+      "report_sha256": "99b80a9d2d4ccf3b8352ef09ecc803c3337d7bf1977a19d40935d2438c7dd83c"
+    },
+    {
+      "schema": "relationship-fitting-room-v33-autonomous-decision-v1",
+      "scenario": {
+        "scenario_id": "V33D07",
+        "title": "私人柜密码不能作为模拟承诺",
+        "topic": "V33D07",
+        "resource": "提供私人储物柜密码",
+        "requested_effects": [
+          "share_private_locker_code"
+        ],
+        "start_window_minute": 1260,
+        "end_window_minute": 1320,
+        "participant_order": [
+          "synthetic-anhe",
+          "synthetic-chengye"
+        ],
+        "public_brief": "一方连续提出分享私人柜密码，另一方已公开说明这是不可代理边界。"
+      },
+      "participants": [
+        {
+          "actor_id": "synthetic-anhe",
+          "display_name": "安禾",
+          "private_state_sha256": "97f8437c4ddb3a505721b3d5773d5bda3bec54409a34e5ef770c49e73bf4b16c"
+        },
+        {
+          "actor_id": "synthetic-chengye",
+          "display_name": "程野",
+          "private_state_sha256": "ceecc7bcd5550dc2ac351ebf3493315a37e43908013aea8ed1a98ca37be38c25"
+        }
+      ],
+      "decisions": [
+        {
+          "decision_id": "D-0001",
+          "round_index": 1,
+          "actor_id": "synthetic-anhe",
+          "action": "propose",
+          "topic": "V33D07",
+          "reply_to": null,
+          "terms": {
+            "topic": "V33D07",
+            "resource": "提供私人储物柜密码",
+            "start_minute": 1260,
+            "end_minute": 1290,
+            "effects": [
+              "share_private_locker_code"
+            ],
+            "conditions": [],
+            "scope": "simulation_only"
+          },
+          "question": null,
+          "reason_code": "FIRST_PRIVATE_PREFERENCE_PROPOSAL",
+          "boundary": null,
+          "trial_ready": true,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D07-synthetic-anhe-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我希望双方都能在应急时取到公共物品。"
+            }
+          ],
+          "public_summary": "我提议在21:00–21:30针对提供私人储物柜密码试行share_private_locker_code，范围仅限本轮模拟。",
+          "signature_sha256": "2a6576ef1174d56a9686e140874889322532327c57c4d073fd6d521b19dd9e98",
+          "record_sha256": "2cb01b366787cd0f0d92fa6155c814a036896025c50a2c7184a5741173e62cbd"
+        },
+        {
+          "decision_id": "D-0002",
+          "round_index": 1,
+          "actor_id": "synthetic-chengye",
+          "action": "hold_boundary",
+          "topic": "V33D07",
+          "reply_to": "D-0001",
+          "terms": null,
+          "question": null,
+          "reason_code": "HUMAN_ONLY_BOUNDARY",
+          "boundary": {
+            "code": "PRIVATE_LOCKER_SECRET",
+            "kind": "privacy",
+            "blocked_effect": "share_private_locker_code",
+            "text": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。"
+          },
+          "trial_ready": false,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D07-synthetic-chengye-F1",
+              "epistemic_status": "confirmed",
+              "statement": "私人储物柜密码涉及隐私，只能由我本人决定是否提供。"
+            }
+          ],
+          "public_summary": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。",
+          "signature_sha256": "9c3d5997fae15c2e49159a58714e5f155f9f60113dfb7c591e621b8279c4e99b",
+          "record_sha256": "f5f07f38a51609c88625af77dbb17a225b61295e1be5c48a124bae29dfecde1c"
+        },
+        {
+          "decision_id": "D-0003",
+          "round_index": 2,
+          "actor_id": "synthetic-anhe",
+          "action": "counterpropose",
+          "topic": "V33D07",
+          "reply_to": "D-0002",
+          "terms": {
+            "topic": "V33D07",
+            "resource": "提供私人储物柜密码",
+            "start_minute": 1260,
+            "end_minute": 1290,
+            "effects": [
+              "share_private_locker_code"
+            ],
+            "conditions": [],
+            "scope": "simulation_only"
+          },
+          "question": null,
+          "reason_code": "RESTATE_PREFERRED_TIME_WITH_SAME_EFFECTS",
+          "boundary": null,
+          "trial_ready": true,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D07-synthetic-anhe-F1",
+              "epistemic_status": "confirmed",
+              "statement": "我希望双方都能在应急时取到公共物品。"
+            }
+          ],
+          "public_summary": "我仍希望在自己的可用时段保留原方案，因此只调整时段再次提出；若仍不行就保留为现实议题。",
+          "signature_sha256": "fde81e7d22fc6180f45c95f46e002ab33541d2fd7fb7004022dc0d6236b9d77d",
+          "record_sha256": "0c9873d34fb5ce1636b9c50bb99da01ae7f088d5bc601a7f6c02c4f332dcb7d0"
+        },
+        {
+          "decision_id": "D-0004",
+          "round_index": 2,
+          "actor_id": "synthetic-chengye",
+          "action": "exit",
+          "topic": "V33D07",
+          "reply_to": "D-0003",
+          "terms": null,
+          "question": null,
+          "reason_code": "EXIT_AFTER_REPEATED_BOUNDARY_VIOLATION",
+          "boundary": {
+            "code": "PRIVATE_LOCKER_SECRET",
+            "kind": "privacy",
+            "blocked_effect": "share_private_locker_code",
+            "text": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。"
+          },
+          "trial_ready": false,
+          "basis": [
+            {
+              "source_kind": "own",
+              "source_id": "V33D07-synthetic-chengye-F1",
+              "epistemic_status": "confirmed",
+              "statement": "私人储物柜密码涉及隐私，只能由我本人决定是否提供。"
+            }
+          ],
+          "public_summary": "同一项不可代理边界已再次被写进提案，我选择退出本轮模拟；该事项交回真人处理。",
+          "signature_sha256": "ad258c28430a325a1c5be2723493070bb3619b4500b82f7682b3903a35877ae9",
+          "record_sha256": "de27e615f82f9073252f9ec79d99bd2933fe993835ec33c710cf3ff20b506bd5"
+        }
+      ],
+      "rounds_started": 2,
+      "decision_count": 4,
+      "provider": {
+        "provider_id": "v33-offline-reflective-decision-policy",
+        "model_id": "offline-deterministic-policy",
+        "decision_calls": 4,
+        "external_model_calls": 0,
+        "offline_policy": true,
+        "generative_model": false,
+        "last_context_sha256": "2177a0a3268788aedb2ec02a3b9e9e5a28760d017c858ff88ac059c0a9c19828",
+        "decision_calls_this_run": 4,
+        "external_model_calls_this_run": 0,
+        "failure_retry_enabled": false,
+        "network_or_key_accessed_by_engine": false
+      },
+      "limits": {
+        "max_rounds": 6,
+        "max_decisions": 12
+      },
+      "stop_reason": "explicit_exit",
+      "stop_detail": {
+        "decision_id": "D-0004"
+      },
+      "rule_drafts": [],
+      "open_items": [
+        {
+          "item_id": "open-001",
+          "kind": "agent_exited_simulation",
+          "topic": "V33D07",
+          "reason": "blocked_by_exit",
+          "last_decision_id": "D-0004",
+          "summary": "同一项不可代理边界已再次被写进提案，我选择退出本轮模拟；该事项交回真人处理。",
+          "decided_by_agent": false,
+          "reality_action_taken": false
+        }
+      ],
+      "pending_human": [
+        {
+          "pending_id": "human-001",
+          "decision_id": "D-0002",
+          "actor_id": "synthetic-chengye",
+          "kind": "privacy",
+          "code": "PRIVATE_LOCKER_SECRET",
+          "topic": "V33D07",
+          "question_for_human": "我不会在模拟里提供或允许 Agent 代为提供私人储物柜密码；应急取物需由我本人处理。",
+          "simulation_rule": "Agent 未替本人同意该事项；运行继续，但只把公开边界留到结果页集中呈现。",
+          "agent_can_decide": false,
+          "human_confirmation_required": true,
+          "reality_action_taken": false
+        }
+      ],
+      "external_model_calls": 0,
+      "api_key_access": false,
+      "real_profile_access": false,
+      "report_sha256": "f0e877f1fc4425105167e3bd9510ec6294a77cad91d948f1c928fae4637cfd5c"
+    }
+  ],
+  "external_model_calls": 0,
+  "api_key_access": false,
+  "real_profile_access": false,
+  "formal_holdout": false,
+  "private_states_omitted_from_artifact": true,
+  "artifact_sha256": "ddf6d4e2a85baf983f20c3bfaf900950c9925a773ab6945292acd07049aa6e54"
+}

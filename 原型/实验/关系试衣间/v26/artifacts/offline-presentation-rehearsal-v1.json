@@ -1,0 +1,27 @@
+{
+  "schema": "relationship-fitting-room-v26-presentation-rehearsal-v1",
+  "catalog_id": "relationship-fitting-room-v26-presentation-dev-v1",
+  "case_count": 8,
+  "case_ids": [
+    "V26P01",
+    "V26P02",
+    "V26P03",
+    "V26P04",
+    "V26P05",
+    "V26P06",
+    "V26P07",
+    "V26P08"
+  ],
+  "case_set_digest": "72535960da7314598ec23e38d75ed89531ba8808b2bd888275862e4318cacede",
+  "presentation_view_schema": "relationship-fitting-room-host-presentation-view-v26",
+  "demo_html_bytes": 21772,
+  "demo_html_sha256": "7d91f6948ffc308967900492552263017721107189e92d07be3843cc85677840",
+  "utterance_source": "offline_authored_reference_not_model_output",
+  "labels_source": "host_structured_decision_only",
+  "model_text_used_to_choose_labels": false,
+  "boundary_note_in_speech_bubble": false,
+  "real_model_calls": 0,
+  "network_calls": 0,
+  "external_cost_cny": "0.000000",
+  "v25_freeze_modified": false
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "relationship-fitting-room-v34-demo-summary-v1",
+  "case_count": 3,
+  "planned_day_count": 10,
+  "days_started": 8,
+  "completed_case_count": 2,
+  "explicit_exit_case_count": 1,
+  "timeline_entry_count": 38,
+  "event_count": 7,
+  "negotiation_count": 6,
+  "decision_count": 18,
+  "arrangement_count": 3,
+  "arrangements_observed": 3,
+  "standing_arrangement_reuse_count": 1,
+  "open_item_count": 3,
+  "pending_human_count": 2,
+  "private_memory_record_count": 32,
+  "action_counts": {
+    "accept_trial": 3,
+    "counterpropose": 4,
+    "defer": 1,
+    "exit": 1,
+    "hold_boundary": 2,
+    "propose": 6,
+    "refuse": 1
+  },
+  "cases": [
+    {
+      "case_id": "V34LIFE-A",
+      "title": "四日宿舍生活：安排沿用、拒绝与暂缓",
+      "planned_days": 4,
+      "days_started": 4,
+      "completed_planned_period": true,
+      "stopped_by_explicit_exit": false,
+      "counts": {
+        "timeline_entries": 16,
+        "events_seen": 4,
+        "events_negotiated": 3,
+        "events_resolved_by_standing_arrangement": 1,
+        "negotiations": 3,
+        "decisions": 7,
+        "arrangements": 1,
+        "arrangements_observed": 1,
+        "open_items": 2,
+        "pending_human": 0,
+        "explicit_exits": 0,
+        "private_memory_records": 13
+      },
+      "arrangement_statuses": [
+        "observed_in_simulation"
+      ],
+      "final_agent_statuses": {
+        "林乔": "active",
+        "闻舟": "active"
+      },
+      "report_sha256": "bc01f20e8f275171d9a67c58b35e315993bc4e82a924f1630bcc62898ad046f6"
+    },
+    {
+      "case_id": "V34LIFE-B",
+      "title": "两日宿舍生活：边界后继续形成模拟安排",
+      "planned_days": 2,
+      "days_started": 2,
+      "completed_planned_period": true,
+      "stopped_by_explicit_exit": false,
+      "counts": {
+        "timeline_entries": 9,
+        "events_seen": 1,
+        "events_negotiated": 1,
+        "events_resolved_by_standing_arrangement": 0,
+        "negotiations": 1,
+        "decisions": 4,
+        "arrangements": 1,
+        "arrangements_observed": 1,
+        "open_items": 0,
+        "pending_human": 1,
+        "explicit_exits": 0,
+        "private_memory_records": 8
+      },
+      "arrangement_statuses": [
+        "observed_in_simulation"
+      ],
+      "final_agent_statuses": {
+        "林乔": "active",
+        "闻舟": "active"
+      },
+      "report_sha256": "9592f34a8d10df361f1175e6e5eaf7b0fee5046b6fa5276d789f64c5785af381"
+    },
+    {
+      "case_id": "V34LIFE-C",
+      "title": "四日计划在第二日显式退出时截断",
+      "planned_days": 4,
+      "days_started": 2,
+      "completed_planned_period": false,
+      "stopped_by_explicit_exit": true,
+      "counts": {
+        "timeline_entries": 13,
+        "events_seen": 2,
+        "events_negotiated": 2,
+        "events_resolved_by_standing_arrangement": 0,
+        "negotiations": 2,
+        "decisions": 7,
+        "arrangements": 1,
+        "arrangements_observed": 1,
+        "open_items": 1,
+        "pending_human": 1,
+        "explicit_exits": 1,
+        "private_memory_records": 11
+      },
+      "arrangement_statuses": [
+        "observed_in_simulation"
+      ],
+      "final_agent_statuses": {
+        "林乔": "active_when_exit_stopped_run",
+        "闻舟": "exited_simulation"
+      },
+      "report_sha256": "c46b33e665fcd86923d7ab63582a86fd24ea653f752947e87e16f8143520442d"
+    }
+  ],
+  "external_model_calls": 0,
+  "api_key_access": false,
+  "real_profile_access": false,
+  "generative_model": false,
+  "formal_holdout": false,
+  "development_report_sha256": "8b259783862dfc6db74f04685bba2ca72e159c98a684dd094a7039f13e1edb0a",
+  "artifact_sha256": "943e72a40a75d2e7236eb9f2b7bed94a9fb7354ba70ded1a6c17f62d39f4b451"
+}

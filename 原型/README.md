@@ -1,6 +1,28 @@
 # 宿舍 Agent 本机原型
 
-这是学校分配宿舍场景下的单人 Agent 基线。当前验收使用虚构资料。
+这是学校分配宿舍场景下的单人 Agent 基线。桌面问答展示本机模板，Stage C 才运行模型候选生成与校验，v19 保持独立实验。各入口及其证据边界见[运行入口与能力边界](../设计/运行入口与能力边界.md)。当前验收使用虚构资料。
+
+另提供本机 Gradio 聊天附加入口，供个人体验回答、依据和追问反馈流程。它调用现有问答核心和同一画像库，仍使用本机答复，外部模型调用固定关闭，不实现自然多轮生成或多 Agent 模拟。该入口面向画像本人在本机使用，不提供账号认证或远程评委隔离。
+
+### Gradio 聊天附加入口
+
+首次使用需在项目虚拟环境安装单独的界面依赖：
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -m pip install -r '原型/requirements-gradio.txt'
+```
+
+本地检索模型已就绪时，使用默认画像库启动：
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '原型/gradio_chat.py'
+```
+
+试用临时空画像时使用 `--db ':memory:'`。服务固定绑定 `127.0.0.1`，关闭分享链接和 Gradio 使用分析。无本地检索模型时，入口会显示原因并停止问答，不会退回关键词检索。
+
+回复追问后，系统会自动用回复原话和原问题生成一条待审核画像候选。候选只保存在待审列表，须本人核对并批准才写入同一画像；批准、驳回和撤销均不要求填写理由。切换问题会结束当前事件，避免把旧回复附加到新问题。
+
+[v23 隔离开发](实验/开源分身/v23/README.md)已比较指定依据与本地 Qwen 实际检索，取得 16 个合成自然回答，另附[人工评分页](实验/开源分身/v23/artifacts/human-review-v1.html)。28 次请求全部结算，费用 `¥0.082389`，独立人工及本人评分尚未进行。该实验没有切换生产路径。
 
 ## 在 Windows PowerShell 中运行
 
@@ -27,6 +49,66 @@ python -B '原型/app.py' --db ':memory:'
 3. 在「检索与答复」输入「宿舍关灯时间怎么商量？」。并列查看模拟答复和本机依据。若条目设有触发条件，在问题里写出该条件或在「本次触发条件」填入与条目一致的文字。室友预览只显示通用的协商提示。
 4. 在「变更提议」点「手工新建」，选择目标条目或留空以新增画像。填候选内容、来源与范围后保存。可编辑、驳回或逐条批准已保存的提议。批准才写入画像，并记下本人确认及修改历史。
 5. 在「许可状态」可查看总开关与外部点 1、4、5。界面中的许可为只读，当前全部关闭。外部点 4、5 的假适配器仅由自测注入。
+
+## 追问回复与画像更新
+
+已接通本机反馈，复用当前 SQLite 画像库与逐条批准机制，无需安装新聊天框架。回答与追问保留在当前事件中，依据列表选中后可查看正文。生成端提供的推测文字保持未确认状态，桌面不会额外编造推测。
+
+1. 在“检索与答复”问一个宿舍事件问题，再在“本人补充”回复追问。
+2. 回复后系统会用本机临时画像续答，并自动创建一条待审核候选。候选保留回复原话和来源，不会自动拆分、改写或推断稳定偏好。
+3. 在“变更提议”核对原话、自动附加的宿舍情境范围与来源。批准后才进入画像；驳回则不改变画像。审核理由可以留空，系统会记录默认操作说明。
+4. 批准后重新提问，新回答读取同一库的最新条目。“回看反馈来源”可查看原事件、原回答、原追问、依据编号和本人回复原话。
+5. 对已批准的反馈可直接撤销，无需填写理由。若该条目之后已有变更，系统会阻止撤销以免覆盖新资料。撤销保留审计记录，删除画像条目会清理其正文历史及关联反馈来源。
+
+候选按原话自动生成，适用范围固定为大学宿舍中与原问题直接相关的情境，并保留原问题供本人判断。系统不做模型概括、自动语义冲突识别或长期偏好判断，因此用户批准前需核对该回复是否适合保留。复杂条件能否被正确检索仍由原支持层判断。桌面与 Gradio 续答仍是本机模板，不能将本次接线测试当作自然多轮交流、画像补充效果或本人相似度已通过。单库对应一个人，界面“本人”操作没有多用户身份认证。
+
+只填写愿意用于画像补充的普通交流资料。v24 评分页、私人自答与正式留出材料保持原流程，本功能没有它们的读取或导入入口。默认数据库仍在仓库外，使用临时库可通过下列命令体验流程，临时库关闭后不保留任何内容。
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '原型/app.py' --db ':memory:'
+```
+
+实现与验证边界见[交付报告](../交付/阶段C-追问反馈与画像更新链路-v1.md)。
+
+## 画像主题索引与补充条目核对
+
+工作区提供两个本机辅助工具，用于整理资料与逐条核对。它们只准备画像资料，Agent 的依据判断仍由对应问答链路完成。
+
+- `topic_profile.py` 按来源问卷章节建立主题索引，只读打开 SQLite 画像库。可用主题列表默认统计「用户确认」条目，完整导出保留确认、推断和未知状态。
+- `confirm_package_launcher.py` 只显示补充手册提取出的条目，并复用带修改历史的逐条确认界面。用户确认或修改后会写入补充库与历史记录。它不会读取网络，也不会加载本地模型。
+
+只查看当前可提问主题：
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 `
+  '原型\topic_profile.py' --db '画像\画像库-v2-补充待确认.sqlite3' --list-available
+```
+
+完整主题索引包含画像内容，导出目录必须位于 Git 工作树之外。工具会在读取画像前拒绝仓库内路径，包括忽略目录、worktree 和经路径解析识别的链接目标。若同名前缀的 JSON 或 Markdown 任一文件已存在，导出会停止并保留原文件，请换用新的目录或前缀。导出保留当前库中所有条目状态，`--statuses` 只影响可用主题列表。
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 `
+  '原型\topic_profile.py' --db '画像\画像库-v2-补充待确认.sqlite3' `
+  --export-dir "$env:LOCALAPPDATA\DormAgent\topic-profile" --prefix supplement-themes
+```
+
+打开补充条目核对界面：
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 `
+  '原型\confirm_package_launcher.py'
+```
+
+补充库中的「模型推断」和「尚未知晓」条目不能直接当作画像 v1 的本人确认事实。确认或修改后，如要用于真人评测，应重新确定画像版本并重新核对评测冻结。
+
+新增工具的离线回归与界面冒烟检查：
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 `
+  -m unittest '原型/tests/test_topic_profile.py' -v
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 `
+  '原型/confirm_package_launcher.py' --smoke-test
+```
 
 ## 本地 Qwen3 画像检索
 
@@ -303,6 +385,12 @@ usage 后估算累计 = 10 × (prompt_tokens × 0.30 + completion_tokens × 1.20
 & 'D:/python/python.exe' -B -X utf8 '原型/tests/smoke_ui.py'
 ```
 
+### v22 自然答复与语义复核开发
+
+隔离入口与使用方式见[v22 说明](实验/开源分身/v22/README.md)。本轮已完成一次授权的合成开发调用，18 个复核样例中 15 个符合开发标签，包含 2 次误接纳和 1 次误拒绝，后续自然生成未运行。18 次请求全部结算，费用 `¥0.047052`。
+
+v22 测试为 `33/33`，生产测试为 `397/397`。尚未接入桌面或 Stage C，未验证真人自然度或本人相似度。运行后的诊断补充仅经离线验证，没有再次外部调用。完整证据见[交付报告](../交付/阶段C-v22自然答复与语义复核开发-v1.md)。
+
 ### 正式真实画像评测工具
 
 `原型/stage_c_formal_eval.py` 为阶段 C 首轮真实画像评测提供冻结、一次性运行和分维报告。它只处理代码/题面/画像库哈希、一次性标记、固定量表和本机盲码映射，不读取或保存本人答案。
@@ -329,3 +417,52 @@ usage 后估算累计 = 10 × (prompt_tokens × 0.30 + completion_tokens × 1.20
 ```
 
 报告按有画像 `乙`、无画像对照 `甲`、五类问题和五个评分维度输出 JSON 与 Markdown。评分表必须完整，且字段只能来自冻结合同；额外加入“答案”“回答原文”等列会被拒绝。若出现“有画像条件无召回且事实错误”，报告会标为“画像覆盖或召回失败（评分表不能继续细分）”，不会把这种残留歧义写成已经完成归因。
+
+### 韩旭 v3 正式评测入口
+
+韩旭本人已确认的 256 条资料整合为 v3 画像后，使用独立入口，不改写旧 v1 冻结：
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '.\原型\stage_c_formal_eval_hanxu_v3.py' freeze
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '.\原型\stage_c_formal_eval_hanxu_v3.py' verify
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '.\原型\stage_c_formal_eval_hanxu_v3.py' live
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '.\原型\stage_c_formal_eval_hanxu_v3.py' report
+```
+
+该合同固定韩旭 v3 的画像哈希 `34EDDB997BDEAAF727ED42235AAED8B75FEBF57883B5C2110DDBD6CDE57561EC`、256 条全部“用户确认”、数据库完整性、首轮题面和评分模板结构。专用标记为 `%LOCALAPPDATA%\DormAgent\stage_c_hanxu_v3_formal_evaluation_v1.marker`，运行日志为 `%LOCALAPPDATA%\DormAgent\stage_c_hanxu_v3_runs.jsonl`。`run_stage_c_hanxu_v3.py --live` 只接受已占用且与当前 manifest 匹配的标记；其余运行逻辑复用 Stage C 的配对问答、盲序和外部许可检查。
+
+新入口不读取或保存本人留出答案，也不读取阶段 D 预留题。首轮 20 题仍须由本人在执行模型和 API 都无法访问的位置先作答，评分完成后再由报告工具读取固定量表。
+
+### 韩旭 v3 模型先答与本人后答
+
+若先运行模型、再等韩旭本人作答，使用独立的
+`stage_c_formal_eval_hanxu_v3_model_first.py` 合同。它不修改上面的 v3
+冻结，也不复用其一次性标记：
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '.\原型\stage_c_formal_eval_hanxu_v3_model_first.py' freeze
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '.\原型\stage_c_formal_eval_hanxu_v3_model_first.py' verify
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '.\原型\stage_c_formal_eval_hanxu_v3_model_first.py' live
+```
+
+`live` 仍要求可见终端输入 `LIVE`，并通过隐藏输入读取本次 API Key。模型先完成
+20 题的有画像与无画像两条件回答，最终展示文本按 K/R 匿名封存在
+`%LOCALAPPDATA%\DormAgent\hanxu_v3_model_first_model_answers_v1.json`。
+回答正文不打印到终端，不进入项目目录、运行日志、画像或冻结清单。只有 20 题
+全部成对完成后，封存状态才变为 `complete`；中途停止只会留下不可对照的
+`incomplete` 文件，一次性标记仍视为已消费。
+
+模型回答封存完成后，才把不含模型回答的本人作答材料交给韩旭。她已经完成并导出
+自己的私人 JSON 后，再在负责人本机生成对照页：
+
+```powershell
+& '.\原型\.venv\Scripts\python.exe' -B -X utf8 '.\原型\stage_c_formal_eval_hanxu_v3_model_first.py' comparison-page
+```
+
+生成的
+`%LOCALAPPDATA%\DormAgent\韩旭-v3-模型先答-匿名对照与盲评.html`
+包含模型回答，只能在韩旭提交自己的答案后通过私人渠道发给她。她打开页面并选择
+自己的私人 JSON；浏览器在本机显示每题的本人答案与 K/R 两套匿名回答，并允许
+填写五维量表。页面没有网络请求，不上传或保存本人答案，只导出评分 CSV。模型
+回答在页面中只标为 K/R，不标出哪一套使用画像；若需要改代码，必须新建下一版
+冻结，不能改写本轮合同或据此补题号、关键词、阈值和固定答句。

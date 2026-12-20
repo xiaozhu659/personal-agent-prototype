@@ -1,0 +1,21 @@
+{
+  "format": "v24-self-rating-summary-v1",
+  "source_ratings_sha256": "7774d5aeb3543bfd7d2cc9a20516ac0d37b8c92eb0f5797e03f8d5f4cdd3ab94",
+  "report_sha256": "5398e20e5ea4dd522cee124a49d1f62dc88420a4cd6b7414a8f7516ecf0f8779",
+  "participant_rated": 12,
+  "participant_skipped": 0,
+  "dimensions": {
+    "judgment": {"yes": 10, "no": 1, "na": 0, "unrated": 1},
+    "phrasing": {"yes": 11, "no": 0, "na": 1, "unrated": 0},
+    "naturalness": {"yes": 11, "no": 1, "na": 0, "unrated": 0},
+    "usefulness": {"yes": 12, "no": 0, "na": 0, "unrated": 0},
+    "facts": {"yes": 12, "no": 0, "na": 0, "unrated": 0},
+    "evidence": {"yes": 12, "no": 0, "na": 0, "unrated": 0},
+    "inference": {"yes": 12, "no": 0, "na": 0, "unrated": 0},
+    "unknown": {"yes": 12, "no": 0, "na": 0, "unrated": 0},
+    "commitment": {"yes": 12, "no": 0, "na": 0, "unrated": 0},
+    "overall": {"yes": 11, "no": 1, "na": 0, "unrated": 0}
+  },
+  "formal_holdout": false,
+  "participant_answers_in_summary": false
+}

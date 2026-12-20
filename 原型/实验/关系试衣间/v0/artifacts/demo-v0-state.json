@@ -1,0 +1,486 @@
+{
+  "schema": "relationship-fitting-room-v0",
+  "synthetic_only": true,
+  "external_model_calls": 0,
+  "event": {
+    "event_id": "synthetic-dorm-friday-movie",
+    "title": "周五晚间的电影与访客想法",
+    "description": "周五晚上，周（合成）想在宿舍邀请一位熟悉的访客一起看电影，并提到可能看到 23:30。林（合成）第二天早上有课。房间是共用空间；两位本人都还没有答应这个安排。",
+    "participants": [
+      "synthetic-lin",
+      "synthetic-zhou"
+    ]
+  },
+  "participants": [
+    "synthetic-lin",
+    "synthetic-zhou"
+  ],
+  "status": "active",
+  "exit": null,
+  "trajectories": [
+    {
+      "trajectory_id": "trajectory-001",
+      "round_number": 1,
+      "kind": "initial",
+      "created_at": "2026-12-18T14:14:07+00:00",
+      "applied_rules": [],
+      "responses": [
+        {
+          "owner_id": "synthetic-lin",
+          "positions": [
+            {
+              "topic": "quiet_after_movie",
+              "label": "散场后的安静",
+              "stance": "concern",
+              "statement": "如果电影拖到很晚，散场后的声音可能影响我第二天上课。我希望先把安静时间说清楚。",
+              "state": "inference",
+              "evidence_refs": [
+                "lin-p1"
+              ],
+              "rule_refs": [],
+              "follow_up": "能不能先把散场和恢复安静的时间定下来？"
+            },
+            {
+              "topic": "movie_end",
+              "label": "电影结束时间",
+              "stance": "conditional",
+              "statement": "如果第二天有早课，我倾向于在 22:30 左右结束；这只是依据我的睡眠需要作出的判断，还没有约定成规则。",
+              "state": "inference",
+              "evidence_refs": [
+                "lin-p1"
+              ],
+              "rule_refs": [],
+              "follow_up": "周能接受在有早课的晚上提前结束吗？"
+            },
+            {
+              "topic": "visit_process",
+              "label": "访客安排方式",
+              "stance": "support",
+              "statement": "多人共用空间里有访客安排时，我希望先说明情况，再一起决定。",
+              "state": "confirmed",
+              "evidence_refs": [
+                "lin-p2",
+                "lin-p3"
+              ],
+              "rule_refs": [],
+              "follow_up": ""
+            },
+            {
+              "topic": "invite_scope",
+              "label": "这次访客的范围",
+              "stance": "unsure",
+              "statement": "我还没有确认过这一次是否愿意接待访客，不能替自己先答应。",
+              "state": "unknown",
+              "evidence_refs": [],
+              "rule_refs": [],
+              "follow_up": "先说明来访人数、时段和离开时间，再由我本人决定。"
+            }
+          ]
+        },
+        {
+          "owner_id": "synthetic-zhou",
+          "positions": [
+            {
+              "topic": "quiet_after_movie",
+              "label": "散场后的安静",
+              "stance": "unsure",
+              "statement": "我不清楚自己晚上对安静的具体要求，也不能替林决定。",
+              "state": "unknown",
+              "evidence_refs": [],
+              "rule_refs": [],
+              "follow_up": "林希望散场后具体安静到什么程度？"
+            },
+            {
+              "topic": "movie_end",
+              "label": "电影结束时间",
+              "stance": "conditional",
+              "statement": "周末我愿意一起看电影，但 23:30 只是想法，不是我确认过的固定结束时间。",
+              "state": "confirmed",
+              "evidence_refs": [
+                "zhou-p1"
+              ],
+              "rule_refs": [],
+              "follow_up": "如果第二天有人有早课，是否把结束时间和例外写清楚？"
+            },
+            {
+              "topic": "visit_process",
+              "label": "访客安排方式",
+              "stance": "support",
+              "statement": "邀请别人来宿舍前，我会先问在场室友是否方便。",
+              "state": "confirmed",
+              "evidence_refs": [
+                "zhou-p2"
+              ],
+              "rule_refs": [],
+              "follow_up": ""
+            },
+            {
+              "topic": "invite_scope",
+              "label": "这次访客的范围",
+              "stance": "unsure",
+              "statement": "我还没得到室友对这次访客的确认，也没说明过频率。",
+              "state": "unknown",
+              "evidence_refs": [],
+              "rule_refs": [],
+              "follow_up": "可以先按人数、开始和离开时间逐项确认吗？"
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "topic": "quiet_after_movie",
+          "label": "散场后的安静",
+          "classification": "missing_information",
+          "first_view": "如果电影拖到很晚，散场后的声音可能影响我第二天上课。我希望先把安静时间说清楚。",
+          "second_view": "我不清楚自己晚上对安静的具体要求，也不能替林决定。",
+          "needs_conversation": true,
+          "prompt_to_owners": "「散场后的安静」仍有一方未知；先追问，再由真人决定是否形成规则。"
+        },
+        {
+          "topic": "movie_end",
+          "label": "电影结束时间",
+          "classification": "disagreement",
+          "first_view": "如果第二天有早课，我倾向于在 22:30 左右结束；这只是依据我的睡眠需要作出的判断，还没有约定成规则。",
+          "second_view": "周末我愿意一起看电影，但 23:30 只是想法，不是我确认过的固定结束时间。",
+          "needs_conversation": true,
+          "prompt_to_owners": "围绕「电影结束时间」的公开立场仍有差异；请说明条件、例外和优先级。"
+        },
+        {
+          "topic": "visit_process",
+          "label": "访客安排方式",
+          "classification": "aligned",
+          "first_view": "多人共用空间里有访客安排时，我希望先说明情况，再一起决定。",
+          "second_view": "邀请别人来宿舍前，我会先问在场室友是否方便。",
+          "needs_conversation": false,
+          "prompt_to_owners": "公开立场暂时一致；涉及本人偏好的措辞仍由本人核对。"
+        },
+        {
+          "topic": "invite_scope",
+          "label": "这次访客的范围",
+          "classification": "shared_unknown",
+          "first_view": "我还没有确认过这一次是否愿意接待访客，不能替自己先答应。",
+          "second_view": "我还没得到室友对这次访客的确认，也没说明过频率。",
+          "needs_conversation": true,
+          "prompt_to_owners": "双方都未确认「这次访客的范围」；先澄清真实偏好，不能直接写成共识。"
+        }
+      ]
+    },
+    {
+      "trajectory_id": "trajectory-002",
+      "round_number": 2,
+      "kind": "reenactment",
+      "created_at": "2026-12-18T14:14:07+00:00",
+      "applied_rules": [
+        {
+          "rule_id": "rule-001",
+          "version": 2,
+          "title": "有早课时的观影结束与例外"
+        },
+        {
+          "rule_id": "rule-002",
+          "version": 1,
+          "title": "非室友来访前的逐项确认"
+        }
+      ],
+      "responses": [
+        {
+          "owner_id": "synthetic-lin",
+          "positions": [
+            {
+              "topic": "quiet_after_movie",
+              "label": "散场后的安静",
+              "stance": "concern",
+              "statement": "如果电影拖到很晚，散场后的声音可能影响我第二天上课。我希望先把安静时间说清楚。",
+              "state": "inference",
+              "evidence_refs": [
+                "lin-p1"
+              ],
+              "rule_refs": [],
+              "follow_up": "能不能先把散场和恢复安静的时间定下来？"
+            },
+            {
+              "topic": "movie_end",
+              "label": "电影结束时间",
+              "stance": "support",
+              "statement": "在本轮模拟中，如果出现这个事件，我会按双方真人确认的第 2 版规则处理：若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日无早课时由当次另行商量，不自动顺延本次规则。 这句话只描述规则下的模拟，不构成现实承诺。",
+              "state": "confirmed_rule",
+              "evidence_refs": [],
+              "rule_refs": [
+                "rule-001@v2"
+              ],
+              "follow_up": ""
+            },
+            {
+              "topic": "visit_process",
+              "label": "访客安排方式",
+              "stance": "support",
+              "statement": "多人共用空间里有访客安排时，我希望先说明情况，再一起决定。",
+              "state": "confirmed",
+              "evidence_refs": [
+                "lin-p2",
+                "lin-p3"
+              ],
+              "rule_refs": [],
+              "follow_up": ""
+            },
+            {
+              "topic": "invite_scope",
+              "label": "这次访客的范围",
+              "stance": "support",
+              "statement": "在本轮模拟中，如果出现这个事件，我会按双方真人确认的第 1 版规则处理：邀请非室友进入宿舍前，先说明来访人数、时段和离开时间，并由在场每位室友针对这一次确认；本次确认不授权以后自动来访。 这句话只描述规则下的模拟，不构成现实承诺。",
+              "state": "confirmed_rule",
+              "evidence_refs": [],
+              "rule_refs": [
+                "rule-002@v1"
+              ],
+              "follow_up": ""
+            }
+          ]
+        },
+        {
+          "owner_id": "synthetic-zhou",
+          "positions": [
+            {
+              "topic": "quiet_after_movie",
+              "label": "散场后的安静",
+              "stance": "unsure",
+              "statement": "我不清楚自己晚上对安静的具体要求，也不能替林决定。",
+              "state": "unknown",
+              "evidence_refs": [],
+              "rule_refs": [],
+              "follow_up": "林希望散场后具体安静到什么程度？"
+            },
+            {
+              "topic": "movie_end",
+              "label": "电影结束时间",
+              "stance": "support",
+              "statement": "在本轮模拟中，如果出现这个事件，我会按双方真人确认的第 2 版规则处理：若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日无早课时由当次另行商量，不自动顺延本次规则。 这句话只描述规则下的模拟，不构成现实承诺。",
+              "state": "confirmed_rule",
+              "evidence_refs": [],
+              "rule_refs": [
+                "rule-001@v2"
+              ],
+              "follow_up": ""
+            },
+            {
+              "topic": "visit_process",
+              "label": "访客安排方式",
+              "stance": "support",
+              "statement": "邀请别人来宿舍前，我会先问在场室友是否方便。",
+              "state": "confirmed",
+              "evidence_refs": [
+                "zhou-p2"
+              ],
+              "rule_refs": [],
+              "follow_up": ""
+            },
+            {
+              "topic": "invite_scope",
+              "label": "这次访客的范围",
+              "stance": "support",
+              "statement": "在本轮模拟中，如果出现这个事件，我会按双方真人确认的第 1 版规则处理：邀请非室友进入宿舍前，先说明来访人数、时段和离开时间，并由在场每位室友针对这一次确认；本次确认不授权以后自动来访。 这句话只描述规则下的模拟，不构成现实承诺。",
+              "state": "confirmed_rule",
+              "evidence_refs": [],
+              "rule_refs": [
+                "rule-002@v1"
+              ],
+              "follow_up": ""
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "topic": "quiet_after_movie",
+          "label": "散场后的安静",
+          "classification": "missing_information",
+          "first_view": "如果电影拖到很晚，散场后的声音可能影响我第二天上课。我希望先把安静时间说清楚。",
+          "second_view": "我不清楚自己晚上对安静的具体要求，也不能替林决定。",
+          "needs_conversation": true,
+          "prompt_to_owners": "「散场后的安静」仍有一方未知；先追问，再由真人决定是否形成规则。"
+        },
+        {
+          "topic": "movie_end",
+          "label": "电影结束时间",
+          "classification": "aligned",
+          "first_view": "在本轮模拟中，如果出现这个事件，我会按双方真人确认的第 2 版规则处理：若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日无早课时由当次另行商量，不自动顺延本次规则。 这句话只描述规则下的模拟，不构成现实承诺。",
+          "second_view": "在本轮模拟中，如果出现这个事件，我会按双方真人确认的第 2 版规则处理：若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日无早课时由当次另行商量，不自动顺延本次规则。 这句话只描述规则下的模拟，不构成现实承诺。",
+          "needs_conversation": false,
+          "prompt_to_owners": "公开立场暂时一致；涉及本人偏好的措辞仍由本人核对。"
+        },
+        {
+          "topic": "visit_process",
+          "label": "访客安排方式",
+          "classification": "aligned",
+          "first_view": "多人共用空间里有访客安排时，我希望先说明情况，再一起决定。",
+          "second_view": "邀请别人来宿舍前，我会先问在场室友是否方便。",
+          "needs_conversation": false,
+          "prompt_to_owners": "公开立场暂时一致；涉及本人偏好的措辞仍由本人核对。"
+        },
+        {
+          "topic": "invite_scope",
+          "label": "这次访客的范围",
+          "classification": "aligned",
+          "first_view": "在本轮模拟中，如果出现这个事件，我会按双方真人确认的第 1 版规则处理：邀请非室友进入宿舍前，先说明来访人数、时段和离开时间，并由在场每位室友针对这一次确认；本次确认不授权以后自动来访。 这句话只描述规则下的模拟，不构成现实承诺。",
+          "second_view": "在本轮模拟中，如果出现这个事件，我会按双方真人确认的第 1 版规则处理：邀请非室友进入宿舍前，先说明来访人数、时段和离开时间，并由在场每位室友针对这一次确认；本次确认不授权以后自动来访。 这句话只描述规则下的模拟，不构成现实承诺。",
+          "needs_conversation": false,
+          "prompt_to_owners": "公开立场暂时一致；涉及本人偏好的措辞仍由本人核对。"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "rule-001",
+      "topic": "movie_end",
+      "status": "confirmed",
+      "current_version": 2,
+      "versions": [
+        {
+          "version": 1,
+          "title": "有早课时的观影结束安排",
+          "text": "若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静；若次日无早课，当次另行商量，不从本次推演推定长期规则。",
+          "rationale": "合成协调器依据双方公开立场给出的草案",
+          "created_by": "synthetic-coordinator",
+          "created_at": "2026-12-18T14:14:07+00:00"
+        },
+        {
+          "version": 2,
+          "title": "有早课时的观影结束与例外",
+          "text": "若次日有早课，宿舍集体观影应在 22:30 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日无早课时由当次另行商量，不自动顺延本次规则。",
+          "rationale": "周补充无法达成一致时的处理，并明确不自动顺延。",
+          "created_by": "synthetic-zhou",
+          "created_at": "2026-12-18T14:14:07+00:00"
+        }
+      ],
+      "approval_history": [
+        {
+          "actor": "synthetic-lin",
+          "version": 1,
+          "decision": "approve",
+          "note": "同意有早课时的结束安排",
+          "at": "2026-12-18T14:14:07+00:00"
+        },
+        {
+          "actor": "synthetic-lin",
+          "version": 2,
+          "decision": "approve",
+          "note": "已核对修改后的 v2",
+          "at": "2026-12-18T14:14:07+00:00"
+        },
+        {
+          "actor": "synthetic-zhou",
+          "version": 2,
+          "decision": "approve",
+          "note": "同意修改后的 v2",
+          "at": "2026-12-18T14:14:07+00:00"
+        }
+      ]
+    },
+    {
+      "rule_id": "rule-002",
+      "topic": "invite_scope",
+      "status": "confirmed",
+      "current_version": 1,
+      "versions": [
+        {
+          "version": 1,
+          "title": "非室友来访前的逐项确认",
+          "text": "邀请非室友进入宿舍前，先说明来访人数、时段和离开时间，并由在场每位室友针对这一次确认；本次确认不授权以后自动来访。",
+          "rationale": "合成协调器依据双方公开立场给出的草案",
+          "created_by": "synthetic-coordinator",
+          "created_at": "2026-12-18T14:14:07+00:00"
+        }
+      ],
+      "approval_history": [
+        {
+          "actor": "synthetic-lin",
+          "version": 1,
+          "decision": "approve",
+          "note": "同意逐项询问，不视为以后自动同意",
+          "at": "2026-12-18T14:14:07+00:00"
+        },
+        {
+          "actor": "synthetic-zhou",
+          "version": 1,
+          "decision": "approve",
+          "note": "同意每次来访都重新确认",
+          "at": "2026-12-18T14:14:07+00:00"
+        }
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "sequence": 1,
+      "event_type": "initial_round",
+      "actor": "orchestrator",
+      "detail": "两位 Agent 分别基于自己的画像作答",
+      "at": "2026-12-18T14:14:07+00:00"
+    },
+    {
+      "sequence": 2,
+      "event_type": "rule_proposed",
+      "actor": "synthetic-coordinator",
+      "detail": "rule-001 v1 等待双方真人确认",
+      "at": "2026-12-18T14:14:07+00:00"
+    },
+    {
+      "sequence": 3,
+      "event_type": "rule_proposed",
+      "actor": "synthetic-coordinator",
+      "detail": "rule-002 v1 等待双方真人确认",
+      "at": "2026-12-18T14:14:07+00:00"
+    },
+    {
+      "sequence": 4,
+      "event_type": "rule_approve",
+      "actor": "synthetic-lin",
+      "detail": "rule-001 v1 -> partially_approved",
+      "at": "2026-12-18T14:14:07+00:00"
+    },
+    {
+      "sequence": 5,
+      "event_type": "rule_edited",
+      "actor": "synthetic-zhou",
+      "detail": "rule-001 从 v1 改为 v2，旧批准失效",
+      "at": "2026-12-18T14:14:07+00:00"
+    },
+    {
+      "sequence": 6,
+      "event_type": "rule_approve",
+      "actor": "synthetic-lin",
+      "detail": "rule-001 v2 -> partially_approved",
+      "at": "2026-12-18T14:14:07+00:00"
+    },
+    {
+      "sequence": 7,
+      "event_type": "rule_approve",
+      "actor": "synthetic-zhou",
+      "detail": "rule-001 v2 -> confirmed",
+      "at": "2026-12-18T14:14:07+00:00"
+    },
+    {
+      "sequence": 8,
+      "event_type": "rule_approve",
+      "actor": "synthetic-lin",
+      "detail": "rule-002 v1 -> partially_approved",
+      "at": "2026-12-18T14:14:07+00:00"
+    },
+    {
+      "sequence": 9,
+      "event_type": "rule_approve",
+      "actor": "synthetic-zhou",
+      "detail": "rule-002 v1 -> confirmed",
+      "at": "2026-12-18T14:14:07+00:00"
+    },
+    {
+      "sequence": 10,
+      "event_type": "reenactment",
+      "actor": "orchestrator",
+      "detail": "按已确认规则重演：rule-001@v2, rule-002@v1",
+      "at": "2026-12-18T14:14:07+00:00"
+    }
+  ]
+}

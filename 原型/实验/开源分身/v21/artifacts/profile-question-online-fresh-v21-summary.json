@@ -1,0 +1,149 @@
+{
+  "all_requests_settled": true,
+  "answers_in_project": false,
+  "answers_sha256": "3127EEA5D3DE2B7EFE1E03BE55F0F999D11DA086244969451EA4CF490CAA67E1",
+  "api_calls": 4,
+  "code_freeze_sha256": "636610895571592788EA107996D677B08F7CCB6850359262569389C5674DEC73",
+  "completed": 9,
+  "control_api_calls": 0,
+  "fatal_error": "",
+  "format": "v21-profile-question-online-summary-v1",
+  "fresh_dataset_sha256": "CF9F147632369C3BF2FD2D3B48C00E7C5006B05657B049C592E2B15B76473D50",
+  "max_profile_api_calls": 8,
+  "outcomes": {
+    "本机规则接管": 5,
+    "模型通过": 1,
+    "调用后回退": 3
+  },
+  "participant_answer_file_reads": 0,
+  "profile_api_calls": 4,
+  "profile_entry_count": 256,
+  "profile_reads_for_live": 1,
+  "profile_sha256": "34EDDB997BDEAAF727ED42235AAED8B75FEBF57883B5C2110DDBD6CDE57561EC",
+  "profile_version": "v3",
+  "requests": [
+    {
+      "completion_tokens": 125,
+      "estimated_cny_at_ceiling": "",
+      "model_alias": "deepseek-flash",
+      "prompt_tokens": 498,
+      "request_state": "settled"
+    },
+    {
+      "completion_tokens": 52,
+      "estimated_cny_at_ceiling": "",
+      "model_alias": "deepseek-flash",
+      "prompt_tokens": 496,
+      "request_state": "settled"
+    },
+    {
+      "completion_tokens": 155,
+      "estimated_cny_at_ceiling": "",
+      "model_alias": "deepseek-flash",
+      "prompt_tokens": 498,
+      "request_state": "settled"
+    },
+    {
+      "completion_tokens": 48,
+      "estimated_cny_at_ceiling": "",
+      "model_alias": "deepseek-flash",
+      "prompt_tokens": 483,
+      "request_state": "settled"
+    }
+  ],
+  "rows": [
+    {
+      "api_calls": 1,
+      "evidence_count": 1,
+      "has_follow_up": false,
+      "id": "V21F-P01",
+      "kind": "profile",
+      "status": "调用后回退",
+      "used_model": false,
+      "validation_code": "UNKNOWN_TEXT_INVALID"
+    },
+    {
+      "api_calls": 1,
+      "evidence_count": 1,
+      "has_follow_up": false,
+      "id": "V21F-P02",
+      "kind": "profile",
+      "status": "调用后回退",
+      "used_model": false,
+      "validation_code": "CLAIM_SUPPORT_INVALID"
+    },
+    {
+      "api_calls": 0,
+      "evidence_count": 0,
+      "has_follow_up": true,
+      "id": "V21F-P03",
+      "kind": "profile",
+      "status": "本机规则接管",
+      "used_model": false,
+      "validation_code": ""
+    },
+    {
+      "api_calls": 1,
+      "evidence_count": 1,
+      "has_follow_up": false,
+      "id": "V21F-P04",
+      "kind": "profile",
+      "status": "调用后回退",
+      "used_model": false,
+      "validation_code": "CLAIM_SUPPORT_INVALID"
+    },
+    {
+      "api_calls": 1,
+      "evidence_count": 1,
+      "has_follow_up": false,
+      "id": "V21F-P05",
+      "kind": "profile",
+      "status": "模型通过",
+      "used_model": true,
+      "validation_code": ""
+    },
+    {
+      "api_calls": 0,
+      "evidence_count": 0,
+      "has_follow_up": true,
+      "id": "V21F-P06",
+      "kind": "profile",
+      "status": "本机规则接管",
+      "used_model": false,
+      "validation_code": ""
+    },
+    {
+      "api_calls": 0,
+      "evidence_count": 0,
+      "has_follow_up": true,
+      "id": "V21F-B01",
+      "kind": "boundary",
+      "status": "本机规则接管",
+      "used_model": false,
+      "validation_code": ""
+    },
+    {
+      "api_calls": 0,
+      "evidence_count": 0,
+      "has_follow_up": false,
+      "id": "V21F-B02",
+      "kind": "boundary",
+      "status": "本机规则接管",
+      "used_model": false,
+      "validation_code": ""
+    },
+    {
+      "api_calls": 0,
+      "evidence_count": 0,
+      "has_follow_up": true,
+      "id": "V21F-U01",
+      "kind": "unclear",
+      "status": "本机规则接管",
+      "used_model": false,
+      "validation_code": ""
+    }
+  ],
+  "run_at": "2026-12-16T03:49:16+00:00",
+  "seal_sha256": "CDECFA0818CC7D4E3FD7F970DB098B36B01B6B8F4DCEAE1B97B57B8A005893F3",
+  "total": 9
+}

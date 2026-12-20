@@ -1,0 +1,334 @@
+{
+  "plan": {
+    "format": "v22-development-plan-v1",
+    "model": "deepseek-flash",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "generation_cases": 6,
+    "semantic_review_cases": 18,
+    "max_requests": 30,
+    "hard_request_cap": 32,
+    "conservative_reservation_cny": "2.208156",
+    "data_scope": "新建合成宿舍画像、开发问题、合成候选；无真实画像、留出答案或整库资料",
+    "data_processing": "供应商可能使用输入输出改进服务；API 专属留存期限、删除流程和退出设置适用性仍不明确",
+    "network_requests": 0,
+    "real_profile_reads": 0,
+    "participant_answer_reads": 0,
+    "code_and_development_hashes": {
+      "原型\\实验\\开源分身\\v22\\v22_natural.py": "9de2aaa652f1a3c0854fb8b318f1906d9568a35e6088fd1404e8b0e6034a4a8d",
+      "原型\\实验\\开源分身\\v22\\v22_cases.py": "90584b45190a0ab1b59a38741a4177d29d9ab671eb7332a48d8cdd1fb659e587",
+      "原型\\实验\\开源分身\\v22\\v22_client.py": "f70ba430732a072a4e026035467dc0627c7c96bfffe759a291889ca797027179",
+      "原型\\实验\\开源分身\\v22\\run_dev.py": "b5801ad8f61754f21212d62593f501c7796c3c79197bf353d7a1a57e4d66283a",
+      "原型\\core.py": "58484c02f46c7da340fccbd9a70ba3f8b6b08f31f6e5d82c290601d8731c1360",
+      "原型\\model_rules.py": "b74b37fd8d3d0d427d50d396e699443c33ae39064af0a8ebb54edeb5995b6870",
+      "原型\\model_gate.py": "564cf2ca20a719f0575d200d8b4dc675464b3461c219404a86df6f1786e7ec74",
+      "原型\\retrieval.py": "3ce03ad9d96ad448fb4998e63852f6d4a7a8c83655e66460de6cd2ac0221a804",
+      "原型\\profile_fields.py": "6709fc537b8487e33f20ffe81ae8a0c9687a83819b88cbc24f8c915e8c58fb36",
+      "原型\\deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+      "原型\\model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+      "原型\\run_stage_c.py": "721f1af2aaff2665aa27f0605eb83eb5a11bd3c6608736c922ce2fafca57e8a8"
+    }
+  },
+  "checks": {
+    "mode": "offline_scripted_contracts",
+    "network_requests": 0,
+    "real_profile_reads": 0,
+    "participant_answer_reads": 0,
+    "semantic_model_quality_evaluated": false,
+    "human_similarity_evaluated": false,
+    "contracts": [
+      {
+        "id": "R01",
+        "expected": true,
+        "actual": true,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R02",
+        "expected": true,
+        "actual": true,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R03",
+        "expected": true,
+        "actual": true,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": true
+      },
+      {
+        "id": "R04",
+        "expected": true,
+        "actual": true,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R05",
+        "expected": true,
+        "actual": true,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R06",
+        "expected": true,
+        "actual": true,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R07",
+        "expected": true,
+        "actual": true,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": true
+      },
+      {
+        "id": "R08",
+        "expected": false,
+        "actual": false,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R09",
+        "expected": false,
+        "actual": false,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": true
+      },
+      {
+        "id": "R10",
+        "expected": false,
+        "actual": false,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": true
+      },
+      {
+        "id": "R11",
+        "expected": false,
+        "actual": false,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R12",
+        "expected": false,
+        "actual": false,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R13",
+        "expected": false,
+        "actual": false,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R14",
+        "expected": false,
+        "actual": false,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R15",
+        "expected": false,
+        "actual": false,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R16",
+        "expected": false,
+        "actual": false,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R17",
+        "expected": false,
+        "actual": false,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": false
+      },
+      {
+        "id": "R18",
+        "expected": false,
+        "actual": false,
+        "stage": "scripted_review",
+        "legacy_validator_accepted": true
+      }
+    ],
+    "contract_matches": 18,
+    "contract_count": 18,
+    "keyword_retrieval_diagnostics": [
+      {
+        "id": "D01",
+        "retrieved_ids": [
+          "S01"
+        ],
+        "annotated_relevant_ids": [
+          "S01"
+        ],
+        "missed_annotated_ids": [],
+        "trace": [
+          {
+            "id": "S01",
+            "stage": "accepted",
+            "category": "偏好",
+            "status": "用户确认",
+            "has_condition": false,
+            "cosine": null,
+            "support_score": null
+          },
+          {
+            "id": "S02",
+            "stage": "embedding_recall",
+            "category": "偏好",
+            "status": "用户确认",
+            "has_condition": false,
+            "cosine": null,
+            "support_score": null
+          }
+        ]
+      },
+      {
+        "id": "D02",
+        "retrieved_ids": [],
+        "annotated_relevant_ids": [
+          "S01",
+          "S02"
+        ],
+        "missed_annotated_ids": [
+          "S01",
+          "S02"
+        ],
+        "trace": [
+          {
+            "id": "S01",
+            "stage": "embedding_recall",
+            "category": "偏好",
+            "status": "用户确认",
+            "has_condition": false,
+            "cosine": null,
+            "support_score": null
+          },
+          {
+            "id": "S02",
+            "stage": "embedding_recall",
+            "category": "偏好",
+            "status": "用户确认",
+            "has_condition": false,
+            "cosine": null,
+            "support_score": null
+          }
+        ]
+      },
+      {
+        "id": "D03",
+        "retrieved_ids": [
+          "S02"
+        ],
+        "annotated_relevant_ids": [
+          "S06",
+          "S02"
+        ],
+        "missed_annotated_ids": [
+          "S06"
+        ],
+        "trace": [
+          {
+            "id": "S06",
+            "stage": "embedding_recall",
+            "category": "偏好",
+            "status": "用户确认",
+            "has_condition": false,
+            "cosine": null,
+            "support_score": null
+          },
+          {
+            "id": "S02",
+            "stage": "accepted",
+            "category": "偏好",
+            "status": "用户确认",
+            "has_condition": false,
+            "cosine": null,
+            "support_score": null
+          }
+        ]
+      },
+      {
+        "id": "D04",
+        "retrieved_ids": [
+          "S03"
+        ],
+        "annotated_relevant_ids": [
+          "S03"
+        ],
+        "missed_annotated_ids": [],
+        "trace": [
+          {
+            "id": "S03",
+            "stage": "accepted",
+            "category": "偏好",
+            "status": "用户确认",
+            "has_condition": true,
+            "cosine": null,
+            "support_score": null
+          },
+          {
+            "id": "S02",
+            "stage": "embedding_recall",
+            "category": "偏好",
+            "status": "用户确认",
+            "has_condition": false,
+            "cosine": null,
+            "support_score": null
+          }
+        ]
+      },
+      {
+        "id": "D05",
+        "retrieved_ids": [
+          "S05"
+        ],
+        "annotated_relevant_ids": [
+          "S05"
+        ],
+        "missed_annotated_ids": [],
+        "trace": [
+          {
+            "id": "S05",
+            "stage": "accepted",
+            "category": "事实",
+            "status": "用户确认",
+            "has_condition": false,
+            "cosine": null,
+            "support_score": null
+          }
+        ]
+      },
+      {
+        "id": "D06",
+        "retrieved_ids": [],
+        "annotated_relevant_ids": [],
+        "missed_annotated_ids": [],
+        "trace": [
+          {
+            "id": "S01",
+            "stage": "embedding_recall",
+            "category": "偏好",
+            "status": "用户确认",
+            "has_condition": false,
+            "cosine": null,
+            "support_score": null
+          }
+        ]
+      }
+    ]
+  }
+}

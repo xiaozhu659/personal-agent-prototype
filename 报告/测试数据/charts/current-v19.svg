@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 478" role="img" aria-labelledby="rate-title rate-desc">
+<title id="rate-title">v19 一次性全证据链复验</title>
+<desc id="rate-desc">冻结合成夹具上的同批指标；各项口径不同，不能合并成单一准确率</desc>
+<style>
+      text { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; fill: #1f2937; }
+      .muted { fill: #64748b; }
+      .grid { stroke: #d8dee8; stroke-width: 1; }
+      .axis { stroke: #94a3b8; stroke-width: 1; }
+      .series-1 { fill: #2f6feb; }
+      .series-2 { fill: #159570; }
+      .track { fill: #e8edf4; }
+      @media (prefers-color-scheme: dark) {
+        text { fill: #e5e7eb; }
+        .muted { fill: #a7b0be; }
+        .grid { stroke: #354052; }
+        .axis { stroke: #667085; }
+        .track { fill: #273244; }
+      }
+    </style>
+<text x="32" y="34" font-size="22" font-weight="600">v19 一次性全证据链复验</text>
+<text x="32" y="60" font-size="13" class="muted">冻结合成夹具上的同批指标；各项口径不同，不能合并成单一准确率</text>
+<text x="272" y="114" font-size="13" text-anchor="end">严格语义判断</text>
+<rect x="290" y="96" width="626" height="26" rx="4" class="track"/>
+<rect x="290" y="96" width="626.0" height="26" rx="4" class="series-1"><title>严格语义判断: 22/22</title></rect>
+<text x="926" y="114" font-size="12" class="muted">22/22</text>
+<text x="272" y="172" font-size="13" text-anchor="end">正确事实接纳</text>
+<rect x="290" y="154" width="626" height="26" rx="4" class="track"/>
+<rect x="290" y="154" width="626.0" height="26" rx="4" class="series-1"><title>正确事实接纳: 11/11</title></rect>
+<text x="926" y="172" font-size="12" class="muted">11/11</text>
+<text x="272" y="230" font-size="13" text-anchor="end">变异事实拒绝</text>
+<rect x="290" y="212" width="626" height="26" rx="4" class="track"/>
+<rect x="290" y="212" width="626.0" height="26" rx="4" class="series-1"><title>变异事实拒绝: 11/11</title></rect>
+<text x="926" y="230" font-size="12" class="muted">11/11</text>
+<text x="272" y="288" font-size="13" text-anchor="end">完整证据链最终判断</text>
+<rect x="290" y="270" width="626" height="26" rx="4" class="track"/>
+<rect x="290" y="270" width="626.0" height="26" rx="4" class="series-2"><title>完整证据链最终判断: 11/11</title></rect>
+<text x="926" y="288" font-size="12" class="muted">11/11</text>
+<text x="272" y="346" font-size="13" text-anchor="end">条件探针</text>
+<rect x="290" y="328" width="626" height="26" rx="4" class="track"/>
+<rect x="290" y="328" width="626.0" height="26" rx="4" class="series-2"><title>条件探针: 6/6</title></rect>
+<text x="926" y="346" font-size="12" class="muted">6/6</text>
+<text x="272" y="404" font-size="13" text-anchor="end">误支持、漏支持、grounding</text>
+<rect x="290" y="386" width="626" height="26" rx="4" class="track"/>
+<text x="926" y="404" font-size="12" class="muted">失败关闭</text>
+</svg>

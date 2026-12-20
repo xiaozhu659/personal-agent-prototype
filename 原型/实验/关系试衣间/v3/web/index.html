@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>关系试衣间 v3 · 本机双人演练</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">RS</span>
+      <div><strong>关系试衣间</strong><small>本机双人演练 · v3</small></div>
+    </div>
+    <div id="role-switch" class="role-switch" role="tablist" aria-label="本机演示角色"></div>
+    <div class="top-actions">
+      <span id="room-status" class="status-pill">正在连接</span>
+      <button id="exit-button" class="button quiet" type="button">退出演练</button>
+      <button id="reset-button" class="button quiet" type="button">重新开始</button>
+    </div>
+  </header>
+
+  <div class="demo-notice">
+    本机角色切换不是登录认证；切换角色后会进入该参与者的私人任务区。
+  </div>
+
+  <div class="app-shell">
+    <aside class="rail">
+      <section class="room-heading">
+        <p class="eyebrow">当前角色</p>
+        <h1 id="actor-name">载入中</h1>
+        <p id="actor-note">只显示属于当前角色的澄清与候选。</p>
+      </section>
+      <nav id="steps" class="steps" aria-label="演练阶段"></nav>
+      <section class="rail-summary">
+        <p class="eyebrow">本次边界</p>
+        <p>合成画像、内存会话、现有本机个人核心。不会写入正式画像，也不会向现实发送消息。</p>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <section class="mode-bar" aria-label="呈现方式">
+        <div class="mode-copy">
+          <p class="eyebrow">呈现方式</p>
+          <div id="mode-switch" class="mode-switch" role="tablist" aria-label="呈现方式">
+            <button class="mode-button active" type="button" role="tab" aria-selected="true" data-mode="experience">简明体验</button>
+            <button class="mode-button" type="button" role="tab" aria-selected="false" data-mode="owner">负责人详情</button>
+          </div>
+        </div>
+        <p id="mode-note" class="mode-note">突出过程、当前决定和结果；完整依据与操作记录在负责人详情中查看。</p>
+      </section>
+
+      <section class="stage-band" aria-labelledby="stage-title">
+        <div>
+          <p id="stage-kicker" class="eyebrow">演练状态</p>
+          <h2 id="stage-title">正在载入</h2>
+          <p id="stage-description" class="stage-description"></p>
+        </div>
+        <div class="metrics" aria-label="会话统计">
+          <div><strong id="metric-core">0</strong><span id="metric-core-label">演练轮次</span></div>
+          <div><strong id="metric-rules">0/0</strong><span>确认规则</span></div>
+          <div><strong id="metric-tasks">0</strong><span>待办澄清</span></div>
+        </div>
+      </section>
+
+      <section id="action-panel" class="action-panel" aria-live="polite"></section>
+
+      <nav id="content-tabs" class="tabs" aria-label="演练内容"></nav>
+
+      <section id="tab-content" class="tab-content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <dialog id="edit-dialog" class="dialog">
+    <form id="edit-rule-form" class="dialog-form">
+      <div class="dialog-head">
+        <div><p class="eyebrow">修改规则</p><h3>生成新版本</h3></div>
+        <button id="edit-cancel-x" class="icon-button" type="button" aria-label="关闭">×</button>
+      </div>
+      <input id="edit-rule-id" type="hidden">
+      <label>标题<input id="edit-rule-title" maxlength="120" required></label>
+      <label>规则正文<textarea id="edit-rule-text" rows="5" maxlength="1000" required></textarea></label>
+      <label>修改说明<input id="edit-rule-rationale" maxlength="500" placeholder="说明为什么这样修改"></label>
+      <p class="dialog-note">保存后会生成新版本，双方之前的批准全部失效。</p>
+      <div class="dialog-actions">
+        <button id="edit-cancel" class="button quiet" type="button">取消</button>
+        <button class="button primary" type="submit">保存为新版本</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="exit-dialog" class="dialog">
+    <form id="exit-form" class="dialog-form">
+      <div class="dialog-head">
+        <div><p class="eyebrow">离开本次演练</p><h3>保留历史，停止继续操作</h3></div>
+        <button id="exit-cancel-x" class="icon-button" type="button" aria-label="关闭">×</button>
+      </div>
+      <label>退出原因<textarea id="exit-reason" rows="3" maxlength="500" required placeholder="例如：今天先讨论到这里"></textarea></label>
+      <p class="dialog-note">退出后不能继续协商、修改规则或重演；已经确认的说明和记录仍然可看。</p>
+      <div class="dialog-actions">
+        <button id="exit-cancel" class="button quiet" type="button">继续演练</button>
+        <button class="button danger" type="submit">确认退出</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

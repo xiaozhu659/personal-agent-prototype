@@ -1,0 +1,16 @@
+{
+  "format": "v28-new-development-set-manifest-v1",
+  "date": "2026-12-18",
+  "synthetic_only": true,
+  "real_person_data": false,
+  "cases": 12,
+  "category_counts": {
+    "explicit_exception": 3,
+    "unresolved_priority": 3,
+    "partial_unknown": 3,
+    "consistent_evidence": 3
+  },
+  "canonical_case_sha256": "99a75df93667e28cc1fa660cee3ab8df675df2a08859906dbc2a3d35654b7dfe",
+  "frozen_for_live_run": true,
+  "external_model_calls": 22
+}

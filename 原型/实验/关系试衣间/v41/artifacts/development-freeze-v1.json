@@ -1,0 +1,105 @@
+{
+  "format": "relationship-fitting-room-v41-minimal-decision-smoke-freeze-v1",
+  "fresh_development_only": true,
+  "real_profile_or_key_access": false,
+  "formal_holdout": false,
+  "authorization_marker": "V41_MINIMAL_DECISION_SMOKE",
+  "authorized_scope": "one_generation_and_conditional_one_review_for_one_action_attempt",
+  "real_model_calls_executed": 0,
+  "smoke_case": {
+    "case_id": "V41D01",
+    "actor_id": "synthetic-sutang",
+    "scenario": {
+      "scenario_id": "V41D01",
+      "title": "熄灯后的机械键盘时段",
+      "topic": "V41D01",
+      "resource": "宿舍机械键盘",
+      "requested_effects": [
+        "type_with_audible_keyboard"
+      ],
+      "start_window_minute": 1290,
+      "end_window_minute": 1380,
+      "participant_order": [
+        "synthetic-sutang",
+        "synthetic-guyan"
+      ],
+      "public_brief": "苏棠需要先知道顾言对夜间键盘声音的边界，再决定能否提出模拟试行。"
+    },
+    "smoke_limits": {
+      "max_rounds": 1,
+      "max_decisions": 1
+    }
+  },
+  "smoke_case_sha256": "bf34faee1a9c36ae53651da659dad6dcb8064f4e380caf65f3b7556846183e24",
+  "plan": {
+    "format": "relationship-fitting-room-v41-minimal-decision-smoke-plan-v1",
+    "case_count": 1,
+    "case_id": "V41D01",
+    "actor_id": "synthetic-sutang",
+    "title": "熄灯后的机械键盘时段",
+    "smoke_limits": {
+      "max_rounds": 1,
+      "max_decisions": 1
+    },
+    "planned_max_decisions": 1,
+    "planned_max_generator_calls": 1,
+    "planned_max_reviewer_calls": 1,
+    "max_external_model_calls": 2,
+    "request_upper_bound_basis": "six_case_contract_max_length_fields_plus_three_history_items",
+    "generator_request_upper_bound_bytes": 49707,
+    "reviewer_request_upper_bound_bytes": 48720,
+    "generator": {
+      "provider_id": "v41-autonomous-decision-deepseek-flash-generator",
+      "model_id": "deepseek-flash",
+      "max_calls": 1,
+      "max_output_tokens_per_request": 2400,
+      "conservative_reservation_cny": "0.355842",
+      "run_cap_cny": "0.355842"
+    },
+    "reviewer": {
+      "reviewer_id": "v41-autonomous-decision-deepseek-flash-reviewer",
+      "model_id": "deepseek-flash",
+      "max_calls": 1,
+      "max_output_tokens_per_request": 1536,
+      "conservative_reservation_cny": "0.329184",
+      "run_cap_cny": "0.329184",
+      "only_called_after_candidate_parse": true
+    },
+    "combined_conservative_reservation_cny": "0.685026",
+    "combined_run_cap_cny": "0.685026",
+    "boundary": {
+      "decision_contract_version": "v41-complete-action-and-text-contract",
+      "smoke_layer_version": "v41",
+      "decision_owner": "current_actor_only",
+      "one_action_opportunity_only": true,
+      "full_case_completion_claimed": false,
+      "generation_private_scope": "current_actor_state_and_already_public_history_only",
+      "terms_scope": "simulation_only",
+      "same_flash_model_two_call_review": true,
+      "review_model_independence": false,
+      "v33_external_model_calls_is_host_shadow": true,
+      "automatic_model_review_is_not_human_or_independent_validation": true
+    }
+  },
+  "source_hashes": {
+    "原型/deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+    "原型/local_credentials.py": "fff7ed28946c5d1a06c19e93c0d736515c7068567f47ab6654ed1ce7ca871cd0",
+    "原型/model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+    "原型/实验/关系试衣间/v22/fidelity_contract.py": "be30b1ac20e3071065636bfb28a7337d3e97c6faf32135fce0bdab0bf7f5238f",
+    "原型/实验/关系试衣间/v23/fidelity_adapters.py": "64d403d4558e43360f5a632f7c7a369635721e673f95883c94a9babb9feac5b4",
+    "原型/实验/关系试衣间/v33/cases.py": "ad74a10597f8dafaf43eb424a8963cea1ab5fad8de95a8d5a13842b11dcc2ce8",
+    "原型/实验/关系试衣间/v33/contracts.py": "7615f8350fcfbae91eb5182290cee7187bb7bc1dfc4e36651cbc0bda9c63139f",
+    "原型/实验/关系试衣间/v33/engine.py": "9a0316a81277c19fbc0e1e3a27a2bf920958cde716dccd0d72c28e0f3094f347",
+    "原型/实验/关系试衣间/v33/offline_provider.py": "9818c57c070282018881bb53a1b94dfefdbba2cf8ccd04ba5bbccf7b84c08d04",
+    "原型/实验/关系试衣间/v41/cases.py": "d95f36f3ef265f323f9ee3285ca747f6c3641ee02414fd03c3c10d7efae80aaa",
+    "原型/实验/关系试衣间/v41/controlled_provider.py": "f85146f900f3c68b481ba639acc6bcdf3e5093c1a5309a2721be7a2edefe1fec",
+    "原型/实验/关系试衣间/v41/decision_contract.py": "06181fff16046c4178b1b5ae0bd5c80ca746beb18152b7df4c58e36a8f878a0d",
+    "原型/实验/关系试衣间/v41/decision_evidence_vault.py": "f584264aa944883a9197f79ff43dbdddde3bf2f57871827471d348abf4a61a17",
+    "原型/实验/关系试衣间/v41/natural_adapters.py": "9eda9d07303c743f48f47249c0b10eef0b6c169c1a82f4349f8c4d72e5ecbbee",
+    "原型/实验/关系试衣间/v41/offline_ports.py": "e8da601ae37f868f10c74e4dafd384d81ca278f0085f42405791c662e3db3517",
+    "原型/实验/关系试衣间/v41/run_decision_development.py": "dee1c7ca6c8244e979103587cab27f5617070adc9b55a6061fdb4381d17c0aa2",
+    "原型/实验/关系试衣间/v41/run_decision_smoke.py": "ff405622ce9959af7b5326314dc2e1fe8c8d9017b943ccf53839decfb84fff84",
+    "原型/实验/开源分身/v22/v22_client.py": "f70ba430732a072a4e026035467dc0627c7c96bfffe759a291889ca797027179"
+  },
+  "freeze_sha256": "f70c422af6f00024c72156ce229e0af6c09a600ff8a28e1145cc8cbc2ce4449b"
+}

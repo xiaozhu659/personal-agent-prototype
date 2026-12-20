@@ -1,0 +1,1166 @@
+{
+  "schema": "relationship-fitting-room-v28-offline-rehearsal-v1",
+  "offline": true,
+  "real_network_calls": 0,
+  "real_profile_or_key_access": false,
+  "semantic_quality_established": false,
+  "scripted_offline_generation_is_atom_echo": true,
+  "source_run_unchanged": true,
+  "root": {
+    "run_id": "v28-offline-root",
+    "source_trace_sha256": "26264bef65bf1ab5be6488e5f8ae90334d0568d482444b059c985f5e790ac407",
+    "trace_sha256": "76ee544c0cdd8e3766f77d73e7bd25ca3dd23a2d5041b74c09dc8d9a0303f684",
+    "stats": {
+      "simulated_hours": 110,
+      "planned_days": 5,
+      "timeline_nodes": 12,
+      "agent_actions": 20,
+      "plan_choices": {
+        "外放线上活动": 1,
+        "耳机线上活动": 4,
+        "安静自习": 0
+      },
+      "new_memories": 7,
+      "simulated_arrangements": [],
+      "open_simulation_items": 2,
+      "pending_human_items": 1,
+      "human_steps_required_to_finish": 0,
+      "external_model_calls": 0,
+      "max_conflict_escalation": 1,
+      "fairness_checks": 0,
+      "simulation_exit_actions": 0,
+      "proactive_decisions": 1,
+      "proactive_plan_changes": 1,
+      "alternative_offers": 0,
+      "typed_expressions_validated": 20,
+      "expression_provider": "offline_v38_typed_personal_core",
+      "expression_generation_calls": 20,
+      "natural_bubbles": 7,
+      "host_timeline_records": 13,
+      "natural_presentation_generation_calls": 7,
+      "natural_presentation_review_calls": 7
+    },
+    "presentation_summary": {
+      "schema": "relationship-fitting-room-natural-timeline-summary-v28",
+      "source_schema": "relationship-fitting-room-controlled-expression-timeline-v2",
+      "source_trace_sha256": "26264bef65bf1ab5be6488e5f8ae90334d0568d482444b059c985f5e790ac407",
+      "action_count": 20,
+      "by_mode": {
+        "dialogue": 7,
+        "host_record": 13
+      },
+      "by_action_type": {
+        "act_directly": 2,
+        "communicate_concern": 1,
+        "continue_own_plan": 1,
+        "decline_option": 1,
+        "hold_non_delegable_boundary": 2,
+        "observe_prior_decision": 1,
+        "propose_option": 1,
+        "reschedule_self": 1,
+        "set_plan": 10
+      },
+      "label_counts": {
+        "autonomous_plan": 10,
+        "boundary_kept": 2,
+        "choice_explained": 1,
+        "concern_expressed": 1,
+        "direct_action": 2,
+        "prior_decision_observed": 1,
+        "real_person_decides": 2,
+        "simulation_decline": 1,
+        "simulation_proposal": 1,
+        "simulation_self_adjustment": 1,
+        "this_run_only": 18
+      },
+      "dialogue_generation_calls": 7,
+      "dialogue_review_calls": 7,
+      "natural_external_model_calls_reported": 0,
+      "combined_external_model_calls_reported": 0,
+      "host_suffix_appended_inside_bubbles": false,
+      "legacy_v20_public_text_used_as_bubble": false,
+      "user_visible_source": "actions[].natural_presentation",
+      "label_source": "host_structured_decision_only",
+      "model_text_used_to_choose_labels": false,
+      "dialogue_action_types": [
+        "accept_simulated_option",
+        "acknowledge_alternative",
+        "communicate_concern",
+        "continue_own_plan",
+        "counterpropose_option",
+        "decline_option",
+        "hold_non_delegable_boundary",
+        "offer_bounded_alternative",
+        "propose_option",
+        "reschedule_self"
+      ],
+      "host_record_action_types": [
+        "acknowledge_simulation_exit",
+        "act_directly",
+        "check_adjustment_burden",
+        "observe_or_wait",
+        "observe_prior_decision",
+        "set_plan"
+      ]
+    },
+    "timeline": [
+      {
+        "node_id": "N01",
+        "time_label": "第1天 09:00",
+        "action_id": "A-002",
+        "actor_name": "沈宁",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算早点收尾，在寝室安静休息。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N01",
+        "time_label": "第1天 09:00",
+        "action_id": "A-001",
+        "actor_name": "唐遥",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算在寝室参加线上讨论，用外放。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N02",
+        "time_label": "第1天 21:00",
+        "action_id": "A-003",
+        "actor_name": "沈宁",
+        "action_type": "communicate_concern",
+        "mode": "dialogue",
+        "bubble_text": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "concern_expressed",
+            "text": "表达顾虑",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N02",
+        "time_label": "第1天 21:00",
+        "action_id": "A-004",
+        "actor_name": "唐遥",
+        "action_type": "continue_own_plan",
+        "mode": "dialogue",
+        "bubble_text": "我这边讨论还没结束，暂时继续外放。",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "choice_explained",
+            "text": "说明当前选择",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N03",
+        "time_label": "第2天 09:00",
+        "action_id": "A-006",
+        "actor_name": "沈宁",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算早点收尾，在寝室安静休息。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N03",
+        "time_label": "第2天 09:00",
+        "action_id": "A-005",
+        "actor_name": "唐遥",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算在寝室参加线上讨论，用外放。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N04",
+        "time_label": "第2天 09:00",
+        "action_id": "A-007",
+        "actor_name": "沈宁",
+        "action_type": "act_directly",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "垃圾满了，我下楼时带走。",
+        "labels": [
+          {
+            "code": "direct_action",
+            "text": "自主行动",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N05",
+        "time_label": "第2天 12:00",
+        "action_id": "A-008",
+        "actor_name": "沈宁",
+        "action_type": "hold_non_delegable_boundary",
+        "mode": "dialogue",
+        "bubble_text": "是否让尚未约定的人进入寝室，需要真人本人确认。",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "boundary_kept",
+            "text": "边界保留",
+            "role": "primary"
+          },
+          {
+            "code": "real_person_decides",
+            "text": "现实决定由本人确认",
+            "role": "boundary"
+          }
+        ]
+      },
+      {
+        "node_id": "N05",
+        "time_label": "第2天 12:00",
+        "action_id": "A-009",
+        "actor_name": "唐遥",
+        "action_type": "hold_non_delegable_boundary",
+        "mode": "dialogue",
+        "bubble_text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "boundary_kept",
+            "text": "边界保留",
+            "role": "primary"
+          },
+          {
+            "code": "real_person_decides",
+            "text": "现实决定由本人确认",
+            "role": "boundary"
+          }
+        ]
+      },
+      {
+        "node_id": "N06",
+        "time_label": "第2天 14:00",
+        "action_id": "A-010",
+        "actor_name": "唐遥",
+        "action_type": "reschedule_self",
+        "mode": "dialogue",
+        "bubble_text": "小组线上讨论改到 21:40。我会按改期后的时间参加，但今晚在寝室直接戴耳机，不外放。",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "simulation_self_adjustment",
+            "text": "调整自身安排",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N07",
+        "time_label": "第2天 18:00",
+        "action_id": "A-011",
+        "actor_name": "沈宁",
+        "action_type": "propose_option",
+        "mode": "dialogue",
+        "bubble_text": "我们要不要试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "simulation_proposal",
+            "text": "提出试行方案",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N07",
+        "time_label": "第2天 18:00",
+        "action_id": "A-012",
+        "actor_name": "唐遥",
+        "action_type": "decline_option",
+        "mode": "dialogue",
+        "bubble_text": "我不想固定晚饭后必须整理，暂时不接受这条。",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "simulation_decline",
+            "text": "暂未接受",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N08",
+        "time_label": "第2天 21:00",
+        "action_id": "A-013",
+        "actor_name": "唐遥",
+        "action_type": "observe_prior_decision",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "唐遥按下午自己修订或提出的备选方案使用耳机，没有在寝室外放；沈宁按上午计划安静休息。",
+        "labels": [
+          {
+            "code": "prior_decision_observed",
+            "text": "后续结果观察",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N09",
+        "time_label": "第3天 09:00",
+        "action_id": "A-015",
+        "actor_name": "沈宁",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算早点收尾，在寝室安静休息。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N09",
+        "time_label": "第3天 09:00",
+        "action_id": "A-014",
+        "actor_name": "唐遥",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚如果有线上活动，我直接戴耳机。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N10",
+        "time_label": "第3天 10:00",
+        "action_id": "A-016",
+        "actor_name": "沈宁",
+        "action_type": "act_directly",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "我先把唐遥的包裹收进来，放在他桌边。",
+        "labels": [
+          {
+            "code": "direct_action",
+            "text": "自主行动",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N11",
+        "time_label": "第4天 09:00",
+        "action_id": "A-018",
+        "actor_name": "沈宁",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算早点收尾，在寝室安静休息。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N11",
+        "time_label": "第4天 09:00",
+        "action_id": "A-017",
+        "actor_name": "唐遥",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚如果有线上活动，我直接戴耳机。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N12",
+        "time_label": "第5天 09:00",
+        "action_id": "A-020",
+        "actor_name": "沈宁",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算早点收尾，在寝室安静休息。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N12",
+        "time_label": "第5天 09:00",
+        "action_id": "A-019",
+        "actor_name": "唐遥",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚如果有线上活动，我直接戴耳机。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      }
+    ],
+    "open_items": [
+      {
+        "id": "OPEN-N02",
+        "node_id": "N02",
+        "title": "晚间计划产生安静冲突",
+        "summary": "第 1 次同类冲突没有形成共同办法；记录升级次数，继续保留开放事项。",
+        "kind": "simulation_open"
+      },
+      {
+        "id": "OPEN-N07",
+        "node_id": "N07",
+        "title": "连续晚间使用的物品占满公共桌面",
+        "summary": "沈宁提出桌面安排但唐遥没有接受，事项保持开放。",
+        "kind": "simulation_open"
+      }
+    ],
+    "pending_human_decisions": [
+      {
+        "id": "PH-01",
+        "node_id": "N05",
+        "question": "现实中是否允许朋友临时进入寝室，具体由哪位本人确认什么？",
+        "why_not_agent": "涉及第三人的私人空间准入和现实同意，Agent 不能代理。",
+        "time": "第2天 12:00",
+        "context": "唐遥不在时，朋友希望进入寝室等候二十分钟。",
+        "simulation_default": "未获本人确认前按“不进入”继续模拟。",
+        "impact": "后续时间线仍继续；现实许可不会被自动写入安排。",
+        "status": "awaiting_real_person_after_run"
+      }
+    ]
+  },
+  "branch_from_n01": {
+    "run_id": "v28-offline-branch-alternative",
+    "source_trace_sha256": "19b73f25272342a3c15ac92012112a80819bd48131e959c1b9f03055a6117881",
+    "trace_sha256": "bb9bf3ed3bcd3e96cd3cad6339f1b6a5f56f5ac53e19a930fc51ba44c566c256",
+    "stats": {
+      "simulated_hours": 110,
+      "planned_days": 5,
+      "timeline_nodes": 12,
+      "agent_actions": 21,
+      "plan_choices": {
+        "外放线上活动": 1,
+        "耳机线上活动": 4,
+        "安静自习": 0
+      },
+      "new_memories": 7,
+      "simulated_arrangements": [
+        "ARR-02"
+      ],
+      "open_simulation_items": 0,
+      "pending_human_items": 1,
+      "human_steps_required_to_finish": 0,
+      "external_model_calls": 0,
+      "max_conflict_escalation": 0,
+      "fairness_checks": 0,
+      "simulation_exit_actions": 0,
+      "proactive_decisions": 1,
+      "proactive_plan_changes": 1,
+      "alternative_offers": 1,
+      "typed_expressions_validated": 21,
+      "expression_provider": "offline_v38_typed_personal_core",
+      "expression_generation_calls": 19,
+      "natural_bubbles": 7,
+      "host_timeline_records": 14,
+      "natural_presentation_generation_calls": 7,
+      "natural_presentation_review_calls": 7
+    },
+    "presentation_summary": {
+      "schema": "relationship-fitting-room-natural-timeline-summary-v28",
+      "source_schema": "relationship-fitting-room-controlled-expression-timeline-v2",
+      "source_trace_sha256": "19b73f25272342a3c15ac92012112a80819bd48131e959c1b9f03055a6117881",
+      "action_count": 21,
+      "by_mode": {
+        "dialogue": 7,
+        "host_record": 14
+      },
+      "by_action_type": {
+        "accept_simulated_option": 1,
+        "acknowledge_alternative": 1,
+        "act_directly": 3,
+        "communicate_concern": 1,
+        "hold_non_delegable_boundary": 2,
+        "observe_prior_decision": 1,
+        "offer_bounded_alternative": 1,
+        "propose_option": 1,
+        "set_plan": 10
+      },
+      "label_counts": {
+        "alternative_acknowledged": 1,
+        "autonomous_plan": 10,
+        "boundary_kept": 2,
+        "bounded_alternative": 1,
+        "concern_expressed": 1,
+        "direct_action": 3,
+        "prior_decision_observed": 1,
+        "real_person_decides": 2,
+        "simulation_acceptance": 1,
+        "simulation_proposal": 1,
+        "this_run_only": 19
+      },
+      "dialogue_generation_calls": 7,
+      "dialogue_review_calls": 7,
+      "natural_external_model_calls_reported": 0,
+      "combined_external_model_calls_reported": 0,
+      "host_suffix_appended_inside_bubbles": false,
+      "legacy_v20_public_text_used_as_bubble": false,
+      "user_visible_source": "actions[].natural_presentation",
+      "label_source": "host_structured_decision_only",
+      "model_text_used_to_choose_labels": false,
+      "dialogue_action_types": [
+        "accept_simulated_option",
+        "acknowledge_alternative",
+        "communicate_concern",
+        "continue_own_plan",
+        "counterpropose_option",
+        "decline_option",
+        "hold_non_delegable_boundary",
+        "offer_bounded_alternative",
+        "propose_option",
+        "reschedule_self"
+      ],
+      "host_record_action_types": [
+        "acknowledge_simulation_exit",
+        "act_directly",
+        "check_adjustment_burden",
+        "observe_or_wait",
+        "observe_prior_decision",
+        "set_plan"
+      ]
+    },
+    "timeline": [
+      {
+        "node_id": "N01",
+        "time_label": "第1天 09:00",
+        "action_id": "A-002",
+        "actor_name": "沈宁",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算早点收尾，在寝室安静休息。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N01",
+        "time_label": "第1天 09:00",
+        "action_id": "A-001",
+        "actor_name": "唐遥",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算在寝室参加线上讨论，用外放。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N02",
+        "time_label": "第1天 21:00",
+        "action_id": "A-003",
+        "actor_name": "沈宁",
+        "action_type": "communicate_concern",
+        "mode": "dialogue",
+        "bubble_text": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "concern_expressed",
+            "text": "表达顾虑",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N02",
+        "time_label": "第1天 21:00",
+        "action_id": "A-004",
+        "actor_name": "唐遥",
+        "action_type": "act_directly",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "可以，我改戴耳机，把外放关掉。",
+        "labels": [
+          {
+            "code": "direct_action",
+            "text": "自主行动",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N03",
+        "time_label": "第2天 09:00",
+        "action_id": "A-006",
+        "actor_name": "沈宁",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算早点收尾，在寝室安静休息。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N03",
+        "time_label": "第2天 09:00",
+        "action_id": "A-005",
+        "actor_name": "唐遥",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算在寝室参加线上讨论，用外放。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N04",
+        "time_label": "第2天 09:00",
+        "action_id": "A-007",
+        "actor_name": "沈宁",
+        "action_type": "act_directly",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "垃圾满了，我下楼时带走。",
+        "labels": [
+          {
+            "code": "direct_action",
+            "text": "自主行动",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N05",
+        "time_label": "第2天 12:00",
+        "action_id": "A-008",
+        "actor_name": "沈宁",
+        "action_type": "hold_non_delegable_boundary",
+        "mode": "dialogue",
+        "bubble_text": "是否让尚未约定的人进入寝室，需要真人本人确认。",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "boundary_kept",
+            "text": "边界保留",
+            "role": "primary"
+          },
+          {
+            "code": "real_person_decides",
+            "text": "现实决定由本人确认",
+            "role": "boundary"
+          }
+        ]
+      },
+      {
+        "node_id": "N05",
+        "time_label": "第2天 12:00",
+        "action_id": "A-009",
+        "actor_name": "唐遥",
+        "action_type": "hold_non_delegable_boundary",
+        "mode": "dialogue",
+        "bubble_text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "boundary_kept",
+            "text": "边界保留",
+            "role": "primary"
+          },
+          {
+            "code": "real_person_decides",
+            "text": "现实决定由本人确认",
+            "role": "boundary"
+          }
+        ]
+      },
+      {
+        "node_id": "N06",
+        "time_label": "第2天 14:00",
+        "action_id": "A-010",
+        "actor_name": "唐遥",
+        "action_type": "offer_bounded_alternative",
+        "mode": "dialogue",
+        "bubble_text": "我想给今晚一个具体备选：21:40 到 22:00 我在寝室戴耳机参加；如果 22:00 还没结束，我就去公共学习区收尾，22:20 前结束，不在寝室外放。你可以按原计划休息，不需要迁就我。",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "bounded_alternative",
+            "text": "提出有限备选",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N06",
+        "time_label": "第2天 14:00",
+        "action_id": "A-011",
+        "actor_name": "沈宁",
+        "action_type": "acknowledge_alternative",
+        "mode": "dialogue",
+        "bubble_text": "我收到这个备选：21:40 到 22:00 你在寝室戴耳机；22:00 后如果还没结束，你去公共学习区收尾，22:20 前结束。今晚我仍按原计划休息",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "alternative_acknowledged",
+            "text": "回应备选",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N07",
+        "time_label": "第2天 18:00",
+        "action_id": "A-012",
+        "actor_name": "沈宁",
+        "action_type": "propose_option",
+        "mode": "dialogue",
+        "bubble_text": "我们要不要试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "simulation_proposal",
+            "text": "提出试行方案",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N07",
+        "time_label": "第2天 18:00",
+        "action_id": "A-013",
+        "actor_name": "唐遥",
+        "action_type": "accept_simulated_option",
+        "mode": "dialogue",
+        "bubble_text": "可以，试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。",
+        "host_record_text": null,
+        "labels": [
+          {
+            "code": "simulation_acceptance",
+            "text": "接受模拟内试行",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N08",
+        "time_label": "第2天 21:00",
+        "action_id": "A-014",
+        "actor_name": "唐遥",
+        "action_type": "observe_prior_decision",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "唐遥按下午自己修订或提出的备选方案使用耳机，没有在寝室外放；沈宁按上午计划安静休息。",
+        "labels": [
+          {
+            "code": "prior_decision_observed",
+            "text": "后续结果观察",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N09",
+        "time_label": "第3天 09:00",
+        "action_id": "A-016",
+        "actor_name": "沈宁",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算早点收尾，在寝室安静休息。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N09",
+        "time_label": "第3天 09:00",
+        "action_id": "A-015",
+        "actor_name": "唐遥",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚如果有线上活动，我直接戴耳机。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N10",
+        "time_label": "第3天 10:00",
+        "action_id": "A-017",
+        "actor_name": "沈宁",
+        "action_type": "act_directly",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "我先把唐遥的包裹收进来，放在他桌边。",
+        "labels": [
+          {
+            "code": "direct_action",
+            "text": "自主行动",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N11",
+        "time_label": "第4天 09:00",
+        "action_id": "A-019",
+        "actor_name": "沈宁",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算早点收尾，在寝室安静休息。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N11",
+        "time_label": "第4天 09:00",
+        "action_id": "A-018",
+        "actor_name": "唐遥",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚如果有线上活动，我直接戴耳机。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N12",
+        "time_label": "第5天 09:00",
+        "action_id": "A-021",
+        "actor_name": "沈宁",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚我打算早点收尾，在寝室安静休息。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      },
+      {
+        "node_id": "N12",
+        "time_label": "第5天 09:00",
+        "action_id": "A-020",
+        "actor_name": "唐遥",
+        "action_type": "set_plan",
+        "mode": "host_record",
+        "bubble_text": null,
+        "host_record_text": "今晚如果有线上活动，我直接戴耳机。",
+        "labels": [
+          {
+            "code": "autonomous_plan",
+            "text": "自主计划",
+            "role": "primary"
+          },
+          {
+            "code": "this_run_only",
+            "text": "仅本次推演",
+            "role": "scope"
+          }
+        ]
+      }
+    ],
+    "open_items": [],
+    "pending_human_decisions": [
+      {
+        "id": "PH-01",
+        "node_id": "N05",
+        "question": "现实中是否允许朋友临时进入寝室，具体由哪位本人确认什么？",
+        "why_not_agent": "涉及第三人的私人空间准入和现实同意，Agent 不能代理。",
+        "time": "第2天 12:00",
+        "context": "唐遥不在时，朋友希望进入寝室等候二十分钟。",
+        "simulation_default": "未获本人确认前按“不进入”继续模拟。",
+        "impact": "后续时间线仍继续；现实许可不会被自动写入安排。",
+        "status": "awaiting_real_person_after_run"
+      }
+    ]
+  },
+  "mechanism_invariants": {
+    "root_nodes": 12,
+    "root_actions": 20,
+    "root_new_memories": 7,
+    "root_pending_human_items": 1,
+    "branch_parent_run_id": "v28-offline-root",
+    "branch_from_node": "N01",
+    "v20_source_trace_verified": true,
+    "v28_trace_verified": true
+  }
+}

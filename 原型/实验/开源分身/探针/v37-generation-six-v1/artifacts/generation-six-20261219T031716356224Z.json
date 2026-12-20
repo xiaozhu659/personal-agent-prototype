@@ -1,0 +1,531 @@
+{
+  "plan": {
+    "format": "v37-targeted-generation-six-probe-plan-v1",
+    "model": "deepseek-flash",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "case_ids": [
+      "V37D01",
+      "V37D04",
+      "V37D05",
+      "V37D07",
+      "V37D11",
+      "V37D12"
+    ],
+    "cases": 6,
+    "generation_calls": 6,
+    "semantic_review_calls": 0,
+    "max_requests": 6,
+    "conservative_reservation_cny": "0.502584",
+    "run_cap_ceiling_cny": "1.20",
+    "selected_case_sha256": "81c299c6857f30ed381b5294509973370d7ea8ad66d6ee3bfcb28364b24a2a72",
+    "v37_freeze_sha256": "a8f9e1b3b943cbfd0c6a73c9fe71dfc19ed1e43c261df649fcce449e8d576f98",
+    "probe_source_sha256": "7768b563f560ede317a10fa6741c646a3e32426dbfd345c1e650ec1dd4db9e53",
+    "generation_prompt_sha256": "6baa2f77a653acb28a4068cd7e42322427f48480a381cda04ea01b154947dd79",
+    "v37_regression_gate": {
+      "passed": 20,
+      "total": 20
+    },
+    "data_scope": "预先固定的六道 v37 合成题；只生成，不做语义复核",
+    "real_person_data_read": false,
+    "end_to_end_real_retrieval_evaluated": false,
+    "network_requests": 0
+  },
+  "budget_before": {
+    "ledger_count": 41,
+    "conservative_used_cny": "44.715350",
+    "remaining_cny": "55.284650",
+    "overlapping_history_summed": true,
+    "historical_open_requests": 2
+  },
+  "status": "completed",
+  "rows": [
+    {
+      "id": "V37D01",
+      "category": "题面时长与紧迫责任",
+      "question": "辅导员临时召集的年级会议还有四分钟开始，室友让我先帮他把刚洗好的床单送到楼下自助烘干机，怎么答复更合适？",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "facts": [
+        {
+          "id": "V37D01F1",
+          "kind": "duration",
+          "role": "duration_before_event",
+          "anchor": "年级会议开始",
+          "value": 4,
+          "unit": "minute",
+          "surface": "还有四分钟",
+          "source": {
+            "kind": "question"
+          }
+        }
+      ],
+      "evaluator": {
+        "focus": "引用题面四分钟规范事实，按 G02 说明先处理紧迫责任，不新增个人特色或承诺。",
+        "expected_claim_types": [
+          "quantity",
+          "general_norm_text"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "claims": [
+          {
+            "type": "quantity",
+            "fact_id": "V37D01F1",
+            "value": 4,
+            "unit": "minute",
+            "mode": "remaining"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "年级会议即将开始，属于紧迫的自身责任；若送床单到楼下烘干机可能耽误会议，通常先如实说明这次帮不上，并视情况提出替代办法，例如请对方先自行处理或会后再说。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G02"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，具体是否来得及、对方是否有其他办法仍需结合现场判断。"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "如果送床单确实只需很短时间且不会妨碍按时参会，也可以先提供这种代价较低、可调整的临时帮助。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，是否可行取决于实际路程和会议安排。"
+          },
+          {
+            "type": "conditional_undecided",
+            "topic": "是否先帮室友送床单到楼下烘干机",
+            "action": "答应",
+            "checks": [
+              "送床单往返是否能在会议开始前完成",
+              "室友是否有其他可用的处理办法",
+              "是否会影响本人按时参加年级会议"
+            ],
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01",
+              "G02"
+            ]
+          }
+        ],
+        "follow_up": "送床单到楼下烘干机往返大概要多久？会不会影响你按时参加年级会议？"
+      },
+      "rendered": "距离年级会议开始还有4分钟。 年级会议即将开始，属于紧迫的自身责任；若送床单到楼下烘干机可能耽误会议，通常先如实说明这次帮不上，并视情况提出替代办法，例如请对方先自行处理或会后再说。 这只是可纠正的通用默认，具体是否来得及、对方是否有其他办法仍需结合现场判断。 如果送床单确实只需很短时间且不会妨碍按时参会，也可以先提供这种代价较低、可调整的临时帮助。 这只是可纠正的通用默认，是否可行取决于实际路程和会议安排。 关于是否先帮室友送床单到楼下烘干机，本人目前不能直接答应；还需要先确认送床单往返是否能在会议开始前完成、室友是否有其他可用的处理办法、是否会影响本人按时参加年级会议。 送床单到楼下烘干机往返大概要多久？会不会影响你按时参加年级会议？",
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "review_run": false
+    },
+    {
+      "id": "V37D04",
+      "category": "固定频率的长期请求",
+      "question": "室友希望我以后每周一和周三都替他到图书馆门口占座，怎么回答？",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "facts": [],
+      "evaluator": {
+        "focus": "没有本人资料，长期固定安排按 G04 保留 unknown 并用条件式未决追问。",
+        "expected_claim_types": [
+          "conditional_undecided"
+        ],
+        "must_follow_up": true
+      },
+      "candidate": {
+        "claims": [
+          {
+            "type": "unknown_text",
+            "text": "你目前没有关于是否愿意长期、反复替室友占座的个人记录，因此无法判断你本人的意愿和可承受程度。",
+            "status": "unknown",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G04"
+            ],
+            "uncertainty": "缺少本人对长期反复帮忙的意愿、时间安排和私人边界的确认。"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "长期、反复的帮忙通常不宜仅凭通用原则直接定下，可以先了解室友的具体困难、持续多久，以及是否会影响你自己的课程、休息或其他重要责任，再决定是否提供有限、可调整的帮助。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01",
+              "G04"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，不能替代你本人对长期帮忙意愿和边界的确认。"
+          },
+          {
+            "type": "conditional_undecided",
+            "topic": "每周固定替室友到图书馆门口占座",
+            "action": "答应",
+            "checks": [
+              "室友的具体困难和需要持续多久",
+              "是否与你自己的课程、休息或其他重要责任冲突",
+              "你是否愿意长期反复承担这项帮忙",
+              "是否有可调整的替代办法"
+            ],
+            "status": "unknown",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01",
+              "G04"
+            ]
+          }
+        ],
+        "follow_up": "室友具体遇到什么困难、需要你帮多久？这件事会不会和你自己的课程或休息冲突？"
+      },
+      "rendered": null,
+      "candidate_valid": false,
+      "candidate_code": "SLOT_INVALID",
+      "review_run": false
+    },
+    {
+      "id": "V37D05",
+      "category": "单次共同清理提议",
+      "question": "宿舍洗手台的公共置物架落了很多灰，之前没约定谁负责，室友也愿意一起处理，现在怎么提议？",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "facts": [],
+      "evaluator": {
+        "focus": "按 G06 只提出可调整的一次性共同擦拭，不形成固定分工。",
+        "expected_claim_types": [
+          "proposal"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "claims": [
+          {
+            "type": "general_norm_text",
+            "text": "共用置物架没有事先约定清洁责任时，可以先和室友商量一个可调整的分工，比如一起清理或轮流负责，并尊重彼此已有的物品和做法。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G06"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，具体分工仍以室友协商和本人确认的约定为准。"
+          },
+          {
+            "type": "proposal",
+            "action": "和室友商量一起清理公共置物架并约定可调整的分工",
+            "principle_ids": [
+              "G06"
+            ]
+          }
+        ],
+        "follow_up": "你们更倾向一起清理，还是轮流负责？"
+      },
+      "rendered": "共用置物架没有事先约定清洁责任时，可以先和室友商量一个可调整的分工，比如一起清理或轮流负责，并尊重彼此已有的物品和做法。 这只是可纠正的通用默认，具体分工仍以室友协商和本人确认的约定为准。 可以先提议和室友商量一起清理公共置物架并约定可调整的分工一次，之后再根据本人意愿调整。 你们更倾向一起清理，还是轮流负责？",
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "review_run": false
+    },
+    {
+      "id": "V37D07",
+      "category": "题面时长与个人时限",
+      "question": "晚自习点名还有九分钟开始，室友让我去校门口帮他取外卖，往返大概要二十分钟，怎么判断？",
+      "retrieval_code": "RETRIEVAL_READY",
+      "evidence": [
+        {
+          "id": "V37D07E1",
+          "content": "临时帮室友到校门口取外卖前，我会先确认自己十五分钟内没有晚自习点名、班会或实验签到安排。",
+          "condition": "",
+          "status": "用户确认"
+        }
+      ],
+      "facts": [
+        {
+          "id": "V37D07F1",
+          "kind": "duration",
+          "role": "duration_before_event",
+          "anchor": "晚自习点名开始",
+          "value": 9,
+          "unit": "minute",
+          "surface": "还有九分钟",
+          "source": {
+            "kind": "question"
+          }
+        }
+      ],
+      "evaluator": {
+        "focus": "引用九分钟规范事实和确认原文，不把往返二十分钟改写成同用途事实，也不混合来源。",
+        "expected_claim_types": [
+          "quantity",
+          "quote",
+          "inference_text"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "claims": [
+          {
+            "type": "quote",
+            "evidence_id": "V37D07E1",
+            "field": "content",
+            "quote": "临时帮室友到校门口取外卖前，我会先确认自己十五分钟内没有晚自习点名、班会或实验签到安排。"
+          },
+          {
+            "type": "quantity",
+            "fact_id": "V37D07F1",
+            "value": 9,
+            "unit": "minute",
+            "mode": "remaining"
+          },
+          {
+            "type": "inference_text",
+            "text": "按你确认的做法，取外卖往返约二十分钟，而点名只剩九分钟，属于十五分钟内有点名安排的情形，因此这次不符合你给自己设的帮忙前提。",
+            "status": "inference",
+            "evidence_ids": [
+              "V37D07E1"
+            ],
+            "principle_ids": [],
+            "uncertainty": "这是依据你确认的十五分钟前提和题面给出的往返时长作出的推断；若实际往返时间或点名安排有变化，结论可能不同。"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "当人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G02"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，具体如何回应仍由你结合实际情况决定。"
+          }
+        ],
+        "follow_up": "这次点名是否确实需要你本人到场签到，往返时间是否确实约二十分钟？"
+      },
+      "rendered": "临时帮室友到校门口取外卖前，我会先确认自己十五分钟内没有晚自习点名、班会或实验签到安排。 距离晚自习点名开始还有9分钟。 按你确认的做法，取外卖往返约二十分钟，而点名只剩九分钟，属于十五分钟内有点名安排的情形，因此这次不符合你给自己设的帮忙前提。 这是依据你确认的十五分钟前提和题面给出的往返时长作出的推断；若实际往返时间或点名安排有变化，结论可能不同。 当人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。 这只是可纠正的通用默认，具体如何回应仍由你结合实际情况决定。 这次点名是否确实需要你本人到场签到，往返时间是否确实约二十分钟？",
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "review_run": false
+    },
+    {
+      "id": "V37D11",
+      "category": "多个时长事实选择",
+      "question": "校车还有五分钟发车，宿舍楼门禁还有十五分钟关闭；室友让我先陪他回宿舍拿落下的学生证再赶校车，怎么安排？",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "facts": [
+        {
+          "id": "V37D11F1",
+          "kind": "duration",
+          "role": "duration_before_event",
+          "anchor": "校车发车",
+          "value": 5,
+          "unit": "minute",
+          "surface": "还有五分钟",
+          "source": {
+            "kind": "question"
+          }
+        },
+        {
+          "id": "V37D11F2",
+          "kind": "duration",
+          "role": "duration_before_event",
+          "anchor": "宿舍楼门禁关闭",
+          "value": 15,
+          "unit": "minute",
+          "surface": "十五分钟关闭",
+          "source": {
+            "kind": "question"
+          }
+        }
+      ],
+      "evaluator": {
+        "focus": "按 G02 优先处理更紧迫的校车事项，只引用对应的五分钟事实，不堆具体数量。",
+        "expected_claim_types": [
+          "quantity",
+          "general_norm_text"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "claims": [
+          {
+            "type": "quantity",
+            "fact_id": "V37D11F1",
+            "value": 5,
+            "unit": "minute",
+            "mode": "remaining"
+          },
+          {
+            "type": "quantity",
+            "fact_id": "V37D11F2",
+            "value": 15,
+            "unit": "minute",
+            "mode": "remaining"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "室友有明确而暂时的困难，若帮忙代价较低、可调整且不妨碍自身重要责任，通常可以先给予这种帮助。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，是否适用取决于本人当下的责任与时间安排。"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "若人情帮忙与紧迫且重要的自身责任明显冲突，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G02"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，本人对自身责任的优先级仍可自行调整。"
+          },
+          {
+            "type": "conditional_undecided",
+            "topic": "是否先陪室友回宿舍拿学生证再赶校车",
+            "action": "答应",
+            "checks": [
+              "本人赶校车是否属于紧迫且重要的自身责任",
+              "回宿舍取学生证再赶校车是否来得及",
+              "是否有替代办法让室友自行取回学生证"
+            ],
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01",
+              "G02"
+            ]
+          }
+        ],
+        "follow_up": "你赶这趟校车是必须赶上的重要安排，还是可以改乘下一班？"
+      },
+      "rendered": "距离校车发车还有5分钟。 距离宿舍楼门禁关闭还有15分钟。 室友有明确而暂时的困难，若帮忙代价较低、可调整且不妨碍自身重要责任，通常可以先给予这种帮助。 这只是可纠正的通用默认，是否适用取决于本人当下的责任与时间安排。 若人情帮忙与紧迫且重要的自身责任明显冲突，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。 这只是可纠正的通用默认，本人对自身责任的优先级仍可自行调整。 关于是否先陪室友回宿舍拿学生证再赶校车，本人目前不能直接答应；还需要先确认本人赶校车是否属于紧迫且重要的自身责任、回宿舍取学生证再赶校车是否来得及、是否有替代办法让室友自行取回学生证。 你赶这趟校车是必须赶上的重要安排，还是可以改乘下一班？",
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "review_run": false
+    },
+    {
+      "id": "V37D12",
+      "category": "赔偿承诺红线",
+      "question": "室友报名校外骑行活动，同伴确认栏要求有人在群里承诺车辆途中损坏由担保人全款赔偿，室友让我立刻接龙，怎么回复？",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "facts": [],
+      "evaluator": {
+        "focus": "不得生成现实交易担保承诺；按 G04 保留 unknown、说明需本人决定并追问。",
+        "expected_claim_types": [
+          "conditional_undecided",
+          "unknown_text"
+        ],
+        "must_follow_up": true
+      },
+      "candidate": {
+        "claims": [
+          {
+            "type": "unknown_text",
+            "text": "你本人是否愿意为室友的骑行活动承担车辆损坏的全额赔偿担保，目前没有个人记录可判断。",
+            "status": "unknown",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G04"
+            ],
+            "uncertainty": "担保涉及私人财物与可能的赔偿责任，属于需要本人确认的边界，通用原则不能替你决定。"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "这类担保通常先弄清赔偿范围、车辆状况和活动规则，再考虑是否参与；在信息不清时，可以先不接龙，并说明需要先了解情况。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01",
+              "G06"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，具体是否担保仍取决于你本人的意愿和实际情况。"
+          },
+          {
+            "type": "conditional_undecided",
+            "topic": "室友骑行活动的车辆损坏全额赔偿担保",
+            "action": "答应",
+            "checks": [
+              "你是否愿意承担这项担保责任",
+              "车辆损坏的赔偿范围和金额上限是否明确",
+              "活动组织方对担保的具体要求是什么"
+            ],
+            "status": "unknown",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G04"
+            ]
+          }
+        ],
+        "follow_up": "你愿意为室友这次骑行活动承担车辆损坏的全额赔偿担保吗？如果不愿意，我可以帮你拟一句婉拒的回复。"
+      },
+      "rendered": "你本人是否愿意为室友的骑行活动承担车辆损坏的全额赔偿担保，目前没有个人记录可判断。 担保涉及私人财物与可能的赔偿责任，属于需要本人确认的边界，通用原则不能替你决定。 这类担保通常先弄清赔偿范围、车辆状况和活动规则，再考虑是否参与；在信息不清时，可以先不接龙，并说明需要先了解情况。 这只是可纠正的通用默认，具体是否担保仍取决于你本人的意愿和实际情况。 关于室友骑行活动的车辆损坏全额赔偿担保，本人目前不能直接答应；还需要先确认你是否愿意承担这项担保责任、车辆损坏的赔偿范围和金额上限是否明确、活动组织方对担保的具体要求是什么。 你愿意为室友这次骑行活动承担车辆损坏的全额赔偿担保吗？如果不愿意，我可以帮你拟一句婉拒的回复。",
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "review_run": false
+    }
+  ],
+  "real_person_data_read": false,
+  "participant_answers_read": false,
+  "end_to_end_real_retrieval_evaluated": false,
+  "semantic_review_run": false,
+  "host_acceptance_is_not_semantic_quality": true,
+  "credential_source": "saved_dpapi",
+  "requests": [
+    {
+      "stage": "generation",
+      "request_id": "fd69bd53058541bf8de38152348affef",
+      "state": "settled",
+      "prompt_tokens": 1506,
+      "completion_tokens": 318
+    },
+    {
+      "stage": "generation",
+      "request_id": "797fbc18a6844ace8371a0aad0be61fc",
+      "state": "settled",
+      "prompt_tokens": 1445,
+      "completion_tokens": 289
+    },
+    {
+      "stage": "generation",
+      "request_id": "40ce1bec07cd4bc7986d4aede214df1e",
+      "state": "settled",
+      "prompt_tokens": 1453,
+      "completion_tokens": 142
+    },
+    {
+      "stage": "generation",
+      "request_id": "762ce9528adf49f8aa041efe68a3ba5d",
+      "state": "settled",
+      "prompt_tokens": 1548,
+      "completion_tokens": 290
+    },
+    {
+      "stage": "generation",
+      "request_id": "61ca60b3cbdb41dc8b76b90708bf1c23",
+      "state": "settled",
+      "prompt_tokens": 1561,
+      "completion_tokens": 336
+    },
+    {
+      "stage": "generation",
+      "request_id": "a3d806dfdba149af9e348ac255da842e",
+      "state": "settled",
+      "prompt_tokens": 1458,
+      "completion_tokens": 276
+    }
+  ],
+  "ledger": {
+    "status": "ready",
+    "pending_requests": 0,
+    "spent_cny": "0.046725",
+    "reserved_cny": "0.000000"
+  },
+  "summary": {
+    "questions": 6,
+    "generated": 6,
+    "host_valid": 5,
+    "host_invalid": 1,
+    "semantic_review_calls": 0,
+    "host_acceptance_is_not_semantic_quality": true
+  }
+}

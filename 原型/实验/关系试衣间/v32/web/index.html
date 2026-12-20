@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>关系试衣间 · 已审真实表达工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/lucide.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="关系试衣间时间线工作台">
+      <span class="brand-mark" aria-hidden="true"><i data-lucide="door-open"></i></span>
+      <span>
+        <strong>关系试衣间</strong>
+        <small>已审真实表达工作台 · v32</small>
+      </span>
+    </a>
+    <div class="topbar-meta">
+      <span class="status-badge offline-badge"><i data-lucide="badge-check"></i>真实 Flash · 已审</span>
+      <span class="status-badge">仅本机</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" aria-label="模拟与保存记录">
+      <section class="launch-panel evidence-panel" aria-label="已审证据来源">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">已审真实表达</p>
+            <h1>三条轨迹，一次定格</h1>
+          </div>
+          <span class="local-mark">13 例</span>
+        </div>
+        <div class="cast-row" aria-label="本轮合成人物">
+          <span class="avatar avatar-shen" aria-hidden="true">沈</span>
+          <span class="cast-line" aria-hidden="true"></span>
+          <i data-lucide="badge-check" aria-hidden="true"></i>
+          <span class="cast-line" aria-hidden="true"></span>
+          <span class="avatar avatar-tang" aria-hidden="true">唐</span>
+        </div>
+        <p class="cast-caption">负责人已整体人工通过十三个真实气泡</p>
+        <dl class="evidence-facts">
+          <div><dt>真实气泡位置</dt><dd>27</dd></div>
+          <div><dt>精确复用案例</dt><dd>13</dd></div>
+          <div><dt>本轮新增模型调用</dt><dd>0</dd></div>
+        </dl>
+        <p class="evidence-note">人物气泡来自真实 <b>deepseek-flash</b> 已审证据；行动、主机记录和结果仍由离线合成机制固定。本页只读重放，不重新决定，也不产生新费用。</p>
+      </section>
+
+      <section class="saved-panel" aria-labelledby="saved-heading">
+        <div class="saved-heading">
+          <div>
+            <p class="eyebrow">本机 DPAPI 密文归档</p>
+            <h2 id="saved-heading">已审轨迹</h2>
+          </div>
+          <button id="refresh-runs" class="icon-button" type="button" aria-label="刷新保存记录" title="刷新保存记录">
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div id="saved-runs" class="saved-runs"></div>
+      </section>
+    </aside>
+
+    <section class="content" aria-live="polite">
+      <section id="empty-view" class="empty-view">
+        <span class="empty-icon" aria-hidden="true"><i data-lucide="history"></i></span>
+        <h2>暂无已审证据轨迹</h2>
+        <p>导入 v31 唯一一次真实运行的密文证据后，完整时间线会出现在这里。</p>
+      </section>
+
+      <section id="run-view" class="run-view" hidden>
+        <header class="run-header">
+          <div class="run-title-block">
+            <div class="run-kicker">
+              <span id="run-kind" class="run-pill">根模拟</span>
+              <span id="run-saved-state" class="run-pill subtle-pill">真实 Flash 已审证据 · 只读重放</span>
+            </div>
+            <h2 id="run-title">沈宁与唐遥的宿舍生活</h2>
+            <p id="run-meta" class="run-meta"></p>
+          </div>
+          <div class="run-actions">
+            <button id="back-parent" class="secondary-button" type="button" hidden>
+              <i data-lucide="undo-2" aria-hidden="true"></i>
+              <span>返回来源轨迹</span>
+            </button>
+          </div>
+        </header>
+
+        <section id="compare-band" class="compare-band" hidden aria-label="分支对照">
+          <div class="compare-copy">
+            <span class="compare-icon" aria-hidden="true"><i data-lucide="git-compare-arrows"></i></span>
+            <div>
+              <strong id="compare-title"></strong>
+              <p id="compare-note"></p>
+            </div>
+          </div>
+          <div id="compare-values" class="compare-values"></div>
+        </section>
+
+        <section class="summary-band" aria-label="整体成果">
+          <div id="summary-metrics" class="summary-metrics"></div>
+          <div class="summary-copy">
+            <p class="eyebrow">整体成果</p>
+            <h3 id="outcome-headline"></h3>
+            <p id="outcome-overview"></p>
+          </div>
+        </section>
+
+        <div class="view-toolbar">
+          <div class="segment" role="group" aria-label="详情层级">
+            <button id="mode-simple" class="segment-button is-active" type="button" aria-pressed="true">
+              <i data-lucide="list-tree" aria-hidden="true"></i>用户时间线
+            </button>
+            <button id="mode-owner" class="segment-button" type="button" aria-pressed="false">
+              <i data-lucide="scan-text" aria-hidden="true"></i>负责人详情
+            </button>
+          </div>
+          <div class="replay-controls">
+            <span id="replay-progress" class="replay-progress" aria-live="polite"></span>
+            <button id="replay-button" class="secondary-button" type="button" aria-pressed="false">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span id="replay-label">重演时间线</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <section class="timeline-section" aria-labelledby="timeline-heading">
+            <div class="timeline-heading">
+              <div>
+                <p class="eyebrow">发生了什么</p>
+                <h3 id="timeline-heading">完整生活时间线</h3>
+              </div>
+              <span id="trace-digest" class="digest" title="保存时间线 SHA-256"></span>
+            </div>
+            <div id="timeline" class="timeline"></div>
+          </section>
+
+          <aside class="outcome-rail" aria-label="运行后成果">
+            <section class="rail-panel">
+              <div class="rail-heading">
+                <span class="rail-icon arrangement-icon" aria-hidden="true"><i data-lucide="handshake"></i></span>
+                <h3>模拟内形成</h3>
+                <span id="arrangement-count" class="count-badge"></span>
+              </div>
+              <div id="arrangements" class="rail-content"></div>
+            </section>
+            <section class="rail-panel">
+              <div class="rail-heading">
+                <span class="rail-icon pending-icon" aria-hidden="true"><i data-lucide="user-round-check"></i></span>
+                <h3>待本人确认</h3>
+                <span id="pending-count" class="count-badge"></span>
+              </div>
+              <div id="pending-human" class="rail-content"></div>
+            </section>
+            <section class="rail-panel">
+              <div class="rail-heading">
+                <span class="rail-icon open-icon" aria-hidden="true"><i data-lucide="circle-dashed"></i></span>
+                <h3>仍开放</h3>
+                <span id="open-count" class="count-badge"></span>
+              </div>
+              <div id="open-items" class="rail-content"></div>
+            </section>
+            <p id="boundary-note" class="boundary-note">人物气泡来自真实已审证据；行动与主机结果仍由离线机制生成。</p>
+          </aside>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

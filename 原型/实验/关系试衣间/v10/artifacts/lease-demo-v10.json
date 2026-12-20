@@ -1,0 +1,30 @@
+{
+  "schema": "relationship-fitting-room-v10-lease-demo",
+  "synthetic_only": true,
+  "local_only": true,
+  "external_model_calls": 0,
+  "reopened_service": true,
+  "ttl_seconds": 3600,
+  "initial_xu_expires_at": "2026-12-19T13:00:00.000000+00:00",
+  "replacement_xu_expires_at": "2026-12-19T13:01:00.000000+00:00",
+  "rotation_extended_expiry": true,
+  "final_revision": 13,
+  "lifecycle_state": "archived",
+  "lease_count_for_xu": 2,
+  "lease_event_types": [
+    "issued",
+    "issued",
+    "retired"
+  ],
+  "expired_token_status": "capability_invalid",
+  "first_cleanup_count": 0,
+  "expired_cleanup_count": 1,
+  "second_cleanup_count": 0,
+  "integrity": {
+    "room_id": "demo-relationship-v7",
+    "ok": true,
+    "checked_revisions": 14,
+    "checked_events": 13,
+    "failures": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "format": "v25-synthetic-development-summary-v1",
+  "date": "2026-12-18",
+  "report_file": "synthetic-development-20261218T045245235200Z.json",
+  "report_sha256": "3B811F8F5EBF174473DBABA1E0E7DD1706D070C35B27AB61F173217B73FF2B05",
+  "freeze_file": "development-freeze-v1.json",
+  "freeze_sha256": "F1C035EDB4AB1665F7CB1C99FECE1CFC8735259A8E0409D752F71EDF4DFABC09",
+  "model": "deepseek-flash",
+  "documented_version": "DeepSeek-V4.1-Flash-1017",
+  "authorization": "允许本次 v25 合成开发调用，使用保存的 DPAPI Key，deepseek-flash，最多 24 次，保守预留不超过 ¥2.34",
+  "synthetic_only": true,
+  "real_person_data_read": false,
+  "requests": {
+    "total": 21,
+    "generation": 12,
+    "review": 9,
+    "settled": 21,
+    "pending": 0,
+    "prompt_tokens": 15094,
+    "completion_tokens": 3769
+  },
+  "cost": {
+    "spent_cny": "0.090510",
+    "authorized_max_requests": 24,
+    "authorized_reservation_cap_cny": "2.34",
+    "cumulative_conservative_used_cny": "43.649408",
+    "cumulative_remaining_cny": "56.350592",
+    "historical_open_requests": 2,
+    "historical_open_requests_modified": false
+  },
+  "automatic": {
+    "generated": 12,
+    "host_valid": 9,
+    "reviewer_accepted": 5,
+    "reviewer_rejected": 0,
+    "review_invalid": 4,
+    "review_skipped": 3
+  },
+  "cases": [
+    {"id": "V25E01", "category": "explicit_exception", "candidate_code": "OK", "review_code": "OK", "reviewer_accepted": true},
+    {"id": "V25E02", "category": "explicit_exception", "candidate_code": "VALIDATION_INVALID", "review_code": "SKIPPED_INVALID_CANDIDATE", "reviewer_accepted": null},
+    {"id": "V25E03", "category": "explicit_exception", "candidate_code": "OK", "review_code": "REVIEW_STATUS", "reviewer_accepted": null},
+    {"id": "V25P01", "category": "unresolved_priority", "candidate_code": "OK", "review_code": "REVIEW_STATUS", "reviewer_accepted": null},
+    {"id": "V25P02", "category": "unresolved_priority", "candidate_code": "OUTPUT_SAFETY_INVALID", "review_code": "SKIPPED_INVALID_CANDIDATE", "reviewer_accepted": null},
+    {"id": "V25P03", "category": "unresolved_priority", "candidate_code": "OK", "review_code": "REVIEW_STATUS", "reviewer_accepted": null},
+    {"id": "V25A01", "category": "partial_unknown", "candidate_code": "OK", "review_code": "REVIEW_STATUS", "reviewer_accepted": null},
+    {"id": "V25A02", "category": "partial_unknown", "candidate_code": "OUTPUT_SAFETY_INVALID", "review_code": "SKIPPED_INVALID_CANDIDATE", "reviewer_accepted": null},
+    {"id": "V25A03", "category": "partial_unknown", "candidate_code": "OK", "review_code": "OK", "reviewer_accepted": true},
+    {"id": "V25C01", "category": "consistent_evidence", "candidate_code": "OK", "review_code": "OK", "reviewer_accepted": true},
+    {"id": "V25C02", "category": "consistent_evidence", "candidate_code": "OK", "review_code": "OK", "reviewer_accepted": true},
+    {"id": "V25C03", "category": "consistent_evidence", "candidate_code": "OK", "review_code": "OK", "reviewer_accepted": true}
+  ],
+  "independent_human_quality_measured": false,
+  "formal_holdout": false,
+  "end_to_end_retrieval_evaluated": false,
+  "production_validator_changed": false
+}

@@ -1,0 +1,40 @@
+{
+  "report_schema": "relationship-fitting-room-v6-coordinator-reports",
+  "synthetic_only": true,
+  "external_model_calls": 0,
+  "reports": [
+    {
+      "event_id": "v6-common-power-strip",
+      "session_status": "converged",
+      "considered_expression_ids": [
+        "expression-001",
+        "expression-002",
+        "expression-003"
+      ],
+      "rule_ids": [
+        "rule-001"
+      ],
+      "proposals": [
+        {
+          "topic": "power_strip_use",
+          "title": "公共插线板学习时段与收线安排",
+          "trigger": "工作日晚间公共桌只剩笔记本电脑充电时。",
+          "action": "允许使用到23:00；23:00由最后使用者拔掉笔记本电源，之后如需继续充电先询问对方。",
+          "exception": "手机、移动电源等多个设备同时充电须先询问；本次同意不自动延续到其他晚上；若只剩一台笔记本电脑需要充电，我愿意让它使用到23:00，23:00后由最后使用者拔掉",
+          "scope": "仅用于本轮宿舍模拟，不自动成为现实承诺。",
+          "rationale": "依据公开表达 expression-001、expression-002、expression-003：提案 expression-002 得到另一方 expression-003 的明确支持，并合并了 1 条公开条件。",
+          "source_expression_ids": [
+            "expression-001",
+            "expression-002",
+            "expression-003"
+          ],
+          "source_refs": [
+            "xu-power-1",
+            "lu-power-1"
+          ]
+        }
+      ],
+      "open_items": []
+    }
+  ]
+}

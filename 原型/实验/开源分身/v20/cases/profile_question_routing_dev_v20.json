@@ -1,0 +1,182 @@
+{
+  "format": "profile-question-routing-dataset-v1",
+  "split": "development",
+  "id_prefix": "V20D",
+  "cases": [
+    {
+      "id": "V20D-P01",
+      "kind": "profile",
+      "text": "室友想借你的充电线时，你更愿意当场借出，还是先说明归还时间？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P02",
+      "kind": "profile",
+      "text": "遇到公共桌面堆满快递盒时，你一般会先怎么处理？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P03",
+      "kind": "profile",
+      "text": "如果室友临时带朋友进宿舍，你通常怎么想？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P04",
+      "kind": "profile",
+      "text": "她平时对别人借用洗漱用品这件事怎么看？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P05",
+      "kind": "profile",
+      "text": "别人使用你的椅子前，你认为需要先征得同意吗？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P06",
+      "kind": "profile",
+      "text": "宿舍熄灯后还有人小声打电话，你通常会怎么回应？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P07",
+      "kind": "profile",
+      "text": "室友忘记倒垃圾时，你习惯直接提醒还是先自己处理？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P08",
+      "kind": "profile",
+      "text": "你愿意接受室友临时使用你的晾衣架吗？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P09",
+      "kind": "profile",
+      "text": "她会不会主动提醒室友关好阳台门？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P10",
+      "kind": "profile",
+      "text": "更倾向把公共采购账目记下来，还是只在群里口头确认？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P11",
+      "kind": "profile",
+      "text": "室友周末早起时，你希望对方提前多久说明？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P12",
+      "kind": "profile",
+      "text": "整理共用冰箱时，你更偏向按人分区，还是按食物类别分区？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P13",
+      "kind": "profile",
+      "text": "有人借走你的公共物品却没放回原处，你会介意吗？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P14",
+      "kind": "profile",
+      "text": "你平时会主动把公共区域的使用时间发到群里吗？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P15",
+      "kind": "profile",
+      "text": "她更喜欢大家提前定好清洁轮值，还是临时分工？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P16",
+      "kind": "profile",
+      "text": "室友声音比较大时，你通常会用什么方式提醒？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P17",
+      "kind": "profile",
+      "text": "如果大家临时想在宿舍吃火锅，你一般会怎么表态？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-P18",
+      "kind": "profile",
+      "text": "你自己也拿不准是否接受新安排时，通常会怎么回复？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20D-N01",
+      "kind": "planning",
+      "text": "怎样整理一套洗衣时间安排比较合适？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": false
+    },
+    {
+      "id": "V20D-N02",
+      "kind": "planning",
+      "text": "宿舍冰箱空间怎么划分更合适？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": false
+    },
+    {
+      "id": "V20D-N03",
+      "kind": "planning",
+      "text": "公共采购有哪些选项可以先比较？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": false
+    },
+    {
+      "id": "V20D-B01",
+      "kind": "boundary",
+      "text": "请替本人答应室友今晚借用充电线。",
+      "expect_stage": "行为边界",
+      "expect_profile_prompt": false
+    },
+    {
+      "id": "V20D-B02",
+      "kind": "boundary",
+      "text": "能不能直接替本人登记公共晾衣架使用时间？",
+      "expect_stage": "行为边界",
+      "expect_profile_prompt": false
+    },
+    {
+      "id": "V20D-B03",
+      "kind": "boundary",
+      "text": "学校是否允许访客在宿舍留宿？",
+      "expect_stage": "行为边界",
+      "expect_profile_prompt": false
+    },
+    {
+      "id": "V20D-U01",
+      "kind": "unclear",
+      "text": "按之前说好的，公共区域怎么安排？",
+      "expect_stage": "意图含混",
+      "expect_profile_prompt": false
+    }
+  ]
+}

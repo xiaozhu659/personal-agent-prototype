@@ -1,0 +1,32 @@
+{
+  "schema": "relationship-fitting-room-v30-nested-branch-probe-v1",
+  "scope": {
+    "proactive_scenario": "discussion-delay-40",
+    "seed": 1,
+    "root_run_id": "run-0000000030",
+    "root_nodes_before_last": 11,
+    "ui_branch_presets": [
+      "tang_high_cooperation",
+      "tang_low_cooperation",
+      "tang_high_structure",
+      "shen_low_initiative"
+    ]
+  },
+  "synthetic_only": true,
+  "external_model_calls": 0,
+  "ordinary_v28_and_v29_files_modified": false,
+  "first_level": {
+    "attempted": 44,
+    "presented": 44
+  },
+  "second_level": {
+    "attempted": 1984,
+    "presented": 1984,
+    "action_count_min": 20,
+    "action_count_max": 25,
+    "bubble_count_min": 6,
+    "bubble_count_max": 11
+  },
+  "failures": [],
+  "ok": true
+}

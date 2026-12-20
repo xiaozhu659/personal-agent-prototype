@@ -300,7 +300,7 @@ class NaturalLanguageProtocolTests(unittest.TestCase):
 
             self.assertEqual(answer.outcome.status, LOCAL_TAKEOVER)
             self.assertEqual(adapter.calls, [])
-            self.assertIn("资料中没有足够的适用依据", answer.reply)
+            self.assertIn("还不能确定这一情境下通常会怎么做或怎么想", answer.reply)
             self.assertTrue(answer.follow_up)
 
     def test_invalid_candidate_falls_back_and_does_not_display_model_text(self):

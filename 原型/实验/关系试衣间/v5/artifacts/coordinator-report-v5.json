@@ -1,0 +1,40 @@
+{
+  "report_schema": "relationship-fitting-room-v5-coordinator-reports",
+  "synthetic_only": true,
+  "external_model_calls": 0,
+  "reports": [
+    {
+      "event_id": "v5-evening-common-light",
+      "session_status": "converged",
+      "considered_expression_ids": [
+        "expression-001",
+        "expression-002",
+        "expression-003"
+      ],
+      "rule_ids": [
+        "rule-001"
+      ],
+      "proposals": [
+        {
+          "topic": "common_area_light",
+          "title": "夜间公共桌照明与顶灯例外",
+          "trigger": "工作日晚间22:30后，两人仍有人使用宿舍公共桌。",
+          "action": "22:30关闭宿舍顶灯；仍需在公共桌学习或整理的人改用局部桌灯，不开启外放声音。",
+          "exception": "只有双方当次另行明确同意时才延后关顶灯，不顺延到其他晚上；若室友提前说明第二天有早课，我愿意在22:30前关闭顶灯并改用局部桌灯",
+          "scope": "仅用于本轮宿舍模拟，不自动成为现实承诺。",
+          "rationale": "依据公开表达 expression-001、expression-002、expression-003：提案 expression-002 得到另一方 expression-003 的明确支持，并合并了 1 条公开条件。",
+          "source_expression_ids": [
+            "expression-001",
+            "expression-002",
+            "expression-003"
+          ],
+          "source_refs": [
+            "shen-light-1",
+            "chen-light-1"
+          ]
+        }
+      ],
+      "open_items": []
+    }
+  ]
+}

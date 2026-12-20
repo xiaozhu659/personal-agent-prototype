@@ -1,0 +1,48 @@
+{
+  "schema": "relationship-fitting-room-v13-recovery-demo",
+  "original_room_id": "demo-relationship-v13",
+  "reset_room_id": "demo-relationship-v13-r1-b1fee6",
+  "participants": [
+    "synthetic-xu",
+    "synthetic-lu"
+  ],
+  "initial_stage": "initiative",
+  "paused_stage": "paused",
+  "after_one_resume_stage": "paused",
+  "after_two_resumes_stage": "ready_first",
+  "after_one_completion_stage": "completing",
+  "completed_stage": "completed",
+  "archived_stage": "archived",
+  "restart_restored_stage": "archived",
+  "restart_restored_room_id": "demo-relationship-v13",
+  "reset_pointer_stage": "initiative",
+  "reopened_after_reset_stage": "initiative",
+  "reopened_after_reset_room_id": "demo-relationship-v13-r1-b1fee6",
+  "historical_room_lifecycle": "archived",
+  "original_final_revision": 16,
+  "restored_revision": 16,
+  "credential_bound_port_preserved": true,
+  "original_room_integrity": {
+    "room_id": "demo-relationship-v13",
+    "ok": true,
+    "checked_revisions": 17,
+    "checked_events": 16,
+    "failures": []
+  },
+  "original_room_integrity_after_reset_restart": {
+    "room_id": "demo-relationship-v13",
+    "ok": true,
+    "checked_revisions": 17,
+    "checked_events": 16,
+    "failures": []
+  },
+  "reset_room_integrity": {
+    "room_id": "demo-relationship-v13-r1-b1fee6",
+    "ok": true,
+    "checked_revisions": 1,
+    "checked_events": 0,
+    "failures": []
+  },
+  "credential_vault_removed_with_tempdir": true,
+  "external_model_calls": 0
+}

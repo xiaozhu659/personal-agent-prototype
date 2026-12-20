@@ -1,0 +1,215 @@
+{
+  "trace_schema": "relationship-fitting-room-v5-typed-core-trace",
+  "synthetic_only": true,
+  "external_model_calls": 0,
+  "typed_validator": "v38_protocol.review_candidate",
+  "entries": [
+    {
+      "event_id": "v5-evening-common-light",
+      "turn_index": 0,
+      "speaker_id": "synthetic-shen",
+      "validated_candidate": {
+        "claims": [
+          {
+            "type": "quote",
+            "evidence_id": "shen-light-1",
+            "field": "content",
+            "quote": "我希望晚间公共区保留可调局部桌灯，避免顶灯影响已经休息的人。"
+          }
+        ],
+        "follow_up": null
+      },
+      "rendered_statuses": [
+        {
+          "text": "我希望晚间公共区保留可调局部桌灯，避免顶灯影响已经休息的人。",
+          "status": "confirmed",
+          "evidence_ids": [
+            "shen-light-1"
+          ],
+          "principle_ids": []
+        }
+      ],
+      "directive": {
+        "topic": "common_area_light",
+        "kind": "preference",
+        "stance": "concern",
+        "reply_to": "",
+        "ready_for_rules": false
+      },
+      "expression_summary": "我希望晚间公共区保留可调局部桌灯，避免顶灯影响已经休息的人。",
+      "source_refs": [
+        "shen-light-1"
+      ],
+      "conditions": []
+    },
+    {
+      "event_id": "v5-evening-common-light",
+      "turn_index": 1,
+      "speaker_id": "synthetic-chen",
+      "validated_candidate": {
+        "claims": [
+          {
+            "type": "quote",
+            "evidence_id": "chen-light-1",
+            "field": "content",
+            "quote": "我常在公共桌学习到22:30，愿意在共同商量后改用局部照明。"
+          },
+          {
+            "type": "proposal",
+            "action": "把公共区顶灯改为局部桌灯",
+            "principle_ids": [
+              "G06"
+            ]
+          }
+        ],
+        "follow_up": null
+      },
+      "rendered_statuses": [
+        {
+          "text": "我常在公共桌学习到22:30，愿意在共同商量后改用局部照明。",
+          "status": "confirmed",
+          "evidence_ids": [
+            "chen-light-1"
+          ],
+          "principle_ids": []
+        },
+        {
+          "text": "可以先提议把公共区顶灯改为局部桌灯一次，之后再根据本人意愿调整。",
+          "status": "general_norm",
+          "evidence_ids": [],
+          "principle_ids": [
+            "G06"
+          ]
+        }
+      ],
+      "directive": {
+        "topic": "common_area_light",
+        "kind": "proposal",
+        "stance": "support",
+        "reply_to": "expression-001",
+        "ready_for_rules": true
+      },
+      "expression_summary": "我常在公共桌学习到22:30，愿意在共同商量后改用局部照明。 可以先提议把公共区顶灯改为局部桌灯一次，之后再根据本人意愿调整。 这是固定表达的通用默认，不是本人已确认的特色或现实决定。",
+      "source_refs": [
+        "chen-light-1"
+      ],
+      "conditions": []
+    },
+    {
+      "event_id": "v5-evening-common-light",
+      "turn_index": 2,
+      "speaker_id": "synthetic-shen",
+      "validated_candidate": {
+        "claims": [
+          {
+            "type": "quote",
+            "evidence_id": "shen-light-1",
+            "field": "condition",
+            "quote": "若室友提前说明第二天有早课，我愿意在22:30前关闭顶灯并改用局部桌灯。"
+          }
+        ],
+        "follow_up": null
+      },
+      "rendered_statuses": [
+        {
+          "text": "若室友提前说明第二天有早课，我愿意在22:30前关闭顶灯并改用局部桌灯。",
+          "status": "confirmed",
+          "evidence_ids": [
+            "shen-light-1"
+          ],
+          "principle_ids": []
+        }
+      ],
+      "directive": {
+        "topic": "common_area_light",
+        "kind": "response",
+        "stance": "support",
+        "reply_to": "expression-002",
+        "ready_for_rules": true
+      },
+      "expression_summary": "若室友提前说明第二天有早课，我愿意在22:30前关闭顶灯并改用局部桌灯。",
+      "source_refs": [
+        "shen-light-1"
+      ],
+      "conditions": [
+        "若室友提前说明第二天有早课，我愿意在22:30前关闭顶灯并改用局部桌灯。"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "event_id": "v5-evening-common-light",
+      "status": "converged",
+      "stop_reason": "both_ready_with_supported_proposal",
+      "ready_by": [
+        "synthetic-shen",
+        "synthetic-chen"
+      ],
+      "max_turns": 8,
+      "expressions": [
+        {
+          "expression_id": "expression-001",
+          "turn": 1,
+          "event_id": "v5-evening-common-light",
+          "speaker_id": "synthetic-shen",
+          "topic": "common_area_light",
+          "kind": "preference",
+          "stance": "concern",
+          "summary": "我希望晚间公共区保留可调局部桌灯，避免顶灯影响已经休息的人。",
+          "reply_to": "",
+          "conditions": [],
+          "proposal": null,
+          "source_refs": [
+            "shen-light-1"
+          ],
+          "ready_for_rules": false,
+          "created_at": "2026-12-19T04:27:27+00:00"
+        },
+        {
+          "expression_id": "expression-002",
+          "turn": 2,
+          "event_id": "v5-evening-common-light",
+          "speaker_id": "synthetic-chen",
+          "topic": "common_area_light",
+          "kind": "proposal",
+          "stance": "support",
+          "summary": "我常在公共桌学习到22:30，愿意在共同商量后改用局部照明。 可以先提议把公共区顶灯改为局部桌灯一次，之后再根据本人意愿调整。 这是固定表达的通用默认，不是本人已确认的特色或现实决定。",
+          "reply_to": "expression-001",
+          "conditions": [],
+          "proposal": {
+            "title": "夜间公共桌照明与顶灯例外",
+            "trigger": "工作日晚间22:30后，两人仍有人使用宿舍公共桌。",
+            "action": "22:30关闭宿舍顶灯；仍需在公共桌学习或整理的人改用局部桌灯，不开启外放声音。",
+            "exception": "只有双方当次另行明确同意时才延后关顶灯，不顺延到其他晚上。",
+            "scope": "仅用于本轮宿舍模拟，不自动成为现实承诺。"
+          },
+          "source_refs": [
+            "chen-light-1"
+          ],
+          "ready_for_rules": true,
+          "created_at": "2026-12-19T04:27:27+00:00"
+        },
+        {
+          "expression_id": "expression-003",
+          "turn": 3,
+          "event_id": "v5-evening-common-light",
+          "speaker_id": "synthetic-shen",
+          "topic": "common_area_light",
+          "kind": "response",
+          "stance": "support",
+          "summary": "若室友提前说明第二天有早课，我愿意在22:30前关闭顶灯并改用局部桌灯。",
+          "reply_to": "expression-002",
+          "conditions": [
+            "若室友提前说明第二天有早课，我愿意在22:30前关闭顶灯并改用局部桌灯。"
+          ],
+          "proposal": null,
+          "source_refs": [
+            "shen-light-1"
+          ],
+          "ready_for_rules": true,
+          "created_at": "2026-12-19T04:27:27+00:00"
+        }
+      ]
+    }
+  ]
+}

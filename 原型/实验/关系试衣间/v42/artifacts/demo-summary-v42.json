@@ -1,0 +1,66 @@
+{
+  "schema": "relationship-fitting-room-v42-integrated-demo-summary-v1",
+  "run_schema": "relationship-fitting-room-v42-integrated-offline-run-v1",
+  "run_artifact_sha256": "ca051ec45dece35a4883691dca2bc5f3af8fb690c65b0a09b207c81221edf7d7",
+  "stage_provider_summary": {
+    "v41_decision": "v41-controlled-offline-fixture",
+    "v34_life": "unmodified-v34-engine",
+    "v35_expression": {
+      "generator": "offline-v35-atom-echo-generator-fixture",
+      "reviewer": "offline-v35-scripted-expression-reviewer-fixture"
+    }
+  },
+  "counts": {
+    "case_count": 3,
+    "timeline_entry_count": 38,
+    "dialogue_bubble_count": 18,
+    "host_record_count": 20,
+    "decision_count": 18,
+    "expression_count": 18,
+    "arrangement_count": 3,
+    "open_item_count": 3,
+    "pending_human_count": 2
+  },
+  "action_counts": {
+    "accept_trial": 3,
+    "counterpropose": 4,
+    "defer": 1,
+    "exit": 1,
+    "hold_boundary": 2,
+    "propose": 6,
+    "refuse": 1
+  },
+  "archive": {
+    "restart_matches": true,
+    "integrity_status": "ok",
+    "case_count": 3,
+    "audit_event_count": 3,
+    "timeline_entry_count": 38,
+    "dialogue_bubble_count": 18,
+    "host_record_count": 20,
+    "persistent_user_database_created": false
+  },
+  "boundary": {
+    "execution_mode": "offline_deterministic_contract_fixture",
+    "real_model_output": false,
+    "generative_model": false,
+    "external_model_calls": 0,
+    "network_access": false,
+    "api_key_access": false,
+    "real_profile_access": false,
+    "private_answer_access": false,
+    "formal_holdout": false,
+    "simulation_only": true,
+    "replay_executes_agents": false,
+    "scripted_reviewer_judges_semantics": false
+  },
+  "real_chain_completed": false,
+  "offline_integrated_chain_completed": true,
+  "remaining_product_boundary": [
+    "真实画像与用户界面尚未接入",
+    "真实模型决策仍需新版本冻结、预算和明确授权",
+    "离线脚本复核不代表自然语义正确",
+    "SQLite 为未加密本机开发归档"
+  ],
+  "artifact_sha256": "e961bd8e5acaf45697779c5457a98c5b103378c78af79fe2772d73e4beb55063"
+}

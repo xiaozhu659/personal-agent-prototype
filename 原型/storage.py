@@ -53,11 +53,13 @@ class Proposal:
 class Storage:
     """A single local database; deletion removes historical content first."""
 
-    def __init__(self, path: str):
-        self.db = sqlite3.connect(path)
+    def __init__(self, path: str, *, check_same_thread: bool = True):
+        # A caller disabling this check must serialize every use of this store.
+        self.db = sqlite3.connect(path, check_same_thread=check_same_thread)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys = ON")
         self.db.execute("PRAGMA secure_delete = ON")
+        self.session_id = uuid.uuid4().hex
         self._initialize()
 
     def close(self) -> None:
@@ -93,6 +95,12 @@ class Storage:
             );
             CREATE TABLE IF NOT EXISTS settings (
                 key TEXT PRIMARY KEY, value TEXT NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS feedback_sources (
+                proposal_id TEXT PRIMARY KEY REFERENCES proposals(id) ON DELETE CASCADE,
+                fingerprint TEXT NOT NULL UNIQUE,
+                context_json TEXT NOT NULL,
+                approval_event_id INTEGER
             );
             """
         )
@@ -197,14 +205,18 @@ class Storage:
         with self._write():
             if self.get_entry(entry_id) is None:
                 raise KeyError(entry_id)
-            self.db.execute(
-                "DELETE FROM history WHERE entry_id IN "
-                "(SELECT 'proposal:' || id FROM proposals WHERE target_entry_id=?)", (entry_id,),
-            )
-            self.db.execute("DELETE FROM proposals WHERE target_entry_id=?", (entry_id,))
-            self.db.execute("DELETE FROM history WHERE entry_id=?", (entry_id,))
-            self.db.execute("DELETE FROM entries WHERE id=?", (entry_id,))
-            self._event(entry_id, "deleted", actor, "本人请求删除")
+            self._delete_entry_data(entry_id, actor)
+
+    def _delete_entry_data(self, entry_id: str, actor: str) -> None:
+        """Inside an existing write transaction, purge entry and linked copies."""
+        self.db.execute(
+            "DELETE FROM history WHERE entry_id IN "
+            "(SELECT 'proposal:' || id FROM proposals WHERE target_entry_id=?)", (entry_id,),
+        )
+        self.db.execute("DELETE FROM proposals WHERE target_entry_id=?", (entry_id,))
+        self.db.execute("DELETE FROM history WHERE entry_id=?", (entry_id,))
+        self.db.execute("DELETE FROM entries WHERE id=?", (entry_id,))
+        self._event(entry_id, "deleted", actor, "本人请求删除")
 
     def history_for(self, entry_id: str) -> list[sqlite3.Row]:
         return self.db.execute(
@@ -238,14 +250,30 @@ class Storage:
         ).fetchone()
         return row[0]
 
+    def profile_version(self) -> int:
+        """Monotonic local audit version, including deletions and reversals."""
+        row = self.db.execute("SELECT seq FROM sqlite_sequence WHERE name='history'").fetchone()
+        return row[0] if row else 0
+
     def create_proposal(self, candidate: Entry, target_entry_id: str = "",
-                        actor: str = "整理者") -> str:
+                        actor: str = "整理者", *,
+                        feedback_source: dict | None = None, fingerprint: str = "") -> str:
+        if feedback_source is not None:
+            self._require_user(actor, "本人提交反馈候选")
+            if not fingerprint:
+                raise ValueError("反馈候选缺少重复提交标识")
         proposal_id = _id("T")
         candidate = replace(candidate, status="模型推断",
                             confidence="中" if candidate.confidence == "高" else candidate.confidence)
         candidate.validate()
         created = timestamp()
         with self._write():
+            if feedback_source is not None:
+                duplicate = self.db.execute(
+                    "SELECT proposal_id FROM feedback_sources WHERE fingerprint=?", (fingerprint,),
+                ).fetchone()
+                if duplicate:
+                    return duplicate[0]
             revision = self._revision(target_entry_id) if target_entry_id else 0
             if target_entry_id and self.get_entry(target_entry_id) is None:
                 raise ValueError("目标画像条目不存在")
@@ -260,6 +288,11 @@ class Storage:
                 material_kind=candidate.material_kind, one_off=candidate.one_off, target_revision=revision,
             )
             self._insert("proposals", row)
+            if feedback_source is not None:
+                self.db.execute(
+                    "INSERT INTO feedback_sources(proposal_id, fingerprint, context_json) VALUES (?, ?, ?)",
+                    (proposal_id, fingerprint, json.dumps(feedback_source, ensure_ascii=False)),
+                )
             self._event(f"proposal:{proposal_id}", "proposal_created", actor, "候选条目，等待逐条复核")
         return proposal_id
 
@@ -315,11 +348,51 @@ class Storage:
                 self._insert("entries", entry)
             self._event(entry_id, "proposal_approved", actor, reason, old, entry)
             self.db.execute(
+                "UPDATE feedback_sources SET approval_event_id=? WHERE proposal_id=?",
+                (self._revision(entry_id), proposal_id),
+            )
+            self.db.execute(
                 "UPDATE proposals SET review_status='已批准', decided_at=?, target_entry_id=? WHERE id=?",
                 (now, entry_id, proposal_id),
             )
             self._event(f"proposal:{proposal_id}", "proposal_approved", actor, reason)
         return entry_id
+
+    def feedback_source(self, proposal_id: str) -> dict | None:
+        row = self.db.execute(
+            "SELECT context_json FROM feedback_sources WHERE proposal_id=?", (proposal_id,),
+        ).fetchone()
+        return json.loads(row[0]) if row else None
+
+    def undo_feedback_approval(self, proposal_id: str, actor: str, reason: str) -> None:
+        """Restore the preceding entry only if no later edit would be lost."""
+        self._require_user(actor, reason)
+        with self._write():
+            proposal = self.get_proposal(proposal_id)
+            source = self.db.execute(
+                "SELECT approval_event_id FROM feedback_sources WHERE proposal_id=?", (proposal_id,),
+            ).fetchone()
+            if proposal is None or proposal.review_status != "已批准" or not source or not source[0]:
+                raise ValueError("请选择已批准的追问反馈提议")
+            event_id = source[0]
+            entry_id = proposal.target_entry_id
+            if self._revision(entry_id) != event_id:
+                raise ValueError("画像后来已有变更，请核对后另建更正提议，不能直接撤销")
+            event = self.db.execute("SELECT * FROM history WHERE event_id=?", (event_id,)).fetchone()
+            current = self.get_entry(entry_id)
+            if current is None or event is None:
+                raise ValueError("原批准记录或画像已不存在")
+            previous = Entry(**json.loads(event["before_json"])) if event["before_json"] else None
+            if previous:
+                self._update("entries", previous)
+            else:
+                self.db.execute("DELETE FROM entries WHERE id=?", (entry_id,))
+            self._event(entry_id, "feedback_approval_undone", actor, reason, current, previous)
+            self.db.execute(
+                "UPDATE proposals SET review_status='已撤销', decided_at=? WHERE id=?",
+                (timestamp(), proposal_id),
+            )
+            self._event(f"proposal:{proposal_id}", "feedback_approval_undone", actor, reason)
 
     def reject_proposal(self, proposal_id: str, actor: str, reason: str) -> None:
         self._require_user(actor, reason)
@@ -331,8 +404,15 @@ class Storage:
 
     def delete_proposal(self, proposal_id: str, actor: str) -> None:
         with self._write():
-            if self.get_proposal(proposal_id) is None:
+            proposal = self.get_proposal(proposal_id)
+            if proposal is None:
                 raise KeyError(proposal_id)
+            # Undoing an addition removes the current entry but keeps audit
+            # snapshots. Explicit deletion must also purge those orphan copies.
+            if (proposal.review_status == "已撤销"
+                    and self.feedback_source(proposal_id) is not None
+                    and self.get_entry(proposal.target_entry_id) is None):
+                self._delete_entry_data(proposal.target_entry_id, actor)
             self.db.execute("DELETE FROM proposals WHERE id=?", (proposal_id,))
             self.db.execute("DELETE FROM history WHERE entry_id=?", (f"proposal:{proposal_id}",))
             self._event(f"proposal:{proposal_id}", "proposal_deleted", actor, "本人请求删除")

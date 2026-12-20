@@ -1,0 +1,60 @@
+{
+  "mode": "offline_developer_diagnosis",
+  "independent_human_ratings": 0,
+  "network_requests": 0,
+  "source_report_sha256": "7a14f71c985d2c5f634a8509f5e3d6745e14ba513ea89223107ff32eb5b96508",
+  "specific_guard_diagnostics": [
+    {
+      "id": "C02",
+      "arm": "selected",
+      "failures": [
+        {
+          "segment": 0,
+          "field": "text",
+          "code": "VALIDATION_INVALID",
+          "message": "具体事实无法支持：存在依据中没有的数字、时间、金额或日期",
+          "unmatched_details": [
+            "一点"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "arm": "selected",
+      "failures": [
+        {
+          "segment": 1,
+          "field": "uncertainty",
+          "code": "VALIDATION_INVALID",
+          "message": "具体事实无法支持：存在依据中没有的数字、时间、金额或日期",
+          "unmatched_details": [
+            "一次"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "arm": "retrieved",
+      "failures": [
+        {
+          "segment": 2,
+          "field": "text",
+          "code": "VALIDATION_INVALID",
+          "message": "具体事实无法支持：存在依据中没有的数字、时间、金额或日期",
+          "unmatched_details": [
+            "一次"
+          ]
+        }
+      ]
+    }
+  ],
+  "budget_after": {
+    "ledger_count": 30,
+    "conservative_used_cny": "43.460597",
+    "remaining_cny": "56.539403",
+    "overlapping_history_summed": true,
+    "historical_open_requests": 2
+  }
+}

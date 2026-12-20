@@ -1,0 +1,88 @@
+{
+  "format": "relationship-fitting-room-v39-minimal-decision-smoke-freeze-v1",
+  "fresh_development_only": true,
+  "real_profile_or_key_access": false,
+  "formal_holdout": false,
+  "authorization_marker": "V39_MINIMAL_DECISION_SMOKE",
+  "authorized_scope": "one_generation_and_conditional_one_review_for_one_action_attempt",
+  "real_model_calls_executed": 0,
+  "v38_freeze_file_sha256": "7ac9a198dd93a3f98e8814f6a7c7bea548ebbfcc25b2c2629e730e5b633a9b0c",
+  "v38_freeze_internal_sha256": "503cb529918fb598712ef49533f9641324cd7ddd3e2a5cea68059cc0600edc5f",
+  "v38_cases_sha256": "725db158f3326edb20f3951b327c045a1c6dbca52682409bf09cd41fd23c8938",
+  "smoke_case": {
+    "case_id": "V38D01",
+    "actor_id": "synthetic-sutang",
+    "scenario": {
+      "scenario_id": "V38D01",
+      "title": "熄灯后的机械键盘时段",
+      "topic": "V38D01",
+      "resource": "宿舍机械键盘",
+      "requested_effects": [
+        "type_with_audible_keyboard"
+      ],
+      "start_window_minute": 1290,
+      "end_window_minute": 1380,
+      "participant_order": [
+        "synthetic-sutang",
+        "synthetic-guyan"
+      ],
+      "public_brief": "苏棠需要先知道顾言对夜间键盘声音的边界，再决定能否提出模拟试行。"
+    },
+    "smoke_limits": {
+      "max_rounds": 1,
+      "max_decisions": 1
+    }
+  },
+  "smoke_case_sha256": "1f94a63c9b6e43628d4a44783052b2d174027002c33b7cd3e484c902124cb6af",
+  "plan": {
+    "format": "relationship-fitting-room-v39-minimal-decision-smoke-plan-v1",
+    "case_count": 1,
+    "case_id": "V38D01",
+    "actor_id": "synthetic-sutang",
+    "title": "熄灯后的机械键盘时段",
+    "smoke_limits": {
+      "max_rounds": 1,
+      "max_decisions": 1
+    },
+    "planned_max_decisions": 1,
+    "planned_max_generator_calls": 1,
+    "planned_max_reviewer_calls": 1,
+    "max_external_model_calls": 2,
+    "generator": {
+      "provider_id": "v38-autonomous-decision-deepseek-flash-generator",
+      "model_id": "deepseek-flash",
+      "max_calls": 1,
+      "max_output_tokens_per_request": 2400,
+      "conservative_reservation_cny": "0.284088",
+      "run_cap_cny": "0.284088"
+    },
+    "reviewer": {
+      "reviewer_id": "v38-autonomous-decision-deepseek-flash-reviewer",
+      "model_id": "deepseek-flash",
+      "max_calls": 1,
+      "max_output_tokens_per_request": 1536,
+      "conservative_reservation_cny": "0.329184",
+      "run_cap_cny": "0.329184",
+      "only_called_after_candidate_parse": true
+    },
+    "combined_conservative_reservation_cny": "0.613272",
+    "combined_run_cap_cny": "0.613272",
+    "boundary": {
+      "decision_contract_version": "v38-frozen-reused-by-v39-smoke",
+      "smoke_layer_version": "v39",
+      "decision_owner": "current_actor_only",
+      "one_action_opportunity_only": true,
+      "full_case_completion_claimed": false,
+      "generation_private_scope": "current_actor_state_and_already_public_history_only",
+      "terms_scope": "simulation_only",
+      "same_flash_model_two_call_review": true,
+      "review_model_independence": false,
+      "v33_external_model_calls_is_host_shadow": true,
+      "automatic_model_review_is_not_human_or_independent_validation": true
+    }
+  },
+  "source_hashes": {
+    "原型/实验/关系试衣间/v39/run_decision_smoke.py": "dcc71bb92aac274885b19d3894b43ac751443ca3f639ffd51f70d0a43490c5c4"
+  },
+  "freeze_sha256": "b5edaf45e2751156b33fdccdb0b8c70715393cdc3ccda70b3485ba7a973b9e4b"
+}

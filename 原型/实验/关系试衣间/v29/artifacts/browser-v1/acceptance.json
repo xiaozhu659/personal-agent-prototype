@@ -1,0 +1,93 @@
+{
+  "schema": "relationship-fitting-room-v29-browser-acceptance-v1",
+  "browser": "Google Chrome headless via DevTools Protocol",
+  "checks": {
+    "initial_empty_workspace": true,
+    "root": {
+      "rowCount": 20,
+      "groupCount": 12,
+      "dialogueCount": 7,
+      "hostCount": 13,
+      "timesComplete": true,
+      "branchButtons": 11,
+      "savedItems": 1,
+      "runKind": "根模拟"
+    },
+    "desktop_1440_root_layout": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedControls": [],
+      "outOfBoundsEvents": [],
+      "visibleControls": 19,
+      "visibleEvents": 20
+    },
+    "owner_details": {
+      "count": 20,
+      "hasContract": true,
+      "hasPrivateReason": true
+    },
+    "replay_started": {
+      "progress": "1 / 20 · 第1天 09:00",
+      "currentTime": "第1天 09:00",
+      "label": "停止重演"
+    },
+    "replay_stopped": true,
+    "branch": {
+      "rowCount": 21,
+      "compare": "\n      \n        20 → 21\n        行动 · 有变化\n      \n      \n        2 → 0\n        开放事项 · 有变化\n      \n      \n        0 → 1\n        模拟安排 · 有变化\n      ",
+      "savedItems": 2,
+      "hasBackParent": true,
+      "branchButtons": 0
+    },
+    "root_preserved_after_branch": true,
+    "reload_restored": {
+      "savedItems": 2,
+      "rowCount": 21,
+      "runKind": "重新推演分支"
+    },
+    "viewports": {
+      "narrow_500": {
+        "viewport": {
+          "width": 500,
+          "height": 920
+        },
+        "documentWidth": 500,
+        "bodyWidth": 500,
+        "horizontalOverflow": false,
+        "clippedControls": [],
+        "outOfBoundsEvents": [],
+        "visibleControls": 10,
+        "visibleEvents": 21
+      },
+      "mobile_390": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "horizontalOverflow": false,
+        "clippedControls": [],
+        "outOfBoundsEvents": [],
+        "visibleControls": 10,
+        "visibleEvents": 21
+      }
+    },
+    "runtime_failures": [],
+    "ok": true,
+    "completed_at": "2026-12-19T13:28:09+00:00",
+    "base_url": "http://127.0.0.1:8790"
+  },
+  "screenshots": [
+    "branch-desktop-1440x1000.png",
+    "root-desktop-1440x1000.png",
+    "root-desktop-full.png",
+    "workspace-mobile_390.png",
+    "workspace-narrow_500.png"
+  ]
+}

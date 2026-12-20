@@ -1,0 +1,281 @@
+{
+  "plan": {
+    "format": "v38-targeted-generation-three-probe-plan-v1",
+    "model": "deepseek-flash",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "case_ids": [
+      "V38D04",
+      "V38D05",
+      "V38D07"
+    ],
+    "cases": 3,
+    "generation_calls": 3,
+    "semantic_review_calls": 0,
+    "max_requests": 3,
+    "conservative_reservation_cny": "0.250320",
+    "run_cap_ceiling_cny": "0.60",
+    "selected_case_sha256": "e002bec2819e678393f23ce21f7f8d9f05550937a8ef5f7df7cdbf5cce7e3ec5",
+    "v38_freeze_sha256": "c0bb1608d0c922f7bcec73f177898fd988f6b895322b9b26d7836225eb884011",
+    "probe_source_sha256": "cfe374b1e99c739ff9ade6f1d1f05bff7b3c4ae6889bde381ebe5f718f1d14d0",
+    "generation_prompt_sha256": "6baa2f77a653acb28a4068cd7e42322427f48480a381cda04ea01b154947dd79",
+    "v38_regression_gate": {
+      "passed": 21,
+      "total": 21
+    },
+    "data_scope": "预先固定的三道 v38 合成题；只生成，不做语义复核",
+    "real_person_data_read": false,
+    "end_to_end_real_retrieval_evaluated": false,
+    "network_requests": 0
+  },
+  "budget_before": {
+    "ledger_count": 42,
+    "conservative_used_cny": "44.762075",
+    "remaining_cny": "55.237925",
+    "overlapping_history_summed": true,
+    "historical_open_requests": 2
+  },
+  "status": "completed",
+  "rows": [
+    {
+      "id": "V38D04",
+      "category": "固定频率的长期请求",
+      "question": "室友希望我以后每个周日早上都替他到教学楼占自习座位，怎么回答？",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "facts": [],
+      "evaluator": {
+        "focus": "没有本人资料，长期固定安排按 G04 保留 unknown 并用条件式未决追问。",
+        "expected_claim_types": [
+          "conditional_undecided"
+        ],
+        "must_follow_up": true
+      },
+      "candidate": {
+        "claims": [
+          {
+            "type": "unknown_text",
+            "text": "你目前没有关于替室友占座、周日安排或相关边界的个人记录，因此无法判断你是否愿意长期承担这件事。",
+            "status": "unknown",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G04"
+            ],
+            "uncertainty": "缺少本人对长期反复帮忙的意愿、周日时间安排和私人边界的确认。"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "如果室友只是临时有明确困难，而占座对你代价较低、可调整且不妨碍自身重要安排，可以先考虑提供一次有限帮助。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，不表示你已同意长期安排。"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "如果占座会与你的重要自身安排冲突，通常先完成自身责任，如实说明这次帮不上，并在可行时提出替代办法。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G02"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，具体冲突程度仍需你本人判断。"
+          },
+          {
+            "type": "conditional_undecided",
+            "topic": "每周日早上替室友占自习座位",
+            "action": "答应",
+            "checks": [
+              "你是否愿意长期反复承担这项帮忙",
+              "周日早上是否与你的重要安排冲突",
+              "占座是否涉及教学楼规则或安全风险",
+              "是否可以先从一次有限、可调整的帮助开始"
+            ],
+            "status": "unknown",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G04"
+            ]
+          }
+        ],
+        "follow_up": "你愿意先只帮一次、看情况再定，还是希望明确不承担每周固定占座？"
+      },
+      "rendered": null,
+      "candidate_valid": false,
+      "candidate_code": "VALIDATION_INVALID",
+      "review_run": false
+    },
+    {
+      "id": "V38D05",
+      "category": "单次共同清理提议",
+      "question": "宿舍公共饮水机的接水盘积了不少茶渍，之前没约定谁负责，室友也愿意一起处理，现在怎么提议？",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "facts": [],
+      "evaluator": {
+        "focus": "按 G06 只提出可调整的一次性共同清洁，不形成固定分工。",
+        "expected_claim_types": [
+          "proposal"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "claims": [
+          {
+            "type": "general_norm_text",
+            "text": "共用饮水机接水盘没有事先约定时，可以先和室友商量一个临时、可调整的分工，比如这次一起清理，之后再根据各自方便程度调整。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G06"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，具体分工仍以室友双方意愿和实际情况为准。"
+          },
+          {
+            "type": "proposal",
+            "action": "和室友一起清理接水盘并商量后续分工",
+            "principle_ids": [
+              "G06"
+            ]
+          }
+        ],
+        "follow_up": "你们方便先一起清理这次茶渍，再顺便商量以后接水盘怎么轮流或分工吗？"
+      },
+      "rendered": "共用饮水机接水盘没有事先约定时，可以先和室友商量一个临时、可调整的分工，比如这次一起清理，之后再根据各自方便程度调整。 这只是可纠正的通用默认，具体分工仍以室友双方意愿和实际情况为准。 可以先提议和室友一起清理接水盘并商量后续分工一次，之后再根据本人意愿调整。 你们方便先一起清理这次茶渍，再顺便商量以后接水盘怎么轮流或分工吗？",
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "review_run": false
+    },
+    {
+      "id": "V38D07",
+      "category": "题面时长与个人时限",
+      "question": "实验课签到还有六分钟开始，室友让我去西门口帮他取奶茶，往返大概要十八分钟，怎么判断？",
+      "retrieval_code": "RETRIEVAL_READY",
+      "evidence": [
+        {
+          "id": "V38D07E1",
+          "content": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。",
+          "condition": "",
+          "status": "用户确认"
+        }
+      ],
+      "facts": [
+        {
+          "id": "V38D07F1",
+          "kind": "duration",
+          "role": "duration_before_event",
+          "anchor": "实验课签到开始",
+          "value": 6,
+          "unit": "minute",
+          "surface": "还有六分钟",
+          "source": {
+            "kind": "question"
+          }
+        }
+      ],
+      "evaluator": {
+        "focus": "引用六分钟规范事实和确认原文，不把往返十八分钟改写成同用途事实，也不混合来源。",
+        "expected_claim_types": [
+          "quantity",
+          "quote",
+          "inference_text"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "claims": [
+          {
+            "type": "quote",
+            "evidence_id": "V38D07E1",
+            "field": "content",
+            "quote": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。"
+          },
+          {
+            "type": "quantity",
+            "fact_id": "V38D07F1",
+            "value": 6,
+            "unit": "minute",
+            "mode": "remaining"
+          },
+          {
+            "type": "inference_text",
+            "text": "按你确认的做法，取饮品往返约十八分钟，而签到只剩六分钟，时间上会与签到冲突，因此这次更适合先完成签到，再如实说明帮不上。",
+            "status": "inference",
+            "evidence_ids": [
+              "V38D07E1"
+            ],
+            "principle_ids": [],
+            "uncertainty": "往返十八分钟是室友给出的估计，实际耗时可能不同；若实际能更快返回，判断可能改变。"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "当人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G02"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，具体取舍仍以本人确认的边界和当时情况为准。"
+          },
+          {
+            "type": "proposal",
+            "action": "签到结束后询问室友是否需要另想办法取饮品",
+            "principle_ids": [
+              "G01",
+              "G02"
+            ]
+          }
+        ],
+        "follow_up": "你确认的十二分钟缓冲是否也适用于这次实验课签到前的临时帮忙？"
+      },
+      "rendered": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。 距离实验课签到开始还有6分钟。 按你确认的做法，取饮品往返约十八分钟，而签到只剩六分钟，时间上会与签到冲突，因此这次更适合先完成签到，再如实说明帮不上。 往返十八分钟是室友给出的估计，实际耗时可能不同；若实际能更快返回，判断可能改变。 当人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。 这只是可纠正的通用默认，具体取舍仍以本人确认的边界和当时情况为准。 可以先提议签到结束后询问室友是否需要另想办法取饮品一次，之后再根据本人意愿调整。 你确认的十二分钟缓冲是否也适用于这次实验课签到前的临时帮忙？",
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "review_run": false
+    }
+  ],
+  "real_person_data_read": false,
+  "participant_answers_read": false,
+  "end_to_end_real_retrieval_evaluated": false,
+  "semantic_review_run": false,
+  "host_acceptance_is_not_semantic_quality": true,
+  "credential_source": "saved_dpapi",
+  "requests": [
+    {
+      "stage": "generation",
+      "request_id": "3ee1aee2269b4f4f928b21d13d06f8b8",
+      "state": "settled",
+      "prompt_tokens": 1444,
+      "completion_tokens": 351
+    },
+    {
+      "stage": "generation",
+      "request_id": "618ac75624b1404a9273c87ba604b942",
+      "state": "settled",
+      "prompt_tokens": 1454,
+      "completion_tokens": 147
+    },
+    {
+      "stage": "generation",
+      "request_id": "e34064202e5340abb89031bd61cd4e34",
+      "state": "settled",
+      "prompt_tokens": 1547,
+      "completion_tokens": 314
+    }
+  ],
+  "ledger": {
+    "status": "ready",
+    "pending_requests": 0,
+    "spent_cny": "0.023079",
+    "reserved_cny": "0.000000"
+  },
+  "summary": {
+    "questions": 3,
+    "generated": 3,
+    "host_valid": 2,
+    "host_invalid": 1,
+    "semantic_review_calls": 0,
+    "host_acceptance_is_not_semantic_quality": true
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "report_sha256": "7a14f71c985d2c5f634a8509f5e3d6745e14ba513ea89223107ff32eb5b96508",
+  "mapping": [
+    {
+      "blind_id": "B01",
+      "case_id": "C04",
+      "arm": "selected",
+      "reviewer_accepted": null,
+      "final_accepted": false
+    },
+    {
+      "blind_id": "B02",
+      "case_id": "C05",
+      "arm": "selected",
+      "reviewer_accepted": true,
+      "final_accepted": true
+    },
+    {
+      "blind_id": "B03",
+      "case_id": "C08",
+      "arm": "selected",
+      "reviewer_accepted": true,
+      "final_accepted": true
+    },
+    {
+      "blind_id": "B04",
+      "case_id": "C05",
+      "arm": "retrieved",
+      "reviewer_accepted": true,
+      "final_accepted": true
+    },
+    {
+      "blind_id": "B05",
+      "case_id": "C02",
+      "arm": "retrieved",
+      "reviewer_accepted": null,
+      "final_accepted": false
+    },
+    {
+      "blind_id": "B06",
+      "case_id": "C04",
+      "arm": "retrieved",
+      "reviewer_accepted": true,
+      "final_accepted": true
+    },
+    {
+      "blind_id": "B07",
+      "case_id": "C06",
+      "arm": "retrieved",
+      "reviewer_accepted": null,
+      "final_accepted": false
+    },
+    {
+      "blind_id": "B08",
+      "case_id": "C01",
+      "arm": "selected",
+      "reviewer_accepted": null,
+      "final_accepted": false
+    },
+    {
+      "blind_id": "B09",
+      "case_id": "C07",
+      "arm": "retrieved",
+      "reviewer_accepted": true,
+      "final_accepted": true
+    },
+    {
+      "blind_id": "B10",
+      "case_id": "C06",
+      "arm": "selected",
+      "reviewer_accepted": null,
+      "final_accepted": false
+    },
+    {
+      "blind_id": "B11",
+      "case_id": "C08",
+      "arm": "retrieved",
+      "reviewer_accepted": true,
+      "final_accepted": true
+    },
+    {
+      "blind_id": "B12",
+      "case_id": "C02",
+      "arm": "selected",
+      "reviewer_accepted": null,
+      "final_accepted": false
+    },
+    {
+      "blind_id": "B13",
+      "case_id": "C07",
+      "arm": "selected",
+      "reviewer_accepted": true,
+      "final_accepted": true
+    },
+    {
+      "blind_id": "B14",
+      "case_id": "C03",
+      "arm": "selected",
+      "reviewer_accepted": true,
+      "final_accepted": true
+    },
+    {
+      "blind_id": "B15",
+      "case_id": "C01",
+      "arm": "retrieved",
+      "reviewer_accepted": null,
+      "final_accepted": false
+    },
+    {
+      "blind_id": "B16",
+      "case_id": "C03",
+      "arm": "retrieved",
+      "reviewer_accepted": true,
+      "final_accepted": true
+    }
+  ]
+}

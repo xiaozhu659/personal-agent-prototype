@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>关系试衣间 v14</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><i data-lucide="route"></i></span>
+      <div>
+        <strong>关系试衣间</strong>
+        <small>本机演练 · v14</small>
+      </div>
+    </div>
+
+    <div class="actor-bar">
+      <span class="actor-label">当前视角</span>
+      <div id="role-switch" class="role-switch" role="tablist" aria-label="当前参与角色"></div>
+    </div>
+
+    <div class="top-status">
+      <span class="room-chip" title="当前活动房间">
+        <i data-lucide="database"></i>
+        <span id="room-short">活动房间</span>
+      </span>
+      <span id="lifecycle-badge" class="lifecycle-badge">连接中</span>
+    </div>
+  </header>
+
+  <div class="boundary-bar">
+    <span><i data-lucide="flask-conical"></i>许、陆合成演练</span>
+    <span><i data-lucide="save"></i>v13 持久化后端</span>
+    <span><i data-lucide="zap-off"></i>外部模型调用 0</span>
+  </div>
+
+  <div class="app-shell">
+    <aside class="rail">
+      <section class="actor-summary">
+        <div id="actor-avatar" class="actor-avatar">许</div>
+        <div>
+          <p class="eyebrow">当前角色</p>
+          <h1 id="actor-name">载入中</h1>
+          <p id="actor-scope">只显示该角色的私人待办</p>
+        </div>
+      </section>
+
+      <nav aria-label="演练进度">
+        <p class="rail-label">演练进度</p>
+        <ol id="steps" class="steps"></ol>
+      </nav>
+
+      <section class="lifecycle-summary" aria-labelledby="lifecycle-heading">
+        <div class="rail-section-head">
+          <p id="lifecycle-heading" class="rail-label">生命周期</p>
+          <span id="lifecycle-state">读取中</span>
+        </div>
+        <p id="lifecycle-description"></p>
+        <div id="lifecycle-votes" class="vote-list"></div>
+      </section>
+
+      <section class="room-summary" aria-labelledby="room-heading">
+        <p id="room-heading" class="rail-label">活动房间</p>
+        <code id="room-id">读取中</code>
+        <p id="room-origin"></p>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <section class="stage-band" aria-labelledby="stage-title">
+        <div class="stage-copy">
+          <p id="stage-kicker" class="eyebrow">演练状态</p>
+          <h2 id="stage-title">正在载入</h2>
+          <p id="stage-description"></p>
+        </div>
+        <dl class="metrics" aria-label="当前房间摘要">
+          <div><dt>事件</dt><dd id="metric-events">0</dd></div>
+          <div><dt>过程轮次</dt><dd id="metric-rounds">0</dd></div>
+          <div><dt>确认规则</dt><dd id="metric-rules">0/0</dd></div>
+          <div><dt>开放事项</dt><dd id="metric-open">0</dd></div>
+        </dl>
+      </section>
+
+      <section id="action-panel" class="action-band" aria-live="polite"></section>
+
+      <section class="mode-bar" aria-label="查看方式">
+        <div id="view-mode" class="segmented" role="tablist" aria-label="查看层级">
+          <button class="segment active" type="button" role="tab" aria-selected="true" data-mode="experience">
+            <i data-lucide="eye"></i><span>简明体验</span>
+          </button>
+          <button class="segment" type="button" role="tab" aria-selected="false" data-mode="owner">
+            <i data-lucide="file-search"></i><span>负责人详情</span>
+          </button>
+        </div>
+        <p id="mode-note"></p>
+      </section>
+
+      <nav id="content-tabs" class="tabs" role="tablist" aria-label="内容"></nav>
+      <section id="tab-content" class="tab-content" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <dialog id="pause-dialog" class="dialog">
+    <form id="pause-form" class="dialog-form">
+      <div class="dialog-head">
+        <div><p class="eyebrow">暂停演练</p><h3>暂时停止业务动作</h3></div>
+        <button class="icon-button" type="button" data-close-dialog="pause-dialog" aria-label="关闭"><i data-lucide="x"></i></button>
+      </div>
+      <label>暂停原因<textarea id="pause-reason" rows="3" maxlength="500" placeholder="可选"></textarea></label>
+      <p class="dialog-note">双方分别同意恢复后，才会回到暂停前的阶段。</p>
+      <div class="dialog-actions">
+        <button class="button quiet-dark" type="button" data-close-dialog="pause-dialog">取消</button>
+        <button class="button primary" type="submit"><i data-lucide="pause"></i>确认暂停</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="exit-dialog" class="dialog">
+    <form id="exit-form" class="dialog-form">
+      <div class="dialog-head">
+        <div><p class="eyebrow">退出演练</p><h3>停止本次房间的后续操作</h3></div>
+        <button class="icon-button" type="button" data-close-dialog="exit-dialog" aria-label="关闭"><i data-lucide="x"></i></button>
+      </div>
+      <label>退出原因<textarea id="exit-reason" rows="3" maxlength="500" required></textarea></label>
+      <p class="dialog-note">历史会保留；退出后不能再推进事件或确认规则。</p>
+      <div class="dialog-actions">
+        <button class="button quiet-dark" type="button" data-close-dialog="exit-dialog">取消</button>
+        <button class="button danger" type="submit"><i data-lucide="log-out"></i>确认退出</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="edit-dialog" class="dialog">
+    <form id="edit-rule-form" class="dialog-form">
+      <div class="dialog-head">
+        <div><p class="eyebrow">修改规则</p><h3>保存为一个新版本</h3></div>
+        <button class="icon-button" type="button" data-close-dialog="edit-dialog" aria-label="关闭"><i data-lucide="x"></i></button>
+      </div>
+      <input id="edit-rule-id" type="hidden">
+      <label>标题<input id="edit-rule-title" maxlength="120" required></label>
+      <label>规则正文<textarea id="edit-rule-text" rows="6" maxlength="1000" required></textarea></label>
+      <label>修改说明<input id="edit-rule-rationale" maxlength="500"></label>
+      <p class="dialog-note">新版本会清空双方之前的批准。</p>
+      <div class="dialog-actions">
+        <button class="button quiet-dark" type="button" data-close-dialog="edit-dialog">取消</button>
+        <button class="button primary" type="submit"><i data-lucide="save"></i>保存新版本</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="dialog">
+    <form id="confirm-form" class="dialog-form">
+      <div class="dialog-head">
+        <div><p id="confirm-eyebrow" class="eyebrow">确认操作</p><h3 id="confirm-title"></h3></div>
+        <button class="icon-button" type="button" data-close-dialog="confirm-dialog" aria-label="关闭"><i data-lucide="x"></i></button>
+      </div>
+      <p id="confirm-description" class="confirm-copy"></p>
+      <div class="dialog-actions">
+        <button class="button quiet-dark" type="button" data-close-dialog="confirm-dialog">取消</button>
+        <button id="confirm-submit" class="button primary" type="submit"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/vendor/lucide.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>

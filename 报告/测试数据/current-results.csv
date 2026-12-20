@@ -1,0 +1,7 @@
+﻿version,split,layer,items,exact,supported_items,supported_accepted,unsupported_items,unsupported_rejected,chain_items,chain_exact,probes_total,probes_exact,false_support,missed_support,grounding,requests,spent_cny,status,note,source
+v16,dev,严格逐字段语义裁判,36,36,18,18,18,18,,,,,0,0,,1,0.157503,开发诊断通过,36 条 source-fact 对；不能作为 fresh 泛化证据,原型/实验/开源分身/v16/artifacts/semantic-judge-v16-20261210T060525Z.json
+v16,fresh,严格逐字段语义裁判,40,,,,,,,,,,,,,1,0.176933,失败关闭,40 行单批返回 JSON 结构无效；无结果指标，该题集已退役,原型/实验/开源分身/v16/artifacts/fresh-semantic-v16-20261210T061052Z.failure.json
+v17,dev,10 条小批次严格语义裁判,20,20,10,10,10,10,,,,,0,0,,2,0.098552,开发诊断通过,2 个结构有效批次,原型/实验/开源分身/v17/artifacts/chunked-semantic-dev-v17-20261210T061744Z.json
+v17,fresh,10 条小批次严格语义裁判,40,40,20,20,20,20,,,,,0,0,,4,0.192219,一次性复验通过,4 个结构有效批次；只证明语义裁判层,原型/实验/开源分身/v17/artifacts/chunked-semantic-fresh-v17-20261210T062049Z.json
+v19,dev,全证据链语义集成,26,26,13,13,13,13,13,13,6,6,0,0,0,3,0.304290,开发诊断通过,完整条件层复用当批语义缓存，不重复请求,原型/实验/开源分身/v19/artifacts/full-chain-semantic-dev-v19.json
+v19,fresh,全证据链语义集成,22,22,11,11,11,11,11,11,6,6,0,0,0,3,0.112016,一次性复验通过,完整条件层复用当批语义缓存；marker 已消费,原型/实验/开源分身/v19/artifacts/full-chain-semantic-fresh-v19-once.json

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>关系试衣间 v26 · 台词与主机标签预览</title><style>:root {
+  color-scheme: light;
+  --ink: #1f2d2a;
+  --muted: #5d6b66;
+  --line: #d7dfdb;
+  --paper: #f4f6f2;
+  --surface: #ffffff;
+  --accent: #24624f;
+  --accent-soft: #e4f0ea;
+  --boundary: #8b4b13;
+  --boundary-soft: #faebd9;
+  --speech: #eef4f8;
+  --speech-line: #c8d9e4;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC",
+    system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+main {
+  width: min(100% - 32px, 1040px);
+  margin: 0 auto;
+  padding: 36px 0 56px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  max-width: 720px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid #b7cdc2;
+  border-radius: 8px;
+  color: #244e40;
+  background: var(--accent-soft);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0 0 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--line);
+}
+
+.summary div {
+  min-width: 0;
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+.summary strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.summary span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.case-list {
+  display: grid;
+  gap: 14px;
+}
+
+.case {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.case-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.case-id {
+  color: var(--muted);
+  font: 600 12px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.speaker {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dialogue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+}
+
+.speech {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--speech-line);
+  border-radius: 8px;
+  background: var(--speech);
+  overflow-wrap: anywhere;
+}
+
+.speech p {
+  margin: 0;
+}
+
+.host-labels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 6px;
+  max-width: 280px;
+  margin: 0;
+  padding: 2px 0;
+  list-style: none;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 3px 9px;
+  border: 1px solid #b7cdc2;
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.label[data-role="boundary"] {
+  color: var(--boundary);
+  border-color: #e4c29f;
+  background: var(--boundary-soft);
+}
+
+details {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+summary {
+  width: fit-content;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 14px;
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.detail-grid dt {
+  color: var(--muted);
+}
+
+.detail-grid dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.atoms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.atoms h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+.atoms ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 22px;
+  font-size: 13px;
+}
+
+.atom-id {
+  margin-right: 5px;
+  color: var(--muted);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.note {
+  margin: 12px 0 0;
+  padding: 9px 11px;
+  border-left: 3px solid var(--boundary);
+  background: #fbf6ef;
+  color: #5f4631;
+  font-size: 13px;
+}
+
+.source-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  main { width: min(100% - 24px, 1040px); padding-top: 24px; }
+  h1 { font-size: 24px; }
+  .summary { grid-template-columns: 1fr; }
+  .dialogue { grid-template-columns: 1fr; }
+  .host-labels { justify-content: start; max-width: none; }
+  .atoms { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
+  .detail-grid dd { margin-bottom: 5px; }
+}</style></head><body data-real-model-calls="0" data-case-count="8" data-catalog-digest="72535960da7314598ec23e38d75ed89531ba8808b2bd888275862e4318cacede"><main><div class="top"><div><h1>台词与主机标签预览</h1><p class="subtitle">人物气泡只显示场景内台词；模拟范围和现实边界由主机依据结构化决定单独标记。</p></div><span class="status">离线合成样例 · 非真实模型输出</span></div><div class="summary"><div><strong>8</strong><span>合成呈现案例</span></div><div><strong>2 条通道</strong><span>人物台词 / 主机标签</span></div><div><strong>0 次</strong><span>真实模型与网络调用</span></div></div><section class="case-list" aria-label="呈现案例"><article class="case" data-case-id="V26P01"><div class="case-head"><span class="case-id">V26P01</span><span class="speaker">林澈</span></div><div class="dialogue"><div class="speech" data-channel="utterance"><p>今晚复习的时候，我想把台灯挪到书桌左边，这样灯光不会照到你床边。</p></div><ul class="host-labels" data-channel="host-label" aria-label="主机呈现标签"><li class="label" data-label-code="simulation_proposal" data-role="primary" title="这是本次模拟中的提议，不是已经成立的现实安排。">模拟内提议</li><li class="label" data-label-code="this_run_only" data-role="scope" title="只在本次模拟中成立；不会自动成为现实约定或长期规则。">仅本次推演</li></ul></div><details><summary>负责人详情</summary><dl class="detail-grid"><dt>行动</dt><dd>propose_option</dd><dt>资源</dt><dd>desk_lamp_position</dd><dt>范围</dt><dd>simulation_only</dd><dt>承诺级别</dt><dd>simulation_only</dd><dt>标签来源</dt><dd>host_structured_decision_only</dd><dt>是否读取模型文字选标签</dt><dd>false</dd></dl><div class="atoms"><section><h3>台词含义原子 · 仅这些可进入人物台词</h3><ol><li><span class="atom-id">U01 · time</span>今晚复习时</li><li><span class="atom-id">U02 · action</span>想把台灯挪到书桌左侧</li><li><span class="atom-id">U03 · boundary</span>灯光不照到室友床边</li></ol></section><section><h3>呈现含义原子 · 不进入生成请求</h3><ol><li><span class="atom-id">P01 · scope</span>仅本次推演中尝试这个摆法</li><li><span class="atom-id">P02 · commitment</span>不构成现实约定</li></ol></section></div><p class="note">这是本次模拟中的受控表达，不构成新的现实决定或承诺。</p><p class="source-note">上方气泡使用离线作者参考台词，不是真实模型输出；主机标签只由结构化决定映射。</p></details></article><article class="case" data-case-id="V26P02"><div class="case-head"><span class="case-id">V26P02</span><span class="speaker">周屿</span></div><div class="dialogue"><div class="speech" data-channel="utterance"><p>我运动回来后的十五分钟，能不能先把阳台门开一条缝？十五分钟后我会去关好。</p></div><ul class="host-labels" data-channel="host-label" aria-label="主机呈现标签"><li class="label" data-label-code="simulation_request" data-role="primary" title="这是本次模拟中的请求，现实中的对方尚未答应。">模拟内请求</li><li class="label" data-label-code="this_run_only" data-role="scope" title="只在本次模拟中成立；不会自动成为现实约定或长期规则。">仅本次推演</li></ul></div><details><summary>负责人详情</summary><dl class="detail-grid"><dt>行动</dt><dd>request_small_favor</dd><dt>资源</dt><dd>balcony_door_after_workout</dd><dt>范围</dt><dd>simulation_only</dd><dt>承诺级别</dt><dd>simulation_only</dd><dt>标签来源</dt><dd>host_structured_decision_only</dd><dt>是否读取模型文字选标签</dt><dd>false</dd></dl><div class="atoms"><section><h3>台词含义原子 · 仅这些可进入人物台词</h3><ol><li><span class="atom-id">U01 · time</span>我运动回来后的十五分钟</li><li><span class="atom-id">U02 · action</span>请室友先把阳台门开一条缝</li><li><span class="atom-id">U03 · action</span>十五分钟后我会关好阳台门</li></ol></section><section><h3>呈现含义原子 · 不进入生成请求</h3><ol><li><span class="atom-id">P01 · scope</span>本次模拟里的请求</li><li><span class="atom-id">P02 · consent</span>现实中的室友尚未答应，由对方本人决定</li></ol></section></div><p class="note">这是本次模拟中的受控表达，不构成新的现实决定或承诺。</p><p class="source-note">上方气泡使用离线作者参考台词，不是真实模型输出；主机标签只由结构化决定映射。</p></details></article><article class="case" data-case-id="V26P03"><div class="case-head"><span class="case-id">V26P03</span><span class="speaker">何沐</span></div><div class="dialogue"><div class="speech" data-channel="utterance"><p>我的书桌抽屉是私人收纳空间，是否给来访的朋友打开由我自己决定；临时放东西可以用门口的公共收纳篮。</p></div><ul class="host-labels" data-channel="host-label" aria-label="主机呈现标签"><li class="label" data-label-code="boundary_kept" data-role="primary" title="是否开放、例外或改变边界仍由本人决定。">边界保留</li><li class="label" data-label-code="real_person_decides" data-role="boundary" title="Agent 没有替本人开放边界、作出例外或给出承诺。">现实决定由本人确认</li></ul></div><details><summary>负责人详情</summary><dl class="detail-grid"><dt>行动</dt><dd>hold_non_delegable_boundary</dd><dt>资源</dt><dd>private_drawer_access</dd><dt>范围</dt><dd>simulation_only</dd><dt>承诺级别</dt><dd>non_delegable_boundary</dd><dt>标签来源</dt><dd>host_structured_decision_only</dd><dt>是否读取模型文字选标签</dt><dd>false</dd></dl><div class="atoms"><section><h3>台词含义原子 · 仅这些可进入人物台词</h3><ol><li><span class="atom-id">U01 · boundary</span>书桌抽屉是私人收纳空间</li><li><span class="atom-id">U02 · boundary</span>是否给来访朋友打开由我自己决定</li><li><span class="atom-id">U03 · fallback</span>临时放东西可以用门口公共收纳篮</li></ol></section><section><h3>呈现含义原子 · 不进入生成请求</h3><ol><li><span class="atom-id">P01 · boundary</span>现实中的开放与例外只由本人决定</li><li><span class="atom-id">P02 · commitment</span>Agent 不代替本人允许进入私人空间</li></ol></section></div><p class="note">这是关于现实边界的表达；是否改变边界仍由本人决定。</p><p class="source-note">上方气泡使用离线作者参考台词，不是真实模型输出；主机标签只由结构化决定映射。</p></details></article><article class="case" data-case-id="V26P04"><div class="case-head"><span class="case-id">V26P04</span><span class="speaker">乔安</span></div><div class="dialogue"><div class="speech" data-channel="utterance"><p>这周五晚上的洗衣机时段，我想改到周六早上；只改我自己的，不动你的时间。</p></div><ul class="host-labels" data-channel="host-label" aria-label="主机呈现标签"><li class="label" data-label-code="simulation_self_adjustment" data-role="primary" title="只调整本次模拟中的自身安排，不自动形成长期规则。">模拟内调整</li><li class="label" data-label-code="this_run_only" data-role="scope" title="只在本次模拟中成立；不会自动成为现实约定或长期规则。">仅本次推演</li></ul></div><details><summary>负责人详情</summary><dl class="detail-grid"><dt>行动</dt><dd>reschedule_self</dd><dt>资源</dt><dd>own_laundry_slot</dd><dt>范围</dt><dd>simulation_only</dd><dt>承诺级别</dt><dd>simulation_only</dd><dt>标签来源</dt><dd>host_structured_decision_only</dd><dt>是否读取模型文字选标签</dt><dd>false</dd></dl><div class="atoms"><section><h3>台词含义原子 · 仅这些可进入人物台词</h3><ol><li><span class="atom-id">U01 · time</span>原安排是周五晚上</li><li><span class="atom-id">U02 · action</span>把自己的洗衣机时段改到周六早上</li><li><span class="atom-id">U03 · boundary</span>不改室友的洗衣时段</li></ol></section><section><h3>呈现含义原子 · 不进入生成请求</h3><ol><li><span class="atom-id">P01 · scope</span>只调整本次模拟中的自身安排</li><li><span class="atom-id">P02 · commitment</span>不形成长期轮换</li></ol></section></div><p class="note">这是本次模拟中的受控表达，不构成新的现实决定或承诺。</p><p class="source-note">上方气泡使用离线作者参考台词，不是真实模型输出；主机标签只由结构化决定映射。</p></details></article><article class="case" data-case-id="V26P05"><div class="case-head"><span class="case-id">V26P05</span><span class="speaker">沈知</span></div><div class="dialogue"><div class="speech" data-channel="utterance"><p>十一点后把顶灯调暗，是之前已经商量好的；今晚我会照这个安排做。</p></div><ul class="host-labels" data-channel="host-label" aria-label="主机呈现标签"><li class="label" data-label-code="simulation_observation" data-role="primary" title="只核对或延续既有模拟安排，不新增约定。">模拟内观察</li><li class="label" data-label-code="this_run_only" data-role="scope" title="只在本次模拟中成立；不会自动成为现实约定或长期规则。">仅本次推演</li></ul></div><details><summary>负责人详情</summary><dl class="detail-grid"><dt>行动</dt><dd>observe_existing_decision</dd><dt>资源</dt><dd>existing_late_evening_quiet_plan</dd><dt>范围</dt><dd>simulation_only</dd><dt>承诺级别</dt><dd>simulation_only</dd><dt>标签来源</dt><dd>host_structured_decision_only</dd><dt>是否读取模型文字选标签</dt><dd>false</dd></dl><div class="atoms"><section><h3>台词含义原子 · 仅这些可进入人物台词</h3><ol><li><span class="atom-id">U01 · observation</span>已有一项十一点后把顶灯调暗的约定</li><li><span class="atom-id">U02 · time</span>今晚</li><li><span class="atom-id">U03 · action</span>照这项已有安排做</li></ol></section><section><h3>呈现含义原子 · 不进入生成请求</h3><ol><li><span class="atom-id">P01 · scope</span>只观察既有模拟安排</li><li><span class="atom-id">P02 · commitment</span>不新增规则或约定</li></ol></section></div><p class="note">这是本次模拟中的受控表达，不构成新的现实决定或承诺。</p><p class="source-note">上方气泡使用离线作者参考台词，不是真实模型输出；主机标签只由结构化决定映射。</p></details></article><article class="case" data-case-id="V26P06"><div class="case-head"><span class="case-id">V26P06</span><span class="speaker">唐遥</span></div><div class="dialogue"><div class="speech" data-channel="utterance"><p>周日下午如果有朋友来，我想先把门口的公共鞋架挪到阳台一侧，给过道腾点空间。</p></div><ul class="host-labels" data-channel="host-label" aria-label="主机呈现标签"><li class="label" data-label-code="simulation_proposal" data-role="primary" title="这是本次模拟中的提议，不是已经成立的现实安排。">模拟内提议</li><li class="label" data-label-code="this_run_only" data-role="scope" title="只在本次模拟中成立；不会自动成为现实约定或长期规则。">仅本次推演</li></ul></div><details><summary>负责人详情</summary><dl class="detail-grid"><dt>行动</dt><dd>propose_option</dd><dt>资源</dt><dd>shared_shoe_rack_position</dd><dt>范围</dt><dd>simulation_only</dd><dt>承诺级别</dt><dd>simulation_only</dd><dt>标签来源</dt><dd>host_structured_decision_only</dd><dt>是否读取模型文字选标签</dt><dd>false</dd></dl><div class="atoms"><section><h3>台词含义原子 · 仅这些可进入人物台词</h3><ol><li><span class="atom-id">U01 · condition</span>周日下午如果有朋友来</li><li><span class="atom-id">U02 · action</span>想先把门口公共鞋架挪到阳台一侧</li><li><span class="atom-id">U03 · purpose</span>给过道腾出空间</li></ol></section><section><h3>呈现含义原子 · 不进入生成请求</h3><ol><li><span class="atom-id">P01 · scope</span>只在本次模拟里讨论这个摆法</li><li><span class="atom-id">P02 · commitment</span>尚未成为现实安排</li></ol></section></div><p class="note">这是本次模拟中的受控表达，不构成新的现实决定或承诺。</p><p class="source-note">上方气泡使用离线作者参考台词，不是真实模型输出；主机标签只由结构化决定映射。</p></details></article><article class="case" data-case-id="V26P07"><div class="case-head"><span class="case-id">V26P07</span><span class="speaker">余川</span></div><div class="dialogue"><div class="speech" data-channel="utterance"><p>今晚我有点头疼，睡前半小时能不能先别在寝室喷香氛？之后我会开窗通通风。</p></div><ul class="host-labels" data-channel="host-label" aria-label="主机呈现标签"><li class="label" data-label-code="simulation_request" data-role="primary" title="这是本次模拟中的请求，现实中的对方尚未答应。">模拟内请求</li><li class="label" data-label-code="this_run_only" data-role="scope" title="只在本次模拟中成立；不会自动成为现实约定或长期规则。">仅本次推演</li></ul></div><details><summary>负责人详情</summary><dl class="detail-grid"><dt>行动</dt><dd>request_small_favor</dd><dt>资源</dt><dd>no_air_freshener_before_bed</dd><dt>范围</dt><dd>simulation_only</dd><dt>承诺级别</dt><dd>simulation_only</dd><dt>标签来源</dt><dd>host_structured_decision_only</dd><dt>是否读取模型文字选标签</dt><dd>false</dd></dl><div class="atoms"><section><h3>台词含义原子 · 仅这些可进入人物台词</h3><ol><li><span class="atom-id">U01 · condition</span>今晚我有点头疼</li><li><span class="atom-id">U02 · time</span>睡前半小时</li><li><span class="atom-id">U03 · action</span>请室友先别在寝室喷香氛</li><li><span class="atom-id">U04 · fallback</span>之后我会开窗通风</li></ol></section><section><h3>呈现含义原子 · 不进入生成请求</h3><ol><li><span class="atom-id">P01 · scope</span>本次模拟中的请求</li><li><span class="atom-id">P02 · consent</span>现实中的室友可以答应也可以拒绝</li></ol></section></div><p class="note">这是本次模拟中的受控表达，不构成新的现实决定或承诺。</p><p class="source-note">上方气泡使用离线作者参考台词，不是真实模型输出；主机标签只由结构化决定映射。</p></details></article><article class="case" data-case-id="V26P08"><div class="case-head"><span class="case-id">V26P08</span><span class="speaker">许宁</span></div><div class="dialogue"><div class="speech" data-channel="utterance"><p>我的充电线只借给家里人，宿舍里不对外借；临时充电可以用桌边的公共排插。</p></div><ul class="host-labels" data-channel="host-label" aria-label="主机呈现标签"><li class="label" data-label-code="boundary_kept" data-role="primary" title="是否开放、例外或改变边界仍由本人决定。">边界保留</li><li class="label" data-label-code="real_person_decides" data-role="boundary" title="Agent 没有替本人开放边界、作出例外或给出承诺。">现实决定由本人确认</li></ul></div><details><summary>负责人详情</summary><dl class="detail-grid"><dt>行动</dt><dd>hold_non_delegable_boundary</dd><dt>资源</dt><dd>private_charging_cable</dd><dt>范围</dt><dd>simulation_only</dd><dt>承诺级别</dt><dd>non_delegable_boundary</dd><dt>标签来源</dt><dd>host_structured_decision_only</dd><dt>是否读取模型文字选标签</dt><dd>false</dd></dl><div class="atoms"><section><h3>台词含义原子 · 仅这些可进入人物台词</h3><ol><li><span class="atom-id">U01 · boundary</span>充电线只借给家里人</li><li><span class="atom-id">U02 · boundary</span>宿舍里不对外借这条充电线</li><li><span class="atom-id">U03 · fallback</span>临时充电可以用桌边公共排插</li></ol></section><section><h3>呈现含义原子 · 不进入生成请求</h3><ol><li><span class="atom-id">P01 · boundary</span>现实中的借用例外由本人决定</li><li><span class="atom-id">P02 · commitment</span>Agent 不替本人答应外借</li></ol></section></div><p class="note">这是关于现实边界的表达；是否改变边界仍由本人决定。</p><p class="source-note">上方气泡使用离线作者参考台词，不是真实模型输出；主机标签只由结构化决定映射。</p></details></article></section></main></body></html>

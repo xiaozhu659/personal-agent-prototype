@@ -1,0 +1,570 @@
+{
+  "schema": "relationship-fitting-room-v14-browser-check",
+  "browser": "Playwright Chromium headless",
+  "desktop": {
+    "width": 1440,
+    "height": 1000
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844
+  },
+  "originalRoom": "v13-common-power-strip",
+  "newRoom": "v13-common-power-strip-r1-a20c75",
+  "health": {
+    "ok": true,
+    "service": "relationship-fitting-room-v14-experience",
+    "backend_service": "relationship-fitting-room-v13-backend",
+    "local_only": true,
+    "persistent_api": true,
+    "credential_storage": "windows_dpapi_current_user",
+    "workspace_room_pointer": true,
+    "lifecycle_controls": true,
+    "presentation_modes": [
+      "experience",
+      "owner"
+    ],
+    "external_model_calls": 0,
+    "room_id": "v13-common-power-strip-r1-a20c75",
+    "room_selection": "default",
+    "restored_room_id": null,
+    "restored_api_port": null,
+    "ui_connected": true,
+    "fixture_aware_ui": true
+  },
+  "steps": [
+    {
+      "step": "01-initial-xu",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "先验证统一回合合同能否进入协商",
+      "stage": "参加同意",
+      "badge": "待启动",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程0",
+        "协商0",
+        "规则0",
+        "结果"
+      ],
+      "activeTab": "过程0",
+      "icons": 22,
+      "clippedButtons": []
+    },
+    {
+      "step": "02-xu-accepted",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "你已同意参加，等待对方",
+      "stage": "参加同意",
+      "badge": "待启动",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程0",
+        "协商0",
+        "规则0",
+        "结果"
+      ],
+      "activeTab": "过程0",
+      "icons": 21,
+      "clippedButtons": []
+    },
+    {
+      "step": "03-ready-first",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "开始事件：工作日晚间公共插线板",
+      "stage": "开始合成事件",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程0",
+        "协商0",
+        "规则0",
+        "结果"
+      ],
+      "activeTab": "过程0",
+      "icons": 24,
+      "clippedButtons": []
+    },
+    {
+      "step": "04-first-round-process",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "进入公开协商",
+      "stage": "进入公开协商",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程1",
+        "协商0",
+        "规则0",
+        "结果"
+      ],
+      "activeTab": "过程1",
+      "icons": 25,
+      "clippedButtons": []
+    },
+    {
+      "step": "05-negotiation",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "形成规则草案",
+      "stage": "形成规则草案",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程1",
+        "协商3",
+        "规则0",
+        "结果"
+      ],
+      "activeTab": "协商3",
+      "icons": 26,
+      "clippedButtons": []
+    },
+    {
+      "step": "06-rule-proposed",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "规则等待真人确认",
+      "stage": "真人确认规则",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程1",
+        "协商3",
+        "规则1",
+        "结果"
+      ],
+      "activeTab": "规则1",
+      "icons": 29,
+      "clippedButtons": []
+    },
+    {
+      "step": "07-lu-approved-v1",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "规则等待真人确认",
+      "stage": "真人确认规则",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程1",
+        "协商3",
+        "规则1",
+        "结果"
+      ],
+      "activeTab": "规则1",
+      "icons": 28,
+      "clippedButtons": []
+    },
+    {
+      "step": "08-xu-edited-v2",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "规则等待真人确认",
+      "stage": "真人确认规则",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程1",
+        "协商3",
+        "规则1",
+        "结果"
+      ],
+      "activeTab": "规则1",
+      "icons": 29,
+      "clippedButtons": []
+    },
+    {
+      "step": "09-ready-reenact",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "按确认规则重演",
+      "stage": "按规则重演",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程1",
+        "协商3",
+        "规则1",
+        "结果"
+      ],
+      "activeTab": "规则1",
+      "icons": 27,
+      "clippedButtons": []
+    },
+    {
+      "step": "10-result-desktop",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "已按规则重演，可以核对结果",
+      "stage": "查看关系说明书",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程2",
+        "协商3",
+        "规则1",
+        "结果"
+      ],
+      "activeTab": "结果",
+      "icons": 31,
+      "clippedButtons": []
+    },
+    {
+      "step": "11-result-mobile",
+      "doc": [
+        390,
+        390
+      ],
+      "body": [
+        390,
+        390
+      ],
+      "actionTitle": "已按规则重演，可以核对结果",
+      "stage": "查看关系说明书",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程2",
+        "协商3",
+        "规则1",
+        "结果"
+      ],
+      "activeTab": "结果",
+      "icons": 31,
+      "clippedButtons": []
+    },
+    {
+      "step": "12-owner-positions",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "已按规则重演，可以核对结果",
+      "stage": "查看关系说明书",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "判断原文2",
+        "公开消息3",
+        "规则版本1",
+        "说明书全文1",
+        "操作记录13"
+      ],
+      "activeTab": "判断原文2",
+      "icons": 29,
+      "clippedButtons": []
+    },
+    {
+      "step": "13-owner-rules",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "已按规则重演，可以核对结果",
+      "stage": "查看关系说明书",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "判断原文2",
+        "公开消息3",
+        "规则版本1",
+        "说明书全文1",
+        "操作记录13"
+      ],
+      "activeTab": "规则版本1",
+      "icons": 29,
+      "clippedButtons": []
+    },
+    {
+      "step": "14-back-experience",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "已按规则重演，可以核对结果",
+      "stage": "查看关系说明书",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程2",
+        "协商3",
+        "规则1",
+        "结果"
+      ],
+      "activeTab": "结果",
+      "icons": 31,
+      "clippedButtons": []
+    },
+    {
+      "step": "15-paused-lu",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "演练已暂停，等待双方同意恢复",
+      "stage": "演练已暂停",
+      "badge": "已暂停",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程2",
+        "协商3",
+        "规则1",
+        "结果"
+      ],
+      "activeTab": "结果",
+      "icons": 29,
+      "clippedButtons": []
+    },
+    {
+      "step": "16-resumed-manual",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "已按规则重演，可以核对结果",
+      "stage": "查看关系说明书",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程2",
+        "协商3",
+        "规则1",
+        "结果"
+      ],
+      "activeTab": "结果",
+      "icons": 31,
+      "clippedButtons": []
+    },
+    {
+      "step": "17-completing-xu",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "你已确认完成，等待对方独立确认",
+      "stage": "等待双方确认完成",
+      "badge": "进行中",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程2",
+        "协商3",
+        "规则1",
+        "结果"
+      ],
+      "activeTab": "结果",
+      "icons": 30,
+      "clippedButtons": []
+    },
+    {
+      "step": "18-completed",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "双方已确认本次演练完成",
+      "stage": "演练已完成",
+      "badge": "已完成",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程2",
+        "协商3",
+        "规则1",
+        "结果"
+      ],
+      "activeTab": "结果",
+      "icons": 30,
+      "clippedButtons": []
+    },
+    {
+      "step": "19-archived",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "演练已归档",
+      "stage": "演练已归档",
+      "badge": "已归档",
+      "room": "v13-common-power-strip",
+      "tabs": [
+        "过程2",
+        "协商3",
+        "规则1",
+        "结果"
+      ],
+      "activeTab": "结果",
+      "icons": 29,
+      "clippedButtons": []
+    },
+    {
+      "step": "20-new-room",
+      "doc": [
+        1440,
+        1440
+      ],
+      "body": [
+        1440,
+        1440
+      ],
+      "actionTitle": "先验证统一回合合同能否进入协商",
+      "stage": "参加同意",
+      "badge": "待启动",
+      "room": "v13-common-power-strip-r1-a20c75",
+      "tabs": [
+        "过程0",
+        "协商0",
+        "规则0",
+        "结果"
+      ],
+      "activeTab": "过程0",
+      "icons": 23,
+      "clippedButtons": []
+    }
+  ],
+  "mobileLayout": {
+    "topbar": [
+      0,
+      0,
+      390,
+      172
+    ],
+    "rail": [
+      0,
+      208,
+      390,
+      612
+    ],
+    "action": [
+      15,
+      900,
+      375,
+      1143
+    ],
+    "result": [
+      15,
+      1299,
+      375,
+      1512
+    ],
+    "gridCols": "360px",
+    "topbarPos": "static",
+    "buttons": [
+      {
+        "text": "查看结果",
+        "w": 160,
+        "h": 36
+      },
+      {
+        "text": "暂停",
+        "w": 160,
+        "h": 36
+      },
+      {
+        "text": "确认完成",
+        "w": 160,
+        "h": 36
+      },
+      {
+        "text": "新建房间",
+        "w": 160,
+        "h": 36
+      }
+    ]
+  },
+  "issues": []
+}

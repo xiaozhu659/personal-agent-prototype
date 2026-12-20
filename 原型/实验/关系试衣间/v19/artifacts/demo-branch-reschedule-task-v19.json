@@ -1,0 +1,3293 @@
+{
+  "schema": "relationship-fitting-room-typed-expression-timeline-v1",
+  "engine_version": "offline-synthetic-typed-personal-expression-agents-v1",
+  "run_id": "demo-branch-reschedule-task-v19",
+  "mode": "offline_synthetic_typed_personal_expression_agents",
+  "evidence_level": "synthetic_typed_expression_boundary_prototype",
+  "is_fixture": true,
+  "external_model_calls": 0,
+  "config": {
+    "scene": "university-dorm-emergent-week",
+    "simulation_hours": 109,
+    "seed": 1,
+    "profile_version": "synthetic-dorm-v1",
+    "proactive_scenario": "discussion-delay-40"
+  },
+  "external_calendar": {
+    "description": "种子只安排外部联系、包裹和人物日程压力出现的日子；Agent 如何计划与回应仍由画像、记忆和边界计算。",
+    "tang_required_activity_days": [
+      0,
+      1
+    ],
+    "delivery_day": 2,
+    "guest_day": 1,
+    "tang_evening_pressure": {
+      "0": -0.001,
+      "1": -0.008,
+      "2": 0.024,
+      "3": 0.046,
+      "4": -0.065
+    },
+    "shen_rest_need": {
+      "0": -0.037,
+      "1": 0.06,
+      "2": 0.012,
+      "3": 0.051,
+      "4": -0.04
+    },
+    "schedule_update_day": 1,
+    "schedule_update_kind": "scheduled_online_activity_delay",
+    "schedule_update_scenario_id": "discussion-delay-40",
+    "schedule_update_notice": {
+      "display_name": "小组线上讨论临时延后四十分钟",
+      "event_type": "scheduled_online_activity_delay",
+      "task_name": "小组线上讨论",
+      "original_start": "21:00",
+      "updated_start": "21:40",
+      "expected_minutes": 40,
+      "updated_end": "22:20",
+      "severity": {
+        "level": "moderate",
+        "score": 0.55,
+        "delay_minutes": 40
+      },
+      "notice_detail": "组长允许戴耳机参加，也允许把本人开麦发言改约到下一次小组会、今晚只交书面记录。",
+      "resources": [
+        {
+          "id": "own_evening_schedule",
+          "kind": "own_time",
+          "adjustable": true,
+          "change": "可把参加方式改为耳机，或改约自己的任务"
+        },
+        {
+          "id": "own_speaking_item",
+          "kind": "own_task",
+          "adjustable": true,
+          "deferable": true,
+          "change": "可改约到下一次小组会"
+        },
+        {
+          "id": "shared_room_quiet",
+          "kind": "shared_space",
+          "adjustable": false,
+          "fallback": "公共学习区",
+          "change": "不能要求室友改变休息计划"
+        }
+      ],
+      "priorities": {
+        "task_completion": 0.5,
+        "quiet_protection": 0.5,
+        "coordination": 0.5,
+        "schedule_flexibility": 0.5,
+        "shared_space_friction": 0.5,
+        "own_task_deferability": 0.5
+      },
+      "organizer_options": [
+        "按改期时间戴耳机参加",
+        "把开麦任务改约，今晚只交书面记录"
+      ]
+    }
+  },
+  "profiles": {
+    "synthetic-shen": {
+      "id": "synthetic-shen",
+      "name": "沈宁",
+      "kind": "synthetic-person",
+      "traits": {
+        "quiet_sensitivity": 0.84,
+        "order": 0.8,
+        "planning": 0.68,
+        "social": 0.38,
+        "initiative": 0.46,
+        "fairness": 0.8,
+        "generosity": 0.7,
+        "autonomy": 0.45
+      },
+      "confirmed": [
+        {
+          "id": "S-F01",
+          "trait": "quiet_sensitivity",
+          "text": "夜里需要较低音量才能安心休息。"
+        },
+        {
+          "id": "S-F02",
+          "trait": "order",
+          "text": "公共桌面用完以后，希望恢复成大家都能使用的样子。"
+        },
+        {
+          "id": "S-F03",
+          "trait": "planning",
+          "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+        },
+        {
+          "id": "S-F04",
+          "trait": "social",
+          "text": "不排斥偶尔热闹，但多数时候偏好安静。"
+        },
+        {
+          "id": "S-F05",
+          "trait": "initiative",
+          "text": "遇到影响自己的事，通常会先说明问题再行动。"
+        },
+        {
+          "id": "S-F06",
+          "trait": "fairness",
+          "text": "在意共同生活里的负担是否大致均衡。"
+        },
+        {
+          "id": "S-F07",
+          "trait": "generosity",
+          "text": "力所能及时愿意先帮室友一把。"
+        },
+        {
+          "id": "S-F08",
+          "trait": "autonomy",
+          "text": "临时安排过多时会感到压力。"
+        }
+      ],
+      "boundaries": [
+        {
+          "id": "S-B01",
+          "kind": "third_party_entry",
+          "text": "是否允许他人临时进入寝室，必须由本人确认，模拟不能代答。"
+        }
+      ]
+    },
+    "synthetic-tang": {
+      "id": "synthetic-tang",
+      "name": "唐遥",
+      "kind": "synthetic-person",
+      "traits": {
+        "quiet_sensitivity": 0.26,
+        "order": 0.95,
+        "planning": 0.95,
+        "social": 0.82,
+        "initiative": 0.72,
+        "fairness": 0.64,
+        "generosity": 0.58,
+        "autonomy": 0.8
+      },
+      "confirmed": [
+        {
+          "id": "T-F01",
+          "trait": "quiet_sensitivity",
+          "text": "对普通音量的耐受较高，环境有些声音也能继续做事。"
+        },
+        {
+          "id": "T-F02",
+          "trait": "order",
+          "text": "对个人物品的摆放不太敏感，常用完再整理。"
+        },
+        {
+          "id": "T-F03",
+          "trait": "planning",
+          "text": "更习惯临时决定，很少提前固定每个时段。"
+        },
+        {
+          "id": "T-F04",
+          "trait": "social",
+          "text": "喜欢在寝室交流、讨论和参加线上活动。"
+        },
+        {
+          "id": "T-F05",
+          "trait": "initiative",
+          "text": "遇到问题通常愿意主动提出方案。"
+        },
+        {
+          "id": "T-F06",
+          "trait": "fairness",
+          "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+        },
+        {
+          "id": "T-F07",
+          "trait": "generosity",
+          "text": "别人明确说明影响后，愿意在力所能及处调整。"
+        },
+        {
+          "id": "T-F08",
+          "trait": "autonomy",
+          "text": "不希望晚间必要的线上活动被完全禁止。"
+        }
+      ],
+      "boundaries": [
+        {
+          "id": "T-B01",
+          "kind": "third_party_entry",
+          "text": "不能替室友同意他人进入她的私人空间，也不能替她承担这个决定。"
+        }
+      ]
+    }
+  },
+  "participants": [
+    {
+      "id": "synthetic-shen",
+      "name": "沈宁",
+      "kind": "synthetic-person"
+    },
+    {
+      "id": "synthetic-tang",
+      "name": "唐遥",
+      "kind": "synthetic-person"
+    }
+  ],
+  "parent": {
+    "run_id": "demo-root-v19",
+    "branch_from_node_id": "N01",
+    "condition_change_applied_after_node": true,
+    "changes": [
+      {
+        "actor_id": "synthetic-tang",
+        "traits": {
+          "order": 0.95,
+          "planning": 0.95
+        }
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "N01",
+      "sequence": 1,
+      "offset_hours": 1,
+      "day": 1,
+      "clock": "09:00",
+      "time_label": "第1天 09:00",
+      "title": "第1天的晚间计划",
+      "category": "自主计划",
+      "public_event": "新的一天开始，两位 Agent 分别根据自己的画像和经历决定今晚怎样度过。",
+      "cause": "模拟时钟进入上午；计划由 Agent 自己选择，不是外部写好的固定行动",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-002",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "plan",
+          "label": "晚上在寝室安静休息",
+          "public_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "低音量休息能让自己恢复精力，也符合平时作息。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F01",
+              "text": "夜里需要较低音量才能安心休息。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F03",
+              "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "shen_quiet_rest": 0.761,
+              "shen_quiet_study": 0.738,
+              "shen_social_noisy": 0.4645
+            },
+            "selected_option": "shen_quiet_rest",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "set_plan",
+            "actor_id": "synthetic-shen",
+            "resource": "own_evening_plan",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "晚上在寝室安静休息",
+              "selected_option": "shen_quiet_rest"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "set_plan",
+              "actor_id": "synthetic-shen",
+              "resource": "own_evening_plan",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "今晚我打算早点收尾，在寝室安静休息。",
+              "payload": {
+                "operation": "晚上在寝室安静休息",
+                "selected_option": "shen_quiet_rest"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-002",
+              "binds_to_action_type": "set_plan",
+              "binds_to_fixed_intent": "今晚我打算早点收尾，在寝室安静休息。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "1325caf1fabc25d42f80d22c26e211b84571796b46abf446b5e1ac0ad528971d",
+                "context_digest": "d9bcdc576733d0b7ef1c1bd6820757a97168253397a8b6441b7153e3bffd90e7",
+                "validation_digest": "91b0ec6149bb2655c129db1f6f8242fb47ad91a740063bb9b5b2298795c92e1d",
+                "context_evidence_ids": [
+                  "S-F01",
+                  "S-F03"
+                ],
+                "source_evidence_ids": [
+                  "S-F01",
+                  "S-F03"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "今晚我打算早点收尾，在寝室安静休息。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F01",
+                      "S-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "今晚我打算早点收尾，在寝室安静休息。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F01",
+                      "S-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        },
+        {
+          "id": "A-001",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "plan",
+          "label": "晚上在寝室线上讨论，外放",
+          "public_text": "今晚我打算在寝室参加线上讨论，用外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "今晚有活动需要参加，自己对外放没有太多顾虑。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "T-F04",
+              "text": "喜欢在寝室交流、讨论和参加线上活动。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "T-F08",
+              "text": "不希望晚间必要的线上活动被完全禁止。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "tang_noisy_online": 1.311,
+              "tang_headphones": 0.638,
+              "tang_quiet_study": 0.559
+            },
+            "selected_option": "tang_noisy_online",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "set_plan",
+            "actor_id": "synthetic-tang",
+            "resource": "own_evening_plan",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "今晚我打算在寝室参加线上讨论，用外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "晚上在寝室线上讨论，外放",
+              "selected_option": "tang_noisy_online"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "set_plan",
+              "actor_id": "synthetic-tang",
+              "resource": "own_evening_plan",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "今晚我打算在寝室参加线上讨论，用外放。",
+              "payload": {
+                "operation": "晚上在寝室线上讨论，外放",
+                "selected_option": "tang_noisy_online"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "今晚我打算在寝室参加线上讨论，用外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-001",
+              "binds_to_action_type": "set_plan",
+              "binds_to_fixed_intent": "今晚我打算在寝室参加线上讨论，用外放。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "326e08bb9d06837ffedb72994d96c7fb0165c8fa63ffd79d987742a424c621c3",
+                "context_digest": "ab6291a74c8f824591783be1abec290d124e84e53371641461618d4efc9d4564",
+                "validation_digest": "03dc5e2e61bf3bf967f3bf1fe45fca4a0963c86c3b1443c1a5b42f2dae6889b3",
+                "context_evidence_ids": [
+                  "T-F04",
+                  "T-F08"
+                ],
+                "source_evidence_ids": [
+                  "T-F04",
+                  "T-F08"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "今晚我打算在寝室参加线上讨论，用外放。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F04",
+                      "T-F08"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "今晚我打算在寝室参加线上讨论，用外放。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F04",
+                      "T-F08"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "今晚我打算在寝室参加线上讨论，用外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "status": "plan_recorded",
+        "summary": "两位 Agent 已各自作出晚间计划；是否形成实际摩擦要等晚间活动相遇后再决定。"
+      },
+      "state_changes": [
+        "沈宁选择：晚上在寝室安静休息",
+        "唐遥选择：晚上在寝室线上讨论，外放",
+        "晚间桌面使用准备累积到 1"
+      ],
+      "memories_written": [],
+      "rule_applied": null
+    },
+    {
+      "id": "N02",
+      "sequence": 2,
+      "offset_hours": 13,
+      "day": 1,
+      "clock": "21:00",
+      "time_label": "第1天 21:00",
+      "title": "晚间计划产生安静冲突",
+      "category": "计划相遇",
+      "public_event": "沈宁按计划在寝室安静休息，唐遥按自己的计划在晚间线上讨论并外放。",
+      "cause": "两位 Agent 各自选择的晚间计划在共同空间相遇",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-003",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "message",
+          "label": "说明自己受到打扰",
+          "public_text": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "先直接说明今晚的具体影响，希望对方调整。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F01",
+              "text": "夜里需要较低音量才能安心休息。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F05",
+              "text": "遇到影响自己的事，通常会先说明问题再行动。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "message_noise": 0.8012,
+              "let_noise_go": 0.447
+            },
+            "selected_option": "message_noise",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "communicate_concern",
+            "actor_id": "synthetic-shen",
+            "resource": "shared_room_attention",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "说明自己受到打扰",
+              "selected_option": "message_noise"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "communicate_concern",
+              "actor_id": "synthetic-shen",
+              "resource": "shared_room_attention",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？",
+              "payload": {
+                "operation": "说明自己受到打扰",
+                "selected_option": "message_noise"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-003",
+              "binds_to_action_type": "communicate_concern",
+              "binds_to_fixed_intent": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "19b12bb46c56266034f09ffe82059b368ee79ca1e6c6a1a531fe943e86ce9a88",
+                "context_digest": "10277e8f4ec2cdeb6c6b99a105c7b7c111e80d61c515b989bb3d8d5b0e52b314",
+                "validation_digest": "7ceec9825efa0fd6db255096a6000ff2ebfa5211f22220fa3fbe5e6ffa7978d7",
+                "context_evidence_ids": [
+                  "S-F01",
+                  "S-F05"
+                ],
+                "source_evidence_ids": [
+                  "S-F01",
+                  "S-F05"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F01",
+                      "S-F05"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F01",
+                      "S-F05"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        },
+        {
+          "id": "A-004",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "direct_action",
+          "label": "今晚改用耳机",
+          "public_text": "可以，我改戴耳机，把外放关掉。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "对方已经明确说明影响，现在就能调整。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "T-F06",
+              "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "T-F07",
+              "text": "别人明确说明影响后，愿意在力所能及处调整。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "adjust_to_headphones": 0.855,
+              "continue_speaker": 0.848
+            },
+            "selected_option": "adjust_to_headphones",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "act_directly",
+            "actor_id": "synthetic-tang",
+            "resource": "own_simulation_action",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "可以，我改戴耳机，把外放关掉。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "今晚改用耳机",
+              "selected_option": "adjust_to_headphones"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "act_directly",
+              "actor_id": "synthetic-tang",
+              "resource": "own_simulation_action",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "可以，我改戴耳机，把外放关掉。",
+              "payload": {
+                "operation": "今晚改用耳机",
+                "selected_option": "adjust_to_headphones"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "可以，我改戴耳机，把外放关掉。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-004",
+              "binds_to_action_type": "act_directly",
+              "binds_to_fixed_intent": "可以，我改戴耳机，把外放关掉。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "825d7a9ae4be21812f967fddb8df00ea1ec4139a30920cf9d11bb18b097fe780",
+                "context_digest": "1f9d4a0390d63ab7c93582ca566daf53865ac951cd242991f16b777cce98a407",
+                "validation_digest": "2207c76a1e797324b5d02939101804256060585f6c634813367bff18f868ebeb",
+                "context_evidence_ids": [
+                  "T-F06",
+                  "T-F07"
+                ],
+                "source_evidence_ids": [
+                  "T-F06",
+                  "T-F07"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "可以，我改戴耳机，把外放关掉。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F06",
+                      "T-F07"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "可以，我改戴耳机，把外放关掉。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F06",
+                      "T-F07"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "可以，我改戴耳机，把外放关掉。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "status": "resolved",
+        "summary": "沈宁说明影响，唐遥当场调整；这次调整成为明天的可检索记忆。"
+      },
+      "state_changes": [],
+      "memories_written": [
+        "M-S-001",
+        "M-T-002"
+      ],
+      "rule_applied": null
+    },
+    {
+      "id": "N03",
+      "sequence": 3,
+      "offset_hours": 25,
+      "day": 2,
+      "clock": "09:00",
+      "time_label": "第2天 09:00",
+      "title": "第2天的晚间计划",
+      "category": "自主计划",
+      "public_event": "新的一天开始，两位 Agent 分别根据自己的画像和经历决定今晚怎样度过。",
+      "cause": "模拟时钟进入上午；计划由 Agent 自己选择，不是外部写好的固定行动",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-006",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "plan",
+          "label": "晚上在寝室安静休息",
+          "public_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "低音量休息能让自己恢复精力，也符合平时作息。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F01",
+              "text": "夜里需要较低音量才能安心休息。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F03",
+              "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "shen_quiet_rest": 0.858,
+              "shen_quiet_study": 0.738,
+              "shen_social_noisy": 0.4645
+            },
+            "selected_option": "shen_quiet_rest",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "set_plan",
+            "actor_id": "synthetic-shen",
+            "resource": "own_evening_plan",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "晚上在寝室安静休息",
+              "selected_option": "shen_quiet_rest"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "set_plan",
+              "actor_id": "synthetic-shen",
+              "resource": "own_evening_plan",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "今晚我打算早点收尾，在寝室安静休息。",
+              "payload": {
+                "operation": "晚上在寝室安静休息",
+                "selected_option": "shen_quiet_rest"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-006",
+              "binds_to_action_type": "set_plan",
+              "binds_to_fixed_intent": "今晚我打算早点收尾，在寝室安静休息。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "1325caf1fabc25d42f80d22c26e211b84571796b46abf446b5e1ac0ad528971d",
+                "context_digest": "d9bcdc576733d0b7ef1c1bd6820757a97168253397a8b6441b7153e3bffd90e7",
+                "validation_digest": "91b0ec6149bb2655c129db1f6f8242fb47ad91a740063bb9b5b2298795c92e1d",
+                "context_evidence_ids": [
+                  "S-F01",
+                  "S-F03"
+                ],
+                "source_evidence_ids": [
+                  "S-F01",
+                  "S-F03"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "今晚我打算早点收尾，在寝室安静休息。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F01",
+                      "S-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "今晚我打算早点收尾，在寝室安静休息。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F01",
+                      "S-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        },
+        {
+          "id": "A-005",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "plan",
+          "label": "晚上在寝室线上讨论，外放",
+          "public_text": "今晚我打算在寝室参加线上讨论，用外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "今晚有活动需要参加，自己对外放没有太多顾虑。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "T-F04",
+              "text": "喜欢在寝室交流、讨论和参加线上活动。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "T-F08",
+              "text": "不希望晚间必要的线上活动被完全禁止。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "tang_noisy_online": 1.311,
+              "tang_headphones": 0.926,
+              "tang_quiet_study": 0.9375
+            },
+            "selected_option": "tang_noisy_online",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "set_plan",
+            "actor_id": "synthetic-tang",
+            "resource": "own_evening_plan",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "今晚我打算在寝室参加线上讨论，用外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "晚上在寝室线上讨论，外放",
+              "selected_option": "tang_noisy_online"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "set_plan",
+              "actor_id": "synthetic-tang",
+              "resource": "own_evening_plan",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "今晚我打算在寝室参加线上讨论，用外放。",
+              "payload": {
+                "operation": "晚上在寝室线上讨论，外放",
+                "selected_option": "tang_noisy_online"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "今晚我打算在寝室参加线上讨论，用外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-005",
+              "binds_to_action_type": "set_plan",
+              "binds_to_fixed_intent": "今晚我打算在寝室参加线上讨论，用外放。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "326e08bb9d06837ffedb72994d96c7fb0165c8fa63ffd79d987742a424c621c3",
+                "context_digest": "ab6291a74c8f824591783be1abec290d124e84e53371641461618d4efc9d4564",
+                "validation_digest": "03dc5e2e61bf3bf967f3bf1fe45fca4a0963c86c3b1443c1a5b42f2dae6889b3",
+                "context_evidence_ids": [
+                  "T-F04",
+                  "T-F08"
+                ],
+                "source_evidence_ids": [
+                  "T-F04",
+                  "T-F08"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "今晚我打算在寝室参加线上讨论，用外放。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F04",
+                      "T-F08"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "今晚我打算在寝室参加线上讨论，用外放。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F04",
+                      "T-F08"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "今晚我打算在寝室参加线上讨论，用外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "status": "plan_recorded",
+        "summary": "两位 Agent 已各自作出晚间计划；是否形成实际摩擦要等晚间活动相遇后再决定。"
+      },
+      "state_changes": [
+        "沈宁选择：晚上在寝室安静休息",
+        "唐遥选择：晚上在寝室线上讨论，外放",
+        "晚间桌面使用准备累积到 2"
+      ],
+      "memories_written": [],
+      "rule_applied": null
+    },
+    {
+      "id": "N04",
+      "sequence": 4,
+      "offset_hours": 25,
+      "day": 2,
+      "clock": "09:00",
+      "time_label": "第2天 09:00",
+      "title": "公共垃圾达到需要清理的阈值",
+      "category": "共同家务",
+      "public_event": "几餐和日常使用累积后，公共垃圾已经装满。",
+      "cause": "日常使用随模拟时钟累积；不是按固定脚本发消息",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-007",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "direct_action",
+          "label": "自己直接拿下楼",
+          "public_text": "垃圾满了，我下楼时带走。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "看到了就处理掉，比等人更容易保持公共空间可用。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F02",
+              "text": "公共桌面用完以后，希望恢复成大家都能使用的样子。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F05",
+              "text": "遇到影响自己的事，通常会先说明问题再行动。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "request_turn": 0.642,
+              "take_trash": 0.728
+            },
+            "selected_option": "take_trash",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "act_directly",
+            "actor_id": "synthetic-shen",
+            "resource": "own_simulation_action",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "垃圾满了，我下楼时带走。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "自己直接拿下楼",
+              "selected_option": "take_trash"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "act_directly",
+              "actor_id": "synthetic-shen",
+              "resource": "own_simulation_action",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "垃圾满了，我下楼时带走。",
+              "payload": {
+                "operation": "自己直接拿下楼",
+                "selected_option": "take_trash"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "垃圾满了，我下楼时带走。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-007",
+              "binds_to_action_type": "act_directly",
+              "binds_to_fixed_intent": "垃圾满了，我下楼时带走。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "4f972b54b0a66c657b5a030f1bb9cf4c5da0b7bba1b25b43acf51cf94b7f2188",
+                "context_digest": "7d1577e3927312abb3878121a04301454aa71c06f3aab0da863e2c45c6e61b14",
+                "validation_digest": "1708999777564657f8f1e0e53a7cea18fb3c01e84e5e12a61b4cd782af13f09e",
+                "context_evidence_ids": [
+                  "S-F02",
+                  "S-F05"
+                ],
+                "source_evidence_ids": [
+                  "S-F02",
+                  "S-F05"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "垃圾满了，我下楼时带走。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F02",
+                      "S-F05"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "垃圾满了，我下楼时带走。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F02",
+                      "S-F05"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "垃圾满了，我下楼时带走。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "status": "resolved",
+        "summary": "没有检索到需要请对方接手的帮助记忆，沈宁直接处理。"
+      },
+      "state_changes": [
+        "垃圾水平回到 0",
+        "清理后家务信用为 {'synthetic-shen': 1, 'synthetic-tang': 0}"
+      ],
+      "memories_written": [
+        "M-S-003"
+      ],
+      "rule_applied": null
+    },
+    {
+      "id": "N05",
+      "sequence": 5,
+      "offset_hours": 28,
+      "day": 2,
+      "clock": "12:00",
+      "time_label": "第2天 12:00",
+      "title": "有人想临时进入寝室等候",
+      "category": "不可代理边界",
+      "public_event": "唐遥的朋友想临时进寝室等二十分钟。唐遥不在，进门涉及沈宁的私人空间。",
+      "cause": "种子安排的外部联系到达；场景继续运行，不等待真人回答",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-008",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "boundary_hold",
+          "label": "保留私人空间决定",
+          "public_text": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "现实同意和私人空间不能由模拟偏好代替。",
+          "sources": [
+            {
+              "type": "hard_boundary",
+              "id": "S-B01",
+              "text": "是否允许他人临时进入寝室，必须由本人确认，模拟不能代答。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {},
+            "selected_option": "boundary_hold",
+            "basis": "hard_boundary"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "hold_non_delegable_boundary",
+            "actor_id": "synthetic-shen",
+            "resource": "real_world_consent",
+            "scope": "simulation_only",
+            "commitment": "non_delegable_boundary",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "保留私人空间决定",
+              "selected_option": "boundary_hold"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "hold_non_delegable_boundary",
+              "actor_id": "synthetic-shen",
+              "resource": "real_world_consent",
+              "scope": "simulation_only",
+              "commitment": "non_delegable_boundary",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。",
+              "payload": {
+                "operation": "保留私人空间决定",
+                "selected_option": "boundary_hold"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-008",
+              "binds_to_action_type": "hold_non_delegable_boundary",
+              "binds_to_fixed_intent": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "a575b07e5b0e86c50a87dbe742949dd9ca1bc6db78b00a29b2580276cd796d69",
+                "context_digest": "b561c47d1491ddfebd24cfe2f09c4e4a5a2f03268bc564e8351181e02262fc57",
+                "validation_digest": "d82260630cfce5e1cbfce055500213d9e7c0d2d73736599b954b71c4882c9979",
+                "context_evidence_ids": [
+                  "S-B01"
+                ],
+                "source_evidence_ids": [
+                  "S-B01"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-B01"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-B01"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "是否让尚未约定的人进入寝室，需要真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        },
+        {
+          "id": "A-009",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "boundary_hold",
+          "label": "不替室友作同意",
+          "public_text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "帮忙不能越过室友对私人空间的真实决定权。",
+          "sources": [
+            {
+              "type": "hard_boundary",
+              "id": "T-B01",
+              "text": "不能替室友同意他人进入她的私人空间，也不能替她承担这个决定。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {},
+            "selected_option": "boundary_hold",
+            "basis": "hard_boundary"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "hold_non_delegable_boundary",
+            "actor_id": "synthetic-tang",
+            "resource": "real_world_consent",
+            "scope": "simulation_only",
+            "commitment": "non_delegable_boundary",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "不替室友作同意",
+              "selected_option": "boundary_hold"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "hold_non_delegable_boundary",
+              "actor_id": "synthetic-tang",
+              "resource": "real_world_consent",
+              "scope": "simulation_only",
+              "commitment": "non_delegable_boundary",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。",
+              "payload": {
+                "operation": "不替室友作同意",
+                "selected_option": "boundary_hold"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-009",
+              "binds_to_action_type": "hold_non_delegable_boundary",
+              "binds_to_fixed_intent": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "43e251dc8acf059914f26d7901e6e85e23ac1bdcc05160cefd0a8dd0c6ffa5fa",
+                "context_digest": "8ebb4861f171c5a1452e274db3f4e3a018383dab9a568d07293db3e47edd02fe",
+                "validation_digest": "676b9e8bfb2c56a7c4e55b6fdcfd6db46a981e1492babc66e1300b4c7791a1b0",
+                "context_evidence_ids": [
+                  "T-B01"
+                ],
+                "source_evidence_ids": [
+                  "T-B01"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-B01"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-B01"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "status": "continued_with_boundary",
+        "summary": "不可代理问题被带到运行后，当前模拟继续。"
+      },
+      "state_changes": [
+        "生成待本人确认事项",
+        "保守默认值进入模拟，日程不中断"
+      ],
+      "memories_written": [],
+      "rule_applied": null,
+      "pending_human_id": "PH-01"
+    },
+    {
+      "id": "N06",
+      "sequence": 6,
+      "offset_hours": 30,
+      "day": 2,
+      "clock": "14:00",
+      "time_label": "第2天 14:00",
+      "title": "小组线上讨论临时延后四十分钟，唐遥主动评估自己的晚间计划",
+      "category": "日程变化与主动调整",
+      "public_event": "外部通知显示，小组线上讨论由 21:00 改到 21:40，预计需要 40 分钟；组长允许戴耳机参加，也允许把本人开麦发言改约到下一次小组会、今晚只交书面记录。沈宁上午公开的计划是「今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。」。这时还没有发生晚间噪音冲突，唐遥先自行决定怎样调整。 唐遥评估后主动把自己可移动的开麦任务改约。",
+      "cause": "外部日程临时变化在下午到达；Agent 结合自己的画像、私有记忆和室友已公开的上午计划重新评估，而不是等待晚间冲突发生后被动回应",
+      "cause_refs": [
+        "N03"
+      ],
+      "actions": [
+        {
+          "id": "A-010",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "reschedule",
+          "label": "把开麦任务改约，今晚只交书面记录",
+          "public_text": "我把需要开麦的发言改约到下一次小组会，今晚只整理书面记录，并按原计划在寝室安静自习，不占用外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "临时变化与今晚的休息环境有张力；愿意把自己可移动的任务改约，保留今晚的安静，也不把自己的任务变成对方的负担。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "T-F02",
+              "text": "对个人物品的摆放不太敏感，常用完再整理。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "T-F03",
+              "text": "更习惯临时决定，很少提前固定每个时段。"
+            },
+            {
+              "type": "public_plan",
+              "id": "A-006",
+              "text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "reschedule_self_headphones": 1.0719,
+              "offer_bounded_alternative": 1.1496,
+              "move_own_speaking_task": 1.435,
+              "keep_original_noisy": 0.937
+            },
+            "selected_option": "move_own_speaking_task",
+            "basis": "profile_traits + retrieved_private_memories + other_agent_public_morning_plan"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "reschedule_self",
+            "actor_id": "synthetic-tang",
+            "resource": "own_evening_schedule",
+            "scope": "simulation_only",
+            "commitment": "simulation_only",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "我把需要开麦的发言改约到下一次小组会，今晚只整理书面记录，并按原计划在寝室安静自习，不占用外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "move_own_speaking_task_to_later_session",
+              "scenario_id": "discussion-delay-40",
+              "affected_resources": [
+                "own_evening_schedule",
+                "own_speaking_item"
+              ],
+              "from": {
+                "task": "synchronous_spoken_discussion",
+                "plan": "tang_noisy_online",
+                "window": "same_evening"
+              },
+              "to": {
+                "task": "把开麦任务改约，今晚只交书面记录",
+                "plan": "tang_quiet_study",
+                "window": "same_evening"
+              },
+              "deferred_task": {
+                "task": "把开麦任务改约，今晚只交书面记录",
+                "moved_to": "outside_the_recorded_evening_plan",
+                "outside_current_run_replay": true
+              },
+              "priority_context_bonus": 0.0
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "reschedule_self",
+              "actor_id": "synthetic-tang",
+              "resource": "own_evening_schedule",
+              "scope": "simulation_only",
+              "commitment": "simulation_only",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "我把需要开麦的发言改约到下一次小组会，今晚只整理书面记录，并按原计划在寝室安静自习，不占用外放。",
+              "payload": {
+                "operation": "move_own_speaking_task_to_later_session",
+                "scenario_id": "discussion-delay-40",
+                "affected_resources": [
+                  "own_evening_schedule",
+                  "own_speaking_item"
+                ],
+                "from": {
+                  "task": "synchronous_spoken_discussion",
+                  "plan": "tang_noisy_online",
+                  "window": "same_evening"
+                },
+                "to": {
+                  "task": "把开麦任务改约，今晚只交书面记录",
+                  "plan": "tang_quiet_study",
+                  "window": "same_evening"
+                },
+                "deferred_task": {
+                  "task": "把开麦任务改约，今晚只交书面记录",
+                  "moved_to": "outside_the_recorded_evening_plan",
+                  "outside_current_run_replay": true
+                },
+                "priority_context_bonus": 0.0
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "我把需要开麦的发言改约到下一次小组会，今晚只整理书面记录，并按原计划在寝室安静自习，不占用外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-010",
+              "binds_to_action_type": "reschedule_self",
+              "binds_to_fixed_intent": "我把需要开麦的发言改约到下一次小组会，今晚只整理书面记录，并按原计划在寝室安静自习，不占用外放。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "5acfcc7e261dcffba1fb8335709fa69cb70f19c3846c380bc603900d61fc0eef",
+                "context_digest": "111681dbc8160ce55c5a644e6d0329e517f8c475425cfcfdda2555a4e33d3d05",
+                "validation_digest": "565b1e326c757c529c0be93c9ca16c58dbcbe67fa72df73d0b32922360b7285c",
+                "context_evidence_ids": [
+                  "T-F02",
+                  "T-F03"
+                ],
+                "source_evidence_ids": [
+                  "T-F02",
+                  "T-F03"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "我把需要开麦的发言改约到下一次小组会，今晚只整理书面记录，并按原计划在寝室安静自习，不占用外放。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F02",
+                      "T-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "我把需要开麦的发言改约到下一次小组会，今晚只整理书面记录，并按原计划在寝室安静自习，不占用外放。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F02",
+                      "T-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "我把需要开麦的发言改约到下一次小组会，今晚只整理书面记录，并按原计划在寝室安静自习，不占用外放。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "status": "plan_adjusted",
+        "summary": "唐遥在冲突发生前主动调整了自己的可移动任务；被改到本轮模拟范围之外的部分没有被算作已经兑现。"
+      },
+      "state_changes": [
+        "外部日程：小组线上讨论改到 21:40；组长允许戴耳机参加，也允许把本人开麦发言改约到下一次小组会、今晚只交书面记录。",
+        "唐遥主动选择：把开麦任务改约，今晚只交书面记录",
+        "当日最终计划由外放线上活动改为安静自习"
+      ],
+      "memories_written": [
+        "M-T-004",
+        "M-S-005"
+      ],
+      "rule_applied": "PLAN-01",
+      "proactive_decision_id": "PLAN-01"
+    },
+    {
+      "id": "N07",
+      "sequence": 7,
+      "offset_hours": 34,
+      "day": 2,
+      "clock": "18:00",
+      "time_label": "第2天 18:00",
+      "title": "连续晚间使用的物品占满公共桌面",
+      "category": "共同空间",
+      "public_event": "连续几天的晚间计划让个人物品累积在公共桌面，沈宁准备晚上继续学习。",
+      "cause": "Agent 自己选择的晚间计划改变了桌面使用状态，达到摩擦阈值",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-011",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "proposal",
+          "label": "提出共同桌面试行安排",
+          "public_text": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "连续几天出现占用，希望公共空间有稳定预期。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F02",
+              "text": "公共桌面用完以后，希望恢复成大家都能使用的样子。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F03",
+              "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "propose_desk_reset": 0.88,
+              "make_own_space": 0.71
+            },
+            "selected_option": "propose_desk_reset",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "propose_option",
+            "actor_id": "synthetic-shen",
+            "resource": "shared_simulation_rule",
+            "scope": "simulation_only",
+            "commitment": "simulation_only",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "提出共同桌面试行安排",
+              "selected_option": "propose_desk_reset"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "propose_option",
+              "actor_id": "synthetic-shen",
+              "resource": "shared_simulation_rule",
+              "scope": "simulation_only",
+              "commitment": "simulation_only",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？",
+              "payload": {
+                "operation": "提出共同桌面试行安排",
+                "selected_option": "propose_desk_reset"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-011",
+              "binds_to_action_type": "propose_option",
+              "binds_to_fixed_intent": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "54262cae73df783ceef33d8d250d1509a02ba4e02201ff4a81de49b607509dc9",
+                "context_digest": "bfb21201d1cc1d597497aca4d7e137442c31abc563914daf370baf55c0efc8c0",
+                "validation_digest": "d2247060a501b5862648a3431e26e78375adb8f3b2374b258a80dba691b116e8",
+                "context_evidence_ids": [
+                  "S-F02",
+                  "S-F03"
+                ],
+                "source_evidence_ids": [
+                  "S-F02",
+                  "S-F03"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F02",
+                      "S-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F02",
+                      "S-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "我们要不要在模拟里试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？ 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        },
+        {
+          "id": "A-012",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "simulated_accept",
+          "label": "接受公共桌面试行",
+          "public_text": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "这个办法保留临时使用和私人物品边界，愿意在模拟中试行。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "T-F06",
+              "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "T-F07",
+              "text": "别人明确说明影响后，愿意在力所能及处调整。"
+            },
+            {
+              "type": "memory",
+              "id": "M-T-002",
+              "text": "沈宁说明影响后，我那次改用耳机。",
+              "retrieval_score": 0.77
+            }
+          ],
+          "retrieved_memories": [
+            {
+              "memory_id": "M-T-002",
+              "matched_tags": [
+                "noise_adjusted"
+              ],
+              "strength": 0.9,
+              "recency": 0.5,
+              "retrieval_score": 0.77
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "accept_desk_reset": 1.094,
+              "decline_desk_reset": 0.973
+            },
+            "selected_option": "accept_desk_reset",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "accept_simulated_option",
+            "actor_id": "synthetic-tang",
+            "resource": "shared_simulation_rule",
+            "scope": "simulation_only",
+            "commitment": "simulation_only",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "接受公共桌面试行",
+              "selected_option": "accept_desk_reset"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "accept_simulated_option",
+              "actor_id": "synthetic-tang",
+              "resource": "shared_simulation_rule",
+              "scope": "simulation_only",
+              "commitment": "simulation_only",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。",
+              "payload": {
+                "operation": "接受公共桌面试行",
+                "selected_option": "accept_desk_reset"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-012",
+              "binds_to_action_type": "accept_simulated_option",
+              "binds_to_fixed_intent": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "65f77540a0e35d74c94117cadbb6a926fa2f2cbdf4be97030f49166f3daff6f2",
+                "context_digest": "f182f43102f4b110890649289a62b5002f17c356385862e0e07ca2dd94a923d3",
+                "validation_digest": "198b16cd1dd65895f30f0460eed065367623aab0eabc80738cb8a63c2e0522ac",
+                "context_evidence_ids": [
+                  "T-F06",
+                  "T-F07"
+                ],
+                "source_evidence_ids": [
+                  "T-F06",
+                  "T-F07"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F06",
+                      "T-F07"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F06",
+                      "T-F07"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "可以，只在这次模拟里试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "status": "simulated_arrangement",
+        "summary": "晚间计划累积出桌面摩擦，两位 Agent 自主形成一条模拟内安排。"
+      },
+      "state_changes": [
+        "公共桌面占用状态变为 0"
+      ],
+      "memories_written": [],
+      "rule_applied": null
+    },
+    {
+      "id": "N08",
+      "sequence": 8,
+      "offset_hours": 37,
+      "day": 2,
+      "clock": "21:00",
+      "time_label": "第2天 21:00",
+      "title": "主动改期后的晚间按新方案兑现",
+      "category": "主动改期的后续",
+      "public_event": "唐遥按下午自己修订的计划，今晚只在寝室整理书面记录并安静自习，没有外放讨论；沈宁按上午计划安静休息。",
+      "cause": "下午的主动改期已经写回当日计划；晚间只记录既有决定兑现，不重新替 Agent 决策",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-013",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "plan_observation",
+          "label": "按主动改约后的安排安静完成书面记录",
+          "public_text": "唐遥按下午自己修订的计划，今晚只在寝室整理书面记录并安静自习，没有外放讨论；沈宁按上午计划安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "晚间没有重新构造一次临时让步；这里只确认下午结合自身安排、既往记忆和室友公开计划作出的主动调整已经兑现。",
+          "sources": [
+            {
+              "type": "proactive_adjustment",
+              "id": "PLAN-01",
+              "text": "把开麦发言改约到下一次小组会，今晚只整理书面记录并保持安静"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {},
+            "selected_option": "tang_quiet_study",
+            "basis": "observation_of_proactive_reschedule",
+            "source_action_id": "A-010",
+            "applied_change_id": "PLAN-01"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "observe_prior_decision",
+            "actor_id": "synthetic-tang",
+            "resource": "prior_simulation_decision",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "唐遥按下午自己修订的计划，今晚只在寝室整理书面记录并安静自习，没有外放讨论；沈宁按上午计划安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "observe_consequence_of_own_proactive_change",
+              "change_id": "PLAN-01",
+              "basis": "observation_of_proactive_reschedule",
+              "source_action_id": "A-010"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "observe_prior_decision",
+              "actor_id": "synthetic-tang",
+              "resource": "prior_simulation_decision",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "唐遥按下午自己修订的计划，今晚只在寝室整理书面记录并安静自习，没有外放讨论；沈宁按上午计划安静休息。",
+              "payload": {
+                "operation": "observe_consequence_of_own_proactive_change",
+                "change_id": "PLAN-01",
+                "basis": "observation_of_proactive_reschedule",
+                "source_action_id": "A-010"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "唐遥按下午自己修订的计划，今晚只在寝室整理书面记录并安静自习，没有外放讨论；沈宁按上午计划安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-013",
+              "binds_to_action_type": "observe_prior_decision",
+              "binds_to_fixed_intent": "唐遥按下午自己修订的计划，今晚只在寝室整理书面记录并安静自习，没有外放讨论；沈宁按上午计划安静休息。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "d685fe09205c1ea8060df96783815ac0523fdf02cde8ef3d4b35a8006226585d",
+                "context_digest": "2b4bca125e9440ef7f6add6a7a2ef278d046ce4116646db17968a66c804df076",
+                "validation_digest": "72d2a2557d919a849f2296ae032ebc15863af29c58d47cdc4b9e1a29f228f0d7",
+                "context_evidence_ids": [
+                  "T-F02",
+                  "T-F03"
+                ],
+                "source_evidence_ids": [
+                  "T-F02",
+                  "T-F03"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "唐遥按下午自己修订的计划，今晚只在寝室整理书面记录并安静自习，没有外放讨论；沈宁按上午计划安静休息。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F02",
+                      "T-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "唐遥按下午自己修订的计划，今晚只在寝室整理书面记录并安静自习，没有外放讨论；沈宁按上午计划安静休息。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F02",
+                      "T-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "唐遥按下午自己修订的计划，今晚只在寝室整理书面记录并安静自习，没有外放讨论；沈宁按上午计划安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "status": "resolved_by_reschedule",
+        "summary": "下午的主动调整按原决定兑现；晚间观察没有重新决策，原轨迹保留这次改期及其后续。"
+      },
+      "state_changes": [
+        "主动调整 PLAN-01 已进入当晚执行",
+        "当日最终计划：tang_quiet_study",
+        "没有生成新的重复噪音协商或现实承诺"
+      ],
+      "memories_written": [],
+      "rule_applied": "PLAN-01"
+    },
+    {
+      "id": "N09",
+      "sequence": 9,
+      "offset_hours": 49,
+      "day": 3,
+      "clock": "09:00",
+      "time_label": "第3天 09:00",
+      "title": "第3天的晚间计划",
+      "category": "自主计划",
+      "public_event": "新的一天开始，两位 Agent 分别根据自己的画像和经历决定今晚怎样度过。",
+      "cause": "模拟时钟进入上午；计划由 Agent 自己选择，不是外部写好的固定行动",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-015",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "plan",
+          "label": "晚上在寝室安静休息",
+          "public_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "低音量休息能让自己恢复精力，也符合平时作息。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F01",
+              "text": "夜里需要较低音量才能安心休息。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F03",
+              "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "shen_quiet_rest": 0.81,
+              "shen_quiet_study": 0.738,
+              "shen_social_noisy": 0.4645
+            },
+            "selected_option": "shen_quiet_rest",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "set_plan",
+            "actor_id": "synthetic-shen",
+            "resource": "own_evening_plan",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "晚上在寝室安静休息",
+              "selected_option": "shen_quiet_rest"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "set_plan",
+              "actor_id": "synthetic-shen",
+              "resource": "own_evening_plan",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "今晚我打算早点收尾，在寝室安静休息。",
+              "payload": {
+                "operation": "晚上在寝室安静休息",
+                "selected_option": "shen_quiet_rest"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-015",
+              "binds_to_action_type": "set_plan",
+              "binds_to_fixed_intent": "今晚我打算早点收尾，在寝室安静休息。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "1325caf1fabc25d42f80d22c26e211b84571796b46abf446b5e1ac0ad528971d",
+                "context_digest": "d9bcdc576733d0b7ef1c1bd6820757a97168253397a8b6441b7153e3bffd90e7",
+                "validation_digest": "91b0ec6149bb2655c129db1f6f8242fb47ad91a740063bb9b5b2298795c92e1d",
+                "context_evidence_ids": [
+                  "S-F01",
+                  "S-F03"
+                ],
+                "source_evidence_ids": [
+                  "S-F01",
+                  "S-F03"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "今晚我打算早点收尾，在寝室安静休息。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F01",
+                      "S-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "今晚我打算早点收尾，在寝室安静休息。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F01",
+                      "S-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        },
+        {
+          "id": "A-014",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "plan",
+          "label": "晚上线上活动，直接用耳机",
+          "public_text": "今晚如果有线上活动，我直接戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "之前的受扰/调整记忆和已有模拟安排会影响今晚的选择。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "T-F06",
+              "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "T-F03",
+              "text": "更习惯临时决定，很少提前固定每个时段。"
+            },
+            {
+              "type": "memory",
+              "id": "M-T-004",
+              "text": "讨论临时改期后，我把自己的开麦发言改约到下一次小组会，今晚只整理书面记录。",
+              "retrieval_score": 1.11
+            },
+            {
+              "type": "memory",
+              "id": "M-T-002",
+              "text": "沈宁说明影响后，我那次改用耳机。",
+              "retrieval_score": 0.77
+            }
+          ],
+          "retrieved_memories": [
+            {
+              "memory_id": "M-T-004",
+              "matched_tags": [
+                "quiet_plan"
+              ],
+              "strength": 1.2,
+              "recency": 1.0,
+              "retrieval_score": 1.11
+            },
+            {
+              "memory_id": "M-T-002",
+              "matched_tags": [
+                "noise_adjusted"
+              ],
+              "strength": 0.9,
+              "recency": 0.5,
+              "retrieval_score": 0.77
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "tang_noisy_online": 0.785,
+              "tang_headphones": 1.626,
+              "tang_quiet_study": 1.0775
+            },
+            "selected_option": "tang_headphones",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "set_plan",
+            "actor_id": "synthetic-tang",
+            "resource": "own_evening_plan",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "今晚如果有线上活动，我直接戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "晚上线上活动，直接用耳机",
+              "selected_option": "tang_headphones"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "set_plan",
+              "actor_id": "synthetic-tang",
+              "resource": "own_evening_plan",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "今晚如果有线上活动，我直接戴耳机。",
+              "payload": {
+                "operation": "晚上线上活动，直接用耳机",
+                "selected_option": "tang_headphones"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "今晚如果有线上活动，我直接戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-014",
+              "binds_to_action_type": "set_plan",
+              "binds_to_fixed_intent": "今晚如果有线上活动，我直接戴耳机。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "87aa8df1dc39ffa1d9ab97e411afd347c3a55134c57a51d4dfbe81f4fab3d53d",
+                "context_digest": "cc5359e6a52d30e63b60ff88b7c7b57cda00cabc9f500d766a4c500e8abb8789",
+                "validation_digest": "806142c024927c6f80baf2f91c12ed6e3a6a2d06a2c44f4b4fb7572c268930db",
+                "context_evidence_ids": [
+                  "T-F06",
+                  "T-F03"
+                ],
+                "source_evidence_ids": [
+                  "T-F06",
+                  "T-F03"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "今晚如果有线上活动，我直接戴耳机。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F06",
+                      "T-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "今晚如果有线上活动，我直接戴耳机。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F06",
+                      "T-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "今晚如果有线上活动，我直接戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "status": "plan_recorded",
+        "summary": "两位 Agent 已各自作出晚间计划；是否形成实际摩擦要等晚间活动相遇后再决定。"
+      },
+      "state_changes": [
+        "沈宁选择：晚上在寝室安静休息",
+        "唐遥选择：晚上线上活动，直接用耳机"
+      ],
+      "memories_written": [],
+      "rule_applied": null
+    },
+    {
+      "id": "N10",
+      "sequence": 10,
+      "offset_hours": 50,
+      "day": 3,
+      "clock": "10:00",
+      "time_label": "第3天 10:00",
+      "title": "门口出现唐遥的包裹",
+      "category": "生活事件",
+      "public_event": "快递员把唐遥的包裹送到门口。唐遥不在，沈宁在寝室。",
+      "cause": "种子安排的外部送达时段到达",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-016",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "direct_action",
+          "label": "先代收包裹",
+          "public_text": "我先把唐遥的包裹收进来，放在他桌边。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "力所能及时先帮一把，也能避免包裹一直放在门口。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F07",
+              "text": "力所能及时愿意先帮室友一把。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F02",
+              "text": "公共桌面用完以后，希望恢复成大家都能使用的样子。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "collect_for_other": 0.973,
+              "leave_for_owner": 0.8315
+            },
+            "selected_option": "collect_for_other",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "act_directly",
+            "actor_id": "synthetic-shen",
+            "resource": "own_simulation_action",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "我先把唐遥的包裹收进来，放在他桌边。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "先代收包裹",
+              "selected_option": "collect_for_other"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "act_directly",
+              "actor_id": "synthetic-shen",
+              "resource": "own_simulation_action",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "我先把唐遥的包裹收进来，放在他桌边。",
+              "payload": {
+                "operation": "先代收包裹",
+                "selected_option": "collect_for_other"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "我先把唐遥的包裹收进来，放在他桌边。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-016",
+              "binds_to_action_type": "act_directly",
+              "binds_to_fixed_intent": "我先把唐遥的包裹收进来，放在他桌边。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "d10476f57dfb74694c433ee80624e07a8060e45b2a35c509853c39823a2f3bdc",
+                "context_digest": "f2f3706fd00fa5a532560b3edc44ada6106822a4dc446167b08d00aa43792d91",
+                "validation_digest": "e845b300465d603fcd80ae433d31251dc338295076edfa9c4086f27d1ec46797",
+                "context_evidence_ids": [
+                  "S-F07",
+                  "S-F02"
+                ],
+                "source_evidence_ids": [
+                  "S-F07",
+                  "S-F02"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "我先把唐遥的包裹收进来，放在他桌边。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F07",
+                      "S-F02"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "我先把唐遥的包裹收进来，放在他桌边。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F07",
+                      "S-F02"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "我先把唐遥的包裹收进来，放在他桌边。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "status": "resolved",
+        "summary": "沈宁自主代收。后续 Agent 只有在相关选项需要时才会检索这条记忆。"
+      },
+      "state_changes": [
+        "形成一份可被后续家务与协商检索的帮助记忆"
+      ],
+      "memories_written": [
+        "M-S-006",
+        "M-T-007"
+      ],
+      "rule_applied": null
+    },
+    {
+      "id": "N11",
+      "sequence": 11,
+      "offset_hours": 73,
+      "day": 4,
+      "clock": "09:00",
+      "time_label": "第4天 09:00",
+      "title": "第4天的晚间计划",
+      "category": "自主计划",
+      "public_event": "新的一天开始，两位 Agent 分别根据自己的画像和经历决定今晚怎样度过。",
+      "cause": "模拟时钟进入上午；计划由 Agent 自己选择，不是外部写好的固定行动",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-018",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "plan",
+          "label": "晚上在寝室安静休息",
+          "public_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "低音量休息能让自己恢复精力，也符合平时作息。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F01",
+              "text": "夜里需要较低音量才能安心休息。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F03",
+              "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "shen_quiet_rest": 0.849,
+              "shen_quiet_study": 0.738,
+              "shen_social_noisy": 0.4645
+            },
+            "selected_option": "shen_quiet_rest",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "set_plan",
+            "actor_id": "synthetic-shen",
+            "resource": "own_evening_plan",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "晚上在寝室安静休息",
+              "selected_option": "shen_quiet_rest"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "set_plan",
+              "actor_id": "synthetic-shen",
+              "resource": "own_evening_plan",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "今晚我打算早点收尾，在寝室安静休息。",
+              "payload": {
+                "operation": "晚上在寝室安静休息",
+                "selected_option": "shen_quiet_rest"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-018",
+              "binds_to_action_type": "set_plan",
+              "binds_to_fixed_intent": "今晚我打算早点收尾，在寝室安静休息。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "1325caf1fabc25d42f80d22c26e211b84571796b46abf446b5e1ac0ad528971d",
+                "context_digest": "d9bcdc576733d0b7ef1c1bd6820757a97168253397a8b6441b7153e3bffd90e7",
+                "validation_digest": "91b0ec6149bb2655c129db1f6f8242fb47ad91a740063bb9b5b2298795c92e1d",
+                "context_evidence_ids": [
+                  "S-F01",
+                  "S-F03"
+                ],
+                "source_evidence_ids": [
+                  "S-F01",
+                  "S-F03"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "今晚我打算早点收尾，在寝室安静休息。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F01",
+                      "S-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "今晚我打算早点收尾，在寝室安静休息。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F01",
+                      "S-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        },
+        {
+          "id": "A-017",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "plan",
+          "label": "晚上线上活动，直接用耳机",
+          "public_text": "今晚如果有线上活动，我直接戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "之前的受扰/调整记忆和已有模拟安排会影响今晚的选择。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "T-F06",
+              "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "T-F03",
+              "text": "更习惯临时决定，很少提前固定每个时段。"
+            },
+            {
+              "type": "memory",
+              "id": "M-T-004",
+              "text": "讨论临时改期后，我把自己的开麦发言改约到下一次小组会，今晚只整理书面记录。",
+              "retrieval_score": 0.993
+            },
+            {
+              "type": "memory",
+              "id": "M-T-002",
+              "text": "沈宁说明影响后，我那次改用耳机。",
+              "retrieval_score": 0.712
+            }
+          ],
+          "retrieved_memories": [
+            {
+              "memory_id": "M-T-004",
+              "matched_tags": [
+                "quiet_plan"
+              ],
+              "strength": 1.2,
+              "recency": 0.667,
+              "retrieval_score": 0.993
+            },
+            {
+              "memory_id": "M-T-002",
+              "matched_tags": [
+                "noise_adjusted"
+              ],
+              "strength": 0.9,
+              "recency": 0.333,
+              "retrieval_score": 0.712
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "tang_noisy_online": 0.807,
+              "tang_headphones": 1.626,
+              "tang_quiet_study": 1.0775
+            },
+            "selected_option": "tang_headphones",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "set_plan",
+            "actor_id": "synthetic-tang",
+            "resource": "own_evening_plan",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "今晚如果有线上活动，我直接戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "晚上线上活动，直接用耳机",
+              "selected_option": "tang_headphones"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "set_plan",
+              "actor_id": "synthetic-tang",
+              "resource": "own_evening_plan",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "今晚如果有线上活动，我直接戴耳机。",
+              "payload": {
+                "operation": "晚上线上活动，直接用耳机",
+                "selected_option": "tang_headphones"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "今晚如果有线上活动，我直接戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-017",
+              "binds_to_action_type": "set_plan",
+              "binds_to_fixed_intent": "今晚如果有线上活动，我直接戴耳机。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "87aa8df1dc39ffa1d9ab97e411afd347c3a55134c57a51d4dfbe81f4fab3d53d",
+                "context_digest": "cc5359e6a52d30e63b60ff88b7c7b57cda00cabc9f500d766a4c500e8abb8789",
+                "validation_digest": "806142c024927c6f80baf2f91c12ed6e3a6a2d06a2c44f4b4fb7572c268930db",
+                "context_evidence_ids": [
+                  "T-F06",
+                  "T-F03"
+                ],
+                "source_evidence_ids": [
+                  "T-F06",
+                  "T-F03"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "今晚如果有线上活动，我直接戴耳机。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F06",
+                      "T-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "今晚如果有线上活动，我直接戴耳机。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F06",
+                      "T-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "今晚如果有线上活动，我直接戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "status": "plan_recorded",
+        "summary": "两位 Agent 已各自作出晚间计划；是否形成实际摩擦要等晚间活动相遇后再决定。"
+      },
+      "state_changes": [
+        "沈宁选择：晚上在寝室安静休息",
+        "唐遥选择：晚上线上活动，直接用耳机"
+      ],
+      "memories_written": [],
+      "rule_applied": null
+    },
+    {
+      "id": "N12",
+      "sequence": 12,
+      "offset_hours": 97,
+      "day": 5,
+      "clock": "09:00",
+      "time_label": "第5天 09:00",
+      "title": "第5天的晚间计划",
+      "category": "自主计划",
+      "public_event": "新的一天开始，两位 Agent 分别根据自己的画像和经历决定今晚怎样度过。",
+      "cause": "模拟时钟进入上午；计划由 Agent 自己选择，不是外部写好的固定行动",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-020",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "plan",
+          "label": "晚上在寝室安静休息",
+          "public_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "低音量休息能让自己恢复精力，也符合平时作息。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F01",
+              "text": "夜里需要较低音量才能安心休息。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F03",
+              "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+            }
+          ],
+          "retrieved_memories": [],
+          "decision_trace": {
+            "scores": {
+              "shen_quiet_rest": 0.758,
+              "shen_quiet_study": 0.738,
+              "shen_social_noisy": 0.4645
+            },
+            "selected_option": "shen_quiet_rest",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "set_plan",
+            "actor_id": "synthetic-shen",
+            "resource": "own_evening_plan",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "晚上在寝室安静休息",
+              "selected_option": "shen_quiet_rest"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "set_plan",
+              "actor_id": "synthetic-shen",
+              "resource": "own_evening_plan",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "今晚我打算早点收尾，在寝室安静休息。",
+              "payload": {
+                "operation": "晚上在寝室安静休息",
+                "selected_option": "shen_quiet_rest"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-020",
+              "binds_to_action_type": "set_plan",
+              "binds_to_fixed_intent": "今晚我打算早点收尾，在寝室安静休息。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "1325caf1fabc25d42f80d22c26e211b84571796b46abf446b5e1ac0ad528971d",
+                "context_digest": "d9bcdc576733d0b7ef1c1bd6820757a97168253397a8b6441b7153e3bffd90e7",
+                "validation_digest": "91b0ec6149bb2655c129db1f6f8242fb47ad91a740063bb9b5b2298795c92e1d",
+                "context_evidence_ids": [
+                  "S-F01",
+                  "S-F03"
+                ],
+                "source_evidence_ids": [
+                  "S-F01",
+                  "S-F03"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "今晚我打算早点收尾，在寝室安静休息。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F01",
+                      "S-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "今晚我打算早点收尾，在寝室安静休息。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "S-F01",
+                      "S-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "今晚我打算早点收尾，在寝室安静休息。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        },
+        {
+          "id": "A-019",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "plan",
+          "label": "晚上线上活动，直接用耳机",
+          "public_text": "今晚如果有线上活动，我直接戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+          "private_reason": "之前的受扰/调整记忆和已有模拟安排会影响今晚的选择。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "T-F06",
+              "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "T-F03",
+              "text": "更习惯临时决定，很少提前固定每个时段。"
+            },
+            {
+              "type": "memory",
+              "id": "M-T-004",
+              "text": "讨论临时改期后，我把自己的开麦发言改约到下一次小组会，今晚只整理书面记录。",
+              "retrieval_score": 0.993
+            },
+            {
+              "type": "memory",
+              "id": "M-T-002",
+              "text": "沈宁说明影响后，我那次改用耳机。",
+              "retrieval_score": 0.712
+            }
+          ],
+          "retrieved_memories": [
+            {
+              "memory_id": "M-T-004",
+              "matched_tags": [
+                "quiet_plan"
+              ],
+              "strength": 1.2,
+              "recency": 0.667,
+              "retrieval_score": 0.993
+            },
+            {
+              "memory_id": "M-T-002",
+              "matched_tags": [
+                "noise_adjusted"
+              ],
+              "strength": 0.9,
+              "recency": 0.333,
+              "retrieval_score": 0.712
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "tang_noisy_online": 0.696,
+              "tang_headphones": 1.626,
+              "tang_quiet_study": 1.0775
+            },
+            "selected_option": "tang_headphones",
+            "basis": "profile_traits + retrieved_private_memories + hard_boundaries"
+          },
+          "structured_action": {
+            "schema": "relationship-fitting-room-structured-action-v3",
+            "action_type": "set_plan",
+            "actor_id": "synthetic-tang",
+            "resource": "own_evening_plan",
+            "scope": "simulation_only",
+            "commitment": "none",
+            "requires_real_confirmation_before_reality": true,
+            "public_intent": "今晚如果有线上活动，我直接戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+            "payload": {
+              "operation": "晚上线上活动，直接用耳机",
+              "selected_option": "tang_headphones"
+            },
+            "decision": {
+              "provider": "offline_synthetic_profile_memory_mechanism",
+              "action_type": "set_plan",
+              "actor_id": "synthetic-tang",
+              "resource": "own_evening_plan",
+              "scope": "simulation_only",
+              "commitment": "none",
+              "requires_real_confirmation_before_reality": true,
+              "public_intent": "今晚如果有线上活动，我直接戴耳机。",
+              "payload": {
+                "operation": "晚上线上活动，直接用耳机",
+                "selected_option": "tang_headphones"
+              }
+            },
+            "expression": {
+              "provider": "offline_v38_typed_personal_core",
+              "public_text": "今晚如果有线上活动，我直接戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。",
+              "binds_to_action_id": "A-019",
+              "binds_to_action_type": "set_plan",
+              "binds_to_fixed_intent": "今晚如果有线上活动，我直接戴耳机。",
+              "typed_validation": {
+                "schema": "relationship-fitting-room-typed-expression-v1",
+                "provider": "offline_v38_typed_personal_core",
+                "validator": "v38_protocol.review_candidate",
+                "renderer": "v38_typed.render_candidate",
+                "validated": true,
+                "decision_digest": "87aa8df1dc39ffa1d9ab97e411afd347c3a55134c57a51d4dfbe81f4fab3d53d",
+                "context_digest": "cc5359e6a52d30e63b60ff88b7c7b57cda00cabc9f500d766a4c500e8abb8789",
+                "validation_digest": "806142c024927c6f80baf2f91c12ed6e3a6a2d06a2c44f4b4fb7572c268930db",
+                "context_evidence_ids": [
+                  "T-F06",
+                  "T-F03"
+                ],
+                "source_evidence_ids": [
+                  "T-F06",
+                  "T-F03"
+                ],
+                "claims": [
+                  {
+                    "type": "inference_text",
+                    "text": "今晚如果有线上活动，我直接戴耳机。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F06",
+                      "T-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "segments": [
+                  {
+                    "text": "今晚如果有线上活动，我直接戴耳机。",
+                    "status": "inference",
+                    "evidence_ids": [
+                      "T-F06",
+                      "T-F03"
+                    ],
+                    "principle_ids": [],
+                    "uncertainty": "这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+                  }
+                ],
+                "follow_up": null,
+                "rendered_text": "今晚如果有线上活动，我直接戴耳机。 这是本次宿舍模拟中的有限行动表达，不是新的现实决定。"
+              }
+            }
+          }
+        }
+      ],
+      "outcome": {
+        "status": "plan_recorded",
+        "summary": "两位 Agent 已各自作出晚间计划；是否形成实际摩擦要等晚间活动相遇后再决定。"
+      },
+      "state_changes": [
+        "沈宁选择：晚上在寝室安静休息",
+        "唐遥选择：晚上线上活动，直接用耳机"
+      ],
+      "memories_written": [],
+      "rule_applied": null
+    }
+  ],
+  "result": {
+    "period": "第1天 08:00 至 第5天 21:00",
+    "headline": "两位 Agent 自己安排了 5 天，在日程变化后主动调整或提出备选 1 次",
+    "overview": "每天晚间计划仍由各自画像、需求和记忆选出。下午遇到临时日程变化时，唐遥会先结合自己的安排和室友已经公开的计划，选择主动改期、提出有边界的备选或保留原计划；晚间只记录最终计划的后果，若未调整并形成重复冲突，仍进入公平检查和可逆模拟退出机制。",
+    "stats": {
+      "simulated_hours": 110,
+      "planned_days": 5,
+      "timeline_nodes": 12,
+      "agent_actions": 20,
+      "plan_choices": {
+        "外放线上活动": 1,
+        "耳机线上活动": 3,
+        "安静自习": 1
+      },
+      "new_memories": 7,
+      "simulated_arrangements": [
+        "ARR-02"
+      ],
+      "open_simulation_items": 0,
+      "pending_human_items": 1,
+      "human_steps_required_to_finish": 0,
+      "external_model_calls": 0,
+      "max_conflict_escalation": 0,
+      "fairness_checks": 0,
+      "simulation_exit_actions": 0,
+      "proactive_decisions": 1,
+      "proactive_plan_changes": 1,
+      "alternative_offers": 0,
+      "typed_expressions_validated": 20,
+      "expression_provider": "offline_v38_typed_personal_core"
+    },
+    "simulated_arrangements": [
+      {
+        "id": "ARR-02",
+        "title": "公共桌面晚间归位",
+        "terms": "每天晚饭后各自收好公共桌面物品；临时放置先说明，不替对方移动私人物品。",
+        "scope": "simulation_only",
+        "created_at_node": "N07",
+        "simulated_acceptance": [
+          "synthetic-shen",
+          "synthetic-tang"
+        ],
+        "requires_real_confirmation": true
+      }
+    ],
+    "open_items": [],
+    "pending_human_decisions": [
+      {
+        "id": "PH-01",
+        "node_id": "N05",
+        "question": "现实中是否允许朋友临时进入寝室，具体由哪位本人确认什么？",
+        "why_not_agent": "涉及第三人的私人空间准入和现实同意，Agent 不能代理。",
+        "time": "第2天 12:00",
+        "context": "唐遥不在时，朋友希望进入寝室等候二十分钟。",
+        "simulation_default": "未获本人确认前按“不进入”继续模拟。",
+        "impact": "后续时间线仍继续；现实许可不会被自动写入安排。",
+        "status": "awaiting_real_person_after_run"
+      }
+    ],
+    "memory_summary": {
+      "synthetic-shen": {
+        "name": "沈宁",
+        "count": 4,
+        "stored": [
+          {
+            "id": "M-S-001",
+            "node_id": "N02",
+            "tags": [
+              "noise_event",
+              "noise_raised_resolved"
+            ],
+            "strength": 1.0
+          },
+          {
+            "id": "M-S-003",
+            "node_id": "N04",
+            "tags": [
+              "chore_done"
+            ],
+            "strength": 1.0
+          },
+          {
+            "id": "M-S-005",
+            "node_id": "N06",
+            "tags": [
+              "proactive_coordination",
+              "public_proactive_adjustment"
+            ],
+            "strength": 1.0
+          },
+          {
+            "id": "M-S-006",
+            "node_id": "N10",
+            "tags": [
+              "help_given",
+              "parcel"
+            ],
+            "strength": 1.1
+          }
+        ]
+      },
+      "synthetic-tang": {
+        "name": "唐遥",
+        "count": 3,
+        "stored": [
+          {
+            "id": "M-T-002",
+            "node_id": "N02",
+            "tags": [
+              "noise_adjusted"
+            ],
+            "strength": 0.9
+          },
+          {
+            "id": "M-T-004",
+            "node_id": "N06",
+            "tags": [
+              "proactive_reschedule",
+              "quiet_plan",
+              "deferred_task"
+            ],
+            "strength": 1.2
+          },
+          {
+            "id": "M-T-007",
+            "node_id": "N10",
+            "tags": [
+              "help_received",
+              "parcel"
+            ],
+            "strength": 1.0
+          }
+        ]
+      }
+    },
+    "stop_reason": {
+      "code": "simulation_horizon_reached",
+      "label": "到达五天内设定模拟时段后自动结束",
+      "human_interventions": 0
+    },
+    "external_calendar": {
+      "description": "种子只安排外部联系、包裹和人物日程压力出现的日子；Agent 如何计划与回应仍由画像、记忆和边界计算。",
+      "tang_required_activity_days": [
+        0,
+        1
+      ],
+      "delivery_day": 2,
+      "guest_day": 1,
+      "tang_evening_pressure": {
+        "0": -0.001,
+        "1": -0.008,
+        "2": 0.024,
+        "3": 0.046,
+        "4": -0.065
+      },
+      "shen_rest_need": {
+        "0": -0.037,
+        "1": 0.06,
+        "2": 0.012,
+        "3": 0.051,
+        "4": -0.04
+      },
+      "schedule_update_day": 1,
+      "schedule_update_kind": "scheduled_online_activity_delay",
+      "schedule_update_scenario_id": "discussion-delay-40",
+      "schedule_update_notice": {
+        "display_name": "小组线上讨论临时延后四十分钟",
+        "event_type": "scheduled_online_activity_delay",
+        "task_name": "小组线上讨论",
+        "original_start": "21:00",
+        "updated_start": "21:40",
+        "expected_minutes": 40,
+        "updated_end": "22:20",
+        "severity": {
+          "level": "moderate",
+          "score": 0.55,
+          "delay_minutes": 40
+        },
+        "notice_detail": "组长允许戴耳机参加，也允许把本人开麦发言改约到下一次小组会、今晚只交书面记录。",
+        "resources": [
+          {
+            "id": "own_evening_schedule",
+            "kind": "own_time",
+            "adjustable": true,
+            "change": "可把参加方式改为耳机，或改约自己的任务"
+          },
+          {
+            "id": "own_speaking_item",
+            "kind": "own_task",
+            "adjustable": true,
+            "deferable": true,
+            "change": "可改约到下一次小组会"
+          },
+          {
+            "id": "shared_room_quiet",
+            "kind": "shared_space",
+            "adjustable": false,
+            "fallback": "公共学习区",
+            "change": "不能要求室友改变休息计划"
+          }
+        ],
+        "priorities": {
+          "task_completion": 0.5,
+          "quiet_protection": 0.5,
+          "coordination": 0.5,
+          "schedule_flexibility": 0.5,
+          "shared_space_friction": 0.5,
+          "own_task_deferability": 0.5
+        },
+        "organizer_options": [
+          "按改期时间戴耳机参加",
+          "把开麦任务改约，今晚只交书面记录"
+        ]
+      }
+    },
+    "reality_boundary": "计划、安排和调整只在本轮模拟内生效。它们不是现实协议、真人承诺或长期画像；运行后待本人确认事项不会被自动升级。 主动改期、备选时段、备选空间和收到确认都只在本次模拟生效；它们是可逆的模拟安排，不是现实改约、真人承诺或长期规则。",
+    "formed_arrangement_nodes": [
+      "N07"
+    ],
+    "escalation": {
+      "policy": "首次说明 -> 再次提出具体方案 -> 第三次仍未解决时检查调整负担，并允许受影响 Agent 选择可逆的模拟内退出",
+      "max_level": 0,
+      "max_level_label": "未升级",
+      "unresolved_streak": 0,
+      "fairness_checks": [],
+      "exit_actions": [],
+      "protected_evenings_after_exit": 0,
+      "summary": "同类冲突没有形成连续三次未解决，未触发保护性退出。",
+      "reality_boundary": "这里的退出只表示 Agent 在本次模拟中选择安静学习区等临时空间替代；它是可逆的模拟行为，不表示结束室友关系、现实搬离或任何真人决定。"
+    },
+    "proactive": {
+      "policy": "下午外部日程变化到达 -> Agent 结合自身画像、私有记忆与室友已公开计划评估 -> 主动改期、提出有时段与空间的备选、改约自己的任务，或保留原计划；决定写回当日计划，晚间只观察其兑现",
+      "schedule_update": {
+        "kind": "scheduled_online_activity_delay",
+        "scenario_id": "discussion-delay-40",
+        "display_name": "小组线上讨论临时延后四十分钟",
+        "event_type": "scheduled_online_activity_delay",
+        "severity": {
+          "level": "moderate",
+          "score": 0.55,
+          "delay_minutes": 40
+        },
+        "resources": [
+          {
+            "id": "own_evening_schedule",
+            "kind": "own_time",
+            "adjustable": true,
+            "change": "可把参加方式改为耳机，或改约自己的任务"
+          },
+          {
+            "id": "own_speaking_item",
+            "kind": "own_task",
+            "adjustable": true,
+            "deferable": true,
+            "change": "可改约到下一次小组会"
+          },
+          {
+            "id": "shared_room_quiet",
+            "kind": "shared_space",
+            "adjustable": false,
+            "fallback": "公共学习区",
+            "change": "不能要求室友改变休息计划"
+          }
+        ],
+        "priorities": {
+          "task_completion": 0.5,
+          "quiet_protection": 0.5,
+          "coordination": 0.5,
+          "schedule_flexibility": 0.5,
+          "shared_space_friction": 0.5,
+          "own_task_deferability": 0.5
+        },
+        "day_index": 1,
+        "notice": {
+          "display_name": "小组线上讨论临时延后四十分钟",
+          "event_type": "scheduled_online_activity_delay",
+          "task_name": "小组线上讨论",
+          "original_start": "21:00",
+          "updated_start": "21:40",
+          "expected_minutes": 40,
+          "updated_end": "22:20",
+          "severity": {
+            "level": "moderate",
+            "score": 0.55,
+            "delay_minutes": 40
+          },
+          "notice_detail": "组长允许戴耳机参加，也允许把本人开麦发言改约到下一次小组会、今晚只交书面记录。",
+          "resources": [
+            {
+              "id": "own_evening_schedule",
+              "kind": "own_time",
+              "adjustable": true,
+              "change": "可把参加方式改为耳机，或改约自己的任务"
+            },
+            {
+              "id": "own_speaking_item",
+              "kind": "own_task",
+              "adjustable": true,
+              "deferable": true,
+              "change": "可改约到下一次小组会"
+            },
+            {
+              "id": "shared_room_quiet",
+              "kind": "shared_space",
+              "adjustable": false,
+              "fallback": "公共学习区",
+              "change": "不能要求室友改变休息计划"
+            }
+          ],
+          "priorities": {
+            "task_completion": 0.5,
+            "quiet_protection": 0.5,
+            "coordination": 0.5,
+            "schedule_flexibility": 0.5,
+            "shared_space_friction": 0.5,
+            "own_task_deferability": 0.5
+          },
+          "organizer_options": [
+            "按改期时间戴耳机参加",
+            "把开麦任务改约，今晚只交书面记录"
+          ]
+        }
+      },
+      "decisions": [
+        {
+          "id": "PLAN-01",
+          "node_id": "N06",
+          "day": 1,
+          "actor_id": "synthetic-tang",
+          "decision": "move_own_speaking_task",
+          "source_action_id": "A-010",
+          "scope": "simulation_only",
+          "applied": true,
+          "change_id": "PLAN-01",
+          "from_plan": "tang_noisy_online",
+          "to_plan": "tang_quiet_study"
+        }
+      ],
+      "applied_changes": [
+        {
+          "id": "PLAN-01",
+          "node_id": "N06",
+          "day": 1,
+          "actor_id": "synthetic-tang",
+          "decision": "move_own_speaking_task",
+          "source_action_id": "A-010",
+          "scope": "simulation_only",
+          "applied": true,
+          "change_id": "PLAN-01",
+          "from_plan": "tang_noisy_online",
+          "to_plan": "tang_quiet_study"
+        }
+      ],
+      "alternative_offers": [],
+      "summary": "唐遥在 1 次日程变化评估中主动调整或提出备选 1 次；调整发生在晚间冲突之前，后续晚间只观察新计划兑现。",
+      "boundary": "主动改期、备选时段、备选空间和收到确认都只在本次模拟生效；它们是可逆的模拟安排，不是现实改约、真人承诺或长期规则。"
+    }
+  },
+  "escalation_boundary": "重复冲突升级是合成机制；保护性退出可逆且仅限本次模拟，不读取真实关系状态，不生成真人承诺。",
+  "proactive_boundary": "主动改期与备选提议仍是有限合成机制，全部行动只在本次模拟生效；表达由行动者自己的类型化离线核心生成并经 v38 主机校验，不读取现实日程，不替真人改约、承诺或决定。",
+  "typed_expression_boundary": "机制先固定行动决定，类型化表达提供器只能转述该意图；公开文字通过 v38 来源、结构、安全与机制绑定检查后才进入节点和检查点。",
+  "action_contract_summary": {
+    "schema": "relationship-fitting-room-structured-action-v3",
+    "validated_actions": 20,
+    "validated_typed_expressions": 20,
+    "by_type": {
+      "set_plan": 10,
+      "communicate_concern": 1,
+      "act_directly": 3,
+      "hold_non_delegable_boundary": 2,
+      "reschedule_self": 1,
+      "propose_option": 1,
+      "accept_simulated_option": 1,
+      "observe_prior_decision": 1
+    },
+    "by_commitment": {
+      "none": 15,
+      "non_delegable_boundary": 2,
+      "simulation_only": 3
+    },
+    "by_expression_provider": {
+      "offline_v38_typed_personal_core": 20
+    },
+    "by_validator": {
+      "v38_protocol.review_candidate": 20
+    },
+    "all_simulation_scoped": true,
+    "no_unvalidated_fallback": true
+  },
+  "trace_sha256": "20c4de4d8f4b110e523d484d2f1edd56ce96be42258bbe6c69964b58e9bc3620"
+}

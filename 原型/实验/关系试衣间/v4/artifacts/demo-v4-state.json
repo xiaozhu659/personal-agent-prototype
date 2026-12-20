@@ -1,0 +1,781 @@
+{
+  "schema": "relationship-fitting-room-v4-structured-negotiation",
+  "synthetic_only": true,
+  "external_model_calls": 0,
+  "participants": [
+    "synthetic-gu",
+    "synthetic-tang"
+  ],
+  "status": "active",
+  "events": [
+    {
+      "event_id": "v4-workday-night-laundry",
+      "title": "工作日夜间洗衣与急件",
+      "description": "工作日晚间，两位合成室友都需要使用同一台洗衣机。第二天有人有早课，其中一位还想到可能有急件；目前没有双方确认的结束时间或急件例外。",
+      "participants": [
+        "synthetic-gu",
+        "synthetic-tang"
+      ]
+    },
+    {
+      "event_id": "v4-weekend-aircon",
+      "title": "周末空调温度与通风",
+      "description": "周末两位合成室友同时留在宿舍。一人怕冷并希望睡前通风，另一人怕热并倾向关窗。两人的基础感受都只来自各自合成资料，没有已经批准的空调规则。",
+      "participants": [
+        "synthetic-gu",
+        "synthetic-tang"
+      ]
+    }
+  ],
+  "initiatives": [
+    {
+      "initiative_id": "initiative-001",
+      "proposer_id": "synthetic-tang",
+      "title": "先在模拟里协商两个新的宿舍生活事件",
+      "reason": "洗衣急件和空调温差都只有各自的一部分资料，适合检验结构化公开协商能否在有限轮次内形成或拒绝形成草案。",
+      "event_ids": [
+        "v4-workday-night-laundry",
+        "v4-weekend-aircon"
+      ],
+      "status": "accepted",
+      "votes": [
+        {
+          "actor": "synthetic-gu",
+          "decision": "accept",
+          "note": "仅同意在离线合成环境中演练",
+          "at": "2026-12-19T04:21:43+00:00"
+        },
+        {
+          "actor": "synthetic-tang",
+          "decision": "accept",
+          "note": "仅同意在离线合成环境中演练",
+          "at": "2026-12-19T04:21:43+00:00"
+        }
+      ]
+    }
+  ],
+  "clarifications": [
+    {
+      "request_id": "clarification-001",
+      "owner_id": "synthetic-gu",
+      "event_id": "v4-workday-night-laundry",
+      "topic": "night_finish",
+      "label": "工作日夜间洗衣的结束时间",
+      "question": "有早课的工作日希望几点结束洗涤？急件需要什么边界？",
+      "status": "answered",
+      "answer_received": true,
+      "use_in_simulation": true,
+      "profile_update_requested": false
+    }
+  ],
+  "profile_candidates": [],
+  "messages": [
+    {
+      "message_id": "message-001",
+      "turn": 1,
+      "event_id": "v4-workday-night-laundry",
+      "sender_id": "synthetic-gu",
+      "kind": "clarification",
+      "topic": "night_finish",
+      "text": "本人已明确同意把这项补充只用于本轮公开模拟。",
+      "reply_to": "",
+      "created_at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "message_id": "message-002",
+      "turn": 2,
+      "event_id": "v4-workday-night-laundry",
+      "sender_id": "synthetic-tang",
+      "kind": "proposal",
+      "topic": "night_finish",
+      "text": "我已看到对方的公开补充，据此提出有急件例外的洗衣时段草案。",
+      "reply_to": "message-001",
+      "created_at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "message_id": "message-003",
+      "turn": 3,
+      "event_id": "v4-workday-night-laundry",
+      "sender_id": "synthetic-gu",
+      "kind": "response",
+      "topic": "night_finish",
+      "text": "看过公开提案后，我同意把它作为模拟里继续起草的规则。",
+      "reply_to": "message-002",
+      "created_at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "message_id": "message-004",
+      "turn": 1,
+      "event_id": "v4-weekend-aircon",
+      "sender_id": "synthetic-gu",
+      "kind": "concern",
+      "topic": "aircon_setting",
+      "text": "根据我的资料，我怕冷，更倾向26°C，并希望睡前有通风。",
+      "reply_to": "",
+      "created_at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "message_id": "message-005",
+      "turn": 2,
+      "event_id": "v4-weekend-aircon",
+      "sender_id": "synthetic-tang",
+      "kind": "proposal",
+      "topic": "aircon_setting",
+      "text": "我的资料显示怕热，因此先提出24°C整夜关窗的草案。",
+      "reply_to": "message-004",
+      "created_at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "message_id": "message-006",
+      "turn": 3,
+      "event_id": "v4-weekend-aircon",
+      "sender_id": "synthetic-gu",
+      "kind": "proposal",
+      "topic": "aircon_setting",
+      "text": "24°C整夜关窗和我的怕冷资料冲突，我提出一个反向草案供继续讨论。",
+      "reply_to": "message-005",
+      "created_at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "message_id": "message-007",
+      "turn": 4,
+      "event_id": "v4-weekend-aircon",
+      "sender_id": "synthetic-tang",
+      "kind": "response",
+      "topic": "aircon_setting",
+      "text": "我明确反对26°C加开窗的反向提案，怕热这条资料使两者差距仍然存在。",
+      "reply_to": "message-006",
+      "created_at": "2026-12-19T04:21:43+00:00"
+    }
+  ],
+  "trajectories": [
+    {
+      "trajectory_id": "trajectory-001",
+      "round_number": 1,
+      "kind": "initial",
+      "event_id": "v4-workday-night-laundry",
+      "created_at": "2026-12-19T04:21:43+00:00",
+      "applied_rules": [],
+      "responses": [
+        {
+          "owner_id": "synthetic-gu",
+          "positions": [
+            {
+              "topic": "night_finish",
+              "label": "工作日夜间洗衣的结束时间",
+              "stance": "unsure",
+              "statement": "我没有确认过有早课时希望几点结束，也没说明急件是否可以例外，不能替自己编一个固定时间。",
+              "state": "unknown",
+              "evidence_refs": [],
+              "rule_refs": [],
+              "follow_up": "有早课的工作日希望几点结束洗涤？急件需要什么边界？"
+            }
+          ]
+        },
+        {
+          "owner_id": "synthetic-tang",
+          "positions": [
+            {
+              "topic": "night_finish",
+              "label": "工作日夜间洗衣的结束时间",
+              "stance": "conditional",
+              "statement": "我通常21:00后才有空洗衣，愿意提前商量结束时间，但资料没有授权我直接替本人定下22:30。",
+              "state": "confirmed",
+              "evidence_refs": [
+                "tang-laundry-1"
+              ],
+              "rule_refs": [],
+              "follow_up": ""
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "topic": "night_finish",
+          "label": "工作日夜间洗衣的结束时间",
+          "classification": "missing_information",
+          "first_view": "我没有确认过有早课时希望几点结束，也没说明急件是否可以例外，不能替自己编一个固定时间。",
+          "second_view": "我通常21:00后才有空洗衣，愿意提前商量结束时间，但资料没有授权我直接替本人定下22:30。",
+          "needs_conversation": true,
+          "prompt_to_owners": "「工作日夜间洗衣的结束时间」仍有一方未知；先追问，再由真人决定是否形成规则。"
+        }
+      ]
+    },
+    {
+      "trajectory_id": "trajectory-002",
+      "round_number": 2,
+      "kind": "reenactment",
+      "event_id": "v4-workday-night-laundry",
+      "created_at": "2026-12-19T04:21:43+00:00",
+      "applied_rules": [
+        {
+          "rule_id": "rule-001",
+          "version": 1,
+          "title": "工作日夜间洗衣时段与急件例外"
+        }
+      ],
+      "responses": [
+        {
+          "owner_id": "synthetic-gu",
+          "positions": [
+            {
+              "topic": "night_finish",
+              "label": "工作日夜间洗衣的结束时间",
+              "stance": "support",
+              "statement": "按双方真人确认的第 1 版规则，本轮模拟会这样处理：触发条件：工作日使用宿舍洗衣机，且次日有早课。模拟安排：常规洗涤在22:30前结束；确有急件时先询问对方，只在对方当次明确同意后使用快洗，并在22:45前结束。例外与公开条件：急件仅在对方当次明确同意时适用，不自动沿用；有早课的工作日应在22:30前结束洗涤；确有急件时先询问对方，只用快洗并在22:45前结束。范围：仅用于本轮宿舍模拟，不自动成为现实承诺。 这只描述确认过的模拟安排，不构成现实承诺。",
+              "state": "confirmed_rule",
+              "evidence_refs": [],
+              "rule_refs": [
+                "rule-001@v1"
+              ],
+              "follow_up": ""
+            }
+          ]
+        },
+        {
+          "owner_id": "synthetic-tang",
+          "positions": [
+            {
+              "topic": "night_finish",
+              "label": "工作日夜间洗衣的结束时间",
+              "stance": "support",
+              "statement": "按双方真人确认的第 1 版规则，本轮模拟会这样处理：触发条件：工作日使用宿舍洗衣机，且次日有早课。模拟安排：常规洗涤在22:30前结束；确有急件时先询问对方，只在对方当次明确同意后使用快洗，并在22:45前结束。例外与公开条件：急件仅在对方当次明确同意时适用，不自动沿用；有早课的工作日应在22:30前结束洗涤；确有急件时先询问对方，只用快洗并在22:45前结束。范围：仅用于本轮宿舍模拟，不自动成为现实承诺。 这只描述确认过的模拟安排，不构成现实承诺。",
+              "state": "confirmed_rule",
+              "evidence_refs": [],
+              "rule_refs": [
+                "rule-001@v1"
+              ],
+              "follow_up": ""
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "topic": "night_finish",
+          "label": "工作日夜间洗衣的结束时间",
+          "classification": "aligned",
+          "first_view": "按双方真人确认的第 1 版规则，本轮模拟会这样处理：触发条件：工作日使用宿舍洗衣机，且次日有早课。模拟安排：常规洗涤在22:30前结束；确有急件时先询问对方，只在对方当次明确同意后使用快洗，并在22:45前结束。例外与公开条件：急件仅在对方当次明确同意时适用，不自动沿用；有早课的工作日应在22:30前结束洗涤；确有急件时先询问对方，只用快洗并在22:45前结束。范围：仅用于本轮宿舍模拟，不自动成为现实承诺。 这只描述确认过的模拟安排，不构成现实承诺。",
+          "second_view": "按双方真人确认的第 1 版规则，本轮模拟会这样处理：触发条件：工作日使用宿舍洗衣机，且次日有早课。模拟安排：常规洗涤在22:30前结束；确有急件时先询问对方，只在对方当次明确同意后使用快洗，并在22:45前结束。例外与公开条件：急件仅在对方当次明确同意时适用，不自动沿用；有早课的工作日应在22:30前结束洗涤；确有急件时先询问对方，只用快洗并在22:45前结束。范围：仅用于本轮宿舍模拟，不自动成为现实承诺。 这只描述确认过的模拟安排，不构成现实承诺。",
+          "needs_conversation": false,
+          "prompt_to_owners": "公开立场暂时一致；涉及本人偏好的措辞仍由本人核对。"
+        }
+      ]
+    },
+    {
+      "trajectory_id": "trajectory-003",
+      "round_number": 3,
+      "kind": "initial",
+      "event_id": "v4-weekend-aircon",
+      "created_at": "2026-12-19T04:21:43+00:00",
+      "applied_rules": [
+        {
+          "rule_id": "rule-001",
+          "version": 1,
+          "title": "工作日夜间洗衣时段与急件例外"
+        }
+      ],
+      "responses": [
+        {
+          "owner_id": "synthetic-gu",
+          "positions": [
+            {
+              "topic": "aircon_setting",
+              "label": "周末空调温度与通风",
+              "stance": "concern",
+              "statement": "根据我的合成资料，我怕冷，更倾向26°C，睡前希望有一定通风。",
+              "state": "confirmed",
+              "evidence_refs": [
+                "gu-temperature-1"
+              ],
+              "rule_refs": [],
+              "follow_up": ""
+            }
+          ]
+        },
+        {
+          "owner_id": "synthetic-tang",
+          "positions": [
+            {
+              "topic": "aircon_setting",
+              "label": "周末空调温度与通风",
+              "stance": "concern",
+              "statement": "根据我的合成资料，我怕热，更倾向24°C并关窗休息。",
+              "state": "confirmed",
+              "evidence_refs": [
+                "tang-aircon-1"
+              ],
+              "rule_refs": [],
+              "follow_up": ""
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "topic": "aircon_setting",
+          "label": "周末空调温度与通风",
+          "classification": "aligned",
+          "first_view": "根据我的合成资料，我怕冷，更倾向26°C，睡前希望有一定通风。",
+          "second_view": "根据我的合成资料，我怕热，更倾向24°C并关窗休息。",
+          "needs_conversation": false,
+          "prompt_to_owners": "公开立场暂时一致；涉及本人偏好的措辞仍由本人核对。"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "before_id": "trajectory-001",
+      "after_id": "trajectory-002",
+      "open_before": 1,
+      "open_after": 0,
+      "aligned_before": 0,
+      "aligned_after": 1,
+      "remaining_open_topics": [],
+      "newly_aligned_topics": [
+        "night_finish"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "rule-001",
+      "topic": "night_finish",
+      "status": "confirmed",
+      "current_version": 1,
+      "versions": [
+        {
+          "version": 1,
+          "title": "工作日夜间洗衣时段与急件例外",
+          "text": "触发条件：工作日使用宿舍洗衣机，且次日有早课。模拟安排：常规洗涤在22:30前结束；确有急件时先询问对方，只在对方当次明确同意后使用快洗，并在22:45前结束。例外与公开条件：急件仅在对方当次明确同意时适用，不自动沿用；有早课的工作日应在22:30前结束洗涤；确有急件时先询问对方，只用快洗并在22:45前结束。范围：仅用于本轮宿舍模拟，不自动成为现实承诺。",
+          "rationale": "依据公开表达 expression-001、expression-002、expression-003：提案 expression-002 得到另一方 expression-003 的明确支持，并合并了 1 条公开条件。",
+          "created_by": "evidence-coordinator",
+          "created_at": "2026-12-19T04:21:43+00:00"
+        }
+      ],
+      "approval_history": [
+        {
+          "actor": "synthetic-gu",
+          "version": 1,
+          "decision": "approve",
+          "note": "仅确认这个经过双方表达的模拟安排",
+          "at": "2026-12-19T04:21:43+00:00"
+        },
+        {
+          "actor": "synthetic-tang",
+          "version": 1,
+          "decision": "approve",
+          "note": "仅确认这个经过双方表达的模拟安排",
+          "at": "2026-12-19T04:21:43+00:00"
+        }
+      ]
+    }
+  ],
+  "manual": {
+    "manual_schema": "relationship-manual-v4",
+    "simulation_only": true,
+    "participants": [
+      "顾（合成）",
+      "唐（合成）"
+    ],
+    "confirmed_rules": [
+      {
+        "rule_id": "rule-001",
+        "topic": "night_finish",
+        "version": 1,
+        "title": "工作日夜间洗衣时段与急件例外",
+        "text": "触发条件：工作日使用宿舍洗衣机，且次日有早课。模拟安排：常规洗涤在22:30前结束；确有急件时先询问对方，只在对方当次明确同意后使用快洗，并在22:45前结束。例外与公开条件：急件仅在对方当次明确同意时适用，不自动沿用；有早课的工作日应在22:30前结束洗涤；确有急件时先询问对方，只用快洗并在22:45前结束。范围：仅用于本轮宿舍模拟，不自动成为现实承诺。",
+        "status": "simulation_only"
+      }
+    ],
+    "pending_rules": [],
+    "open_topics": [],
+    "pending_clarifications": 0,
+    "pending_profile_candidates": 0,
+    "reality_handoff": [
+      "以上规则仅是双方真人确认过的模拟安排，不自动成为现实承诺。",
+      "是否把任何条款带入现实沟通、何时开始以及如何退出，由两位真人另行决定。",
+      "Agent 不发送消息、不代替本人答应，也不替本人建立现实关系。"
+    ],
+    "exit": "任意一方均可说明原因退出；退出后停止继续演练，但保留历史。",
+    "structured_sessions": [
+      {
+        "event_id": "v4-workday-night-laundry",
+        "status": "converged",
+        "stop_reason": "both_ready_with_supported_proposal",
+        "expressions": 3
+      },
+      {
+        "event_id": "v4-weekend-aircon",
+        "status": "max_turns_reached",
+        "stop_reason": "max_turns_reached",
+        "expressions": 4
+      }
+    ],
+    "structured_open_items": [
+      {
+        "event_id": "v4-weekend-aircon",
+        "topic": "aircon_setting",
+        "reason": "协商在有限轮数内没有收敛；不能替双方选择规则。",
+        "expression_ids": [
+          "expression-004",
+          "expression-005",
+          "expression-006",
+          "expression-007"
+        ]
+      }
+    ]
+  },
+  "exit": null,
+  "audit": [
+    {
+      "sequence": 1,
+      "event_type": "event_registered",
+      "actor": "orchestrator",
+      "detail": "登记公开事件：工作日夜间洗衣与急件",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 2,
+      "event_type": "event_registered",
+      "actor": "orchestrator",
+      "detail": "登记公开事件：周末空调温度与通风",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 3,
+      "event_type": "simulation_initiated",
+      "actor": "synthetic-tang",
+      "detail": "initiative-001：先在模拟里协商两个新的宿舍生活事件，等待双方真人决定是否参加",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 4,
+      "event_type": "initiative_vote",
+      "actor": "synthetic-gu",
+      "detail": "initiative-001：参加",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 5,
+      "event_type": "initiative_vote",
+      "actor": "synthetic-tang",
+      "detail": "initiative-001：参加",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 6,
+      "event_type": "gap_paused",
+      "actor": "synthetic-gu",
+      "detail": "clarification-001：就「工作日夜间洗衣的结束时间」等待本人回答或保留未知",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 7,
+      "event_type": "initial_round",
+      "actor": "orchestrator",
+      "detail": "双方分别表达：v4-workday-night-laundry",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 8,
+      "event_type": "gap_answered",
+      "actor": "synthetic-gu",
+      "detail": "clarification-001 已由本人回答；允许自己的 Agent 在本轮模拟中使用。",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 9,
+      "event_type": "structured_negotiation",
+      "actor": "agents",
+      "detail": "v4-workday-night-laundry 完成 3 个公开表达回合，状态 converged；只含已校验公开表达和本人授权补充",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 10,
+      "event_type": "rule_proposed",
+      "actor": "evidence-coordinator",
+      "detail": "rule-001 v1 等待双方真人确认",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 11,
+      "event_type": "structured_rule_drafts",
+      "actor": "evidence-coordinator",
+      "detail": "v4-workday-night-laundry 依据公开表达生成 1 条规则草案，保留 0 项开放事项，等待双方真人确认",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 12,
+      "event_type": "rule_approve",
+      "actor": "synthetic-gu",
+      "detail": "rule-001 v1 -> partially_approved",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 13,
+      "event_type": "rule_approve",
+      "actor": "synthetic-tang",
+      "detail": "rule-001 v1 -> confirmed",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 14,
+      "event_type": "reenactment",
+      "actor": "orchestrator",
+      "detail": "v4-workday-night-laundry 按确认规则重演：rule-001@v1",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 15,
+      "event_type": "initial_round",
+      "actor": "orchestrator",
+      "detail": "双方分别表达：v4-weekend-aircon",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 16,
+      "event_type": "structured_negotiation",
+      "actor": "agents",
+      "detail": "v4-weekend-aircon 完成 4 个公开表达回合，状态 max_turns_reached；只含已校验公开表达和本人授权补充",
+      "at": "2026-12-19T04:21:43+00:00"
+    },
+    {
+      "sequence": 17,
+      "event_type": "structured_rule_drafts",
+      "actor": "evidence-coordinator",
+      "detail": "v4-weekend-aircon 依据公开表达生成 0 条规则草案，保留 1 项开放事项，等待双方真人确认",
+      "at": "2026-12-19T04:21:43+00:00"
+    }
+  ],
+  "negotiation_sessions": [
+    {
+      "event_id": "v4-workday-night-laundry",
+      "status": "converged",
+      "stop_reason": "both_ready_with_supported_proposal",
+      "ready_by": [
+        "synthetic-gu",
+        "synthetic-tang"
+      ],
+      "max_turns": 8,
+      "expressions": [
+        {
+          "expression_id": "expression-001",
+          "turn": 1,
+          "event_id": "v4-workday-night-laundry",
+          "speaker_id": "synthetic-gu",
+          "topic": "night_finish",
+          "kind": "clarification",
+          "stance": "inform",
+          "summary": "本人已明确同意把这项补充只用于本轮公开模拟。",
+          "reply_to": "",
+          "conditions": [
+            "有早课的工作日应在22:30前结束洗涤；确有急件时先询问对方，只用快洗并在22:45前结束。"
+          ],
+          "proposal": null,
+          "source_refs": [
+            "clarification-001"
+          ],
+          "ready_for_rules": false,
+          "created_at": "2026-12-19T04:21:43+00:00"
+        },
+        {
+          "expression_id": "expression-002",
+          "turn": 2,
+          "event_id": "v4-workday-night-laundry",
+          "speaker_id": "synthetic-tang",
+          "topic": "night_finish",
+          "kind": "proposal",
+          "stance": "support",
+          "summary": "我已看到对方的公开补充，据此提出有急件例外的洗衣时段草案。",
+          "reply_to": "expression-001",
+          "conditions": [],
+          "proposal": {
+            "title": "工作日夜间洗衣时段与急件例外",
+            "trigger": "工作日使用宿舍洗衣机，且次日有早课。",
+            "action": "常规洗涤在22:30前结束；确有急件时先询问对方，只在对方当次明确同意后使用快洗，并在22:45前结束。",
+            "exception": "急件仅在对方当次明确同意时适用，不自动沿用。",
+            "scope": "仅用于本轮宿舍模拟，不自动成为现实承诺。"
+          },
+          "source_refs": [
+            "tang-laundry-1"
+          ],
+          "ready_for_rules": true,
+          "created_at": "2026-12-19T04:21:43+00:00"
+        },
+        {
+          "expression_id": "expression-003",
+          "turn": 3,
+          "event_id": "v4-workday-night-laundry",
+          "speaker_id": "synthetic-gu",
+          "topic": "night_finish",
+          "kind": "response",
+          "stance": "support",
+          "summary": "看过公开提案后，我同意把它作为模拟里继续起草的规则。",
+          "reply_to": "expression-002",
+          "conditions": [],
+          "proposal": null,
+          "source_refs": [
+            "clarification-001"
+          ],
+          "ready_for_rules": true,
+          "created_at": "2026-12-19T04:21:43+00:00"
+        }
+      ]
+    },
+    {
+      "event_id": "v4-weekend-aircon",
+      "status": "max_turns_reached",
+      "stop_reason": "max_turns_reached",
+      "ready_by": [],
+      "max_turns": 4,
+      "expressions": [
+        {
+          "expression_id": "expression-004",
+          "turn": 1,
+          "event_id": "v4-weekend-aircon",
+          "speaker_id": "synthetic-gu",
+          "topic": "aircon_setting",
+          "kind": "preference",
+          "stance": "concern",
+          "summary": "根据我的资料，我怕冷，更倾向26°C，并希望睡前有通风。",
+          "reply_to": "",
+          "conditions": [],
+          "proposal": null,
+          "source_refs": [
+            "gu-temperature-1"
+          ],
+          "ready_for_rules": false,
+          "created_at": "2026-12-19T04:21:43+00:00"
+        },
+        {
+          "expression_id": "expression-005",
+          "turn": 2,
+          "event_id": "v4-weekend-aircon",
+          "speaker_id": "synthetic-tang",
+          "topic": "aircon_setting",
+          "kind": "proposal",
+          "stance": "concern",
+          "summary": "我的资料显示怕热，因此先提出24°C整夜关窗的草案。",
+          "reply_to": "expression-004",
+          "conditions": [],
+          "proposal": {
+            "title": "周末空调24°C关窗草案",
+            "trigger": "周末两人同时使用宿舍空调。",
+            "action": "空调设为24°C，整夜保持关窗。",
+            "exception": "只有双方当次另外明确同意时才改变温度或开窗。",
+            "scope": "仅用于本轮宿舍模拟，不自动成为现实承诺。"
+          },
+          "source_refs": [
+            "tang-aircon-1"
+          ],
+          "ready_for_rules": true,
+          "created_at": "2026-12-19T04:21:43+00:00"
+        },
+        {
+          "expression_id": "expression-006",
+          "turn": 3,
+          "event_id": "v4-weekend-aircon",
+          "speaker_id": "synthetic-gu",
+          "topic": "aircon_setting",
+          "kind": "proposal",
+          "stance": "concern",
+          "summary": "24°C整夜关窗和我的怕冷资料冲突，我提出一个反向草案供继续讨论。",
+          "reply_to": "expression-005",
+          "conditions": [],
+          "proposal": {
+            "title": "周末空调温度与睡前通风草案",
+            "trigger": "周末两人同时使用宿舍空调。",
+            "action": "空调设为26°C，23:00后开窗通风，同时保留卧室门关闭。",
+            "exception": "若室外温度显著高于预期，当次重新商量，不顺延本次设定。",
+            "scope": "仅用于本轮宿舍模拟，不自动成为现实承诺。"
+          },
+          "source_refs": [
+            "gu-temperature-1"
+          ],
+          "ready_for_rules": false,
+          "created_at": "2026-12-19T04:21:43+00:00"
+        },
+        {
+          "expression_id": "expression-007",
+          "turn": 4,
+          "event_id": "v4-weekend-aircon",
+          "speaker_id": "synthetic-tang",
+          "topic": "aircon_setting",
+          "kind": "response",
+          "stance": "oppose",
+          "summary": "我明确反对26°C加开窗的反向提案，怕热这条资料使两者差距仍然存在。",
+          "reply_to": "expression-006",
+          "conditions": [],
+          "proposal": null,
+          "source_refs": [
+            "tang-aircon-1"
+          ],
+          "ready_for_rules": false,
+          "created_at": "2026-12-19T04:21:43+00:00"
+        }
+      ]
+    }
+  ],
+  "coordinator_reports": [
+    {
+      "event_id": "v4-workday-night-laundry",
+      "session_status": "converged",
+      "considered_expression_ids": [
+        "expression-001",
+        "expression-002",
+        "expression-003"
+      ],
+      "rule_ids": [
+        "rule-001"
+      ],
+      "proposals": [
+        {
+          "topic": "night_finish",
+          "title": "工作日夜间洗衣时段与急件例外",
+          "trigger": "工作日使用宿舍洗衣机，且次日有早课。",
+          "action": "常规洗涤在22:30前结束；确有急件时先询问对方，只在对方当次明确同意后使用快洗，并在22:45前结束。",
+          "exception": "急件仅在对方当次明确同意时适用，不自动沿用；有早课的工作日应在22:30前结束洗涤；确有急件时先询问对方，只用快洗并在22:45前结束",
+          "scope": "仅用于本轮宿舍模拟，不自动成为现实承诺。",
+          "rationale": "依据公开表达 expression-001、expression-002、expression-003：提案 expression-002 得到另一方 expression-003 的明确支持，并合并了 1 条公开条件。",
+          "source_expression_ids": [
+            "expression-001",
+            "expression-002",
+            "expression-003"
+          ],
+          "source_refs": [
+            "clarification-001",
+            "tang-laundry-1"
+          ]
+        }
+      ],
+      "open_items": []
+    },
+    {
+      "event_id": "v4-weekend-aircon",
+      "session_status": "max_turns_reached",
+      "considered_expression_ids": [
+        "expression-004",
+        "expression-005",
+        "expression-006",
+        "expression-007"
+      ],
+      "rule_ids": [],
+      "proposals": [],
+      "open_items": [
+        {
+          "topic": "aircon_setting",
+          "reason": "协商在有限轮数内没有收敛；不能替双方选择规则。",
+          "expression_ids": [
+            "expression-004",
+            "expression-005",
+            "expression-006",
+            "expression-007"
+          ]
+        }
+      ]
+    }
+  ]
+}

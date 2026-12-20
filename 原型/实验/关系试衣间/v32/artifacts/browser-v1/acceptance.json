@@ -1,0 +1,146 @@
+{
+  "schema": "relationship-fitting-room-v32-browser-acceptance-v1",
+  "browser": "Google Chrome headless via DevTools Protocol",
+  "evidence_surface": "real v31 reviewed expression replayed read-only",
+  "body_text_recorded_in_report": false,
+  "checks": {
+    "default_root": {
+      "rows": 20,
+      "groups": 12,
+      "dialogues": 7,
+      "hosts": 13,
+      "realBadges": 7,
+      "hostBadges": 13,
+      "open": 2,
+      "pending": 1,
+      "arrangements": 0,
+      "branchButtons": 0,
+      "saved": 3,
+      "runKind": "根模拟",
+      "backParentVisible": false,
+      "compareVisible": false,
+      "boundaryNote": "气泡是已保存的真实 Flash 已审证据；行动、主机记录与结果仍由离线合成机制固定，本次读取没有调用模型。"
+    },
+    "read_only_controls_hidden": true,
+    "first_branch": {
+      "rows": 24,
+      "groups": 14,
+      "dialogues": 9,
+      "hosts": 15,
+      "realBadges": 9,
+      "hostBadges": 15,
+      "open": 4,
+      "pending": 1,
+      "arrangements": 0,
+      "branchButtons": 0,
+      "saved": 3,
+      "runKind": "重新推演分支",
+      "backParentVisible": true,
+      "compareVisible": true,
+      "boundaryNote": "气泡是已保存的真实 Flash 已审证据；行动、主机记录与结果仍由离线合成机制固定，本次读取没有调用模型。"
+    },
+    "nested_branch": {
+      "rows": 24,
+      "groups": 14,
+      "dialogues": 11,
+      "hosts": 13,
+      "realBadges": 11,
+      "hostBadges": 13,
+      "open": 2,
+      "pending": 1,
+      "arrangements": 2,
+      "branchButtons": 0,
+      "saved": 3,
+      "runKind": "重新推演分支",
+      "backParentVisible": true,
+      "compareVisible": true,
+      "boundaryNote": "气泡是已保存的真实 Flash 已审证据；行动、主机记录与结果仍由离线合成机制固定，本次读取没有调用模型。"
+    },
+    "owner_details": {
+      "ownerDetails": 24,
+      "dialogueRowsWithDetails": 11,
+      "evidenceBlocks": 11,
+      "structuredContracts": 24,
+      "atomReasons": 11,
+      "humanBoundaryBlocks": 11,
+      "ownerModeActive": true
+    },
+    "replay_started": {
+      "current": 1,
+      "visited": 1,
+      "progress": "1 / 24 · 第1天 09:00",
+      "label": "停止重演"
+    },
+    "replay_stopped_and_reset": true,
+    "back_parent_preserves_first_branch": true,
+    "reload_restored_three_saved_records": {
+      "rows": 20,
+      "groups": 12,
+      "dialogues": 7,
+      "hosts": 13,
+      "realBadges": 7,
+      "hostBadges": 13,
+      "open": 2,
+      "pending": 1,
+      "arrangements": 0,
+      "branchButtons": 0,
+      "saved": 3,
+      "runKind": "根模拟",
+      "backParentVisible": false,
+      "compareVisible": false,
+      "boundaryNote": "气泡是已保存的真实 Flash 已审证据；行动、主机记录与结果仍由离线合成机制固定，本次读取没有调用模型。"
+    },
+    "desktop_1440_nested_layout": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedControls": [],
+      "outOfBoundsEvents": [],
+      "visibleControls": 8,
+      "visibleEvents": 24
+    },
+    "viewports": {
+      "narrow_500": {
+        "viewport": {
+          "width": 500,
+          "height": 920
+        },
+        "documentWidth": 500,
+        "bodyWidth": 500,
+        "horizontalOverflow": false,
+        "clippedControls": [],
+        "outOfBoundsEvents": [],
+        "visibleControls": 8,
+        "visibleEvents": 24
+      },
+      "mobile_390": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "horizontalOverflow": false,
+        "clippedControls": [],
+        "outOfBoundsEvents": [],
+        "visibleControls": 8,
+        "visibleEvents": 24
+      }
+    },
+    "runtime_failures": [],
+    "ok": true,
+    "completed_at": "2026-12-20T01:51:50+00:00",
+    "base_url": "http://127.0.0.1:8791"
+  },
+  "screenshots": [
+    "reviewed-workbench-desktop-1440x1000.png",
+    "reviewed-workbench-narrow_500.png",
+    "reviewed-workbench-mobile_390.png"
+  ],
+  "screenshots_contain_plaintext": true,
+  "screenshots_directory": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\development\\v32-reviewed-expression-workbench\\browser-v1"
+}

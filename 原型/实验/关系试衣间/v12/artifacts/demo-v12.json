@@ -1,0 +1,36 @@
+{
+  "schema": "relationship-fitting-room-v12-adapter-demo",
+  "room_id": "demo-relationship-v12",
+  "fixture_key": "v6-common-power-strip-offline",
+  "participants": [
+    "synthetic-xu",
+    "synthetic-lu"
+  ],
+  "initial_stage": "initiative",
+  "after_xu_accept_stage": "initiative",
+  "after_lu_accept_stage": "ready_first",
+  "final_stage": "manual",
+  "resumed_stage": "manual",
+  "final_revision": 10,
+  "resumed_revision": 10,
+  "final_rule_status": "confirmed",
+  "manual_confirmed_rules": 1,
+  "messages": 3,
+  "trajectories": 2,
+  "integrity_after_flow": {
+    "room_id": "demo-relationship-v12",
+    "ok": true,
+    "checked_revisions": 11,
+    "checked_events": 10,
+    "failures": []
+  },
+  "integrity_after_restart": {
+    "room_id": "demo-relationship-v12",
+    "ok": true,
+    "checked_revisions": 11,
+    "checked_events": 10,
+    "failures": []
+  },
+  "credential_vault_removed_with_tempdir": true,
+  "external_model_calls": 0
+}

@@ -1,0 +1,42 @@
+{
+  "manual_schema": "relationship-manual-v1",
+  "simulation_only": true,
+  "participants": [
+    "林（合成）",
+    "周（合成）"
+  ],
+  "confirmed_rules": [
+    {
+      "rule_id": "rule-001",
+      "topic": "movie_plan",
+      "version": 2,
+      "title": "有早课时的晚间结束与例外",
+      "text": "若次日有早课，宿舍观影和访客活动应在 23:00 前结束并恢复安静。若当晚无法就这个时间达成新的明确同意，就不把访客安排视为已答应；次日没有早课时由当次另行商量，不自动沿用。",
+      "status": "simulation_only"
+    },
+    {
+      "rule_id": "rule-002",
+      "topic": "invite_scope",
+      "version": 1,
+      "title": "来访前逐项说明并由本人当次确认",
+      "text": "邀请非室友进入宿舍前，先说明来访人数、时段和离开时间，并由在场室友针对这一次确认；不授权以后自动来访。",
+      "status": "simulation_only"
+    }
+  ],
+  "pending_rules": [],
+  "open_topics": [
+    {
+      "topic": "post_movie_cleanup",
+      "label": "访客离开后的公共桌面",
+      "prompt": "双方都未确认「访客离开后的公共桌面」；先澄清真实偏好，不能直接写成共识。"
+    }
+  ],
+  "pending_clarifications": 0,
+  "pending_profile_candidates": 1,
+  "reality_handoff": [
+    "以上规则仅是双方真人确认过的模拟安排，不自动成为现实承诺。",
+    "是否把任何条款带入现实沟通、何时开始以及如何退出，由两位真人另行决定。",
+    "Agent 不发送消息、不代替本人答应，也不替本人建立现实关系。"
+  ],
+  "exit": "任意一方均可说明原因退出；退出后停止继续演练，但保留历史。"
+}

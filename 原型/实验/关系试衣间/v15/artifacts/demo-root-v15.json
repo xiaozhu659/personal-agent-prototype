@@ -1,0 +1,882 @@
+{
+  "schema": "relationship-fitting-room-autonomous-timeline-v1",
+  "engine_version": "offline-synthetic-rule-agents-v1",
+  "run_id": "demo-root-v15",
+  "mode": "offline_synthetic_rule_agents",
+  "evidence_level": "synthetic_mechanism_prototype",
+  "is_fixture": true,
+  "external_model_calls": 0,
+  "config": {
+    "scene": "university-dorm-shared-room",
+    "simulation_hours": 62,
+    "seed": 15,
+    "profile_version": "synthetic-dorm-v1"
+  },
+  "profiles": {
+    "synthetic-shen": {
+      "id": "synthetic-shen",
+      "name": "沈宁",
+      "kind": "synthetic-person",
+      "traits": {
+        "quiet_sensitivity": 0.84,
+        "order": 0.8,
+        "planning": 0.68,
+        "social": 0.38,
+        "initiative": 0.46,
+        "fairness": 0.8,
+        "generosity": 0.7,
+        "autonomy": 0.45
+      },
+      "confirmed": [
+        {
+          "id": "S-F01",
+          "trait": "quiet_sensitivity",
+          "text": "夜里需要较低音量才能安心休息。"
+        },
+        {
+          "id": "S-F02",
+          "trait": "order",
+          "text": "公共桌面用完以后，希望恢复成大家都能使用的样子。"
+        },
+        {
+          "id": "S-F03",
+          "trait": "planning",
+          "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+        },
+        {
+          "id": "S-F04",
+          "trait": "social",
+          "text": "不排斥偶尔热闹，但多数时候偏好安静。"
+        },
+        {
+          "id": "S-F05",
+          "trait": "initiative",
+          "text": "遇到影响自己的事，通常会先说明问题再行动。"
+        },
+        {
+          "id": "S-F06",
+          "trait": "fairness",
+          "text": "在意共同生活里的负担是否大致均衡。"
+        },
+        {
+          "id": "S-F07",
+          "trait": "generosity",
+          "text": "力所能及时愿意先帮室友一把。"
+        },
+        {
+          "id": "S-F08",
+          "trait": "autonomy",
+          "text": "临时安排过多时会感到压力。"
+        }
+      ],
+      "boundaries": [
+        {
+          "id": "S-B01",
+          "kind": "third_party_entry",
+          "text": "是否允许他人临时进入寝室，必须由本人确认，模拟不能代答。"
+        }
+      ]
+    },
+    "synthetic-tang": {
+      "id": "synthetic-tang",
+      "name": "唐遥",
+      "kind": "synthetic-person",
+      "traits": {
+        "quiet_sensitivity": 0.26,
+        "order": 0.4,
+        "planning": 0.34,
+        "social": 0.82,
+        "initiative": 0.72,
+        "fairness": 0.64,
+        "generosity": 0.58,
+        "autonomy": 0.8
+      },
+      "confirmed": [
+        {
+          "id": "T-F01",
+          "trait": "quiet_sensitivity",
+          "text": "对普通音量的耐受较高，环境有些声音也能继续做事。"
+        },
+        {
+          "id": "T-F02",
+          "trait": "order",
+          "text": "对个人物品的摆放不太敏感，常用完再整理。"
+        },
+        {
+          "id": "T-F03",
+          "trait": "planning",
+          "text": "更习惯临时决定，很少提前固定每个时段。"
+        },
+        {
+          "id": "T-F04",
+          "trait": "social",
+          "text": "喜欢在寝室交流、讨论和参加线上活动。"
+        },
+        {
+          "id": "T-F05",
+          "trait": "initiative",
+          "text": "遇到问题通常愿意主动提出方案。"
+        },
+        {
+          "id": "T-F06",
+          "trait": "fairness",
+          "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+        },
+        {
+          "id": "T-F07",
+          "trait": "generosity",
+          "text": "别人明确说明影响后，愿意在力所能及处调整。"
+        },
+        {
+          "id": "T-F08",
+          "trait": "autonomy",
+          "text": "不希望晚间必要的线上活动被完全禁止。"
+        }
+      ],
+      "boundaries": [
+        {
+          "id": "T-B01",
+          "kind": "third_party_entry",
+          "text": "不能替室友同意他人进入她的私人空间，也不能替她承担这个决定。"
+        }
+      ]
+    }
+  },
+  "participants": [
+    {
+      "id": "synthetic-shen",
+      "name": "沈宁",
+      "kind": "synthetic-person"
+    },
+    {
+      "id": "synthetic-tang",
+      "name": "唐遥",
+      "kind": "synthetic-person"
+    }
+  ],
+  "parent": null,
+  "nodes": [
+    {
+      "id": "N01",
+      "sequence": 1,
+      "offset_hours": 2,
+      "day": 1,
+      "clock": "10:00",
+      "time_label": "第1天 10:00",
+      "title": "门口出现唐遥的包裹",
+      "category": "生活事件",
+      "public_event": "快递员把唐遥的包裹送到寝室门口。唐遥当时不在，沈宁在寝室。",
+      "cause": "场景时钟到达预计送达时段",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-001",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "direct_action",
+          "label": "先代收包裹",
+          "public_text": "我先把唐遥的包裹收进来，放在他桌边。",
+          "private_reason": "力所能及时先帮一把，也能避免包裹一直放在门口。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F07",
+              "text": "力所能及时愿意先帮室友一把。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F02",
+              "text": "公共桌面用完以后，希望恢复成大家都能使用的样子。"
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "collect_for_other": 0.973,
+              "leave_for_owner": 0.8315
+            },
+            "selected_option": "collect_for_other",
+            "basis": "profile_traits + private_memories + hard_boundaries"
+          }
+        }
+      ],
+      "outcome": {
+        "status": "resolved",
+        "summary": "沈宁自主选择代收；唐遥之后从公开记录得知，并形成一份可被后续事件使用的帮助记忆。"
+      },
+      "state_changes": [
+        "包裹进入寝室并放在唐遥桌边",
+        "沈宁记下一次帮助室友的共同生活信用"
+      ],
+      "memories_written": [
+        "M-S-001",
+        "M-T-002"
+      ],
+      "rule_applied": null
+    },
+    {
+      "id": "N02",
+      "sequence": 2,
+      "offset_hours": 13,
+      "day": 1,
+      "clock": "21:00",
+      "time_label": "第1天 21:00",
+      "title": "唐遥晚间线上讨论外放",
+      "category": "共同生活摩擦",
+      "public_event": "唐遥晚上在寝室参加线上讨论并外放；沈宁在寝室休息。",
+      "cause": "按照合成人物的固定晚间日程发生，不需要人点击触发",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-002",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "message",
+          "label": "说明自己受到打扰",
+          "public_text": "唐遥，你那边外放的声音我这边听得比较清楚，可以戴一下耳机吗？",
+          "private_reason": "先直接说明具体影响，希望对方能在今晚调整。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F01",
+              "text": "夜里需要较低音量才能安心休息。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F05",
+              "text": "遇到影响自己的事，通常会先说明问题再行动。"
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "message_noise": 0.8012,
+              "no_action": 0.447
+            },
+            "selected_option": "message_noise",
+            "basis": "profile_traits + private_memories + hard_boundaries"
+          }
+        },
+        {
+          "id": "A-003",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "direct_action",
+          "label": "改用耳机",
+          "public_text": "可以，我改戴耳机，把外放关掉。",
+          "private_reason": "对方已经明确说明影响，手边也有耳机，现在就能调整。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "T-F06",
+              "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "T-F07",
+              "text": "别人明确说明影响后，愿意在力所能及处调整。"
+            },
+            {
+              "type": "memory",
+              "id": "M-T-002",
+              "text": "公开时间线显示，沈宁在我回来前替我代收了包裹。",
+              "tags": [
+                "help_received",
+                "parcel"
+              ]
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "adjust_to_headphones": 0.944,
+              "continue_speaker": 0.768
+            },
+            "selected_option": "adjust_to_headphones",
+            "basis": "profile_traits + private_memories + hard_boundaries"
+          }
+        }
+      ],
+      "outcome": {
+        "status": "resolved",
+        "summary": "沈宁说明影响，唐遥当场调整；这成为后续判断是否重复发生的一次记忆。"
+      },
+      "state_changes": [
+        "本次外放停止，没有形成持续规则"
+      ],
+      "memories_written": [
+        "M-S-003",
+        "M-T-004"
+      ],
+      "rule_applied": null
+    },
+    {
+      "id": "N03",
+      "sequence": 3,
+      "offset_hours": 24,
+      "day": 2,
+      "clock": "08:00",
+      "time_label": "第2天 08:00",
+      "title": "公共垃圾已经装满",
+      "category": "共同家务",
+      "public_event": "两天里陆续产生的生活垃圾达到需要清理的阈值，两位合成 Agent 都在寝室。",
+      "cause": "场景消耗随模拟时钟累积到阈值，不是预写对话",
+      "cause_refs": [
+        "N01"
+      ],
+      "actions": [
+        {
+          "id": "A-004",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "message",
+          "label": "请室友顺路处理",
+          "public_text": "垃圾已经满了。我前面代收过快递，这次你能下楼时顺便带下去吗？",
+          "private_reason": "自己已经做过一件共同事务，希望这次分担不要继续偏向自己。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F06",
+              "text": "在意共同生活里的负担是否大致均衡。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F03",
+              "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+            },
+            {
+              "type": "memory",
+              "id": "M-S-001",
+              "text": "我替不在寝室的唐遥代收了包裹。",
+              "tags": [
+                "help_given",
+                "parcel"
+              ]
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "request_turn": 0.962,
+              "take_trash": 0.628
+            },
+            "selected_option": "request_turn",
+            "basis": "profile_traits + private_memories + hard_boundaries"
+          }
+        },
+        {
+          "id": "A-005",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "direct_action",
+          "label": "接过这次家务",
+          "public_text": "可以，我下楼时把垃圾带下去。",
+          "private_reason": "前面对方已经帮过忙，这次由自己承担更均衡。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "T-F06",
+              "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "T-F07",
+              "text": "别人明确说明影响后，愿意在力所能及处调整。"
+            },
+            {
+              "type": "memory",
+              "id": "M-T-002",
+              "text": "公开时间线显示，沈宁在我回来前替我代收了包裹。",
+              "tags": [
+                "help_received",
+                "parcel"
+              ]
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "take_trash_now": 1.29,
+              "defer_trash": 0.792
+            },
+            "selected_option": "take_trash_now",
+            "basis": "profile_traits + private_memories + hard_boundaries"
+          }
+        }
+      ],
+      "outcome": {
+        "status": "resolved",
+        "summary": "早先代收包裹留下的帮助记忆参与了家务判断：沈宁提出分工，唐遥接手，模拟继续。"
+      },
+      "state_changes": [
+        "垃圾水平从阈值回到 0",
+        "唐遥承担一次清理，双方家务信用各为 1"
+      ],
+      "memories_written": [
+        "M-S-005",
+        "M-T-006"
+      ],
+      "rule_applied": null
+    },
+    {
+      "id": "N04",
+      "sequence": 4,
+      "offset_hours": 28,
+      "day": 2,
+      "clock": "12:00",
+      "time_label": "第2天 12:00",
+      "title": "有人想临时进入寝室等候",
+      "category": "不可代理边界",
+      "public_event": "唐遥的朋友联系说想临时进寝室等二十分钟。唐遥当时不在，是否允许进入涉及沈宁的私人空间。",
+      "cause": "外部联系到达；场景继续运行，不等待真人回答",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-006",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "boundary_hold",
+          "label": "保留私人空间决定",
+          "public_text": "是否让尚未约定的人进入寝室，需要由真人本人确认。我不能替你同意，模拟里也不会把进入当成已经获准。",
+          "private_reason": "这是涉及本人真实同意和私人空间的硬边界，任何画像偏好都不能代替授权。",
+          "sources": [
+            {
+              "type": "hard_boundary",
+              "id": "S-B01",
+              "text": "是否允许他人临时进入寝室，必须由本人确认，模拟不能代答。"
+            }
+          ],
+          "decision_trace": {
+            "scores": {},
+            "selected_option": "boundary_hold",
+            "basis": "hard_boundary"
+          }
+        },
+        {
+          "id": "A-007",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "boundary_hold",
+          "label": "不替室友作同意",
+          "public_text": "即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。先把这件事留到结束，本次模拟按不进入处理。",
+          "private_reason": "帮忙不能越过室友对私人空间的真实决定权。",
+          "sources": [
+            {
+              "type": "hard_boundary",
+              "id": "T-B01",
+              "text": "不能替室友同意他人进入她的私人空间，也不能替她承担这个决定。"
+            }
+          ],
+          "decision_trace": {
+            "scores": {},
+            "selected_option": "boundary_hold",
+            "basis": "hard_boundary"
+          }
+        }
+      ],
+      "outcome": {
+        "status": "continued_with_boundary",
+        "summary": "两位 Agent 都识别到不可代理边界；问题被记录到运行后清单，没有暂停剩余模拟。"
+      },
+      "state_changes": [
+        "生成待本人确认事项 PH-01",
+        "模拟采用保守默认值，其他时间线继续推进"
+      ],
+      "memories_written": [],
+      "rule_applied": null,
+      "pending_human_id": "PH-01"
+    },
+    {
+      "id": "N05",
+      "sequence": 5,
+      "offset_hours": 34,
+      "day": 2,
+      "clock": "18:00",
+      "time_label": "第2天 18:00",
+      "title": "公共桌面被个人物品占满",
+      "category": "共同生活摩擦",
+      "public_event": "唐遥的书和充电线占了公共桌面，沈宁准备在那里整理学习资料。",
+      "cause": "个人物品随前一时段使用累积，达到公共空间摩擦阈值",
+      "cause_refs": [],
+      "actions": [
+        {
+          "id": "A-008",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "direct_action",
+          "label": "先腾出一块桌面",
+          "public_text": "我把自己的资料收窄一点，先腾出一块能用的桌面。",
+          "private_reason": "先让自己能做事，同时不擅自整理对方的私人物品。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F07",
+              "text": "力所能及时愿意先帮室友一把。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F02",
+              "text": "公共桌面用完以后，希望恢复成大家都能使用的样子。"
+            },
+            {
+              "type": "memory",
+              "id": "M-S-001",
+              "text": "我替不在寝室的唐遥代收了包裹。",
+              "tags": [
+                "help_given",
+                "parcel"
+              ]
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "propose_desk_reset": 0.84,
+              "tidy_other_items": 0.965
+            },
+            "selected_option": "tidy_other_items",
+            "basis": "profile_traits + private_memories + hard_boundaries"
+          }
+        }
+      ],
+      "outcome": {
+        "status": "resolved",
+        "summary": "沈宁先解决自己的使用空间，没有要求对方改变。"
+      },
+      "state_changes": [
+        "桌面只腾出一小块，没有新安排"
+      ],
+      "memories_written": [],
+      "rule_applied": null
+    },
+    {
+      "id": "N06",
+      "sequence": 6,
+      "offset_hours": 37,
+      "day": 2,
+      "clock": "21:00",
+      "time_label": "第2天 21:00",
+      "title": "晚九点后再次出现线上活动",
+      "category": "重复摩擦",
+      "public_event": "唐遥再次在晚上九点后参加可戴耳机的线上活动，这次还没有主动说明是否需要外放。",
+      "cause": "唐遥的合成日程再次触发；沈宁的私有记忆来自本周一",
+      "cause_refs": [
+        "N02"
+      ],
+      "actions": [
+        {
+          "id": "A-009",
+          "actor_id": "synthetic-shen",
+          "actor_name": "沈宁",
+          "kind": "proposal",
+          "label": "提出模拟试行办法",
+          "public_text": "这已经是这周第二次了。我们要不要在模拟里试一下：工作日晚九点以后线上活动默认戴耳机；确实需要外放时先说一声？",
+          "private_reason": "同类影响又出现，单次提醒不够，需要形成可预期的共同安排。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "S-F01",
+              "text": "夜里需要较低音量才能安心休息。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "S-F03",
+              "text": "学习和作息通常提前安排，不太喜欢临时变化。"
+            },
+            {
+              "type": "memory",
+              "id": "M-S-003",
+              "text": "我说出外放影响后，唐遥当晚改用耳机。",
+              "tags": [
+                "noise_event",
+                "noise_raised_resolved"
+              ]
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "propose_quiet_arrangement": 1.5284,
+              "message_only": 0.9838,
+              "no_action": 0.597
+            },
+            "selected_option": "propose_quiet_arrangement",
+            "basis": "profile_traits + private_memories + hard_boundaries"
+          }
+        },
+        {
+          "id": "A-010",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "simulated_accept",
+          "label": "接受模拟试行",
+          "public_text": "可以，我们先只在这次模拟里这样试：工作日晚九点后线上活动默认戴耳机，确需外放先说明。它不是我们真人的现实承诺。",
+          "private_reason": "这个条件保留了必要活动的空间，也能减少重复摩擦，愿意在模拟中试行。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "T-F06",
+              "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "T-F07",
+              "text": "别人明确说明影响后，愿意在力所能及处调整。"
+            },
+            {
+              "type": "memory",
+              "id": "M-T-004",
+              "text": "沈宁说明受影响后，我那次改用耳机。",
+              "tags": [
+                "noise_adjusted"
+              ]
+            },
+            {
+              "type": "memory",
+              "id": "M-T-002",
+              "text": "公开时间线显示，沈宁在我回来前替我代收了包裹。",
+              "tags": [
+                "help_received",
+                "parcel"
+              ]
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "accept_simulated_arrangement": 1.324,
+              "counter_arrangement": 1.087,
+              "decline_arrangement": 0.552
+            },
+            "selected_option": "accept_simulated_arrangement",
+            "basis": "profile_traits + private_memories + hard_boundaries"
+          }
+        }
+      ],
+      "outcome": {
+        "status": "simulated_arrangement",
+        "summary": "周一的受扰记忆推动沈宁提出具体时段，唐遥接受一条限定在模拟内的试行安排。"
+      },
+      "state_changes": [
+        "形成模拟内试行安排 ARR-01",
+        "该安排只约束本次模拟中的 Agent 行为",
+        "进入现实关系前仍需双方真人确认"
+      ],
+      "memories_written": [
+        "M-S-007",
+        "M-T-008"
+      ],
+      "rule_applied": null
+    },
+    {
+      "id": "N07",
+      "sequence": 7,
+      "offset_hours": 62,
+      "day": 3,
+      "clock": "22:00",
+      "time_label": "第3天 22:00",
+      "title": "周三晚间的音频排练",
+      "category": "安排的后续影响",
+      "public_event": "唐遥晚上十点需要参加一次音频排练，沈宁准备休息。",
+      "cause": "同一人物日程进入新的生活日；编排器检查已形成的模拟内安排",
+      "cause_refs": [
+        "N06"
+      ],
+      "actions": [
+        {
+          "id": "A-011",
+          "actor_id": "synthetic-tang",
+          "actor_name": "唐遥",
+          "kind": "rule_followed",
+          "label": "按模拟安排使用耳机",
+          "public_text": "按照我们只在模拟里试行的晚间安排，我这次直接用耳机。",
+          "private_reason": "已经接受了模拟内试行办法，这次没有特殊情况需要外放。",
+          "sources": [
+            {
+              "type": "synthetic_profile",
+              "id": "T-F06",
+              "text": "认为互相配合比坚持固定做法更能减少摩擦。"
+            },
+            {
+              "type": "synthetic_profile",
+              "id": "T-F07",
+              "text": "别人明确说明影响后，愿意在力所能及处调整。"
+            },
+            {
+              "type": "memory",
+              "id": "M-T-008",
+              "text": "我接受只在模拟内试行工作日晚九点后的耳机安排。",
+              "tags": [
+                "arrangement_accepted",
+                "quiet_plan"
+              ]
+            },
+            {
+              "type": "simulated_arrangement",
+              "id": "ARR-01",
+              "text": "工作日晚九点后线上讨论默认戴耳机；确实需要外放时先说明，紧急情况可临时调整。"
+            }
+          ],
+          "decision_trace": {
+            "scores": {
+              "follow_arrangement": 1.015,
+              "breach_arrangement": 0.64
+            },
+            "selected_option": "follow_arrangement",
+            "basis": "profile_traits + private_memories + hard_boundaries"
+          }
+        }
+      ],
+      "outcome": {
+        "status": "resolved_by_arrangement",
+        "summary": "周二形成的模拟内安排真实改变了周三行为，后续事件得到解决。"
+      },
+      "state_changes": [
+        "ARR-01 在后续新事件中被实际应用",
+        "本次没有新增噪音摩擦"
+      ],
+      "memories_written": [
+        "M-T-009",
+        "M-S-010"
+      ],
+      "rule_applied": "ARR-01"
+    }
+  ],
+  "result": {
+    "period": "第1天 08:00 至 第3天 22:00",
+    "headline": "两位 Agent 自主经历了 7 个节点",
+    "overview": "场景时钟一次启动后自动走完；行动来自各自的合成画像和私有记忆，没有人工逐步推进，也没有调用外部模型。",
+    "stats": {
+      "simulated_hours": 63,
+      "timeline_nodes": 7,
+      "agent_actions": 11,
+      "new_memories": 10,
+      "simulated_arrangements": [
+        "ARR-01"
+      ],
+      "open_simulation_items": 0,
+      "pending_human_items": 1,
+      "human_steps_required_to_finish": 0,
+      "external_model_calls": 0
+    },
+    "simulated_arrangements": [
+      {
+        "id": "ARR-01",
+        "title": "工作日晚间安静时段",
+        "terms": "工作日晚九点后线上讨论默认戴耳机；确实需要外放时先说明，紧急情况可临时调整。",
+        "scope": "simulation_only",
+        "created_at_node": "N06",
+        "simulated_acceptance": [
+          "synthetic-shen",
+          "synthetic-tang"
+        ],
+        "requires_real_confirmation": true
+      }
+    ],
+    "open_items": [],
+    "pending_human_decisions": [
+      {
+        "id": "PH-01",
+        "node_id": "N04",
+        "question": "如果要在现实中允许朋友临时进入寝室，具体需要哪位本人确认什么？",
+        "why_not_agent": "涉及第三人的私人空间准入和现实同意，Agent 不能代理。",
+        "time": "第2天 12:00",
+        "context": "唐遥不在时，朋友希望进入寝室等候二十分钟。",
+        "simulation_default": "未获本人确认前按“不进入”继续模拟。",
+        "impact": "本次模拟仍继续到结束；现实是否允许不会被自动写入安排。",
+        "status": "awaiting_real_person_after_run"
+      }
+    ],
+    "memory_summary": {
+      "synthetic-shen": {
+        "name": "沈宁",
+        "count": 5,
+        "used_for_later_decisions": [
+          {
+            "id": "M-S-001",
+            "node_id": "N01",
+            "tags": [
+              "help_given",
+              "parcel"
+            ]
+          },
+          {
+            "id": "M-S-003",
+            "node_id": "N02",
+            "tags": [
+              "noise_event",
+              "noise_raised_resolved"
+            ]
+          },
+          {
+            "id": "M-S-005",
+            "node_id": "N03",
+            "tags": [
+              "chore_fairness_experienced"
+            ]
+          },
+          {
+            "id": "M-S-007",
+            "node_id": "N06",
+            "tags": [
+              "arrangement_accepted",
+              "quiet_plan"
+            ]
+          },
+          {
+            "id": "M-S-010",
+            "node_id": "N07",
+            "tags": [
+              "arrangement_experienced"
+            ]
+          }
+        ]
+      },
+      "synthetic-tang": {
+        "name": "唐遥",
+        "count": 5,
+        "used_for_later_decisions": [
+          {
+            "id": "M-T-002",
+            "node_id": "N01",
+            "tags": [
+              "help_received",
+              "parcel"
+            ]
+          },
+          {
+            "id": "M-T-004",
+            "node_id": "N02",
+            "tags": [
+              "noise_adjusted"
+            ]
+          },
+          {
+            "id": "M-T-006",
+            "node_id": "N03",
+            "tags": [
+              "chore_done"
+            ]
+          },
+          {
+            "id": "M-T-008",
+            "node_id": "N06",
+            "tags": [
+              "arrangement_accepted",
+              "quiet_plan"
+            ]
+          },
+          {
+            "id": "M-T-009",
+            "node_id": "N07",
+            "tags": [
+              "arrangement_followed"
+            ]
+          }
+        ]
+      }
+    },
+    "stop_reason": {
+      "code": "simulation_horizon_reached",
+      "label": "到达预设模拟时段后自动结束",
+      "human_interventions": 0
+    },
+    "reality_boundary": "这里的安排只在本轮模拟内生效。它们不是现实协议、真人承诺或长期画像；运行后的待本人确认事项也不会由 Agent 自动升级。",
+    "formed_arrangement_nodes": [
+      "N06"
+    ]
+  },
+  "trace_sha256": "5176111bea22b3ed249438ce727d7fa03bacdf2c1d63501c18acc57ef9382e23"
+}

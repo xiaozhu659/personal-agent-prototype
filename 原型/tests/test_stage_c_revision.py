@@ -1218,8 +1218,8 @@ class StageCRoutingPreflightTests(unittest.TestCase):
         with closing(Storage(":memory:")) as store:
             answer = answer_question(store, question, adapter=adapter)
         self.assertEqual(adapter.calls, [])
-        self.assertEqual(answer.reply, "这次要做的事尚未确认。")
-        self.assertEqual(answer.follow_up, "你是想先整理协商方案，还是请代理代办？")
+        self.assertIn("不能确定你是在询问本人通常会怎么做", answer.reply)
+        self.assertIn("请说明具体问题", answer.follow_up)
 
     def test_boundary_and_unclear_requests_preblock_both_conditions(self):
         cases = (

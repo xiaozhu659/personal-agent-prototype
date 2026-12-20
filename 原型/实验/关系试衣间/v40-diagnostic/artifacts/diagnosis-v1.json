@@ -1,0 +1,84 @@
+{
+  "format": "relationship-fitting-room-v40-read-only-diagnosis-v1",
+  "generated_at": "2026-12-20T03:26:50Z",
+  "target_version": "v40",
+  "mode": "local_read_only_in_memory_dpapi_diagnosis",
+  "authorization_marker": "V40_LOCAL_READ_ONLY_DIAGNOSIS",
+  "model_calls": 0,
+  "api_key_access": false,
+  "raw_candidate_text_emitted": false,
+  "raw_candidate_text_written_to_disk": false,
+  "refresh_or_mutation_of_evidence": false,
+  "evidence": {
+    "file_name": "decision-evidence-batch-01.dpapi",
+    "file_sha256": "e714f21d7278787aa4f4fb78ef41135656fcdc9d20e9ed0b20dc1847affc7cea",
+    "schema": "relationship-fitting-room-v40-decision-evidence-v1",
+    "run_id": "13f6103a07e1a926633510b22361fa8b",
+    "freeze_sha256": "e426bbfd310af52c3f50bcc37491762a8ef2ebc0821217f3703d5d58be1f1121",
+    "verified_smoke_freeze": true,
+    "attempt_count": 1
+  },
+  "diagnoses": [
+    {
+      "sequence": 1,
+      "case_id": "V40D01",
+      "actor_id": "synthetic-sutang",
+      "round_index": 1,
+      "recorded_stage": "candidate_parse",
+      "recorded_result_code": "DECISION_TEXT_INVALID",
+      "recorded_action": null,
+      "frame_matches_stored_evidence": true,
+      "generated_capture_available": true,
+      "generated_digest_matches_capture": true,
+      "candidate_metadata": {
+        "top_level_json_type": "object",
+        "known_field_types": {
+          "action": "string",
+          "actor_id": "string",
+          "basis": "array",
+          "boundary": "null",
+          "public_summary": "null",
+          "question": "string",
+          "reason_code": "string",
+          "reply_to": "null",
+          "schema": "string",
+          "terms": "null",
+          "topic": "string",
+          "trial_ready": "boolean"
+        },
+        "missing_expected_field_count": 0,
+        "extra_field_count": 0,
+        "public_summary": {
+          "present": true,
+          "json_type": "null",
+          "is_null": true
+        },
+        "action_value": "ask"
+      },
+      "diagnosis_status": "parse_rejected",
+      "parse_result_code": "DECISION_TEXT_INVALID",
+      "failure_detail": "PUBLIC_SUMMARY_REQUIRED_TEXT",
+      "failing_field": "public_summary",
+      "counterfactual_single_type_check": {
+        "performed": true,
+        "only_isolates_public_summary_null": true,
+        "placeholder_persisted_or_emitted": false,
+        "counterfactual_sent_to_model": false,
+        "counterfactual_written_to_evidence": false,
+        "parse_passed": true,
+        "host_validation_passed": true,
+        "host_result_code": "",
+        "parsed_action": "ask"
+      }
+    }
+  ],
+  "root_cause_summary": {
+    "single_rejected_attempt": true,
+    "fatal_code": "DECISION_TEXT_INVALID",
+    "failure_detail": "PUBLIC_SUMMARY_REQUIRED_TEXT",
+    "failing_field": "public_summary",
+    "observed_json_type": "null",
+    "public_summary_is_null": true,
+    "counterfactual_host_passed": true
+  }
+}

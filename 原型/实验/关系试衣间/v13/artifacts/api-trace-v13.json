@@ -1,0 +1,128 @@
+[
+  {
+    "operation": "state.view",
+    "actor": "synthetic-xu",
+    "room_id": "demo-relationship-v13",
+    "stage": "initiative",
+    "revision": 0
+  },
+  {
+    "operation": "decide_initiative",
+    "actor": "synthetic-xu",
+    "room_id": "demo-relationship-v13",
+    "stage": "initiative",
+    "revision": 1
+  },
+  {
+    "operation": "decide_initiative",
+    "actor": "synthetic-lu",
+    "room_id": "demo-relationship-v13",
+    "stage": "ready_first",
+    "revision": 4
+  },
+  {
+    "operation": "pause_protocol",
+    "actor": "synthetic-xu",
+    "room_id": "demo-relationship-v13",
+    "stage": "paused",
+    "revision": 5
+  },
+  {
+    "operation": "resume_protocol",
+    "actor": "synthetic-xu",
+    "room_id": "demo-relationship-v13",
+    "stage": "paused",
+    "revision": 6
+  },
+  {
+    "operation": "resume_protocol",
+    "actor": "synthetic-lu",
+    "room_id": "demo-relationship-v13",
+    "stage": "ready_first",
+    "revision": 7
+  },
+  {
+    "operation": "run_event",
+    "actor": "synthetic-xu",
+    "room_id": "demo-relationship-v13",
+    "stage": "ready_negotiation",
+    "revision": 8
+  },
+  {
+    "operation": "run_negotiation",
+    "actor": "synthetic-xu",
+    "room_id": "demo-relationship-v13",
+    "stage": "ready_rules",
+    "revision": 9
+  },
+  {
+    "operation": "propose_rules",
+    "actor": "synthetic-xu",
+    "room_id": "demo-relationship-v13",
+    "stage": "rule_review",
+    "revision": 10
+  },
+  {
+    "operation": "approve_rule",
+    "actor": "synthetic-xu",
+    "room_id": "demo-relationship-v13",
+    "stage": "rule_review",
+    "revision": 11
+  },
+  {
+    "operation": "approve_rule",
+    "actor": "synthetic-lu",
+    "room_id": "demo-relationship-v13",
+    "stage": "ready_reenact",
+    "revision": 12
+  },
+  {
+    "operation": "re_enact",
+    "actor": "synthetic-lu",
+    "room_id": "demo-relationship-v13",
+    "stage": "manual",
+    "revision": 13
+  },
+  {
+    "operation": "complete_protocol",
+    "actor": "synthetic-xu",
+    "room_id": "demo-relationship-v13",
+    "stage": "completing",
+    "revision": 14
+  },
+  {
+    "operation": "complete_protocol",
+    "actor": "synthetic-lu",
+    "room_id": "demo-relationship-v13",
+    "stage": "completed",
+    "revision": 15
+  },
+  {
+    "operation": "archive_protocol",
+    "actor": "synthetic-lu",
+    "room_id": "demo-relationship-v13",
+    "stage": "archived",
+    "revision": 16
+  },
+  {
+    "operation": "service.restart_and_state.view",
+    "actor": "synthetic-lu",
+    "room_id": "demo-relationship-v13",
+    "stage": "archived",
+    "revision": 16
+  },
+  {
+    "operation": "reset",
+    "actor": "synthetic-xu",
+    "room_id": "demo-relationship-v13-r1-b1fee6",
+    "stage": "initiative",
+    "revision": 0
+  },
+  {
+    "operation": "service.restart_after_reset_and_state.view",
+    "actor": "synthetic-xu",
+    "room_id": "demo-relationship-v13-r1-b1fee6",
+    "stage": "initiative",
+    "revision": 0
+  }
+]

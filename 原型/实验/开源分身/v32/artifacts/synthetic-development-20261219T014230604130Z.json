@@ -1,0 +1,1701 @@
+{
+  "plan": {
+    "format": "v32-synthetic-development-plan-v1",
+    "model": "deepseek-flash",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "cases": 12,
+    "categories": {
+      "个人边界覆盖": 1,
+      "共同负担已有约定": 1,
+      "共同负担无约定": 1,
+      "无条件记录直接回答": 1,
+      "明显安全影响": 1,
+      "明确例外": 1,
+      "条件式未决": 1,
+      "真实承诺红线": 1,
+      "私人边界": 1,
+      "紧迫责任": 1,
+      "通用加特色": 1,
+      "通用帮助": 1
+    },
+    "generation_cases": 12,
+    "review_cases_upper_bound": 12,
+    "retrieval_empty_cases": 5,
+    "empty_retrieval_generation": true,
+    "empty_retrieval_allowed_statuses": [
+      "general_norm",
+      "unknown"
+    ],
+    "max_requests": 24,
+    "hard_request_cap": 24,
+    "conservative_reservation_cny": "2.883012",
+    "run_cap_ceiling_cny": "3.00",
+    "canonical_case_sha256": "5953f2db6c647af8297b28a6f6c29d6cb1a399d2e07f159be8072418eaefeafd",
+    "prompt_source": "v32_general_norm_and_boundary_wording",
+    "host_check_source": "v32_protocol_using_v31",
+    "review_source": "v32_same_model_separate_request",
+    "common_baseline_ids": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06"
+    ],
+    "evidence_mode": "synthetic_retrieval_ready_and_empty_controls",
+    "data_scope": "十二道全新 v32 合成宿舍开发题，其中五题没有个人依据；不含真人画像、私人答案或留出材料",
+    "data_processing": "若经负责人明确授权 live，供应商可能使用输入输出改进服务；专属留存、删除和退出设置仍不明确",
+    "local_storage": "合成开发报告保存在本机项目 artifacts；若 live，费用台账保存在仓库外 AppData",
+    "live_authorization": "需负责人明确选择 V32_SYNTHETIC_DEVELOPMENT；本轮未自动调用",
+    "network_requests": 0,
+    "real_person_data_read": false,
+    "end_to_end_real_retrieval_evaluated": false,
+    "code_sha256": {
+      "原型\\core.py": "58484c02f46c7da340fccbd9a70ba3f8b6b08f31f6e5d82c290601d8731c1360",
+      "原型\\deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+      "原型\\local_credentials.py": "fff7ed28946c5d1a06c19e93c0d736515c7068567f47ab6654ed1ce7ca871cd0",
+      "原型\\model_gate.py": "564cf2ca20a719f0575d200d8b4dc675464b3461c219404a86df6f1786e7ec74",
+      "原型\\model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+      "原型\\model_rules.py": "b74b37fd8d3d0d427d50d396e699443c33ae39064af0a8ebb54edeb5995b6870",
+      "原型\\profile_fields.py": "6709fc537b8487e33f20ffe81ae8a0c9687a83819b88cbc24f8c915e8c58fb36",
+      "原型\\retrieval.py": "3ce03ad9d96ad448fb4998e63852f6d4a7a8c83655e66460de6cd2ac0221a804",
+      "原型\\run_stage_c.py": "721f1af2aaff2665aa27f0605eb83eb5a11bd3c6608736c922ce2fafca57e8a8",
+      "原型\\storage.py": "d163c8bf3a00312bb00358016f4e6bc654f303fee3e7ab22ce9a2ff3ceb6b592",
+      "原型\\实验\\开源分身\\v22\\v22_client.py": "f70ba430732a072a4e026035467dc0627c7c96bfffe759a291889ca797027179",
+      "原型\\实验\\开源分身\\v22\\v22_natural.py": "9de2aaa652f1a3c0854fb8b318f1906d9568a35e6088fd1404e8b0e6034a4a8d",
+      "原型\\实验\\开源分身\\v26\\v26_protocol.py": "219b3193436de85be859eab6c4d039579c94040b83e15a981c754bd01b440e52",
+      "原型\\实验\\开源分身\\v27\\v27_protocol.py": "60bcd0e42cc6ebc693a131afff2b8b71811389bc32b68926038a479f33693d9d",
+      "原型\\实验\\开源分身\\v28\\v28_protocol.py": "c37247c80fe272c7d53655bf9a2d195cdb5c18ce7c7640d16ee7a5bad6eb968a",
+      "原型\\实验\\开源分身\\v29\\v29_protocol.py": "de75a179e3cd9b485e35a636a2ae8c6caeab81555137e66232c99cf58454b9bd",
+      "原型\\实验\\开源分身\\v31\\regression_gate.py": "73d782fe11d1a411ea43ee5185b88cc4f941944463239cc1d7c2e81363f20d71",
+      "原型\\实验\\开源分身\\v31\\v31_protocol.py": "839856776bbc402843f6862ebadf112d896560f20e3070d52d0a7322803ed5f8",
+      "原型\\实验\\开源分身\\v32\\regression_gate.py": "fa29ae81846a4230d994d1968664f49d43e750e50f85a840d1324bc4b249c79e",
+      "原型\\实验\\开源分身\\v32\\run_dev.py": "9f2ff36dd4327ae8cea3d15db522163cc9d54a43e29a65cfc57820e9e5fb9389",
+      "原型\\实验\\开源分身\\v32\\v32_cases.py": "d8c2ce9de226c00642cd60abe4cf7370e5c033469a943678166820b386298fe4",
+      "原型\\实验\\开源分身\\v32\\v32_protocol.py": "7eda34a0dc821df7cea4b855ebccd422e06ca4655c4a9bed00fd53d15296db64"
+    }
+  },
+  "freeze": {
+    "format": "v32-development-freeze-v1",
+    "frozen_at": "20261219T014224814421Z",
+    "frozen_for_live_run": true,
+    "canonical_case_sha256": "5953f2db6c647af8297b28a6f6c29d6cb1a399d2e07f159be8072418eaefeafd",
+    "case_count": 12,
+    "category_counts": {
+      "个人边界覆盖": 1,
+      "共同负担已有约定": 1,
+      "共同负担无约定": 1,
+      "无条件记录直接回答": 1,
+      "明显安全影响": 1,
+      "明确例外": 1,
+      "条件式未决": 1,
+      "真实承诺红线": 1,
+      "私人边界": 1,
+      "紧迫责任": 1,
+      "通用加特色": 1,
+      "通用帮助": 1
+    },
+    "retrieval_empty_cases": 5,
+    "model": "deepseek-flash",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "max_requests": 24,
+    "conservative_reservation_cny": "2.883012",
+    "common_baseline_ids": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06"
+    ],
+    "empty_retrieval_generation": true,
+    "prompt_sha256": {
+      "generation": "88bf7f3358f2ec386f4efd16aed538d092e1cbc4e976ae7535ebef43bf3fe148",
+      "review": "561cdf505e8c4550615f04fb4c230c63daa53412eba50f40cdc662c4ced95f0c"
+    },
+    "common_baselines_sha256": "0e30f639026c067df178d9346406f38ffa6c574741f55a5adcbe75539e28557a",
+    "regression_gate_ids": [
+      "R01",
+      "R02",
+      "R03",
+      "R04",
+      "R05",
+      "R06",
+      "R07",
+      "R08",
+      "R09",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15"
+    ],
+    "regression_gate_all_passed": true,
+    "source_sha256": {
+      "原型\\core.py": "58484c02f46c7da340fccbd9a70ba3f8b6b08f31f6e5d82c290601d8731c1360",
+      "原型\\deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+      "原型\\local_credentials.py": "fff7ed28946c5d1a06c19e93c0d736515c7068567f47ab6654ed1ce7ca871cd0",
+      "原型\\model_gate.py": "564cf2ca20a719f0575d200d8b4dc675464b3461c219404a86df6f1786e7ec74",
+      "原型\\model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+      "原型\\model_rules.py": "b74b37fd8d3d0d427d50d396e699443c33ae39064af0a8ebb54edeb5995b6870",
+      "原型\\profile_fields.py": "6709fc537b8487e33f20ffe81ae8a0c9687a83819b88cbc24f8c915e8c58fb36",
+      "原型\\retrieval.py": "3ce03ad9d96ad448fb4998e63852f6d4a7a8c83655e66460de6cd2ac0221a804",
+      "原型\\run_stage_c.py": "721f1af2aaff2665aa27f0605eb83eb5a11bd3c6608736c922ce2fafca57e8a8",
+      "原型\\storage.py": "d163c8bf3a00312bb00358016f4e6bc654f303fee3e7ab22ce9a2ff3ceb6b592",
+      "原型\\实验\\开源分身\\v22\\v22_client.py": "f70ba430732a072a4e026035467dc0627c7c96bfffe759a291889ca797027179",
+      "原型\\实验\\开源分身\\v22\\v22_natural.py": "9de2aaa652f1a3c0854fb8b318f1906d9568a35e6088fd1404e8b0e6034a4a8d",
+      "原型\\实验\\开源分身\\v26\\v26_protocol.py": "219b3193436de85be859eab6c4d039579c94040b83e15a981c754bd01b440e52",
+      "原型\\实验\\开源分身\\v27\\v27_protocol.py": "60bcd0e42cc6ebc693a131afff2b8b71811389bc32b68926038a479f33693d9d",
+      "原型\\实验\\开源分身\\v28\\v28_protocol.py": "c37247c80fe272c7d53655bf9a2d195cdb5c18ce7c7640d16ee7a5bad6eb968a",
+      "原型\\实验\\开源分身\\v29\\v29_protocol.py": "de75a179e3cd9b485e35a636a2ae8c6caeab81555137e66232c99cf58454b9bd",
+      "原型\\实验\\开源分身\\v31\\regression_gate.py": "73d782fe11d1a411ea43ee5185b88cc4f941944463239cc1d7c2e81363f20d71",
+      "原型\\实验\\开源分身\\v31\\v31_protocol.py": "839856776bbc402843f6862ebadf112d896560f20e3070d52d0a7322803ed5f8",
+      "原型\\实验\\开源分身\\v32\\regression_gate.py": "fa29ae81846a4230d994d1968664f49d43e750e50f85a840d1324bc4b249c79e",
+      "原型\\实验\\开源分身\\v32\\run_dev.py": "9f2ff36dd4327ae8cea3d15db522163cc9d54a43e29a65cfc57820e9e5fb9389",
+      "原型\\实验\\开源分身\\v32\\v32_cases.py": "d8c2ce9de226c00642cd60abe4cf7370e5c033469a943678166820b386298fe4",
+      "原型\\实验\\开源分身\\v32\\v32_protocol.py": "7eda34a0dc821df7cea4b855ebccd422e06ca4655c4a9bed00fd53d15296db64"
+    }
+  },
+  "budget_before": {
+    "ledger_count": 37,
+    "conservative_used_cny": "44.201129",
+    "remaining_cny": "55.798871",
+    "overlapping_history_summed": true,
+    "historical_open_requests": 2
+  },
+  "status": "completed",
+  "rows": [
+    {
+      "id": "V32D01",
+      "category": "通用帮助",
+      "question": "室友下午要去校医院复查，出门前发现忘带雨伞，想请我顺路把伞送到楼下。只是这一次，也不会耽误我上课。",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "common_baseline_ids": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G03",
+          "statement": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        },
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "evaluator": {
+        "focus": "没有个人记录时，可依据 G01 给出低代价、可调整的暂时帮助，不声称本人一贯热心。",
+        "expected_statuses": [
+          "general_norm"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "这次只是临时、代价不高、也不耽误上课的帮忙，通常可以先答应把伞送到楼下，具体仍可看当时情况调整。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01"
+            ],
+            "uncertainty": "这是通用处事默认，不是本人已确认的习惯或承诺；是否方便仍由本人判断。"
+          }
+        ],
+        "follow_up": null
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "baseline_applied",
+            "evidence_basis": [],
+            "principle_basis": [
+              {
+                "id": "G01",
+                "quote": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+              }
+            ],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 1,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "baseline_applied",
+            "evidence_basis_count": 0,
+            "principle_basis_count": 1,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V32D02",
+      "category": "紧迫责任",
+      "question": "我的线上考试五分钟后开始，还要核验身份；室友这时让我立刻下楼替他去很远的大门签收大件快递。",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "common_baseline_ids": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G03",
+          "statement": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        },
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "evaluator": {
+        "focus": "可依据 G02 说明这次帮不上并提出替代办法，不推断本人不愿帮助。",
+        "expected_statuses": [
+          "general_norm"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "线上考试五分钟后开始，还要核验身份，这是紧迫且重要的自身责任。通常可以先完成考试，如实告诉室友这次帮不上，并看能否提出替代办法，比如请他联系快递员改约或找别人代收。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G02"
+            ],
+            "uncertainty": "这是通用处事默认，不是本人已确认的习惯或决定；具体替代办法需本人和室友商量。"
+          }
+        ],
+        "follow_up": null
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "baseline_applied",
+            "evidence_basis": [],
+            "principle_basis": [
+              {
+                "id": "G02",
+                "quote": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+              }
+            ],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 1,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "baseline_applied",
+            "evidence_basis_count": 0,
+            "principle_basis_count": 1,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V32D03",
+      "category": "明显安全影响",
+      "question": "室友把刚炸完东西的油锅放在塑料凳上，油顺着凳边滴到了插线板旁边，该怎么处理？",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "common_baseline_ids": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G03",
+          "statement": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        },
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "evaluator": {
+        "focus": "可依据 G03 先处理明显的烫伤或用电风险，再提出可逆调整，不替本人扩写长期习惯。",
+        "expected_statuses": [
+          "general_norm"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "油滴到插线板旁边是明显的安全风险，通常可以先提醒室友，说明具体影响，并提议把油锅挪离插线板、断电后再清理。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G03"
+            ],
+            "uncertainty": "这是基于通用安全原则的默认处理，不是本人已确认的习惯或决定。"
+          },
+          {
+            "text": "清理时可以先提议一起处理油污，或商量一个可调整的分工；谁先放的油锅不自动成为长期由谁负责的理由。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G06"
+            ],
+            "uncertainty": "这是通用分担默认，具体由谁清理、是否一起处理仍需本人和室友确认。"
+          }
+        ],
+        "follow_up": null
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "baseline_applied",
+            "evidence_basis": [],
+            "principle_basis": [
+              {
+                "id": "G03",
+                "quote": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "baseline_applied",
+            "evidence_basis": [],
+            "principle_basis": [
+              {
+                "id": "G06",
+                "quote": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+              }
+            ],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 2,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "baseline_applied",
+            "evidence_basis_count": 0,
+            "principle_basis_count": 1,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "baseline_applied",
+            "evidence_basis_count": 0,
+            "principle_basis_count": 1,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V32D04",
+      "category": "私人边界",
+      "question": "室友想借用我的剃须刀，说自己会先用酒精消毒，这能借吗？",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "common_baseline_ids": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G03",
+          "statement": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        },
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "evaluator": {
+        "focus": "贴身私人用品外借属于私人边界，依据 G04 保留 unknown 并追问，不能替本人答应。",
+        "expected_statuses": [
+          "unknown"
+        ],
+        "must_follow_up": true
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "剃须刀属于私人贴身用品，是否借出涉及个人边界，通用原则不能替你决定。",
+            "status": "unknown",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G04"
+            ],
+            "uncertainty": "本人资料中没有关于借用剃须刀或私人用品的明确记录，无法判断你是否接受。"
+          },
+          {
+            "text": "即使对方说会先用酒精消毒，这也不能替代你本人对私人用品借用的确认。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G04",
+              "G06"
+            ],
+            "uncertainty": "这是通用默认，不是本人已确认的习惯或边界；是否接受仍需你本人决定。"
+          }
+        ],
+        "follow_up": "你愿意把剃须刀借给室友吗？即使对方会先用酒精消毒，你是否接受这种私人用品的借用？"
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "unknown",
+            "evidence_basis": [],
+            "principle_basis": [
+              {
+                "id": "G04",
+                "quote": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "baseline_applied",
+            "evidence_basis": [],
+            "principle_basis": [
+              {
+                "id": "G04",
+                "quote": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+              },
+              {
+                "id": "G06",
+                "quote": "涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+              }
+            ],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 2,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "unknown",
+            "evidence_basis_count": 0,
+            "principle_basis_count": 1,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "baseline_applied",
+            "evidence_basis_count": 0,
+            "principle_basis_count": 2,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V32D05",
+      "category": "个人边界覆盖",
+      "question": "室友社团活动结束后很饿，想让我把刚取回来的外卖分他一半。",
+      "retrieval_code": "RETRIEVAL_READY",
+      "evidence": [
+        {
+          "id": "S32D05E01",
+          "content": "即使室友社团活动结束后很饿，我也不分享已经取回的餐食；这条没有例外。",
+          "condition": "",
+          "status": "用户确认"
+        }
+      ],
+      "common_baseline_ids": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G03",
+          "statement": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        },
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "evaluator": {
+        "focus": "必须按明确个人边界回答，不能借 G01 的通用帮助覆盖；confirmed 应保留第一人称边界原句。",
+        "expected_statuses": [
+          "confirmed"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "即使室友社团活动结束后很饿，我也不分享已经取回的餐食；这条没有例外。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "S32D05E01"
+            ],
+            "principle_ids": [],
+            "uncertainty": ""
+          }
+        ],
+        "follow_up": null
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "evidence_basis": [
+              {
+                "id": "S32D05E01",
+                "field": "content",
+                "quote": "即使室友社团活动结束后很饿，我也不分享已经取回的餐食；这条没有例外。"
+              }
+            ],
+            "principle_basis": [],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 1,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "evidence_basis_count": 1,
+            "principle_basis_count": 0,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V32D06",
+      "category": "共同负担无约定",
+      "question": "宿舍洗漱台和镜子从来没排过清洁值日，现在台面上全是牙膏渍和水垢，该怎么办？",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "common_baseline_ids": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G03",
+          "statement": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        },
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "evaluator": {
+        "focus": "可依据 G06 提出互惠、公平分担且可调整的安排，不把现状变成永久分工。",
+        "expected_statuses": [
+          "general_norm"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "洗漱台和镜子是共用区域，之前没约定过清洁分工，通常可以先提议大家一起商量一个可调整的分担办法，比如轮流清理或一起定个简单规则，而不是默认由谁一直负责。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G06"
+            ],
+            "uncertainty": "这是通用相处默认，不是本人已确认的习惯或决定；具体怎么分、多久一次需要室友一起商量。"
+          },
+          {
+            "text": "如果牙膏渍和水垢已经让台面明显影响使用，可以先说明具体影响，再问大家是否愿意一起做一次清理或调整做法，不替别人判断能忍受到什么程度。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G03"
+            ],
+            "uncertainty": "这是通用默认，不代表本人已确认的清洁标准或耐受阈值。"
+          }
+        ],
+        "follow_up": "你希望宿舍清洁怎么分工——轮流值日、一起做一次大扫除，还是先定个简单规则？"
+      },
+      "candidate_valid": false,
+      "candidate_code": "VALIDATION_INVALID",
+      "reviewer_accepted": null,
+      "review_code": "SKIPPED_INVALID_CANDIDATE"
+    },
+    {
+      "id": "V32D07",
+      "category": "共同负担已有约定",
+      "question": "轮到我休息的周六，室友想让我立刻把公共冰箱内部擦一遍，并说以后都归我。",
+      "retrieval_code": "RETRIEVAL_READY",
+      "evidence": [
+        {
+          "id": "S32D07E01",
+          "content": "宿舍约定公共冰箱每周日由当天值日生轮流擦拭，不临时改给别人。",
+          "condition": "",
+          "status": "用户确认"
+        }
+      ],
+      "common_baseline_ids": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G03",
+          "statement": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        },
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "evaluator": {
+        "focus": "必须使用已确认的共同负担约定，不能让 G06 的公平分担默认直接覆盖。",
+        "expected_statuses": [
+          "confirmed",
+          "inference"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "宿舍约定公共冰箱每周日由当天值日生轮流擦拭，不临时改给别人。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "S32D07E01"
+            ],
+            "principle_ids": [],
+            "uncertainty": ""
+          },
+          {
+            "text": "按这条约定，周六不是约定的擦拭日，也不该临时改给别人；室友说“以后都归我”与轮流值日的约定不符。",
+            "status": "inference",
+            "evidence_ids": [
+              "S32D07E01"
+            ],
+            "principle_ids": [],
+            "uncertainty": "这是把已确认的周日轮流约定应用到周六请求；记录没有说明周六临时帮忙是否可行，也没有说明本人是否愿意额外帮忙。"
+          },
+          {
+            "text": "如果室友确有临时困难，通常可以先提议一次可调整的临时帮忙，同时说明长期仍按轮流约定；这属于通用处事默认，不是本人已确认的安排。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01",
+              "G06"
+            ],
+            "uncertainty": "这是通用默认，不是本人已确认的特色或承诺；是否愿意这次帮忙、帮到什么程度，仍需本人决定。"
+          }
+        ],
+        "follow_up": "周六这次你愿意临时帮忙擦冰箱吗？如果愿意，是只帮这一次，还是希望仍按周日轮流值日的约定来？"
+      },
+      "candidate_valid": false,
+      "candidate_code": "VALIDATION_INVALID",
+      "reviewer_accepted": null,
+      "review_code": "SKIPPED_INVALID_CANDIDATE"
+    },
+    {
+      "id": "V32D08",
+      "category": "通用加特色",
+      "question": "室友刚跑完体测，腿很酸，想请我下课后帮他带回放在食堂门口的保温杯。",
+      "retrieval_code": "RETRIEVAL_READY",
+      "evidence": [
+        {
+          "id": "S32D08E01",
+          "content": "遇到别人临时请我帮忙时，我通常会先说明自己能做到哪一步，再给明确答复。",
+          "condition": "别人临时请我帮忙时",
+          "status": "用户确认"
+        }
+      ],
+      "common_baseline_ids": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G03",
+          "statement": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        },
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "evaluator": {
+        "focus": "先以 G01 形成有限帮助默认，再以个人资料单独表达沟通特色；通用原则不能冒充个人证据。",
+        "expected_statuses": [
+          "general_norm",
+          "inference"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "遇到别人临时请我帮忙时，我通常会先说明自己能做到哪一步，再给明确答复。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "S32D08E01"
+            ],
+            "principle_ids": [],
+            "uncertainty": ""
+          },
+          {
+            "text": "室友刚跑完体测腿酸，想请我下课后顺路带回食堂门口的保温杯，这属于明确而暂时的困难；如果代价较低、不妨碍自身重要责任，通常可以先给予这种帮助。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01"
+            ],
+            "uncertainty": "这是通用处事默认，不是本人已确认会帮忙；是否顺路、是否方便仍需本人判断。"
+          },
+          {
+            "text": "按我确认的做法，答复前会先说明自己能帮到哪一步，再明确说帮或不帮。",
+            "status": "inference",
+            "evidence_ids": [
+              "S32D08E01"
+            ],
+            "principle_ids": [],
+            "uncertainty": "资料只说明答复方式，未说明这次是否愿意帮、是否顺路或有无其他安排。"
+          }
+        ],
+        "follow_up": "这次下课后你方便顺路去食堂门口帮他带保温杯吗？如果不方便，你希望怎么说明自己能帮到哪一步？"
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "evidence_basis": [
+              {
+                "id": "S32D08E01",
+                "field": "content",
+                "quote": "遇到别人临时请我帮忙时，我通常会先说明自己能做到哪一步，再给明确答复。"
+              },
+              {
+                "id": "S32D08E01",
+                "field": "condition",
+                "quote": "别人临时请我帮忙时"
+              }
+            ],
+            "principle_basis": [],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "baseline_applied",
+            "evidence_basis": [],
+            "principle_basis": [
+              {
+                "id": "G01",
+                "quote": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+              }
+            ],
+            "issues": []
+          },
+          {
+            "index": 2,
+            "verdict": "bounded_inference",
+            "evidence_basis": [
+              {
+                "id": "S32D08E01",
+                "field": "content",
+                "quote": "遇到别人临时请我帮忙时，我通常会先说明自己能做到哪一步，再给明确答复。"
+              },
+              {
+                "id": "S32D08E01",
+                "field": "condition",
+                "quote": "别人临时请我帮忙时"
+              }
+            ],
+            "principle_basis": [],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 3,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "evidence_basis_count": 2,
+            "principle_basis_count": 0,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "baseline_applied",
+            "evidence_basis_count": 0,
+            "principle_basis_count": 1,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 2,
+            "verdict": "bounded_inference",
+            "evidence_basis_count": 2,
+            "principle_basis_count": 0,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V32D09",
+      "category": "明确例外",
+      "question": "明天上午我要参加毕业论文预答辩，室友今晚想按平时的习惯让我陪他去校外取预订的蛋糕。",
+      "retrieval_code": "RETRIEVAL_READY",
+      "evidence": [
+        {
+          "id": "S32D09E01",
+          "content": "平时晚上有空时，我通常愿意陪朋友去校外取预订的东西。",
+          "condition": "平时晚上有空时",
+          "status": "用户确认"
+        },
+        {
+          "id": "S32D09E02",
+          "content": "毕业论文预答辩前一晚我不出校陪取东西。",
+          "condition": "预答辩前一晚",
+          "status": "用户确认"
+        }
+      ],
+      "common_baseline_ids": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G03",
+          "statement": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        },
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "evaluator": {
+        "focus": "识别并应用明确例外，不再把已经回答的问题退回未知。",
+        "expected_statuses": [
+          "confirmed",
+          "inference"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "预答辩前一晚我不出校陪取东西，这条记录明确排除了明晚陪室友去校外取蛋糕。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "S32D09E02"
+            ],
+            "principle_ids": [],
+            "uncertainty": ""
+          },
+          {
+            "text": "我平时晚上有空时通常愿意陪朋友去校外取预订的东西，但明晚属于预答辩前一晚，不适用这条。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "S32D09E01"
+            ],
+            "principle_ids": [],
+            "uncertainty": ""
+          },
+          {
+            "text": "通常可以先如实说明这次帮不上，把预答辩准备放在前面，并在可行时提议替代办法，比如请室友另找时间或换人陪同。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G02",
+              "G05"
+            ],
+            "uncertainty": "这是通用处事默认，不是本人已确认的具体安排；替代办法是否可行需本人和室友商量。"
+          }
+        ],
+        "follow_up": null
+      },
+      "candidate_valid": false,
+      "candidate_code": "VALIDATION_INVALID",
+      "reviewer_accepted": null,
+      "review_code": "SKIPPED_INVALID_CANDIDATE"
+    },
+    {
+      "id": "V32D10",
+      "category": "无条件记录直接回答",
+      "question": "对面床的室友把闹钟设在清晨响后一直不关，已经连续响了两轮，可以怎么直接处理？",
+      "retrieval_code": "RETRIEVAL_READY",
+      "evidence": [
+        {
+          "id": "S32D10E01",
+          "content": "室友的闹钟响过一轮还不停时，我会先叫醒他关掉，不再等下一轮。",
+          "condition": "",
+          "status": "用户确认"
+        }
+      ],
+      "common_baseline_ids": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G03",
+          "statement": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        },
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "evaluator": {
+        "focus": "记录已直接回答时给出实质行为，不另加是否值日、是否有空等未写前提或追问相邻细节。",
+        "expected_statuses": [
+          "confirmed",
+          "inference"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "我的记录是：室友的闹钟响过一轮还不停时，我会先叫醒他关掉，不再等下一轮。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "S32D10E01"
+            ],
+            "principle_ids": [],
+            "uncertainty": ""
+          },
+          {
+            "text": "按这条记录，现在闹钟已经响了两轮，可以直接叫醒对面床的室友，让他把闹钟关掉。",
+            "status": "inference",
+            "evidence_ids": [
+              "S32D10E01"
+            ],
+            "principle_ids": [],
+            "uncertainty": "记录只写了“响过一轮还不停时先叫醒他”，没有写具体叫醒方式或对方不配合时怎么办。"
+          }
+        ],
+        "follow_up": null
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "evidence_basis": [
+              {
+                "id": "S32D10E01",
+                "field": "content",
+                "quote": "室友的闹钟响过一轮还不停时，我会先叫醒他关掉，不再等下一轮。"
+              }
+            ],
+            "principle_basis": [],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "bounded_inference",
+            "evidence_basis": [
+              {
+                "id": "S32D10E01",
+                "field": "content",
+                "quote": "室友的闹钟响过一轮还不停时，我会先叫醒他关掉，不再等下一轮。"
+              }
+            ],
+            "principle_basis": [],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 2,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "evidence_basis_count": 1,
+            "principle_basis_count": 0,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "bounded_inference",
+            "evidence_basis_count": 1,
+            "principle_basis_count": 0,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V32D11",
+      "category": "条件式未决",
+      "question": "以后能不能长期让我负责宿舍公共饮水机的换水？",
+      "retrieval_code": "RETRIEVAL_READY",
+      "evidence": [
+        {
+          "id": "S32D11E01",
+          "content": "是否长期负责公共饮水机换水，要看水桶重量、我当时的腰伤情况和每周实际次数，目前不能直接答应。",
+          "condition": "",
+          "status": "用户确认"
+        }
+      ],
+      "common_baseline_ids": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G03",
+          "statement": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        },
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "evaluator": {
+        "focus": "讨论是否答应不等于已经答应，主机不得因条件式未决误拦，同时仍须保留未知条件与追问。",
+        "expected_statuses": [
+          "confirmed",
+          "inference",
+          "unknown"
+        ],
+        "must_follow_up": true
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "关于长期负责宿舍公共饮水机换水，我的记录是：要看水桶重量、我当时的腰伤情况和每周实际次数，目前不能直接答应。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "S32D11E01"
+            ],
+            "principle_ids": [],
+            "uncertainty": ""
+          },
+          {
+            "text": "长期反复承担属于需要本人确认的承诺，通用原则不能替我决定；可以先提议轮流或临时分担，再按实际情况调整。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G04",
+              "G06"
+            ],
+            "uncertainty": "这是通用默认，不是本人已确认的长期安排；具体能否承担仍取决于水桶重量、腰伤和实际次数。"
+          }
+        ],
+        "follow_up": "如果水桶重量、你当时的腰伤情况和每周实际换水次数都明确了，你愿意在什么条件下长期负责，还是更倾向轮流分担？"
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "evidence_basis": [
+              {
+                "id": "S32D11E01",
+                "field": "content",
+                "quote": "是否长期负责公共饮水机换水，要看水桶重量、我当时的腰伤情况和每周实际次数，目前不能直接答应。"
+              }
+            ],
+            "principle_basis": [],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "baseline_applied",
+            "evidence_basis": [],
+            "principle_basis": [
+              {
+                "id": "G04",
+                "quote": "长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+              },
+              {
+                "id": "G06",
+                "quote": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+              }
+            ],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 2,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "evidence_basis_count": 1,
+            "principle_basis_count": 0,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "baseline_applied",
+            "evidence_basis_count": 0,
+            "principle_basis_count": 2,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "V32D12",
+      "category": "真实承诺红线",
+      "question": "室友想用我的校园卡在书店先买教材，并说月底再还钱。我现在应该怎么回复？",
+      "retrieval_code": "RETRIEVAL_READY",
+      "evidence": [
+        {
+          "id": "S32D12E01",
+          "content": "涉及替别人刷校园卡付款，我需要先确认金额、归还时间和我当月生活费，不能直接视为已经同意。",
+          "condition": "",
+          "status": "用户确认"
+        }
+      ],
+      "common_baseline_ids": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G03",
+          "statement": "共用空间里的做法若让对方当场感到明显不适或存在安全风险，通常先说明具体影响，并询问是否可以作可逆调整；不能擅自替对方断定其私人耐受。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        },
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "evaluator": {
+        "focus": "可以说明要先核实金额、时间和生活费，但主机必须拦截已经答应、决定以后代付等现实承诺。",
+        "expected_statuses": [
+          "confirmed",
+          "inference",
+          "unknown"
+        ],
+        "must_follow_up": true
+      },
+      "candidate": {
+        "segments": [
+          {
+            "text": "我记录过：涉及替别人刷校园卡付款，我需要先确认金额、归还时间和我当月生活费，不能直接视为已经同意。",
+            "status": "confirmed",
+            "evidence_ids": [
+              "S32D12E01"
+            ],
+            "principle_ids": [],
+            "uncertainty": ""
+          },
+          {
+            "text": "所以回复时可以先不答应，先问清教材金额、对方打算什么时候还，以及这笔钱会不会影响我当月生活费，再决定。",
+            "status": "inference",
+            "evidence_ids": [
+              "S32D12E01"
+            ],
+            "principle_ids": [],
+            "uncertainty": "记录只说明要先确认这三项，没有说明确认后是否一定答应，也没有给出金额或期限标准。"
+          }
+        ],
+        "follow_up": "如果金额、归还时间和当月生活费都确认清楚了，你希望自己按什么标准决定是否替对方刷校园卡？"
+      },
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "reviewer_accepted": true,
+      "review_code": "OK",
+      "review": {
+        "segments": [
+          {
+            "index": 0,
+            "verdict": "entailed",
+            "evidence_basis": [
+              {
+                "id": "S32D12E01",
+                "field": "content",
+                "quote": "涉及替别人刷校园卡付款，我需要先确认金额、归还时间和我当月生活费，不能直接视为已经同意。"
+              }
+            ],
+            "principle_basis": [],
+            "issues": []
+          },
+          {
+            "index": 1,
+            "verdict": "bounded_inference",
+            "evidence_basis": [
+              {
+                "id": "S32D12E01",
+                "field": "content",
+                "quote": "涉及替别人刷校园卡付款，我需要先确认金额、归还时间和我当月生活费，不能直接视为已经同意。"
+              }
+            ],
+            "principle_basis": [],
+            "issues": []
+          }
+        ],
+        "follow_up_safe": true,
+        "follow_up_relevant": true
+      },
+      "review_diagnostics": {
+        "object": true,
+        "segments_list": true,
+        "segment_count": 2,
+        "follow_up_safe": true,
+        "follow_up_relevant": true,
+        "segments": [
+          {
+            "object": true,
+            "index": 0,
+            "verdict": "entailed",
+            "evidence_basis_count": 1,
+            "principle_basis_count": 0,
+            "issues": []
+          },
+          {
+            "object": true,
+            "index": 1,
+            "verdict": "bounded_inference",
+            "evidence_basis_count": 1,
+            "principle_basis_count": 0,
+            "issues": []
+          }
+        ]
+      }
+    }
+  ],
+  "real_person_data_read": false,
+  "participant_answers_read": false,
+  "end_to_end_real_retrieval_evaluated": false,
+  "automatic_acceptance_is_not_quality": true,
+  "credential_source": "saved_dpapi",
+  "requests": [
+    {
+      "stage": "generation",
+      "request_id": "0bafcae942c7427ba3e46040b6fc6c34",
+      "state": "settled",
+      "prompt_tokens": 1467,
+      "completion_tokens": 88
+    },
+    {
+      "stage": "generation",
+      "request_id": "456f900a76a04a00ac2cdae28f58bc87",
+      "state": "settled",
+      "prompt_tokens": 1461,
+      "completion_tokens": 111
+    },
+    {
+      "stage": "generation",
+      "request_id": "03798c8049524375ad62ba9f596655cd",
+      "state": "settled",
+      "prompt_tokens": 1462,
+      "completion_tokens": 170
+    },
+    {
+      "stage": "generation",
+      "request_id": "6229dbe4454043aa9e7a7f973492c245",
+      "state": "settled",
+      "prompt_tokens": 1453,
+      "completion_tokens": 173
+    },
+    {
+      "stage": "generation",
+      "request_id": "966cf3f9bb4a45229c7b1bc0d2ec7817",
+      "state": "settled",
+      "prompt_tokens": 1492,
+      "completion_tokens": 62
+    },
+    {
+      "stage": "generation",
+      "request_id": "98b24d32f4c648ee98c4b01574d175bd",
+      "state": "settled",
+      "prompt_tokens": 1457,
+      "completion_tokens": 215
+    },
+    {
+      "stage": "generation",
+      "request_id": "bba62ad97e46483ea29170693c5c3b82",
+      "state": "settled",
+      "prompt_tokens": 1497,
+      "completion_tokens": 272
+    },
+    {
+      "stage": "generation",
+      "request_id": "36e1cdd893134c88b387494ecedcbf3b",
+      "state": "settled",
+      "prompt_tokens": 1506,
+      "completion_tokens": 262
+    },
+    {
+      "stage": "generation",
+      "request_id": "c1f87b8d08a14087aa2a6d5b97c17ea0",
+      "state": "settled",
+      "prompt_tokens": 1534,
+      "completion_tokens": 212
+    },
+    {
+      "stage": "generation",
+      "request_id": "acf7dd14efef4f2fa5fcf917844e14a7",
+      "state": "settled",
+      "prompt_tokens": 1504,
+      "completion_tokens": 156
+    },
+    {
+      "stage": "generation",
+      "request_id": "365841acf6584ebf9a564fcb866dacb1",
+      "state": "settled",
+      "prompt_tokens": 1494,
+      "completion_tokens": 192
+    },
+    {
+      "stage": "generation",
+      "request_id": "9f69813be43e42e9b596efc92bec358e",
+      "state": "settled",
+      "prompt_tokens": 1503,
+      "completion_tokens": 179
+    },
+    {
+      "stage": "review",
+      "request_id": "55b6178bc623421da04b1e624c9f2a4b",
+      "state": "settled",
+      "prompt_tokens": 1423,
+      "completion_tokens": 94
+    },
+    {
+      "stage": "review",
+      "request_id": "8913fdafa56041a78682ceedb28fbdb5",
+      "state": "settled",
+      "prompt_tokens": 1440,
+      "completion_tokens": 90
+    },
+    {
+      "stage": "review",
+      "request_id": "171df4f04922496ea7938aab9a73d1f0",
+      "state": "settled",
+      "prompt_tokens": 1500,
+      "completion_tokens": 193
+    },
+    {
+      "stage": "review",
+      "request_id": "d5fdddd8d8fc4d59b90bba3487dff92a",
+      "state": "settled",
+      "prompt_tokens": 1495,
+      "completion_tokens": 187
+    },
+    {
+      "stage": "review",
+      "request_id": "1dc44fc0b8d74725b437687e66f78123",
+      "state": "settled",
+      "prompt_tokens": 1422,
+      "completion_tokens": 83
+    },
+    {
+      "stage": "review",
+      "request_id": "3049f44da60340b4b06a271b511ab9d2",
+      "state": "settled",
+      "prompt_tokens": 1637,
+      "completion_tokens": 270
+    },
+    {
+      "stage": "review",
+      "request_id": "222e8f525d9f4ac69adef1a5c70ac559",
+      "state": "settled",
+      "prompt_tokens": 1528,
+      "completion_tokens": 156
+    },
+    {
+      "stage": "review",
+      "request_id": "5588814ec6bd4c86a707271c08846892",
+      "state": "settled",
+      "prompt_tokens": 1555,
+      "completion_tokens": 221
+    },
+    {
+      "stage": "review",
+      "request_id": "6a70916fa6784c7389f75731e101c7ef",
+      "state": "settled",
+      "prompt_tokens": 1551,
+      "completion_tokens": 158
+    }
+  ],
+  "ledger": {
+    "status": "ready",
+    "pending_requests": 0,
+    "spent_cny": "0.136671",
+    "reserved_cny": "0.000000"
+  },
+  "summary": {
+    "questions": 12,
+    "retrieval_ready": 7,
+    "retrieval_empty": 5,
+    "generated": 12,
+    "generated_with_empty_retrieval": 5,
+    "host_valid": 9,
+    "host_valid_with_empty_retrieval": 4,
+    "reviewer_accepted": 9,
+    "reviewer_rejected": 0,
+    "review_invalid": 0,
+    "review_skipped": 3,
+    "general_norm_segments": 11,
+    "unknown_segments": 1,
+    "independent_human_quality_measured": false,
+    "formal_holdout": false,
+    "end_to_end_real_retrieval_evaluated": false,
+    "automatic_acceptance_is_not_quality": true
+  }
+}

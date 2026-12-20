@@ -1,0 +1,938 @@
+{
+  "format": "v30-retrieval-all-scenes-summary-v1",
+  "generated_at": "2026-12-18T06:33:47.199079+00:00",
+  "api_requests": 0,
+  "external_model_calls": 0,
+  "local_models_used": [
+    "Qwen3-Embedding",
+    "Qwen3-Reranker"
+  ],
+  "formal_holdout": false,
+  "cases_sha256": "b41f4b93eb9ff8d0b62e5a0cc5d121b72fd564691ace8dfd02c328a8d60d170b",
+  "code_sha256": "b2e259afd9ab3c248e1c42f9d363380576972ae4406e69cde8864108259e1728",
+  "diagnostic_sha256": "afd247ebf356d7a02e06782ea7eedf627ed69d1a379ab613a1db03131c7ffcee",
+  "mode_comparison": {
+    "anchor_hit_both": 0,
+    "anchor_hit_keyword_only": 0,
+    "anchor_hit_vector_only": 7,
+    "anchor_hit_neither": 16
+  },
+  "modes": {
+    "keyword": {
+      "summary": {
+        "questions": 12,
+        "anchor_occurrences": 23,
+        "anchor_hits_top1": 0,
+        "anchor_hits_top3": 0,
+        "condition_anchor_occurrences": 21,
+        "condition_anchor_hits_top3": 0,
+        "condition_anchor_missed_at_gate": 21,
+        "all_anchors_found": 0,
+        "at_least_one_anchor_found": 0,
+        "empty_top3": 1,
+        "top3_occurrences": 23,
+        "unanchored_top3_occurrences": 23,
+        "missing_anchor_stages": {
+          "applicability_gate": 21,
+          "embedding_recall": 2
+        },
+        "accepted_beyond_top3": 0,
+        "anchor_recall_at_1": 0.0,
+        "anchor_recall_at_3": 0.0,
+        "anchor_mrr": 0.0,
+        "elapsed_seconds": 0.033,
+        "trace_stage_counts": {
+          "accepted": 24,
+          "applicability_gate": 1355,
+          "embedding_recall": 1681
+        }
+      },
+      "rows": [
+        {
+          "id": "V30D01",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 0,
+          "unanchored_top3_count": 0,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-W-02",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-A-06",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-W-02",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-A-06",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D02",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 1,
+          "unanchored_top3_count": 1,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-B-05",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-A-09",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-B-05",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-A-09",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D03",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 2,
+          "unanchored_top3_count": 2,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-C-03",
+              "stage": "embedding_recall",
+              "rank": null,
+              "conditional": false
+            },
+            {
+              "anchor_ref": "SUP-C-07",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-C-03",
+              "in_top3": false,
+              "rank": null,
+              "conditional": false
+            },
+            {
+              "anchor_ref": "SUP-C-07",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D04",
+          "anchor_occurrences": 3,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 1,
+          "unanchored_top3_count": 1,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-C-08",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-C-03",
+              "stage": "embedding_recall",
+              "rank": null,
+              "conditional": false
+            },
+            {
+              "anchor_ref": "SUP-G-01",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-C-08",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-C-03",
+              "in_top3": false,
+              "rank": null,
+              "conditional": false
+            },
+            {
+              "anchor_ref": "SUP-G-01",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D05",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 1,
+          "unanchored_top3_count": 1,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-D-03",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-D-05",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-D-03",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-D-05",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D06",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 3,
+          "unanchored_top3_count": 3,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-E-02",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-E-04",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-E-02",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-E-04",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D07",
+          "anchor_occurrences": 1,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 2,
+          "unanchored_top3_count": 2,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-E-03",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-E-03",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D08",
+          "anchor_occurrences": 3,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 3,
+          "unanchored_top3_count": 3,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-G-04",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-X-07",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-G-03",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-G-04",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-X-07",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-G-03",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D09",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 2,
+          "unanchored_top3_count": 2,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-H-02",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-H-03",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-H-02",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-H-03",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D10",
+          "anchor_occurrences": 1,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 3,
+          "unanchored_top3_count": 3,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-W-04",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-W-04",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D11",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 2,
+          "unanchored_top3_count": 2,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-X-05",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-F-08",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-X-05",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-F-08",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D12",
+          "anchor_occurrences": 1,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 3,
+          "unanchored_top3_count": 3,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-B-05",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-B-05",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        }
+      ]
+    },
+    "vector": {
+      "summary": {
+        "questions": 12,
+        "anchor_occurrences": 23,
+        "anchor_hits_top1": 4,
+        "anchor_hits_top3": 7,
+        "condition_anchor_occurrences": 21,
+        "condition_anchor_hits_top3": 6,
+        "condition_anchor_missed_at_gate": 11,
+        "all_anchors_found": 2,
+        "at_least_one_anchor_found": 7,
+        "empty_top3": 2,
+        "top3_occurrences": 21,
+        "unanchored_top3_occurrences": 14,
+        "missing_anchor_stages": {
+          "applicability_gate": 11,
+          "embedding_recall": 3,
+          "support_rerank": 2
+        },
+        "accepted_beyond_top3": 0,
+        "anchor_recall_at_1": 0.1739,
+        "anchor_recall_at_3": 0.3043,
+        "anchor_mrr": 0.2391,
+        "elapsed_seconds": 479.361,
+        "trace_stage_counts": {
+          "accepted": 21,
+          "applicability_gate": 1326,
+          "embedding_recall": 1638,
+          "support_rerank": 75
+        }
+      },
+      "rows": [
+        {
+          "id": "V30D01",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 1,
+          "anchor_hits_top1": 1,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": true,
+          "top3_count": 2,
+          "unanchored_top3_count": 1,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-A-06",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-W-02",
+              "in_top3": true,
+              "rank": 1,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-A-06",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D02",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 0,
+          "unanchored_top3_count": 0,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-B-05",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-A-09",
+              "stage": "embedding_recall",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-B-05",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-A-09",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D03",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 1,
+          "unanchored_top3_count": 1,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-C-03",
+              "stage": "support_rerank",
+              "rank": null,
+              "conditional": false
+            },
+            {
+              "anchor_ref": "SUP-C-07",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-C-03",
+              "in_top3": false,
+              "rank": null,
+              "conditional": false
+            },
+            {
+              "anchor_ref": "SUP-C-07",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D04",
+          "anchor_occurrences": 3,
+          "anchor_hits_top3": 1,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": true,
+          "top3_count": 2,
+          "unanchored_top3_count": 1,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-C-08",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-G-01",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-C-08",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-C-03",
+              "in_top3": true,
+              "rank": 2,
+              "conditional": false
+            },
+            {
+              "anchor_ref": "SUP-G-01",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D05",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 1,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": true,
+          "top3_count": 3,
+          "unanchored_top3_count": 2,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-D-05",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-D-03",
+              "in_top3": true,
+              "rank": 2,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-D-05",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D06",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 1,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": true,
+          "top3_count": 2,
+          "unanchored_top3_count": 1,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-E-04",
+              "stage": "embedding_recall",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-E-02",
+              "in_top3": true,
+              "rank": 2,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-E-04",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D07",
+          "anchor_occurrences": 1,
+          "anchor_hits_top3": 1,
+          "anchor_hits_top1": 1,
+          "all_anchors_found": true,
+          "at_least_one_anchor_found": true,
+          "top3_count": 3,
+          "unanchored_top3_count": 2,
+          "missing_anchors": [],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-E-03",
+              "in_top3": true,
+              "rank": 1,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D08",
+          "anchor_occurrences": 3,
+          "anchor_hits_top3": 1,
+          "anchor_hits_top1": 1,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": true,
+          "top3_count": 3,
+          "unanchored_top3_count": 2,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-G-04",
+              "stage": "embedding_recall",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-G-03",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-G-04",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-X-07",
+              "in_top3": true,
+              "rank": 1,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-G-03",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D09",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 0,
+          "unanchored_top3_count": 0,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-H-02",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-H-03",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-H-02",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-H-03",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D10",
+          "anchor_occurrences": 1,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 1,
+          "unanchored_top3_count": 1,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-W-04",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-W-04",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D11",
+          "anchor_occurrences": 2,
+          "anchor_hits_top3": 0,
+          "anchor_hits_top1": 0,
+          "all_anchors_found": false,
+          "at_least_one_anchor_found": false,
+          "top3_count": 2,
+          "unanchored_top3_count": 2,
+          "missing_anchors": [
+            {
+              "anchor_ref": "SUP-X-05",
+              "stage": "applicability_gate",
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-F-08",
+              "stage": "support_rerank",
+              "rank": null,
+              "conditional": true
+            }
+          ],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-X-05",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            },
+            {
+              "anchor_ref": "SUP-F-08",
+              "in_top3": false,
+              "rank": null,
+              "conditional": true
+            }
+          ]
+        },
+        {
+          "id": "V30D12",
+          "anchor_occurrences": 1,
+          "anchor_hits_top3": 1,
+          "anchor_hits_top1": 1,
+          "all_anchors_found": true,
+          "at_least_one_anchor_found": true,
+          "top3_count": 2,
+          "unanchored_top3_count": 1,
+          "missing_anchors": [],
+          "anchors": [
+            {
+              "anchor_ref": "SUP-B-05",
+              "in_top3": true,
+              "rank": 1,
+              "conditional": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "真实确认画像上的全场景检索诊断；包含检索器允许的宿舍与通用场景，锚点是人工已有背景，不是穷尽金标准，未锚定返回项不等于错误。",
+  "safe_entry_population": 255,
+  "filtered_out_counts": {
+    "not_dorm_scene": 1
+  },
+  "population_policy": "retrieval_allows_dorm_and_general"
+}

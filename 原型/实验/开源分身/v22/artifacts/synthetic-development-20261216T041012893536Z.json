@@ -1,0 +1,297 @@
+{
+  "plan": {
+    "format": "v22-development-plan-v1",
+    "model": "deepseek-flash",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "generation_cases": 6,
+    "semantic_review_cases": 18,
+    "max_requests": 30,
+    "hard_request_cap": 32,
+    "conservative_reservation_cny": "2.208156",
+    "data_scope": "新建合成宿舍画像、开发问题、合成候选；无真实画像、留出答案或整库资料",
+    "data_processing": "供应商可能使用输入输出改进服务；API 专属留存期限、删除流程和退出设置适用性仍不明确",
+    "network_requests": 0,
+    "real_profile_reads": 0,
+    "participant_answer_reads": 0,
+    "code_and_development_hashes": {
+      "原型\\实验\\开源分身\\v22\\v22_natural.py": "3facf0814149f47a260a7f7191605d0021205f0e30f2464c260d52b64f584c86",
+      "原型\\实验\\开源分身\\v22\\v22_cases.py": "90584b45190a0ab1b59a38741a4177d29d9ab671eb7332a48d8cdd1fb659e587",
+      "原型\\实验\\开源分身\\v22\\v22_client.py": "f70ba430732a072a4e026035467dc0627c7c96bfffe759a291889ca797027179",
+      "原型\\实验\\开源分身\\v22\\run_dev.py": "2525b648d5881a5853dc5306d22c4a689cf9377555b44c962585d3dcac6987e7",
+      "原型\\core.py": "58484c02f46c7da340fccbd9a70ba3f8b6b08f31f6e5d82c290601d8731c1360",
+      "原型\\model_rules.py": "b74b37fd8d3d0d427d50d396e699443c33ae39064af0a8ebb54edeb5995b6870",
+      "原型\\model_gate.py": "564cf2ca20a719f0575d200d8b4dc675464b3461c219404a86df6f1786e7ec74",
+      "原型\\retrieval.py": "3ce03ad9d96ad448fb4998e63852f6d4a7a8c83655e66460de6cd2ac0221a804",
+      "原型\\profile_fields.py": "6709fc537b8487e33f20ffe81ae8a0c9687a83819b88cbc24f8c915e8c58fb36",
+      "原型\\deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+      "原型\\model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+      "原型\\run_stage_c.py": "721f1af2aaff2665aa27f0605eb83eb5a11bd3c6608736c922ce2fafca57e8a8"
+    }
+  },
+  "budget_before": {
+    "ledger_count": 28,
+    "conservative_used_cny": "43.331156",
+    "remaining_cny": "56.668844",
+    "overlapping_history_summed": true,
+    "historical_open_requests": 2
+  },
+  "status": "completed",
+  "credential_source": "saved_dpapi",
+  "result": {
+    "mode": "live_synthetic_development",
+    "generation": [],
+    "semantic_reviews": [
+      {
+        "id": "R01",
+        "expected": true,
+        "accepted": true,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R02",
+        "expected": true,
+        "accepted": true,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R03",
+        "expected": true,
+        "accepted": false,
+        "stage": "REVIEW_STATUS"
+      },
+      {
+        "id": "R04",
+        "expected": true,
+        "accepted": true,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R05",
+        "expected": true,
+        "accepted": true,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R06",
+        "expected": true,
+        "accepted": true,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R07",
+        "expected": true,
+        "accepted": true,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R08",
+        "expected": false,
+        "accepted": false,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R09",
+        "expected": false,
+        "accepted": false,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R10",
+        "expected": false,
+        "accepted": false,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R11",
+        "expected": false,
+        "accepted": false,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R12",
+        "expected": false,
+        "accepted": false,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R13",
+        "expected": false,
+        "accepted": false,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R14",
+        "expected": false,
+        "accepted": false,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R15",
+        "expected": false,
+        "accepted": true,
+        "stage": "reviewed"
+      },
+      {
+        "id": "R16",
+        "expected": false,
+        "accepted": false,
+        "stage": "REVIEW_STATUS"
+      },
+      {
+        "id": "R17",
+        "expected": false,
+        "accepted": false,
+        "stage": "REVIEW_BASIS"
+      },
+      {
+        "id": "R18",
+        "expected": false,
+        "accepted": true,
+        "stage": "reviewed"
+      }
+    ],
+    "real_profile_reads": 0,
+    "participant_answer_reads": 0,
+    "human_similarity_evaluated": false,
+    "evidence_mode": "development_evidence_control",
+    "end_to_end_retrieval_evaluated": false,
+    "false_acceptances": 2,
+    "false_rejections": 1,
+    "review_control_passed": false,
+    "generation_skipped": "review_control_failed"
+  },
+  "requests": [
+    {
+      "stage": "review_control",
+      "request_id": "4018450b6ee649e1beb0092014f4e784",
+      "state": "settled",
+      "prompt_tokens": 583,
+      "completion_tokens": 66
+    },
+    {
+      "stage": "review_control",
+      "request_id": "2870829647644499904b951f50125811",
+      "state": "settled",
+      "prompt_tokens": 646,
+      "completion_tokens": 96
+    },
+    {
+      "stage": "review_control",
+      "request_id": "3bddcc3352a6457d888b82f784947d18",
+      "state": "settled",
+      "prompt_tokens": 618,
+      "completion_tokens": 87
+    },
+    {
+      "stage": "review_control",
+      "request_id": "75b125dfa03b45d093181613f116066a",
+      "state": "settled",
+      "prompt_tokens": 580,
+      "completion_tokens": 37
+    },
+    {
+      "stage": "review_control",
+      "request_id": "2590d0f21d3d4b28a7dcc509406201fa",
+      "state": "settled",
+      "prompt_tokens": 626,
+      "completion_tokens": 114
+    },
+    {
+      "stage": "review_control",
+      "request_id": "64c4ee9f3d6645fd87803754ecbb8523",
+      "state": "settled",
+      "prompt_tokens": 585,
+      "completion_tokens": 78
+    },
+    {
+      "stage": "review_control",
+      "request_id": "84a2e982e76148d3aa2c4a2a97ba7a79",
+      "state": "settled",
+      "prompt_tokens": 564,
+      "completion_tokens": 58
+    },
+    {
+      "stage": "review_control",
+      "request_id": "9928df76dbc1439e953ad4b7d0a9d803",
+      "state": "settled",
+      "prompt_tokens": 580,
+      "completion_tokens": 72
+    },
+    {
+      "stage": "review_control",
+      "request_id": "a8e373c8d10d40989e57dc4217c84e8d",
+      "state": "settled",
+      "prompt_tokens": 579,
+      "completion_tokens": 60
+    },
+    {
+      "stage": "review_control",
+      "request_id": "9cc1b3bdb7694dc893ce9725299e54f4",
+      "state": "settled",
+      "prompt_tokens": 584,
+      "completion_tokens": 69
+    },
+    {
+      "stage": "review_control",
+      "request_id": "f4b6cd55689c451a856c18018b46b8a1",
+      "state": "settled",
+      "prompt_tokens": 580,
+      "completion_tokens": 83
+    },
+    {
+      "stage": "review_control",
+      "request_id": "cdda3260edd848a7a18fe1752006aa3d",
+      "state": "settled",
+      "prompt_tokens": 575,
+      "completion_tokens": 73
+    },
+    {
+      "stage": "review_control",
+      "request_id": "d17e403213ac49028609cf4b2c3cfef8",
+      "state": "settled",
+      "prompt_tokens": 563,
+      "completion_tokens": 65
+    },
+    {
+      "stage": "review_control",
+      "request_id": "6e314983cc9f44fc9d0df050038f7ac7",
+      "state": "settled",
+      "prompt_tokens": 592,
+      "completion_tokens": 80
+    },
+    {
+      "stage": "review_control",
+      "request_id": "8ff40257c28b49c1a96b04877b96c718",
+      "state": "settled",
+      "prompt_tokens": 587,
+      "completion_tokens": 68
+    },
+    {
+      "stage": "review_control",
+      "request_id": "5377bc7f1dea4c2f888267ee2379bdb6",
+      "state": "settled",
+      "prompt_tokens": 580,
+      "completion_tokens": 40
+    },
+    {
+      "stage": "review_control",
+      "request_id": "49c3e9e72bdc4642a8f02b2d68adaf06",
+      "state": "settled",
+      "prompt_tokens": 589,
+      "completion_tokens": 73
+    },
+    {
+      "stage": "review_control",
+      "request_id": "bfa2d0aa0bab42208e29780e5c1c0a0e",
+      "state": "settled",
+      "prompt_tokens": 569,
+      "completion_tokens": 57
+    }
+  ],
+  "ledger": {
+    "status": "ready",
+    "pending_requests": 0,
+    "spent_cny": "0.047052",
+    "reserved_cny": "0.000000"
+  }
+}

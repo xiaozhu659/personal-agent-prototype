@@ -1,0 +1,62 @@
+[
+  {
+    "operation": "state.view",
+    "actor": "synthetic-xu",
+    "stage": "initiative",
+    "revision": 0
+  },
+  {
+    "operation": "decide_initiative",
+    "actor": "synthetic-xu",
+    "stage": "initiative",
+    "revision": 1
+  },
+  {
+    "operation": "decide_initiative",
+    "actor": "synthetic-lu",
+    "stage": "ready_first",
+    "revision": 4
+  },
+  {
+    "operation": "run_event",
+    "actor": "synthetic-xu",
+    "stage": "ready_negotiation",
+    "revision": 5
+  },
+  {
+    "operation": "run_negotiation",
+    "actor": "synthetic-xu",
+    "stage": "ready_rules",
+    "revision": 6
+  },
+  {
+    "operation": "propose_rules",
+    "actor": "synthetic-xu",
+    "stage": "rule_review",
+    "revision": 7
+  },
+  {
+    "operation": "approve_rule",
+    "actor": "synthetic-xu",
+    "stage": "rule_review",
+    "revision": 8
+  },
+  {
+    "operation": "approve_rule",
+    "actor": "synthetic-lu",
+    "stage": "ready_reenact",
+    "revision": 9
+  },
+  {
+    "operation": "re_enact",
+    "actor": "synthetic-lu",
+    "stage": "manual",
+    "revision": 10
+  },
+  {
+    "operation": "service.restart_and_state.view",
+    "actor": "synthetic-lu",
+    "stage": "manual",
+    "revision": 10
+  }
+]

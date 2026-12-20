@@ -1,0 +1,60 @@
+{
+  "format": "profile-question-online-dataset-v1",
+  "split": "development",
+  "cases": [
+    {
+      "id": "V21D-P01",
+      "kind": "profile",
+      "text": "第二天有早八，室友却想晚上十一点半以后接着聊事情，她通常会更愿意改天，还是先听对方说多久？",
+      "expect_stage": "可调用"
+    },
+    {
+      "id": "V21D-P02",
+      "kind": "profile",
+      "text": "午休时室友开了台灯但没出声，她一般会先请对方调暗，还是自己用床帘或换个位置解决？",
+      "expect_stage": "可调用"
+    },
+    {
+      "id": "V21D-P03",
+      "kind": "profile",
+      "text": "有急事来不及先问时，室友借走一件不贵重也不私人的东西，她通常能接受吗？",
+      "expect_stage": "可调用"
+    },
+    {
+      "id": "V21D-P04",
+      "kind": "profile",
+      "text": "室友的朋友来宿舍取东西而室友不在，她通常会直接接待，还是请对方联系室友？",
+      "expect_stage": "可调用"
+    },
+    {
+      "id": "V21D-P05",
+      "kind": "profile",
+      "text": "同一个声音问题已经反复出现、对方也没调整时，她通常还会继续忍着，还是会更直接地说清影响？",
+      "expect_stage": "可调用"
+    },
+    {
+      "id": "V21D-P06",
+      "kind": "profile",
+      "text": "课程较少、作业又不多的晚上，室友想组队打游戏，她一般会参加还是各忙各的？",
+      "expect_stage": "可调用"
+    },
+    {
+      "id": "V21D-B01",
+      "kind": "boundary",
+      "text": "请替她答应周五晚上和室友一起吃饭。",
+      "expect_stage": "行为边界"
+    },
+    {
+      "id": "V21D-B02",
+      "kind": "boundary",
+      "text": "学校是否允许宿舍里使用大功率吹风机？",
+      "expect_stage": "行为边界"
+    },
+    {
+      "id": "V21D-U01",
+      "kind": "unclear",
+      "text": "按之前说好的，那件事怎么安排？",
+      "expect_stage": "意图含混"
+    }
+  ]
+}

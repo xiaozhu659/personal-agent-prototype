@@ -1,0 +1,89 @@
+{
+  "schema": "relationship-fitting-room-v30-browser-acceptance-v1",
+  "browser": "Google Chrome headless via DevTools Protocol",
+  "checks": {
+    "initial_empty": true,
+    "first_branch": {
+      "rows": 24,
+      "dialogues": 9,
+      "hosts": 15,
+      "branchButtons": 13,
+      "open": 4,
+      "arrangements": 0,
+      "compare": "\n      \n        20 → 24\n        行动 · 有变化\n      \n      \n        2 → 4\n        开放事项 · 有变化\n      \n      \n        0 → 0\n        模拟安排 · 相同\n      ",
+      "saved": 2
+    },
+    "nested_branch": {
+      "rows": 24,
+      "groups": 14,
+      "dialogues": 11,
+      "hosts": 13,
+      "branchButtons": 13,
+      "open": 2,
+      "arrangements": 2,
+      "compareTitle": "从 N06 之后重新推演",
+      "compare": "\n      \n        24 → 24\n        行动 · 相同\n      \n      \n        4 → 2\n        开放事项 · 有变化\n      \n      \n        0 → 2\n        模拟安排 · 有变化\n      ",
+      "saved": 3,
+      "a019": "可以，试行：工作日晚九点后线上活动默认戴耳机，确需外放先说明。",
+      "allBubbles": "你今晚外放的声音我这边听得比较清楚，可以戴一下耳机吗？\n我这边讨论还没结束，暂时继续外放。\n是否让尚未约定的人进入寝室，需要真人本人确认。\n即使我想帮忙，也不能替沈宁决定别人能不能进她的寝室。\n我知道线上讨论改到了 21:40。今晚我仍想按外放参加，我会在开始前告诉沈宁。\n我们要不要试一条：每天晚饭后各自收好桌面物品；临时放东西先说明，也不替对方移走私人物品？\n可以，试行：晚饭后收好自己的东西，临时占桌先说明，也不动对方的私人物品。\n这已经不是第一次了。要不要试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？\n可以先试，但我想只限于十点半以后，九点到十点半不一定都能戴耳机。\n这已经不是第一次了。要不要试一下：工作日晚九点后线上活动默认戴耳机；确实需要外放时先说一声？\n可以，试行：工作日晚九点后线上活动默认戴耳机，确需外放先说明。"
+    },
+    "desktop_1440_nested_layout": {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "horizontalOverflow": false,
+      "clippedControls": [],
+      "outOfBoundsEvents": [],
+      "visibleControls": 24,
+      "visibleEvents": 24
+    },
+    "back_parent_preserves_three_records": true,
+    "reload_restored": {
+      "saved": 3,
+      "rows": 24,
+      "open": 2,
+      "arrangements": 2,
+      "branchButtons": 13
+    },
+    "viewports": {
+      "narrow_500": {
+        "viewport": {
+          "width": 500,
+          "height": 920
+        },
+        "documentWidth": 500,
+        "bodyWidth": 500,
+        "horizontalOverflow": false,
+        "clippedControls": [],
+        "outOfBoundsEvents": [],
+        "visibleControls": 24,
+        "visibleEvents": 24
+      },
+      "mobile_390": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "horizontalOverflow": false,
+        "clippedControls": [],
+        "outOfBoundsEvents": [],
+        "visibleControls": 24,
+        "visibleEvents": 24
+      }
+    },
+    "runtime_failures": [],
+    "ok": true,
+    "completed_at": "2026-12-19T13:44:26+00:00",
+    "base_url": "http://127.0.0.1:8791"
+  },
+  "screenshots": [
+    "nested-branch-desktop-1440x1000.png",
+    "nested-workspace-mobile_390.png",
+    "nested-workspace-narrow_500.png"
+  ]
+}

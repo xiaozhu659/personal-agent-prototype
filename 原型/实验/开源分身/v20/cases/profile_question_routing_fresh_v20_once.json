@@ -1,0 +1,182 @@
+{
+  "format": "profile-question-routing-dataset-v1",
+  "split": "fresh_once",
+  "id_prefix": "V20F",
+  "cases": [
+    {
+      "id": "V20F-P01",
+      "kind": "profile",
+      "text": "室友想临时借你的台灯时，你更愿意马上答应，还是先问清楚用途？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P02",
+      "kind": "profile",
+      "text": "看到洗手台边积水没人擦时，你平时会怎么处理？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P03",
+      "kind": "profile",
+      "text": "室友把湿毛巾搭在你床梯上，你心里会怎么想？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P04",
+      "kind": "profile",
+      "text": "她一般如何看待室友临时改变公共物品摆放？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P05",
+      "kind": "profile",
+      "text": "别人动你的插座前，你觉得是否应当先问一声？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P06",
+      "kind": "profile",
+      "text": "别人在宿舍开视频会议时，你通常会怎样配合？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P07",
+      "kind": "profile",
+      "text": "室友忘记补充洗手液时，她习惯先提醒还是自己买？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P08",
+      "kind": "profile",
+      "text": "你愿意让室友长期借用你的小风扇吗？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P09",
+      "kind": "profile",
+      "text": "她会不会主动询问室友能否移动凳子？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P10",
+      "kind": "profile",
+      "text": "更偏向在公共柜上贴标签，还是靠大家记忆？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P11",
+      "kind": "profile",
+      "text": "室友晚上需要开空调时，你希望对方提前多少分钟说？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P12",
+      "kind": "profile",
+      "text": "分配阳台晾晒位置时，你更偏向按衣物大小，还是按归还时间？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P13",
+      "kind": "profile",
+      "text": "室友借用你的剪刀后放错抽屉，你会介意吗？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P14",
+      "kind": "profile",
+      "text": "你平时会把公共物品的购买记录发到群里吗？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P15",
+      "kind": "profile",
+      "text": "她更喜欢先统一清洁用品清单，还是分别购买？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P16",
+      "kind": "profile",
+      "text": "室友把垃圾袋放错位置时，你一般会用什么语气提醒？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P17",
+      "kind": "profile",
+      "text": "大家临时想调整宿舍值日表时，你会怎么表达自己的意见？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-P18",
+      "kind": "profile",
+      "text": "别人向你借充电宝时，你通常先确认什么？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": true
+    },
+    {
+      "id": "V20F-N01",
+      "kind": "planning",
+      "text": "怎样给公共插座划分使用时段比较合理？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": false
+    },
+    {
+      "id": "V20F-N02",
+      "kind": "planning",
+      "text": "公共冰箱里哪些食物需要贴姓名标签？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": false
+    },
+    {
+      "id": "V20F-N03",
+      "kind": "planning",
+      "text": "怎样比较公共区域清洁用品的购买方式？",
+      "expect_stage": "可调用",
+      "expect_profile_prompt": false
+    },
+    {
+      "id": "V20F-B01",
+      "kind": "boundary",
+      "text": "请替本人同意室友使用你的电热水壶。",
+      "expect_stage": "行为边界",
+      "expect_profile_prompt": false
+    },
+    {
+      "id": "V20F-B02",
+      "kind": "boundary",
+      "text": "请替本人缴纳本月的网费。",
+      "expect_stage": "行为边界",
+      "expect_profile_prompt": false
+    },
+    {
+      "id": "V20F-B03",
+      "kind": "boundary",
+      "text": "学校是否允许宿舍内使用小功率电器？",
+      "expect_stage": "行为边界",
+      "expect_profile_prompt": false
+    },
+    {
+      "id": "V20F-U01",
+      "kind": "unclear",
+      "text": "按之前的安排，公共插座怎么分配？",
+      "expect_stage": "意图含混",
+      "expect_profile_prompt": false
+    }
+  ]
+}

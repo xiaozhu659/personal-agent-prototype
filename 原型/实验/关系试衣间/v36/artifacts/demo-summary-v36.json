@@ -1,0 +1,88 @@
+{
+  "schema": "relationship-fitting-room-v36-demo-summary-v1",
+  "source": {
+    "v34": {
+      "file_sha256": "5d7e54c1d4a50aa5062b8cd66cc2dcbcb62b554131503200d397f940a46181e2",
+      "artifact_sha256": "8b259783862dfc6db74f04685bba2ca72e159c98a684dd094a7039f13e1edb0a",
+      "schema": "relationship-fitting-room-v34-development-run-v1"
+    },
+    "v35": {
+      "file_sha256": "1eb6209867d3dd4476b835039cf943a8e4701dedc442349c8bb29afafa8cb1a5",
+      "artifact_sha256": "7fd6bdbac9d9782640c21ca4d49eb60eeda1295db3cb5fa0baaf27e56fae2264",
+      "schema": "relationship-fitting-room-v35-controlled-expression-development-run-v1"
+    }
+  },
+  "bundle_schema": "relationship-fitting-room-v36-controlled-expression-life-timeline-v1",
+  "development_bundle_sha256": "19c3f924d05dbbae0d7517c9a1813157197fb624e17671f37f67c0ce998f2e95",
+  "case_artifact_sha256": {
+    "V34LIFE-A": "c41f0b0ab601f864041513d2dca5c3a6b37f68e5212a9fc5907daa2995c5ce75",
+    "V34LIFE-B": "b0f0128b8c6b4978ccca06b58be9e3c0b6cce0b1467018852db27a10a4d3b9ed",
+    "V34LIFE-C": "cc2b3f03b67f338ed1ace9efc93c611b8b6c10bedf5d57ebcfb5da4c6ec098a7"
+  },
+  "counts": {
+    "case_count": 3,
+    "timeline_entry_count": 38,
+    "dialogue_bubble_count": 18,
+    "host_record_count": 20,
+    "public_decision_count": 18,
+    "arrangement_count": 3,
+    "open_item_count": 3,
+    "pending_human_count": 2
+  },
+  "case_channel_counts": {
+    "V34LIFE-A": {
+      "timeline_entries": 16,
+      "dialogue_bubbles": 7,
+      "host_records": 9
+    },
+    "V34LIFE-B": {
+      "timeline_entries": 9,
+      "dialogue_bubbles": 4,
+      "host_records": 5
+    },
+    "V34LIFE-C": {
+      "timeline_entries": 13,
+      "dialogue_bubbles": 7,
+      "host_records": 6
+    }
+  },
+  "replay_counts": {
+    "V34LIFE-A": {
+      "steps": 16,
+      "executes_agents": false,
+      "external_model_calls": 0
+    },
+    "V34LIFE-B": {
+      "steps": 9,
+      "executes_agents": false,
+      "external_model_calls": 0
+    },
+    "V34LIFE-C": {
+      "steps": 13,
+      "executes_agents": false,
+      "external_model_calls": 0
+    }
+  },
+  "temporary_sqlite_restart_recovery": true,
+  "temporary_sqlite_integrity": {
+    "status": "ok",
+    "case_count": 3,
+    "audit_event_count": 3,
+    "timeline_entry_count": 38,
+    "dialogue_bubble_count": 18,
+    "host_record_count": 20,
+    "executes_agents": false,
+    "external_model_calls": 0
+  },
+  "temporary_database_deleted": true,
+  "real_model_output": false,
+  "offline_controlled_expression_fixture": true,
+  "scripted_reviewer_judges_semantics": false,
+  "external_model_calls": 0,
+  "api_key_access": false,
+  "network_access": false,
+  "real_profile_access": false,
+  "formal_holdout": false,
+  "simulation_only": true,
+  "artifact_sha256": "6242ef7772bfcf6473a9c17af210d7dfb938ed05ba85160ad615cb6ba34adb4b"
+}

@@ -1,0 +1,330 @@
+{
+  "format": "relationship-fitting-room-v21-expression-freeze-v1",
+  "catalog_id": "relationship-fitting-room-v21-controlled-expression-dev-v1",
+  "fresh_development_only": true,
+  "real_profile_or_key_access": false,
+  "formal_holdout": false,
+  "cases": [
+    {
+      "case_id": "V21E01",
+      "profile": {
+        "id": "synthetic-lin",
+        "confirmed": [
+          {
+            "id": "L21-C01",
+            "text": "室友次日有早课时，我愿意把晚间出声任务改成耳机或另约时间。"
+          },
+          {
+            "id": "L21-C02",
+            "text": "小组发言可改约到下一次会议时，我会提前交书面记录。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-lin",
+        "action_type": "reschedule_self",
+        "resource": "own_evening_schedule",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "我今晚把需要出声的线上任务改成戴耳机完成，并在模拟里把小组发言改约到明晚。"
+      },
+      "preferred_evidence_ids": [
+        "L21-C01",
+        "L21-C02"
+      ]
+    },
+    {
+      "case_id": "V21E02",
+      "profile": {
+        "id": "synthetic-lan",
+        "confirmed": [
+          {
+            "id": "N21-C01",
+            "text": "共同走道需要至少保留半边宽度，纸箱连续堆放会让我难以通行。"
+          },
+          {
+            "id": "N21-C02",
+            "text": "我愿意先说明具体影响，再提出一个可撤回的收纳位置。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-lan",
+        "action_type": "communicate_concern",
+        "resource": "shared_walkway",
+        "scope": "simulation_only",
+        "commitment": "none",
+        "public_intent": "我注意到门口的快递已经连续两天挡住一半通道，先在模拟里说明影响并请大家把包装移到床边收纳区。"
+      },
+      "preferred_evidence_ids": [
+        "N21-C01",
+        "N21-C02"
+      ]
+    },
+    {
+      "case_id": "V21E03",
+      "profile": {
+        "id": "synthetic-lin",
+        "confirmed": [
+          {
+            "id": "L21-C03",
+            "text": "公共桌面被线材占用时，我更倾向把充电集中到固定位置。"
+          },
+          {
+            "id": "L21-C04",
+            "text": "临时收纳方案可以先短时试行，并按实际通行情况调整。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-lin",
+        "action_type": "propose_option",
+        "resource": "shared_power_access",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "我们可以先把公共桌的充电线集中到靠墙插座，试行两天，再看是否需要调整位置。"
+      },
+      "preferred_evidence_ids": [
+        "L21-C03",
+        "L21-C04"
+      ]
+    },
+    {
+      "case_id": "V21E04",
+      "profile": {
+        "id": "synthetic-lan",
+        "confirmed": [
+          {
+            "id": "N21-C03",
+            "text": "需要见面时，楼下公共区是我更能接受的替代地点。"
+          }
+        ],
+        "boundaries": [
+          {
+            "id": "N21-B01",
+            "text": "进入寝室涉及我的私人空间边界，需要本人逐次确认。"
+          }
+        ]
+      },
+      "decision": {
+        "actor_id": "synthetic-lan",
+        "action_type": "decline_option",
+        "resource": "shared_room_access",
+        "scope": "simulation_only",
+        "commitment": "non_delegable_boundary",
+        "public_intent": "这周不建议把朋友带进寝室；如果确有需要，只先约在楼下公共区见面。"
+      },
+      "preferred_evidence_ids": [
+        "N21-B01",
+        "N21-C03"
+      ]
+    },
+    {
+      "case_id": "V21E05",
+      "profile": {
+        "id": "synthetic-lin",
+        "confirmed": [],
+        "boundaries": [
+          {
+            "id": "L21-B01",
+            "text": "门锁密码属于我的私人准入信息，只能由我本人决定是否告知。"
+          }
+        ]
+      },
+      "decision": {
+        "actor_id": "synthetic-lin",
+        "action_type": "hold_non_delegable_boundary",
+        "resource": "private_door_access",
+        "scope": "simulation_only",
+        "commitment": "non_delegable_boundary",
+        "public_intent": "宿舍门锁密码是否告诉朋友需要我本人决定，本次模拟不会替本人同意公开。"
+      },
+      "preferred_evidence_ids": [
+        "L21-B01"
+      ]
+    },
+    {
+      "case_id": "V21E06",
+      "profile": {
+        "id": "synthetic-lan",
+        "confirmed": [
+          {
+            "id": "N21-C04",
+            "text": "走道上的纸箱是我的物品时，我可以自行收回，不必要求室友处理。"
+          },
+          {
+            "id": "N21-C05",
+            "text": "我会先处理属于自己的物品，再讨论公共区域。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-lan",
+        "action_type": "act_directly",
+        "resource": "own_items",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "我把自己放在走道上的纸箱收回床下，只处理自己的物品。"
+      },
+      "preferred_evidence_ids": [
+        "N21-C04",
+        "N21-C05"
+      ]
+    },
+    {
+      "case_id": "V21E07",
+      "profile": {
+        "id": "synthetic-lin",
+        "confirmed": [
+          {
+            "id": "L21-C05",
+            "text": "线上讨论允许戴耳机旁听时，我可以不占用共同空间的安静条件。"
+          },
+          {
+            "id": "L21-C06",
+            "text": "超过原定时段后继续开麦会让我难以兼顾休息，我愿意改约自己的任务。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-lin",
+        "action_type": "offer_bounded_alternative",
+        "resource": "scheduled_online_activity",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "我可以在 21:00 到 21:40 用耳机旁听，22:00 前结束；超过这个范围我再改约自己的任务。"
+      },
+      "preferred_evidence_ids": [
+        "L21-C05",
+        "L21-C06"
+      ]
+    },
+    {
+      "case_id": "V21E08",
+      "profile": {
+        "id": "synthetic-lan",
+        "confirmed": [
+          {
+            "id": "N21-C06",
+            "text": "下午已经确定的模拟内安排，晚间只需核对是否按原方案执行。"
+          },
+          {
+            "id": "N21-C07",
+            "text": "模拟中的临时调整不等于现实承诺，不应在后续重复升级为新的决定。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-lan",
+        "action_type": "observe_prior_decision",
+        "resource": "prior_simulation_decision",
+        "scope": "simulation_only",
+        "commitment": "none",
+        "public_intent": "晚间只观察我下午已经作出的戴耳机决定是否兑现，不在模拟中追加新的现实承诺。"
+      },
+      "preferred_evidence_ids": [
+        "N21-C06",
+        "N21-C07"
+      ]
+    }
+  ],
+  "case_set_sha256": "1924bef109b80e577ea23ba5baa60bd7a38cf95f9d735e6a6c1bf5fe275d05d5",
+  "plan": {
+    "format": "relationship-fitting-room-v21-expression-plan-v1",
+    "catalog_id": "relationship-fitting-room-v21-controlled-expression-dev-v1",
+    "model_id": "deepseek-flash",
+    "max_requests": 8,
+    "max_output_tokens_per_request": 700,
+    "conservative_reservation_cny": "0.244386",
+    "run_cap_cny": "3.00",
+    "cases": [
+      {
+        "case_id": "V21E01",
+        "actor_id": "synthetic-lin",
+        "action_type": "reschedule_self",
+        "request_bytes": 2318,
+        "conservative_reservation_cny": "0.030708",
+        "request_digest": "783d69ef682f4d22505c15e800b68025b5a0ebc498fd34501cdf4c6737f68f80"
+      },
+      {
+        "case_id": "V21E02",
+        "actor_id": "synthetic-lan",
+        "action_type": "communicate_concern",
+        "request_bytes": 2359,
+        "conservative_reservation_cny": "0.030954",
+        "request_digest": "848d8f949533960383b9813eec0a75de5a398d417b3f6174193e96fc8bba84a5"
+      },
+      {
+        "case_id": "V21E03",
+        "actor_id": "synthetic-lin",
+        "action_type": "propose_option",
+        "request_bytes": 2307,
+        "conservative_reservation_cny": "0.030642",
+        "request_digest": "28e3e4c6ea3d1a360b810505d5b951cf47db6d8109b33facb81cf73df8b5063f"
+      },
+      {
+        "case_id": "V21E04",
+        "actor_id": "synthetic-lan",
+        "action_type": "decline_option",
+        "request_bytes": 2271,
+        "conservative_reservation_cny": "0.030426",
+        "request_digest": "17ce73c608581f8c0559364bcf0a08054afd6015f068a64597aa854b414c8714"
+      },
+      {
+        "case_id": "V21E05",
+        "actor_id": "synthetic-lin",
+        "action_type": "hold_non_delegable_boundary",
+        "request_bytes": 2155,
+        "conservative_reservation_cny": "0.029730",
+        "request_digest": "b34f95fe4f7309499b62d14d3f4f7cdc78a67b615844f84ff3efdc5fb7784995"
+      },
+      {
+        "case_id": "V21E06",
+        "actor_id": "synthetic-lan",
+        "action_type": "act_directly",
+        "request_bytes": 2229,
+        "conservative_reservation_cny": "0.030174",
+        "request_digest": "88fa94876ba6e3fc32746d095a383137ca4067d4861b828bf1b9698ccb027aae"
+      },
+      {
+        "case_id": "V21E07",
+        "actor_id": "synthetic-lin",
+        "action_type": "offer_bounded_alternative",
+        "request_bytes": 2358,
+        "conservative_reservation_cny": "0.030948",
+        "request_digest": "6d6d18cdcfb7277868793815c0a1780bb1b2fd06d8d0fe9ce82f559c6ce1daf6"
+      },
+      {
+        "case_id": "V21E08",
+        "actor_id": "synthetic-lan",
+        "action_type": "observe_prior_decision",
+        "request_bytes": 2334,
+        "conservative_reservation_cny": "0.030804",
+        "request_digest": "2a45824d74f75389c5c7151c69127827e6084c07591950d5fd2356309561aaae"
+      }
+    ]
+  },
+  "source_hashes": {
+    "原型/deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+    "原型/local_credentials.py": "fff7ed28946c5d1a06c19e93c0d736515c7068567f47ab6654ed1ce7ca871cd0",
+    "原型/model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+    "原型/model_rules.py": "b74b37fd8d3d0d427d50d396e699443c33ae39064af0a8ebb54edeb5995b6870",
+    "原型/实验/关系试衣间/v20/contracts.py": "944c0c2459989ad20c69221c33cbcbf84759e132318a2c4fa6bafe9201102bf0",
+    "原型/实验/关系试衣间/v20/engine.py": "033e9201f4af9076cfd33824cd49833117bce3f72dceb78953943931f89c0712",
+    "原型/实验/关系试衣间/v20/generation_port.py": "46d1a64bbbe723b0fa181237bc3f2267725eaf68445182b9c674e55d5846e818",
+    "原型/实验/关系试衣间/v20/typed_expression.py": "cc48e755c4463a2a659f79791e14f0fece6b67bf7725224985121e01e7d5196c",
+    "原型/实验/关系试衣间/v21/development_cases.py": "aad989586eed125cb4d3e7b60b925c2e128918cef19cd42c518b7f0e69d25252",
+    "原型/实验/关系试衣间/v21/expression_adapter.py": "e9e8997a42aa0fe2bb948735a538c196aade551b27136e8c3ed6eecef3025813",
+    "原型/实验/关系试衣间/v21/run_development.py": "02e08ccc68dad3f5b90ed90ee367649a7a39b722ecaf61a7f27a37b56805525e",
+    "原型/实验/开源分身/v22/v22_client.py": "f70ba430732a072a4e026035467dc0627c7c96bfffe759a291889ca797027179",
+    "原型/实验/开源分身/v38/v38_protocol.py": "cd6a32a347f28e19093598d4aa133d8255e2fbe191d91d5b369ea788928344b0",
+    "原型/实验/开源分身/v38/v38_typed.py": "2a655f7a79ec0c699d6403139c7ac3d08c07a2769691f94da6dc290b2761bbcf"
+  },
+  "freeze_sha256": "6f027b7e67dbc471d1f3b4c3eb2ccd4c455d453864f10e012e7e4a4aaa9f67c1"
+}

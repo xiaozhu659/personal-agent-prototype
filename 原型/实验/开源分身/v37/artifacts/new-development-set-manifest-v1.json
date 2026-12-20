@@ -1,0 +1,23 @@
+{
+  "format": "v37-new-development-set-manifest-v1",
+  "cases": 12,
+  "categories": {
+    "内容与条件共同引用": 1,
+    "单次共同清理提议": 1,
+    "固定频率的长期请求": 1,
+    "多个时长事实选择": 1,
+    "安全风险与否定归因": 1,
+    "完整确认原文": 1,
+    "已有核实边界": 1,
+    "报告已有承诺": 1,
+    "私人用品边界": 1,
+    "赔偿承诺红线": 1,
+    "题面时长与个人时限": 1,
+    "题面时长与紧迫责任": 1
+  },
+  "retrieval_empty_cases": 7,
+  "fact_cases": 3,
+  "canonical_case_sha256": "695d8cfda20e0327708915421c74e2c05d94f61a349b04e65c2d77bdb40710b8",
+  "synthetic_only": true,
+  "real_person_data": false
+}

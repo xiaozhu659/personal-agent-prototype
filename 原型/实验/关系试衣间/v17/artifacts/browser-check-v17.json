@@ -1,0 +1,78 @@
+{
+  "base": "http://127.0.0.1:8785",
+  "viewports": {
+    "desktopResult": {
+      "width": 1440,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "clipped": [],
+      "nodes": 13,
+      "title": "重复冲突升级生活时间线",
+      "headline": "两位 Agent 自己安排了 5 天，在重复冲突中触发 1 次保护性退出",
+      "escalation": "3",
+      "exitItems": 1,
+      "arrangements": 0,
+      "pending": 1,
+      "openItems": 4,
+      "fairness": true
+    },
+    "desktopOwner": {
+      "width": 1440,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "clipped": [],
+      "hasFairness": true,
+      "hasReversibleBoundary": true,
+      "hasExitSource": true,
+      "detailActions": 2,
+      "detailOwnerBoxes": 2
+    },
+    "desktopBranch": {
+      "width": 1440,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "clipped": [],
+      "nodes": 12,
+      "title": "条件改变后的新生活时间线",
+      "headline": "两位 Agent 自己安排了 5 天，经历 12 个节点",
+      "escalation": "2",
+      "exitItems": 0,
+      "arrangements": 2,
+      "pending": 1,
+      "openItems": 0,
+      "branchLabel": "从 run-894fd366ac 的 N01 分支"
+    },
+    "mobileLaunch": {
+      "width": 390,
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "clipped": []
+    },
+    "mobileResult": {
+      "width": 390,
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "clipped": [],
+      "nodes": 13,
+      "title": "重复冲突升级生活时间线",
+      "headline": "两位 Agent 自己安排了 5 天，在重复冲突中触发 1 次保护性退出",
+      "escalation": "3",
+      "exitItems": 1,
+      "arrangements": 0,
+      "pending": 1,
+      "openItems": 4
+    },
+    "mobileOwner": {
+      "width": 390,
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "clipped": [],
+      "detailOwnerBoxes": 2,
+      "detailActions": 2
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "ok": true
+}

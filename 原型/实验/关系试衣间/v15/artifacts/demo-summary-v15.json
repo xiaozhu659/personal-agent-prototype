@@ -1,0 +1,71 @@
+{
+  "schema": "relationship-fitting-room-v15-demo-summary-v1",
+  "offline": true,
+  "external_model_calls": 0,
+  "root_run_id": "demo-root-v15",
+  "root_trace_sha256": "5176111bea22b3ed249438ce727d7fa03bacdf2c1d63501c18acc57ef9382e23",
+  "root": {
+    "simulated_hours": 63,
+    "timeline_nodes": 7,
+    "agent_actions": 11,
+    "new_memories": 10,
+    "simulated_arrangements": [
+      "ARR-01"
+    ],
+    "open_simulation_items": 0,
+    "pending_human_items": 1,
+    "human_steps_required_to_finish": 0,
+    "external_model_calls": 0
+  },
+  "branch": {
+    "simulated_hours": 63,
+    "timeline_nodes": 7,
+    "agent_actions": 13,
+    "new_memories": 7,
+    "simulated_arrangements": [],
+    "open_simulation_items": 4,
+    "pending_human_items": 1,
+    "human_steps_required_to_finish": 0,
+    "external_model_calls": 0
+  },
+  "branch_parent": {
+    "run_id": "demo-root-v15",
+    "branch_from_node_id": "N01",
+    "condition_change_applied_after_node": true,
+    "changes": [
+      {
+        "actor_id": "synthetic-tang",
+        "traits": {
+          "fairness": 0.05,
+          "generosity": 0.05
+        }
+      }
+    ]
+  },
+  "changed_after_branch": [
+    {
+      "node_id": "N02",
+      "time": "第1天 21:00",
+      "root_status": "resolved",
+      "branch_status": "open"
+    },
+    {
+      "node_id": "N03",
+      "time": "第2天 08:00",
+      "root_status": "resolved",
+      "branch_status": "open"
+    },
+    {
+      "node_id": "N06",
+      "time": "第2天 21:00",
+      "root_status": "simulated_arrangement",
+      "branch_status": "open"
+    },
+    {
+      "node_id": "N07",
+      "time": "第3天 22:00",
+      "root_status": "resolved_by_arrangement",
+      "branch_status": "open"
+    }
+  ]
+}

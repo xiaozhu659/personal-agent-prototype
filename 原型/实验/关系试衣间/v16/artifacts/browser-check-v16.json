@@ -1,0 +1,59 @@
+{
+  "base": "http://127.0.0.1:8784",
+  "viewports": {
+    "desktopResult": {
+      "width": 1440,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "clipped": [],
+      "nodes": 12,
+      "title": "两位 Agent 自己安排了 5 天，经历 12 个节点",
+      "planChips": [
+        "2 天 · 外放线上活动",
+        "3 天 · 耳机线上活动",
+        "0 天 · 安静自习"
+      ]
+    },
+    "desktopOwner": {
+      "width": 1440,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "clipped": [],
+      "hasRetrievalScore": 2,
+      "hasArrangementSource": true
+    },
+    "desktopBranch": {
+      "width": 1440,
+      "docWidth": 1440,
+      "bodyWidth": 1440,
+      "clipped": [],
+      "nodes": 13,
+      "branchLabel": "从 run-1f8bcfb1a5 的 N01 分支",
+      "title": "条件改变后的新生活时间线"
+    },
+    "mobileLaunch": {
+      "width": 390,
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "clipped": []
+    },
+    "mobileResult": {
+      "width": 390,
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "clipped": [],
+      "nodes": 12,
+      "planChips": 3
+    },
+    "mobileOwner": {
+      "width": 390,
+      "docWidth": 390,
+      "bodyWidth": 390,
+      "clipped": []
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "ok": true
+}

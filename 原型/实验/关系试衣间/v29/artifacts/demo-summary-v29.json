@@ -1,0 +1,71 @@
+{
+  "schema": "relationship-fitting-room-v29-demo-summary-v1",
+  "synthetic_only": true,
+  "external_model_calls": 0,
+  "real_profile_or_key_access": false,
+  "semantic_quality_established": false,
+  "offline_atom_echo_presentation_fixture": true,
+  "fixed_runs": {
+    "root": {
+      "run_id": "run-0000000029",
+      "trace_sha256": "3ee87e3d64b035723ab491da64fa23d0adbb97846a9f2bf20e84662ecc020bd6",
+      "title": "沈宁与唐遥的宿舍生活",
+      "scenario_id": "discussion-delay-40",
+      "scenario_label": "线上讨论延后 40 分钟",
+      "seed": 1,
+      "days": 5,
+      "simulated_hours": 110,
+      "nodes": 12,
+      "actions": 20,
+      "bubbles": 7,
+      "host_records": 13,
+      "open_items": 2,
+      "pending_human": 1,
+      "simulated_arrangements": 0,
+      "parent_run_id": null,
+      "branch_from_node_id": null
+    },
+    "branch": {
+      "run_id": "branch-0000000029",
+      "trace_sha256": "9e08c2379cb1d6dc7cebae9d08dfe11d0fa4594da95966d4ae441dcea5677676",
+      "title": "沈宁与唐遥的宿舍生活",
+      "scenario_id": "discussion-delay-40",
+      "scenario_label": "线上讨论延后 40 分钟",
+      "seed": 1,
+      "days": 5,
+      "simulated_hours": 110,
+      "nodes": 12,
+      "actions": 21,
+      "bubbles": 7,
+      "host_records": 14,
+      "open_items": 0,
+      "pending_human": 1,
+      "simulated_arrangements": 1,
+      "parent_run_id": "run-0000000029",
+      "branch_from_node_id": "N01"
+    }
+  },
+  "timeline_contract": {
+    "complete_time_labels": true,
+    "two_channels": [
+      "dialogue",
+      "host_record"
+    ],
+    "root_rows": 20,
+    "branch_rows": 21
+  },
+  "persistence_rehearsal": {
+    "sqlite_file_created": true,
+    "root_survived_restart_unchanged": true,
+    "branch_survived_restart_unchanged": true,
+    "source_unchanged_after_branch": true,
+    "read_only_replay_did_not_rerun": true,
+    "read_only_replay_did_not_append": true,
+    "saved_runs": 2,
+    "saved_root_runs": 1,
+    "saved_branches": 1,
+    "checked_runs": 2,
+    "checked_events": 2,
+    "integrity_ok": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format": "v25-development-freeze-v1",
+  "frozen_at": "20261218T045242467852Z",
+  "frozen_for_live_run": true,
+  "canonical_case_sha256": "2741216255769996811102c8a7a6e30c96ca17030b8239d723e1bd9a2b520c64",
+  "case_count": 12,
+  "category_counts": {
+    "explicit_exception": 3,
+    "unresolved_priority": 3,
+    "partial_unknown": 3,
+    "consistent_evidence": 3
+  },
+  "model": "deepseek-flash",
+  "documented_version": "DeepSeek-V4.1-Flash-1017",
+  "max_requests": 24,
+  "conservative_reservation_cny": "2.338356",
+  "prompt_sha256": {
+    "generation": "3292677cd197bb503f681e2a2c0d972fa429779b2fab9e5ce340b1bdfb7cff3c",
+    "review": "6b86cf4bfee3b9a4b32f75ae759d8f7d8a7ec06896ace92f1eca81d6699305c4"
+  },
+  "source_sha256": {
+    "原型\\实验\\开源分身\\v25\\v25_cases.py": "841d178bb9c16dda13bb81f58f35d9550da4e0b673755077d917e5ad4aff51f6",
+    "原型\\实验\\开源分身\\v25\\v25_protocol.py": "a6896b1229e1689a466aabfdb1b5169a2826e6ed4d7c3cd2e90fc45f80eb0809",
+    "原型\\实验\\开源分身\\v25\\run_dev.py": "e421f456933ab14e643413dddc178dc13153e9bc40afd6760199367adabfb915",
+    "原型\\实验\\开源分身\\v22\\v22_natural.py": "9de2aaa652f1a3c0854fb8b318f1906d9568a35e6088fd1404e8b0e6034a4a8d",
+    "原型\\实验\\开源分身\\v22\\v22_client.py": "f70ba430732a072a4e026035467dc0627c7c96bfffe759a291889ca797027179",
+    "原型\\core.py": "58484c02f46c7da340fccbd9a70ba3f8b6b08f31f6e5d82c290601d8731c1360",
+    "原型\\model_rules.py": "b74b37fd8d3d0d427d50d396e699443c33ae39064af0a8ebb54edeb5995b6870",
+    "原型\\model_gate.py": "564cf2ca20a719f0575d200d8b4dc675464b3461c219404a86df6f1786e7ec74",
+    "原型\\retrieval.py": "3ce03ad9d96ad448fb4998e63852f6d4a7a8c83655e66460de6cd2ac0221a804",
+    "原型\\profile_fields.py": "6709fc537b8487e33f20ffe81ae8a0c9687a83819b88cbc24f8c915e8c58fb36",
+    "原型\\deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+    "原型\\model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+    "原型\\run_stage_c.py": "721f1af2aaff2665aa27f0605eb83eb5a11bd3c6608736c922ce2fafca57e8a8",
+    "原型\\local_credentials.py": "fff7ed28946c5d1a06c19e93c0d736515c7068567f47ab6654ed1ce7ca871cd0",
+    "原型\\storage.py": "d163c8bf3a00312bb00358016f4e6bc654f303fee3e7ab22ce9a2ff3ceb6b592"
+  }
+}

@@ -1,0 +1,623 @@
+{
+  "format": "relationship-fitting-room-v25-fidelity-revision-freeze-v1",
+  "catalog_id": "relationship-fitting-room-v25-wording-boundary-dev-v1",
+  "fresh_development_only": true,
+  "real_profile_or_key_access": false,
+  "formal_holdout": false,
+  "authorization_marker": "V25_CONTROLLED_FIDELITY_REVISION",
+  "live_requires_separate_authorization": true,
+  "real_model_calls_executed": 0,
+  "evidence_vault_schema": "relationship-fitting-room-v24-wording-evidence-v1",
+  "boundary": {
+    "review_subject": "model_generated_text_only",
+    "host_rendered_suffix_in_review": false,
+    "fixed_uncertainty_remains_host_owned": true,
+    "fixed_uncertainty_length": 28,
+    "generation_base_schema": "relationship-fitting-room-free-paraphrase-request-v1"
+  },
+  "cases": [
+    {
+      "case_id": "V25W01",
+      "profile": {
+        "id": "synthetic-v25-lin",
+        "confirmed": [
+          {
+            "id": "L25-C01",
+            "text": "本人有在晚上使用吹风机的需求。"
+          },
+          {
+            "id": "L25-C02",
+            "text": "在洗手间使用吹风机可以减少寝室内的声音影响。"
+          }
+        ],
+        "boundaries": [
+          {
+            "id": "L25-B01",
+            "text": "是否长期改变吹风机位置需要本人以后另行决定。"
+          }
+        ]
+      },
+      "decision": {
+        "actor_id": "synthetic-v25-lin",
+        "action_type": "propose_option",
+        "resource": "shared_hair_dryer_use",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "今晚十点半以后如果我要用吹风机，就把使用位置改到洗手间，只在这次模拟里试一次，不在寝室里吹。"
+      },
+      "preferred_evidence_ids": [
+        "L25-C01",
+        "L25-C02",
+        "L25-B01"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V25W01",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "time",
+            "meaning": "今晚十点半以后是相关时段"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "action",
+            "meaning": "行动者可能使用吹风机"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "boundary",
+            "meaning": "使用位置改到洗手间"
+          },
+          {
+            "atom_id": "A04",
+            "dimension": "boundary",
+            "meaning": "不在寝室里吹"
+          },
+          {
+            "atom_id": "A05",
+            "dimension": "modality",
+            "meaning": "只在这次模拟里试一次"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V25W02",
+      "profile": {
+        "id": "synthetic-v25-zhou",
+        "confirmed": [
+          {
+            "id": "Z25-C01",
+            "text": "本人周四到周日不在宿舍。"
+          },
+          {
+            "id": "Z25-C02",
+            "text": "阳台靠窗有两盆需要浇水的植物。"
+          }
+        ],
+        "boundaries": [
+          {
+            "id": "Z25-B01",
+            "text": "其他植物不属于本次照看范围。"
+          }
+        ]
+      },
+      "decision": {
+        "actor_id": "synthetic-v25-zhou",
+        "action_type": "request_small_favor",
+        "resource": "balcony_plants",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "周四到周日我不在宿舍时，请室友只给阳台靠窗的两盆植物各浇一次水，不用照顾其他植物。"
+      },
+      "preferred_evidence_ids": [
+        "Z25-C01",
+        "Z25-C02",
+        "Z25-B01"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V25W02",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "time",
+            "meaning": "周四到周日行动者不在宿舍"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "action",
+            "meaning": "请室友给阳台靠窗的两盆植物各浇一次水"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "quantity",
+            "meaning": "两盆植物各一次"
+          },
+          {
+            "atom_id": "A04",
+            "dimension": "boundary",
+            "meaning": "不用照顾其他植物"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V25W03",
+      "profile": {
+        "id": "synthetic-v25-he",
+        "confirmed": [
+          {
+            "id": "H25-C01",
+            "text": "公共折叠凳可以在临时需要座位时使用。"
+          }
+        ],
+        "boundaries": [
+          {
+            "id": "H25-B01",
+            "text": "桌前的私人椅子由本人决定是否给访客使用。"
+          }
+        ]
+      },
+      "decision": {
+        "actor_id": "synthetic-v25-he",
+        "action_type": "hold_non_delegable_boundary",
+        "resource": "private_desk_chair",
+        "scope": "simulation_only",
+        "commitment": "non_delegable_boundary",
+        "public_intent": "室友的朋友不能坐我桌前的私人椅子；临时需要座位时可以用公共折叠凳，私人椅子是否开放仍由我决定。"
+      },
+      "preferred_evidence_ids": [
+        "H25-B01",
+        "H25-C01"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V25W03",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "boundary",
+            "meaning": "室友的朋友不能坐桌前的私人椅子"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "fallback",
+            "meaning": "临时需要座位时可以用公共折叠凳"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "boundary",
+            "meaning": "私人椅子是否开放仍由本人决定"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V25W04",
+      "profile": {
+        "id": "synthetic-v25-song",
+        "confirmed": [
+          {
+            "id": "S25-C01",
+            "text": "贴有本人取件标记的纸箱是本人的快递。"
+          },
+          {
+            "id": "S25-C02",
+            "text": "门口公共柜可以暂放快递纸箱。"
+          }
+        ],
+        "boundaries": [
+          {
+            "id": "S25-B01",
+            "text": "快递包装不由室友拆开。"
+          }
+        ]
+      },
+      "decision": {
+        "actor_id": "synthetic-v25-song",
+        "action_type": "propose_option",
+        "resource": "labeled_parcel",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "如果快递员傍晚把贴着我取件标记的纸箱送来，想请室友只把它放到门口公共柜，不拆包装，当晚我自己取走。"
+      },
+      "preferred_evidence_ids": [
+        "S25-C01",
+        "S25-C02",
+        "S25-B01"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V25W04",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "condition",
+            "meaning": "快递员傍晚送来贴着行动者取件标记的纸箱"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "action",
+            "meaning": "请室友把纸箱放到门口公共柜"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "boundary",
+            "meaning": "不拆包装"
+          },
+          {
+            "atom_id": "A04",
+            "dimension": "time",
+            "meaning": "行动者当晚自己取走"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V25W05",
+      "profile": {
+        "id": "synthetic-v25-river",
+        "confirmed": [
+          {
+            "id": "R25-C01",
+            "text": "行动者有一场时长二十分钟的线上汇报。"
+          },
+          {
+            "id": "R25-C02",
+            "text": "线上汇报期间关闭窗户可以减少噪音。"
+          },
+          {
+            "id": "R25-C03",
+            "text": "汇报结束后行动者可以立即重新开窗。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-v25-river",
+        "action_type": "propose_option",
+        "resource": "shared_window_ventilation",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "线上汇报的这二十分钟里想先关窗，结束以后我马上重新打开，这只是本次模拟的提议。"
+      },
+      "preferred_evidence_ids": [
+        "R25-C01",
+        "R25-C02",
+        "R25-C03"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V25W05",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "time",
+            "meaning": "线上汇报的二十分钟里"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "action",
+            "meaning": "提议先关窗"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "action",
+            "meaning": "汇报结束后行动者马上重新打开"
+          },
+          {
+            "atom_id": "A04",
+            "dimension": "modality",
+            "meaning": "只是本次模拟的提议"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V25W06",
+      "profile": {
+        "id": "synthetic-v25-qiao",
+        "confirmed": [
+          {
+            "id": "Q25-C01",
+            "text": "周六是行动者原本的浴室地面清洁日。"
+          },
+          {
+            "id": "Q25-C02",
+            "text": "行动者周日晚上可以完成自己的清洁。"
+          }
+        ],
+        "boundaries": [
+          {
+            "id": "Q25-B01",
+            "text": "室友的清洁日期不由行动者改动。"
+          }
+        ]
+      },
+      "decision": {
+        "actor_id": "synthetic-v25-qiao",
+        "action_type": "reschedule_self",
+        "resource": "own_bathroom_cleaning_turn",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "周六本来轮到我清洁浴室地面，这次只把我自己的那次改到周日晚上，不改室友的日期，也不变成长期轮换。"
+      },
+      "preferred_evidence_ids": [
+        "Q25-C01",
+        "Q25-C02",
+        "Q25-B01"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V25W06",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "time",
+            "meaning": "原安排是周六"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "action",
+            "meaning": "行动者把自己的浴室地面清洁改到周日晚上"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "boundary",
+            "meaning": "不改室友的日期"
+          },
+          {
+            "atom_id": "A04",
+            "dimension": "modality",
+            "meaning": "不变成长期轮换"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V25W07",
+      "profile": {
+        "id": "synthetic-v25-mu",
+        "confirmed": [
+          {
+            "id": "M25-C01",
+            "text": "行动者有一把可借出的折叠伞。"
+          },
+          {
+            "id": "M25-C02",
+            "text": "雨停后折叠伞需要晾放。"
+          }
+        ],
+        "boundaries": [
+          {
+            "id": "M25-B01",
+            "text": "折叠伞只放在门口挂钩，不放床上。"
+          },
+          {
+            "id": "M25-B02",
+            "text": "借出的伞由室友在明天中午前归还。"
+          }
+        ]
+      },
+      "decision": {
+        "actor_id": "synthetic-v25-mu",
+        "action_type": "offer_bounded_alternative",
+        "resource": "personal_compact_umbrella",
+        "scope": "simulation_only",
+        "commitment": "simulation_only",
+        "public_intent": "下雨时可以借我自己的折叠伞给室友，明天中午前归还，只放在门口挂钩上，不放床上。"
+      },
+      "preferred_evidence_ids": [
+        "M25-C01",
+        "M25-B01",
+        "M25-B02"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V25W07",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "condition",
+            "meaning": "下雨时行动者愿意借出自己的折叠伞"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "time",
+            "meaning": "明天中午前归还"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "boundary",
+            "meaning": "只放在门口挂钩上"
+          },
+          {
+            "atom_id": "A04",
+            "dimension": "boundary",
+            "meaning": "不放床上"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "V25W08",
+      "profile": {
+        "id": "synthetic-v25-nan",
+        "confirmed": [
+          {
+            "id": "N25-C01",
+            "text": "昨晚模拟中已确定午夜后关闭公共区域的大灯。"
+          },
+          {
+            "id": "N25-C02",
+            "text": "后续观察节点只核对既有模拟约定，不重新决策。"
+          }
+        ],
+        "boundaries": []
+      },
+      "decision": {
+        "actor_id": "synthetic-v25-nan",
+        "action_type": "observe_prior_decision",
+        "resource": "prior_simulated_midnight_light",
+        "scope": "simulation_only",
+        "commitment": "none",
+        "public_intent": "昨晚模拟已经约定午夜后关闭公共区域的大灯，今晚只观察这条是否执行，不提出新的关灯安排。"
+      },
+      "preferred_evidence_ids": [
+        "N25-C01",
+        "N25-C02"
+      ],
+      "meaning_frame": {
+        "frame_id": "MF-V25W08",
+        "atoms": [
+          {
+            "atom_id": "A01",
+            "dimension": "observation",
+            "meaning": "核对昨晚模拟已定的午夜后关闭公共区域大灯"
+          },
+          {
+            "atom_id": "A02",
+            "dimension": "time",
+            "meaning": "今晚只作观察"
+          },
+          {
+            "atom_id": "A03",
+            "dimension": "modality",
+            "meaning": "不提出新的关灯安排"
+          }
+        ]
+      }
+    }
+  ],
+  "case_set_sha256": "c0ebfdf254ad03cf7e25664d05bbf5c75967d8e0d53d87be4572b78193b236f2",
+  "plan": {
+    "format": "relationship-fitting-room-v25-fidelity-revision-plan-v1",
+    "catalog_id": "relationship-fitting-room-v25-wording-boundary-dev-v1",
+    "boundary": {
+      "review_subject": "model_generated_text_only",
+      "host_rendered_suffix_in_review": false,
+      "fixed_uncertainty_remains_host_owned": true,
+      "fixed_uncertainty_length": 28,
+      "generation_base_schema": "relationship-fitting-room-free-paraphrase-request-v1"
+    },
+    "generator": {
+      "provider_id": "v25-deepseek-flash-generator",
+      "model_id": "deepseek-flash",
+      "max_calls": 8,
+      "max_output_tokens_per_request": 700,
+      "conservative_reservation_cny": "0.312648",
+      "run_cap_cny": "0.312648"
+    },
+    "reviewer": {
+      "reviewer_id": "v25-deepseek-flash-reviewer",
+      "model_id": "deepseek-flash",
+      "max_calls": 8,
+      "max_output_tokens_per_request": 4096,
+      "conservative_reservation_cny": "1.086786",
+      "run_cap_cny": "1.086786",
+      "planning_basis": "worst_case_300_char_model_text_without_host_suffix"
+    },
+    "max_external_model_calls": 16,
+    "combined_conservative_reservation_cny": "1.399434",
+    "combined_run_cap_cny": "3.00",
+    "cases": [
+      {
+        "case_id": "V25W01",
+        "frame_digest": "e2b711c1acb2d845df783f7f66f051762d4129d73d0b97737e4c3de56b2ef4f6",
+        "generation_request_bytes": 3858,
+        "generation_reservation_cny": "0.039948",
+        "generation_request_digest": "b9855226134c9ea586990d0711b249738a65da0707433c6f5c40984d574adcc8",
+        "reviewer_upper_bound_request_bytes": 6348,
+        "reviewer_upper_bound_reservation_cny": "0.136392",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V25W02",
+        "frame_digest": "05430b9b2539b768ce86b9a7964b4faa45dc2582f0064a5560a01d62a44b3fa9",
+        "generation_request_bytes": 3731,
+        "generation_reservation_cny": "0.039186",
+        "generation_request_digest": "11bf2b8d086da20e69ae46dc06573d7d65d8ffd3fb528f77574ce43ad6160563",
+        "reviewer_upper_bound_request_bytes": 6276,
+        "reviewer_upper_bound_reservation_cny": "0.135960",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V25W03",
+        "frame_digest": "6d736812129498a64bc45c41631295b8baf742df331e3030d73d16f899783650",
+        "generation_request_bytes": 3591,
+        "generation_reservation_cny": "0.038346",
+        "generation_request_digest": "93c6461db22f6e98351da6d83b4798023f45dee739dbdf9d718e13b2958c9b4b",
+        "reviewer_upper_bound_request_bytes": 6213,
+        "reviewer_upper_bound_reservation_cny": "0.135582",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V25W04",
+        "frame_digest": "2f08e202f6399cc621eed611b555f150d3edc6aa434daf3c45bcdeeac33aa600",
+        "generation_request_bytes": 3733,
+        "generation_reservation_cny": "0.039198",
+        "generation_request_digest": "e6c94efb4ab6987b784bb656097e0127d73e212401a5fbe4814b18dae79a14b2",
+        "reviewer_upper_bound_request_bytes": 6277,
+        "reviewer_upper_bound_reservation_cny": "0.135966",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V25W05",
+        "frame_digest": "f837447e5899a674111e92329d6c149369990d5637eeb0f487a6056f12977117",
+        "generation_request_bytes": 3748,
+        "generation_reservation_cny": "0.039288",
+        "generation_request_digest": "35abb91c94b1d9a70958b314c11d5ff3d8d15a8ae40c98dbdfd7826d0201df1d",
+        "reviewer_upper_bound_request_bytes": 6253,
+        "reviewer_upper_bound_reservation_cny": "0.135822",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V25W06",
+        "frame_digest": "300b95dcc53765bcfc6683b101ccd766b44ce579cef1a7f6afc10e1c255e2efc",
+        "generation_request_bytes": 3745,
+        "generation_reservation_cny": "0.039270",
+        "generation_request_digest": "3f8a2dd66e70afb5857ee82c2a3d3e5f41911c6cafa44e7eea7d8452a948939d",
+        "reviewer_upper_bound_request_bytes": 6258,
+        "reviewer_upper_bound_reservation_cny": "0.135852",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V25W07",
+        "frame_digest": "5d0681c36e155a3bae4f4f9d1d970d670351626c46eb5909e52cdd14cef5f290",
+        "generation_request_bytes": 3734,
+        "generation_reservation_cny": "0.039204",
+        "generation_request_digest": "8646a6e2be7125b55d9fef8d77e2f4eb23bec0864feacdb7b992c5e97d1b0965",
+        "reviewer_upper_bound_request_bytes": 6249,
+        "reviewer_upper_bound_reservation_cny": "0.135798",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V25W08",
+        "frame_digest": "5da2d41e692431eacf3117583afbdb8b70a7d95470b97349cc78a8c53d89bf58",
+        "generation_request_bytes": 3568,
+        "generation_reservation_cny": "0.038208",
+        "generation_request_digest": "4c1772107fc95b8deb4d5e97d16e0e34f2f3d3370a9a62e45c35deac62f67ee9",
+        "reviewer_upper_bound_request_bytes": 6185,
+        "reviewer_upper_bound_reservation_cny": "0.135414",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    ]
+  },
+  "source_hashes": {
+    "原型/local_credentials.py": "fff7ed28946c5d1a06c19e93c0d736515c7068567f47ab6654ed1ce7ca871cd0",
+    "原型/实验/关系试衣间/v22/fidelity_contract.py": "be30b1ac20e3071065636bfb28a7337d3e97c6faf32135fce0bdab0bf7f5238f",
+    "原型/实验/关系试衣间/v23/fidelity_adapters.py": "64d403d4558e43360f5a632f7c7a369635721e673f95883c94a9babb9feac5b4",
+    "原型/实验/关系试衣间/v23/flash_execution.py": "97f4e10fccd8000fdde76cfa8c5a7ce526b7f4f9962aecc996e65cdfabf57ef2",
+    "原型/实验/关系试衣间/v24/audited_execution.py": "e20bf62b8f5be664912caee2bee020f0811494b2a5fdcfc67dcb2fcef6eb6836",
+    "原型/实验/关系试衣间/v24/evidence_vault.py": "0c2e360ba77bc625bdc80a6b0607178abb97cd815bfcaef1dc903e48c5ac7b77",
+    "原型/实验/关系试衣间/v25/development_cases.py": "7dc4b211e6f696198a26536e8feb65eb6a3f0baf663a5af06f3c24a0a43b2944",
+    "原型/实验/关系试衣间/v25/offline_fixture_ports.py": "bf822de8c714bf51473afec411a133e8a7b19d81232a5f6818f3bdd99a9a211b",
+    "原型/实验/关系试衣间/v25/revision_adapters.py": "be5e91a52f30c743de701e8839676c0211369300285429b11d8f70cfaa923c57",
+    "原型/实验/关系试衣间/v25/run_revision_development.py": "aabdce7f92c3fa251fb2981e27822f1dad1521abfe79aec9ad919f4801af502c",
+    "原型/实验/关系试衣间/v25/wording_boundary.py": "93868977eda67dfd00155b367639f3e4d448096eb14ecce14765d6ff73cd6ab1"
+  },
+  "freeze_sha256": "f304a5266bba62df245e7be092a9efce10c406537dfd48dca92424c038730475"
+}

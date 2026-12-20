@@ -18,6 +18,7 @@ from profile_fields import (
 )
 from storage import Proposal, Storage
 from retrieval import VectorRetrievalUnavailable
+from profile_feedback import FeedbackSession
 
 
 def default_database_path() -> str:
@@ -38,6 +39,7 @@ class DormAgentApp(tk.Tk):
         self.active_id = ""
         self.proposal_id = ""
         self.last_answer: Answer | None = None
+        self.feedback_session: FeedbackSession | None = None
         self._build()
         self.refresh_entries()
         self.refresh_proposals()
@@ -45,18 +47,22 @@ class DormAgentApp(tk.Tk):
 
     def _build(self) -> None:
         tabs = ttk.Notebook(self)
+        self.tabs = tabs
         tabs.pack(fill="both", expand=True, padx=8, pady=8)
         self.profile_tab = ttk.Frame(tabs, padding=8)
         self.answer_tab = ttk.Frame(tabs, padding=8)
         self.proposal_tab = ttk.Frame(tabs, padding=8)
+        self.feedback_tab = ttk.Frame(tabs, padding=8)
         self.permission_tab = ttk.Frame(tabs, padding=8)
         tabs.add(self.profile_tab, text="画像")
         tabs.add(self.answer_tab, text="检索与答复")
+        tabs.add(self.feedback_tab, text="本人补充")
         tabs.add(self.proposal_tab, text="变更提议")
         tabs.add(self.permission_tab, text="许可状态")
         self._build_profile_tab()
         self._build_answer_tab()
         self._build_proposal_tab()
+        self._build_feedback_tab()
         self._build_permission_tab()
 
     def _build_profile_tab(self) -> None:
@@ -216,6 +222,107 @@ class DormAgentApp(tk.Tk):
         self.answer_note = tk.StringVar()
         ttk.Label(self.answer_tab, textvariable=self.answer_note).grid(row=3, column=0,
                                                                        sticky="w", pady=4)
+        ttk.Button(self.answer_tab, text="回复追问或更正画像", command=self.open_feedback).grid(
+            row=4, column=0, sticky="w",
+        )
+
+    def _build_feedback_tab(self) -> None:
+        self.feedback_tab.columnconfigure(1, weight=1)
+        self.feedback_tab.rowconfigure(0, weight=1)
+        self.feedback_context = tk.Text(self.feedback_tab, height=8, wrap="word", state="disabled")
+        self.feedback_context.grid(row=0, column=0, columnspan=2, sticky="nsew")
+        ttk.Label(self.feedback_tab, text="本人回复原话").grid(row=1, column=0, sticky="nw", pady=6)
+        self.feedback_reply = tk.Text(self.feedback_tab, height=4, wrap="word")
+        self.feedback_reply.grid(row=1, column=1, sticky="ew", pady=6)
+        ttk.Label(
+            self.feedback_tab,
+            text="发送后会继续当前事件，并自动生成一条待审核画像候选。候选保留你的原话，"
+                 "仅在批准后写入画像。",
+            wraplength=1000,
+        ).grid(row=2, column=0, columnspan=2, sticky="w", pady=6)
+        actions = ttk.Frame(self.feedback_tab)
+        actions.grid(row=3, column=0, columnspan=2, sticky="ew", pady=8)
+        ttk.Button(actions, text="发送回复并继续", command=self.continue_feedback).pack(side="left")
+        ttk.Button(actions, text="清除本次补充", command=self.discard_feedback).pack(side="left")
+        self.feedback_note = tk.StringVar(value="先在检索与答复中完成一次问答。")
+        ttk.Label(self.feedback_tab, textvariable=self.feedback_note, wraplength=1000).grid(
+            row=4, column=0, columnspan=2, sticky="w",
+        )
+
+    def open_feedback(self) -> None:
+        if self.feedback_session is None:
+            messagebox.showinfo("本人补充", "请先完成一次问答。")
+            return
+        turn = self.feedback_session.turn
+        self._show_text(self.feedback_context, self._feedback_description({
+            "question": turn.question, "answer": turn.answer, "follow_up": turn.follow_up,
+            "evidence_ids": turn.evidence_ids, "inferences": turn.inferences,
+            "profile_version": turn.profile_version,
+        }))
+        self.tabs.select(self.feedback_tab)
+        self.feedback_note.set("此处只接收本人的普通交流补充。私人自答、评分材料与正式留出答案继续隔离。")
+
+    @staticmethod
+    def _feedback_description(source: dict) -> str:
+        parts = [f"原事件\n{source['question']}", f"原回答\n{source['answer']}"]
+        if source.get("evidence_ids"):
+            parts.append("当时使用的依据编号\n" + "、".join(source["evidence_ids"]))
+        if source.get("inferences"):
+            parts.append("未确认推测\n" + "\n".join(source["inferences"]))
+        if source.get("follow_up"):
+            parts.append("原追问\n" + source["follow_up"])
+        if source.get("reply"):
+            parts.append("本人回复原话\n" + source["reply"])
+        if source.get("condition"):
+            parts.append("候选初始范围\n" + source["condition"])
+        if source.get("target_before"):
+            parts.append("提议创建时的旧内容\n" + source["target_before"]["content"])
+        parts.append(f"回答时本机审计版本 {source['profile_version']}")
+        return "\n\n".join(parts)
+
+    def _record_feedback(self) -> FeedbackSession:
+        if self.feedback_session is None:
+            raise ValueError("请先完成一次问答")
+        self.feedback_session.record_reply(self.feedback_reply.get("1.0", "end"), actor=USER)
+        return self.feedback_session
+
+    def continue_feedback(self) -> None:
+        try:
+            session = self._record_feedback()
+            if self.retrieval_provider is None:
+                raise ValueError(self.retrieval_note)
+            result = session.continue_current(embedding_provider=self.retrieval_provider)
+            proposal_id = session.propose_for_review(actor=USER)
+            proposal = self.store.get_proposal(proposal_id)
+            self._show_text(self.feedback_context, self._feedback_description({
+                "question": session.turn.question, "answer": session.turn.answer,
+                "follow_up": session.turn.follow_up, "evidence_ids": session.turn.evidence_ids,
+                "inferences": session.turn.inferences,
+                "profile_version": session.turn.profile_version, "reply": session.reply,
+                "condition": proposal.condition,
+            }) + "\n\n本次补充后的答复 · 本机模板\n" + result.reply
+                + ("\n\n后续追问\n" + result.follow_up if result.follow_up else ""))
+            self.refresh_proposals(proposal_id)
+            self.tabs.select(self.proposal_tab)
+            self.proposal_tabs.select(0)
+            self.feedback_note.set(
+                "当前事件已继续处理，并已自动建立待审核候选。"
+                "候选尚未进入画像，请在变更提议中批准或驳回。"
+            )
+        except Exception as error:
+            messagebox.showerror("无法继续回答", str(error))
+
+    def discard_feedback(self) -> None:
+        self.feedback_reply.delete("1.0", "end")
+        if self.feedback_session:
+            self.feedback_session.reply = ""
+            turn = self.feedback_session.turn
+            self._show_text(self.feedback_context, self._feedback_description({
+                "question": turn.question, "answer": turn.answer, "follow_up": turn.follow_up,
+                "evidence_ids": turn.evidence_ids, "inferences": turn.inferences,
+                "profile_version": turn.profile_version,
+            }))
+        self.feedback_note.set("已清除内存中的补充。已整理的候选可在变更提议中驳回或删除。")
 
     def _build_proposal_tab(self) -> None:
         self.proposal_tab.columnconfigure(0, weight=1)
@@ -242,6 +349,10 @@ class DormAgentApp(tk.Tk):
         ttk.Button(actions, text="逐条批准", command=self.approve_proposal).pack(side="left")
         ttk.Button(actions, text="驳回", command=self.reject_proposal).pack(side="left", padx=4)
         ttk.Button(actions, text="删除提议", command=self.delete_proposal).pack(side="left")
+        feedback_actions = ttk.Frame(left)
+        feedback_actions.grid(row=2, column=0, sticky="ew")
+        ttk.Button(feedback_actions, text="回看反馈来源", command=self.show_feedback_source).pack(side="left")
+        ttk.Button(feedback_actions, text="撤销反馈批准", command=self.undo_feedback).pack(side="left", padx=4)
 
         right = ttk.Frame(self.proposal_tab)
         right.grid(row=0, column=1, sticky="nsew")
@@ -268,7 +379,7 @@ class DormAgentApp(tk.Tk):
         ttk.Checkbutton(claim, text="仅记录一次经历", variable=self.proposal_one_off).grid(
             row=8, column=1, sticky="w",
         )
-        self._proposal_row(claim, 9, "审核理由", "reason")
+        self._proposal_row(claim, 9, "审核理由（可选）", "reason")
         self._proposal_row(source, 0, "来源类型", "source_type")
         self._proposal_row(source, 1, "本机来源编号", "source_ref")
         self._proposal_row(source, 2, "证据范围", "source_scope")
@@ -500,11 +611,15 @@ class DormAgentApp(tk.Tk):
             messagebox.showerror("本地画像检索不可用", note)
             return
         self.last_answer = result
+        self.feedback_session = FeedbackSession.from_answer(
+            self.store, question, result, active_condition=self.active_condition.get().strip(),
+        )
         self._show_text(self.reply_text, result.reply)
         self.followup_var.set(result.follow_up)
         detail = result.validation_note or "本机模板"
         self.answer_note.set(
             f"{self.retrieval_note} · {detail} · 发问者 {self.asker_var.get()}"
+            f" · 画像审计版本 {self.feedback_session.turn.profile_version}"
         )
         if not result.evidence:
             self._show_text(self.evidence_details, "本次未使用画像依据。")
@@ -515,6 +630,9 @@ class DormAgentApp(tk.Tk):
 
     def _clear_answer(self) -> None:
         self.last_answer = None
+        self.feedback_session = None
+        self.discard_feedback()
+        self._show_text(self.feedback_context, "")
         self._show_text(self.reply_text, "")
         self._show_text(self.evidence_details, "")
         self.answer_note.set("")
@@ -527,9 +645,11 @@ class DormAgentApp(tk.Tk):
         if selected and self.last_answer:
             for item in self.last_answer.evidence:
                 if item.id == selected[0]:
+                    entry = self.store.get_entry(item.id)
                     self._show_text(self.evidence_details,
                                     f"{item.id} · {item.status} · 置信度 {item.confidence}\n"
-                                    f"{item.scope}\n本机引用 {item.source_ref}")
+                                    f"{item.scope}\n本机引用 {item.source_ref}\n"
+                                    + (entry.content if entry else "该条目当前已不存在，请重新问答。"))
                     break
 
     def show_roommate_preview(self) -> None:
@@ -644,17 +764,14 @@ class DormAgentApp(tk.Tk):
         if saved is None or saved != self._proposal_from_form():
             messagebox.showinfo("提议", "请先保存编辑，再批准已保存的候选。")
             return
-        reason = self.proposal_vars["reason"].get().strip()
-        if not reason:
-            messagebox.showinfo("提议", "请填写批准理由。")
-            return
+        reason = self.proposal_vars["reason"].get().strip() or "本人批准已核对的画像候选"
         if messagebox.askyesno(
             "逐条批准", f"批准 {saved.id} 并写入画像？\n\n{saved.content}\n{saved.as_entry().scope}",
         ):
             try:
                 entry_id = self.store.approve_proposal(saved.id, USER, reason)
                 self.refresh_entries(entry_id)
-                self.refresh_proposals()
+                self.refresh_proposals(saved.id)
                 self._clear_answer()
             except Exception as error:
                 messagebox.showerror("无法批准", str(error))
@@ -662,10 +779,7 @@ class DormAgentApp(tk.Tk):
     def reject_proposal(self) -> None:
         if not self.proposal_id:
             return
-        reason = self.proposal_vars["reason"].get().strip()
-        if not reason:
-            messagebox.showinfo("提议", "请填写驳回理由。")
-            return
+        reason = self.proposal_vars["reason"].get().strip() or "本人驳回画像候选"
         if messagebox.askyesno("驳回提议", "驳回当前选中的这一条？"):
             try:
                 self.store.reject_proposal(self.proposal_id, USER, reason)
@@ -673,8 +787,32 @@ class DormAgentApp(tk.Tk):
             except Exception as error:
                 messagebox.showerror("无法驳回", str(error))
 
+    def show_feedback_source(self) -> None:
+        source = self.store.feedback_source(self.proposal_id)
+        messagebox.showinfo(
+            "反馈来源 · 仅供本人核对",
+            self._feedback_description(source) if source else "当前提议没有追问反馈来源。",
+        )
+
+    def undo_feedback(self) -> None:
+        reason = self.proposal_vars["reason"].get().strip() or "本人撤销先前批准的追问候选"
+        if not self.proposal_id:
+            messagebox.showinfo("撤销批准", "请选择已批准的反馈提议。")
+            return
+        if messagebox.askyesno("撤销反馈批准", "恢复批准前的画像状态？后续已有变更时会停止撤销。"):
+            try:
+                self.store.undo_feedback_approval(self.proposal_id, USER, reason)
+                self.refresh_entries()
+                self.refresh_proposals(self.proposal_id)
+                self._clear_answer()
+            except Exception as error:
+                messagebox.showerror("无法撤销", str(error))
+
     def delete_proposal(self) -> None:
-        if self.proposal_id and messagebox.askyesno("删除提议", "删除当前选中的提议正文和历史快照？"):
+        if self.proposal_id and messagebox.askyesno(
+            "删除提议", "删除当前提议的正文、来源和历史快照？\n"
+            "若已撤销新增画像，也会清理该条目的历史及关联候选。",
+        ):
             try:
                 self.store.delete_proposal(self.proposal_id, USER)
                 self.refresh_proposals()

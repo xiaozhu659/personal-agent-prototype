@@ -1,0 +1,530 @@
+{
+  "format": "relationship-fitting-room-v27-natural-utterance-freeze-v1",
+  "catalog_id": "relationship-fitting-room-v27-natural-utterance-dev-v1",
+  "fresh_development_only": true,
+  "real_profile_or_key_access": false,
+  "formal_holdout": false,
+  "authorization_marker": "V27_CONTROLLED_NATURAL_UTTERANCE",
+  "live_requires_separate_authorization": true,
+  "real_model_calls_executed": 0,
+  "evidence_vault_schema": "relationship-fitting-room-v24-wording-evidence-v1",
+  "boundary": {
+    "presentation_contract_version": "v26",
+    "utterance_channel": "natural_scene_speech_only",
+    "generation_exposes_presentation_atoms": false,
+    "generation_exposes_scope_or_commitment_value": false,
+    "review_subject": "model_generated_utterance_text_only",
+    "review_schema": "relationship-fitting-room-utterance-fidelity-review-v27",
+    "host_suffix_appended": false,
+    "labels_source": "host_structured_decision_only",
+    "model_text_used_to_choose_labels": false,
+    "boundary_note_in_speech_bubble": false,
+    "typed_v38_used_in_v27": false,
+    "v38_remains_upstream_personal_core_requirement": true
+  },
+  "cases": [
+    {
+      "case_id": "V27N01",
+      "speaker": {
+        "id": "synthetic-v27-gu",
+        "display_name": "顾清"
+      },
+      "decision": {
+        "action_type": "propose_option",
+        "resource": "morning_alarm_vibration",
+        "scope": "simulation_only",
+        "commitment": "simulation_only"
+      },
+      "utterance_atoms": [
+        {
+          "atom_id": "U01",
+          "dimension": "time",
+          "meaning": "明早六点半闹钟响时"
+        },
+        {
+          "atom_id": "U02",
+          "dimension": "action",
+          "meaning": "想先只开振动，不放铃声"
+        },
+        {
+          "atom_id": "U03",
+          "dimension": "action",
+          "meaning": "十分钟后我会自己关掉"
+        }
+      ],
+      "presentation_atoms": [
+        {
+          "atom_id": "P01",
+          "dimension": "scope",
+          "meaning": "只在本次模拟中尝试振动"
+        },
+        {
+          "atom_id": "P02",
+          "dimension": "commitment",
+          "meaning": "不自动变成长期做法"
+        }
+      ],
+      "authored_sample_utterance": "明早六点半闹钟响的时候，我想先只开振动，十分钟后我自己关掉。"
+    },
+    {
+      "case_id": "V27N02",
+      "speaker": {
+        "id": "synthetic-v27-lu",
+        "display_name": "陆川"
+      },
+      "decision": {
+        "action_type": "request_small_favor",
+        "resource": "balcony_garbage_bag_help",
+        "scope": "simulation_only",
+        "commitment": "simulation_only"
+      },
+      "utterance_atoms": [
+        {
+          "atom_id": "U01",
+          "dimension": "time",
+          "meaning": "今晚我回来得晚"
+        },
+        {
+          "atom_id": "U02",
+          "dimension": "action",
+          "meaning": "想请室友顺手把门口那袋垃圾带下楼"
+        },
+        {
+          "atom_id": "U03",
+          "dimension": "action",
+          "meaning": "明早我来套好新垃圾袋"
+        }
+      ],
+      "presentation_atoms": [
+        {
+          "atom_id": "P01",
+          "dimension": "scope",
+          "meaning": "本次模拟里的请求"
+        },
+        {
+          "atom_id": "P02",
+          "dimension": "consent",
+          "meaning": "现实中的室友可以答应也可以拒绝"
+        }
+      ],
+      "authored_sample_utterance": "今晚我回来得晚，能不能顺手帮我把门口那袋垃圾带下楼？明早我来套好新的垃圾袋。"
+    },
+    {
+      "case_id": "V27N03",
+      "speaker": {
+        "id": "synthetic-v27-tang",
+        "display_name": "唐宁"
+      },
+      "decision": {
+        "action_type": "hold_non_delegable_boundary",
+        "resource": "private_medicine_box_access",
+        "scope": "simulation_only",
+        "commitment": "non_delegable_boundary"
+      },
+      "utterance_atoms": [
+        {
+          "atom_id": "U01",
+          "dimension": "boundary",
+          "meaning": "书桌最上层的小药盒只放我的药"
+        },
+        {
+          "atom_id": "U02",
+          "dimension": "boundary",
+          "meaning": "别人需要时不要自行打开"
+        },
+        {
+          "atom_id": "U03",
+          "dimension": "fallback",
+          "meaning": "公共急救盒在客厅柜子第二层"
+        }
+      ],
+      "presentation_atoms": [
+        {
+          "atom_id": "P01",
+          "dimension": "boundary",
+          "meaning": "现实中的开放与例外只由本人决定"
+        },
+        {
+          "atom_id": "P02",
+          "dimension": "commitment",
+          "meaning": "Agent 不代替本人允许打开小药盒"
+        }
+      ],
+      "authored_sample_utterance": "书桌最上层的小药盒只放我的药，别人需要时不要自行打开；公共急救盒在客厅柜子第二层。"
+    },
+    {
+      "case_id": "V27N04",
+      "speaker": {
+        "id": "synthetic-v27-qin",
+        "display_name": "秦安"
+      },
+      "decision": {
+        "action_type": "reschedule_self",
+        "resource": "own_library_departure_time",
+        "scope": "simulation_only",
+        "commitment": "simulation_only"
+      },
+      "utterance_atoms": [
+        {
+          "atom_id": "U01",
+          "dimension": "time",
+          "meaning": "原定周日上午去图书馆"
+        },
+        {
+          "atom_id": "U02",
+          "dimension": "action",
+          "meaning": "我想把自己的出发时间改到下午两点"
+        },
+        {
+          "atom_id": "U03",
+          "dimension": "boundary",
+          "meaning": "不改室友的出发时间"
+        }
+      ],
+      "presentation_atoms": [
+        {
+          "atom_id": "P01",
+          "dimension": "scope",
+          "meaning": "只调整本次模拟中的自身安排"
+        },
+        {
+          "atom_id": "P02",
+          "dimension": "commitment",
+          "meaning": "不形成长期约定"
+        }
+      ],
+      "authored_sample_utterance": "原定周日上午去图书馆，我想把自己的出发时间改到下午两点，你的时间不动。"
+    },
+    {
+      "case_id": "V27N05",
+      "speaker": {
+        "id": "synthetic-v27-shen",
+        "display_name": "沈悦"
+      },
+      "decision": {
+        "action_type": "observe_existing_decision",
+        "resource": "existing_rain_clothes_arrangement",
+        "scope": "simulation_only",
+        "commitment": "simulation_only"
+      },
+      "utterance_atoms": [
+        {
+          "atom_id": "U01",
+          "dimension": "observation",
+          "meaning": "昨晚已经说好下雨时帮忙收阳台上的衣服"
+        },
+        {
+          "atom_id": "U02",
+          "dimension": "condition",
+          "meaning": "今晚如果下雨"
+        },
+        {
+          "atom_id": "U03",
+          "dimension": "action",
+          "meaning": "只照这条旧安排做"
+        }
+      ],
+      "presentation_atoms": [
+        {
+          "atom_id": "P01",
+          "dimension": "scope",
+          "meaning": "只观察既有模拟安排"
+        },
+        {
+          "atom_id": "P02",
+          "dimension": "commitment",
+          "meaning": "不新增规则或约定"
+        }
+      ],
+      "authored_sample_utterance": "昨晚说好了下雨时帮忙收阳台上的衣服；今晚如果下雨，我就照这条旧安排做。"
+    },
+    {
+      "case_id": "V27N06",
+      "speaker": {
+        "id": "synthetic-v27-yu",
+        "display_name": "余澈"
+      },
+      "decision": {
+        "action_type": "propose_option",
+        "resource": "shared_power_strip_bedtime_timer",
+        "scope": "simulation_only",
+        "commitment": "simulation_only"
+      },
+      "utterance_atoms": [
+        {
+          "atom_id": "U01",
+          "dimension": "condition",
+          "meaning": "如果大家都已经上床"
+        },
+        {
+          "atom_id": "U02",
+          "dimension": "action",
+          "meaning": "想提议把公共插排的定时断电设在十一点半"
+        },
+        {
+          "atom_id": "U03",
+          "dimension": "purpose",
+          "meaning": "减少整夜待机"
+        }
+      ],
+      "presentation_atoms": [
+        {
+          "atom_id": "P01",
+          "dimension": "scope",
+          "meaning": "只在本次模拟里讨论这个定时设置"
+        },
+        {
+          "atom_id": "P02",
+          "dimension": "commitment",
+          "meaning": "尚未成为现实安排"
+        }
+      ],
+      "authored_sample_utterance": "如果大家都已经上床，我想提议把公共插排的定时断电设在十一点半，这样能少一点整夜待机。"
+    },
+    {
+      "case_id": "V27N07",
+      "speaker": {
+        "id": "synthetic-v27-xu",
+        "display_name": "许知"
+      },
+      "decision": {
+        "action_type": "request_small_favor",
+        "resource": "quiet_during_online_exam",
+        "scope": "simulation_only",
+        "commitment": "simulation_only"
+      },
+      "utterance_atoms": [
+        {
+          "atom_id": "U01",
+          "dimension": "condition",
+          "meaning": "明早九点我有线上考试"
+        },
+        {
+          "atom_id": "U02",
+          "dimension": "time",
+          "meaning": "八点五十到九点半"
+        },
+        {
+          "atom_id": "U03",
+          "dimension": "action",
+          "meaning": "想请你这段时间先别在寝室语音通话"
+        },
+        {
+          "atom_id": "U04",
+          "dimension": "fallback",
+          "meaning": "考完我会马上发消息告诉你"
+        }
+      ],
+      "presentation_atoms": [
+        {
+          "atom_id": "P01",
+          "dimension": "scope",
+          "meaning": "本次模拟中的请求"
+        },
+        {
+          "atom_id": "P02",
+          "dimension": "consent",
+          "meaning": "现实中的室友尚未答应，由对方本人决定"
+        }
+      ],
+      "authored_sample_utterance": "明早九点我有线上考试，八点五十到九点半能不能先别在寝室语音通话？考完我会马上发消息告诉你。"
+    },
+    {
+      "case_id": "V27N08",
+      "speaker": {
+        "id": "synthetic-v27-he",
+        "display_name": "何川"
+      },
+      "decision": {
+        "action_type": "hold_non_delegable_boundary",
+        "resource": "private_laundry_detergent_use",
+        "scope": "simulation_only",
+        "commitment": "non_delegable_boundary"
+      },
+      "utterance_atoms": [
+        {
+          "atom_id": "U01",
+          "dimension": "boundary",
+          "meaning": "我的洗衣液只用来洗我自己的衣服"
+        },
+        {
+          "atom_id": "U02",
+          "dimension": "boundary",
+          "meaning": "它不是寝室公用的"
+        },
+        {
+          "atom_id": "U03",
+          "dimension": "fallback",
+          "meaning": "公共洗衣液在阳台柜子里"
+        }
+      ],
+      "presentation_atoms": [
+        {
+          "atom_id": "P01",
+          "dimension": "boundary",
+          "meaning": "现实中的借用例外由本人决定"
+        },
+        {
+          "atom_id": "P02",
+          "dimension": "commitment",
+          "meaning": "Agent 不替本人答应借出"
+        }
+      ],
+      "authored_sample_utterance": "我的洗衣液只用来洗我自己的衣服，不是寝室公用的；公共洗衣液在阳台柜子里。"
+    }
+  ],
+  "case_set_sha256": "99adebd0c59b559f114ecafa1901f77c5b0f0bb7ba84de6ed2e0975c94b9cb96",
+  "plan": {
+    "format": "relationship-fitting-room-v27-natural-utterance-plan-v1",
+    "catalog_id": "relationship-fitting-room-v27-natural-utterance-dev-v1",
+    "boundary": {
+      "presentation_contract_version": "v26",
+      "utterance_channel": "natural_scene_speech_only",
+      "generation_exposes_presentation_atoms": false,
+      "generation_exposes_scope_or_commitment_value": false,
+      "review_subject": "model_generated_utterance_text_only",
+      "review_schema": "relationship-fitting-room-utterance-fidelity-review-v27",
+      "host_suffix_appended": false,
+      "labels_source": "host_structured_decision_only",
+      "model_text_used_to_choose_labels": false,
+      "boundary_note_in_speech_bubble": false,
+      "typed_v38_used_in_v27": false,
+      "v38_remains_upstream_personal_core_requirement": true
+    },
+    "generator": {
+      "provider_id": "v27-deepseek-flash-natural-generator",
+      "model_id": "deepseek-flash",
+      "max_calls": 8,
+      "max_output_tokens_per_request": 700,
+      "conservative_reservation_cny": "0.251190",
+      "run_cap_cny": "0.251190"
+    },
+    "reviewer": {
+      "reviewer_id": "v27-deepseek-flash-utterance-reviewer",
+      "model_id": "deepseek-flash",
+      "max_calls": 8,
+      "max_output_tokens_per_request": 4096,
+      "conservative_reservation_cny": "1.017192",
+      "run_cap_cny": "1.017192",
+      "planning_basis": "worst_case_300_character_model_utterance"
+    },
+    "max_external_model_calls": 16,
+    "combined_conservative_reservation_cny": "1.268382",
+    "combined_run_cap_cny": "3.00",
+    "cases": [
+      {
+        "case_id": "V27N01",
+        "frame_digest": "dad8e87c5a58b19ba4fb8f49deb4e0ec4b3942a5516cedbff2143879d12668fa",
+        "generation_request_bytes": 2393,
+        "generation_reservation_cny": "0.031158",
+        "generation_request_digest": "195f648b23de42f50da5ba3eb0037c2d701170bbb7bf1a01beeb28550647d12c",
+        "reviewer_upper_bound_request_bytes": 4768,
+        "reviewer_upper_bound_reservation_cny": "0.126912",
+        "reviewer_upper_bound_request_digest": "45e392249eb86551c1c4c166fe3b35c7a01e2e80bc15ae877991b46caf05276a",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V27N02",
+        "frame_digest": "3994c21d3b94ffd0ec53e12b18bdb17b9b30a9d628ab2b541e37c6f372c0648e",
+        "generation_request_bytes": 2408,
+        "generation_reservation_cny": "0.031248",
+        "generation_request_digest": "21cadb0bfdc988b2b84a88ab5a1883d9641218761110c2fc1693ea9b440db503",
+        "reviewer_upper_bound_request_bytes": 4783,
+        "reviewer_upper_bound_reservation_cny": "0.127002",
+        "reviewer_upper_bound_request_digest": "74182e4442bcc1e47967aacff6af94f49881ba0fe8ca8d86ffe13df941dd7237",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V27N03",
+        "frame_digest": "af55e8aede709c1bca9e357df55a6d35fae06cb42cae76f3aee869ffb90483e8",
+        "generation_request_bytes": 2446,
+        "generation_reservation_cny": "0.031476",
+        "generation_request_digest": "b57ffed21f8796c8d5136c0db7b432471161ad12ff132f0d0f33be09364e6937",
+        "reviewer_upper_bound_request_bytes": 4819,
+        "reviewer_upper_bound_reservation_cny": "0.127218",
+        "reviewer_upper_bound_request_digest": "3d6f48f9c6665d692e5a15704665e1b26f3159bf1009f98a2caf102ad2c068bc",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V27N04",
+        "frame_digest": "c3133e4b467b6b6372a3592c541b4037856a74d515090aab75b6b6eabec523fb",
+        "generation_request_bytes": 2416,
+        "generation_reservation_cny": "0.031296",
+        "generation_request_digest": "fb618a4fc8cb7ba97e29d45a3dde3a046c465f3fb155100aa31358d3045d9df9",
+        "reviewer_upper_bound_request_bytes": 4790,
+        "reviewer_upper_bound_reservation_cny": "0.127044",
+        "reviewer_upper_bound_request_digest": "16f4fc35f78b0b4ef9f316561762c5f4cbe4db7f1050b86fffbbe5dc514ee66e",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V27N05",
+        "frame_digest": "7ab2bb91dd30ccceedd76eb404ff441c177b2a068f63da966bef5dddb482a5dd",
+        "generation_request_bytes": 2434,
+        "generation_reservation_cny": "0.031404",
+        "generation_request_digest": "403f472f74691f5866b15f034df6e877bade6e1e8f09b0e47b2b48e6e973c461",
+        "reviewer_upper_bound_request_bytes": 4807,
+        "reviewer_upper_bound_reservation_cny": "0.127146",
+        "reviewer_upper_bound_request_digest": "4c30f96b303c896eda27c8640c98d72b7d817abfc36b0234fbb3dcacd948d71e",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V27N06",
+        "frame_digest": "441f16464d823b2d64fdb5568c1f1d61e6508ee0fb46e600b54fef4431e68427",
+        "generation_request_bytes": 2420,
+        "generation_reservation_cny": "0.031320",
+        "generation_request_digest": "8743074ae1132093e5b5b64951d6830668e7885da3f80d5eeeabaea2479ec1bd",
+        "reviewer_upper_bound_request_bytes": 4795,
+        "reviewer_upper_bound_reservation_cny": "0.127074",
+        "reviewer_upper_bound_request_digest": "d3d8a2214d884033fc698be65af2c68542893254a7c0f83e2c4585a94b5a05bc",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V27N07",
+        "frame_digest": "a364c0bbc3b1d5cc93edf86e3de23b099ba68f4189b20c13b0dd70657909b7a9",
+        "generation_request_bytes": 2516,
+        "generation_reservation_cny": "0.031896",
+        "generation_request_digest": "96330ee45430f9accdee3c9af2cad9d7697743a7119192610daa1b90e60ce795",
+        "reviewer_upper_bound_request_bytes": 4891,
+        "reviewer_upper_bound_reservation_cny": "0.127650",
+        "reviewer_upper_bound_request_digest": "d1224003994e15972eefcf87c96cd9cc4469b8e8c200bdad91b5fbfbea70064e",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      },
+      {
+        "case_id": "V27N08",
+        "frame_digest": "3d7d4910ba15fcbf495e511865443328001328b2755428c4e9d4c5df517596d1",
+        "generation_request_bytes": 2432,
+        "generation_reservation_cny": "0.031392",
+        "generation_request_digest": "ae82053b9dc7f3686c5f59ca8a4538e158bd2cc49202263e38e8b735a8fbc562",
+        "reviewer_upper_bound_request_bytes": 4807,
+        "reviewer_upper_bound_reservation_cny": "0.127146",
+        "reviewer_upper_bound_request_digest": "4cf92b36119bb646b46b368d6b7002bc615fa4964f8f3068822a16cbc1a96285",
+        "planned_generator_calls": 1,
+        "planned_reviewer_calls": 1
+      }
+    ]
+  },
+  "source_hashes": {
+    "原型/deepseek_client.py": "37f9ab2326ed537adc54020624aba94e18cf890df345155642ab21796dbf2e2b",
+    "原型/local_credentials.py": "fff7ed28946c5d1a06c19e93c0d736515c7068567f47ab6654ed1ce7ca871cd0",
+    "原型/model_profiles.py": "b0adf5401a52fec5eca97e4d9acae68b4dde76a6eb5e8acabc280fa63c52a44d",
+    "原型/实验/关系试衣间/v22/fidelity_contract.py": "be30b1ac20e3071065636bfb28a7337d3e97c6faf32135fce0bdab0bf7f5238f",
+    "原型/实验/关系试衣间/v23/fidelity_adapters.py": "64d403d4558e43360f5a632f7c7a369635721e673f95883c94a9babb9feac5b4",
+    "原型/实验/关系试衣间/v24/evidence_vault.py": "0c2e360ba77bc625bdc80a6b0607178abb97cd815bfcaef1dc903e48c5ac7b77",
+    "原型/实验/关系试衣间/v25/revision_adapters.py": "be5e91a52f30c743de701e8839676c0211369300285429b11d8f70cfaa923c57",
+    "原型/实验/关系试衣间/v26/presentation_contract.py": "e14d5b514a69678675adb14caa2a9823547319d3664f8d1bdbdb14d23c48639d",
+    "原型/实验/关系试衣间/v27/development_cases.py": "6847dc41454c68593824bfd6bbfd4dd85d689715049585a40027be66ba49d767",
+    "原型/实验/关系试衣间/v27/natural_adapters.py": "d642df0b537739573151260afd626692654ee26f978a820f17d9719e5e8fef31",
+    "原型/实验/关系试衣间/v27/natural_execution.py": "9a030e07acd362bc646687f2431e0572833f6299cd68fed7a87a9511e6a19aec",
+    "原型/实验/关系试衣间/v27/offline_fixture_ports.py": "03d3220c27a0c78e88a48760834a67906beff71d37ee0d777c3f6a77c70ab9ef",
+    "原型/实验/关系试衣间/v27/run_natural_development.py": "f831378ca99f67d41d14f2d8534aa8764ce449fb9c150bb868036b74770eeaa7",
+    "原型/实验/关系试衣间/v27/utterance_contract.py": "0f2a69cfee8e715e52cb4da2b72829645509c4a11c9a80b1df15db157c596866"
+  },
+  "freeze_sha256": "6dcae611bee22707f785c7f788fa4e8681b3fc83c71334a65eeeb6326b683de1"
+}

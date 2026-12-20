@@ -1,0 +1,61 @@
+{
+  "schema": "relationship-fitting-room-v32-workbench-summary-v1",
+  "generated_at": "2026-12-20T01:51:58.8903395Z",
+  "service": "relationship-fitting-room-v32-reviewed-expression-workbench",
+  "local_only": true,
+  "read_only": true,
+  "reviewed_real_flash_evidence": true,
+  "offline_synthetic_decisions": true,
+  "external_model_calls": 0,
+  "api_key_access": false,
+  "real_profile_access": false,
+  "production_ready": false,
+  "archive_id": "evidence-369a98dcecc89fd1",
+  "archive_hash": "369a98dcecc89fd16cd504143f6ca12412b033a3ecd5f453ba5d399405f90a79",
+  "sealed_batch_count": 2,
+  "saved_trajectory_count": 3,
+  "reviewed_unique_case_count": 13,
+  "dialogue_position_count": 27,
+  "plaintext_persisted_in_sqlite": false,
+  "dpapi_ciphertext_persisted_in_sqlite": true,
+  "integrity_ok": true,
+  "checked_dialogue_positions": 27,
+  "trajectories": [
+    {
+      "run_id": "run-0000000030",
+      "trajectory_label": "默认根",
+      "actions": 20,
+      "bubbles": 7,
+      "host_records": 13,
+      "open_items": 2,
+      "pending_human": 1,
+      "simulated_arrangements": 0
+    },
+    {
+      "run_id": "branch-0000000001",
+      "trajectory_label": "一级分支",
+      "actions": 24,
+      "bubbles": 9,
+      "host_records": 15,
+      "open_items": 4,
+      "pending_human": 1,
+      "simulated_arrangements": 0
+    },
+    {
+      "run_id": "branch-8000000001",
+      "trajectory_label": "二级分支",
+      "actions": 24,
+      "bubbles": 11,
+      "host_records": 13,
+      "open_items": 2,
+      "pending_human": 1,
+      "simulated_arrangements": 2
+    }
+  ],
+  "sources": [
+    "/api/health",
+    "/api/integrity",
+    "/api/runs"
+  ],
+  "model_body_text_included": false
+}

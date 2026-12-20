@@ -1,0 +1,33 @@
+{
+  "viewport_checks": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 1000,
+      "rootNodes": 7,
+      "rootTitle": "自主生活时间线",
+      "rootArrange": "1",
+      "rootPending": "1",
+      "branchNodes": 7,
+      "branchArrange": "0",
+      "branchOpen": "4",
+      "horizontal_overflow": false,
+      "clipped_buttons": []
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "rootNodes": 7,
+      "rootTitle": "自主生活时间线",
+      "rootArrange": "1",
+      "rootPending": "1",
+      "branchNodes": 7,
+      "branchArrange": "0",
+      "branchOpen": "4",
+      "horizontal_overflow": false,
+      "clipped_buttons": []
+    }
+  ],
+  "errors": []
+}

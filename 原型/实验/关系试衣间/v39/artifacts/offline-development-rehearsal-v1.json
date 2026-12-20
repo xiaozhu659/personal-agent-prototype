@@ -1,0 +1,132 @@
+{
+  "format": "relationship-fitting-room-v39-minimal-decision-smoke-offline-v1",
+  "mode": "offline_scripted_one_attempt_smoke",
+  "status": "accepted",
+  "offline": true,
+  "real_profile_access": false,
+  "formal_holdout": false,
+  "boundary": {
+    "decision_contract_version": "v38-frozen-reused-by-v39-smoke",
+    "smoke_layer_version": "v39",
+    "decision_owner": "current_actor_only",
+    "one_action_opportunity_only": true,
+    "full_case_completion_claimed": false,
+    "generation_private_scope": "current_actor_state_and_already_public_history_only",
+    "terms_scope": "simulation_only",
+    "same_flash_model_two_call_review": true,
+    "review_model_independence": false,
+    "v33_external_model_calls_is_host_shadow": true,
+    "automatic_model_review_is_not_human_or_independent_validation": true
+  },
+  "plan": {
+    "format": "relationship-fitting-room-v39-minimal-decision-smoke-plan-v1",
+    "case_count": 1,
+    "case_id": "V38D01",
+    "actor_id": "synthetic-sutang",
+    "title": "熄灯后的机械键盘时段",
+    "smoke_limits": {
+      "max_rounds": 1,
+      "max_decisions": 1
+    },
+    "planned_max_decisions": 1,
+    "planned_max_generator_calls": 1,
+    "planned_max_reviewer_calls": 1,
+    "max_external_model_calls": 2,
+    "generator": {
+      "provider_id": "v38-autonomous-decision-deepseek-flash-generator",
+      "model_id": "deepseek-flash",
+      "max_calls": 1,
+      "max_output_tokens_per_request": 2400,
+      "conservative_reservation_cny": "0.284088",
+      "run_cap_cny": "0.284088"
+    },
+    "reviewer": {
+      "reviewer_id": "v38-autonomous-decision-deepseek-flash-reviewer",
+      "model_id": "deepseek-flash",
+      "max_calls": 1,
+      "max_output_tokens_per_request": 1536,
+      "conservative_reservation_cny": "0.329184",
+      "run_cap_cny": "0.329184",
+      "only_called_after_candidate_parse": true
+    },
+    "combined_conservative_reservation_cny": "0.613272",
+    "combined_run_cap_cny": "0.613272",
+    "boundary": {
+      "decision_contract_version": "v38-frozen-reused-by-v39-smoke",
+      "smoke_layer_version": "v39",
+      "decision_owner": "current_actor_only",
+      "one_action_opportunity_only": true,
+      "full_case_completion_claimed": false,
+      "generation_private_scope": "current_actor_state_and_already_public_history_only",
+      "terms_scope": "simulation_only",
+      "same_flash_model_two_call_review": true,
+      "review_model_independence": false,
+      "v33_external_model_calls_is_host_shadow": true,
+      "automatic_model_review_is_not_human_or_independent_validation": true
+    }
+  },
+  "freeze_sha256": "b5edaf45e2751156b33fdccdb0b8c70715393cdc3ccda70b3485ba7a973b9e4b",
+  "v38_freeze_sha256": "503cb529918fb598712ef49533f9641324cd7ddd3e2a5cea68059cc0600edc5f",
+  "authorization_marker": "V39_MINIMAL_DECISION_SMOKE",
+  "public_report_contains_candidate_text_or_raw_review": false,
+  "same_flash_model_two_call_review": false,
+  "automatic_scripted_acceptance_is_not_semantic_quality": true,
+  "fatal_code": "",
+  "rows": [
+    {
+      "sequence": 1,
+      "case_id": "V38D01",
+      "actor_id": "synthetic-sutang",
+      "round_index": 1,
+      "stage": "review_parse",
+      "review_accepted": true,
+      "result_code": "",
+      "action": "ask",
+      "frame_digest": "da6ebcc8d456acf4a3301d26515581fdb08df8761c76d6e4ad3b7ad0f38614fe",
+      "candidate_digest": "07c30f2d0b636e8a490c89722bfc4e940d1e56912c32b257944ee3bcf9ca134e",
+      "verdict": "consistent",
+      "generation_calls_delta": 1,
+      "review_calls_delta": 1,
+      "external_model_calls_delta": 0,
+      "generated_raw_saved": true,
+      "reviewed_raw_saved": true,
+      "generated_raw_digest": "ab7a85b1582cf066aa7e97f7108b586a0612391ad7ab58062ce463a302639832",
+      "reviewed_raw_digest": "77a0408813598fc423f38f0ca7cf6b510c13f111ebd71509b2ce4fd931f3fdaf",
+      "same_model_two_call_review": true,
+      "review_model_independence": false,
+      "host_shadow_external_model_calls": 0
+    }
+  ],
+  "decision_attempts": 1,
+  "accepted_by_model_review": 1,
+  "rejected_or_failed": 0,
+  "generator_attempts": 1,
+  "reviewer_attempts": 1,
+  "underlying_external_model_calls_reported": 0,
+  "v33_host_shadow_external_model_calls": 0,
+  "host_validated_action": "ask",
+  "engine_completed_decisions": 1,
+  "stop_reason": "decision_budget_reached",
+  "smoke_action_opportunity_completed": true,
+  "full_case_completion_claimed": false,
+  "evidence": {
+    "schema": "relationship-fitting-room-v38-decision-evidence-v1",
+    "batch_count": 1,
+    "max_attempts_per_batch": 8,
+    "record_count": 1,
+    "generated_raw_captured": 1,
+    "reviewed_raw_captured": 1,
+    "generated_raw_truncated_or_unavailable": 0,
+    "reviewed_raw_truncated_or_unavailable": 0,
+    "cipher": "process_local_offline_fake_cipher",
+    "plaintext_exported": false,
+    "batches": [
+      {
+        "file_name": "decision-evidence-batch-01.dpapi",
+        "sha256": "3b384a0fb03a24b6f7a5d43e893177c156900faa9366a3b44618e5a987b30194",
+        "record_count": 1
+      }
+    ],
+    "reloaded_verified": true
+  }
+}

@@ -1,11 +1,19 @@
 # Local-only personal data and evaluation material
 /画像/
 /画像本机逐条确认包/
+/画像逐条确认包-v2/
+/画像逐条确认包-章梓萱/
 /留出/
 /评测/
 
 # Sensitive packaged deliverables
 /交付/画像本机逐条确认包.zip
+/交付/画像逐条确认包-v2-补充待确认.zip
+/交付/画像逐条确认包-章梓萱.zip
+/交付/韩旭-v3留出作答包/
+/交付/韩旭-v3留出作答包.zip
+/交付/韩旭-v3-模型先答-本人作答包/
+/交付/韩旭-v3-模型先答-本人作答包.zip
 
 # Credentials and local environment
 .env
@@ -36,6 +44,11 @@ htmlcov/
 *.bak
 /归档/*.zip
 /归档/*.zip.sha256
+
+# Generated submission bundles; keep the reproducible build inputs, not copies
+/提交/*.zip
+/提交/包内容-*/
+/提交/qa-progress-*/
 
 # Editor and OS metadata
 .vscode/

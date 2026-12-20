@@ -1,0 +1,120 @@
+{
+  "schema": "relationship-fitting-room-v10-api-trace",
+  "local_only": true,
+  "external_model_calls": 0,
+  "credentials_in_trace": false,
+  "requests": [
+    {
+      "actor_id": "provisioner",
+      "operation": "provision",
+      "status": 201,
+      "revision": 0
+    },
+    {
+      "actor_id": "synthetic-xu",
+      "operation": "lifecycle.activate",
+      "status": 200,
+      "revision": 1,
+      "replayed": false
+    },
+    {
+      "actor_id": "synthetic-lu",
+      "operation": "lifecycle.activate",
+      "status": 200,
+      "revision": 2,
+      "replayed": false
+    },
+    {
+      "actor_id": "synthetic-xu",
+      "operation": "credential.prepare",
+      "status": 201,
+      "revision": 2
+    },
+    {
+      "actor_id": "synthetic-xu",
+      "operation": "credential.finalize",
+      "status": 200,
+      "revision": 2
+    },
+    {
+      "actor_id": "synthetic-xu",
+      "operation": "initiative.decide",
+      "status": 200,
+      "revision": 3,
+      "replayed": false
+    },
+    {
+      "actor_id": "synthetic-lu",
+      "operation": "initiative.decide",
+      "status": 200,
+      "revision": 4,
+      "replayed": false
+    },
+    {
+      "actor_id": "synthetic-xu",
+      "operation": "event.run",
+      "status": 200,
+      "revision": 5,
+      "replayed": false
+    },
+    {
+      "actor_id": "synthetic-xu",
+      "operation": "negotiation.run",
+      "status": 200,
+      "revision": 6,
+      "replayed": false
+    },
+    {
+      "actor_id": "synthetic-xu",
+      "operation": "rules.propose",
+      "status": 200,
+      "revision": 7,
+      "replayed": false
+    },
+    {
+      "actor_id": "synthetic-xu",
+      "operation": "rule.approve",
+      "status": 200,
+      "revision": 8,
+      "replayed": false
+    },
+    {
+      "actor_id": "synthetic-lu",
+      "operation": "rule.approve",
+      "status": 200,
+      "revision": 9,
+      "replayed": false
+    },
+    {
+      "actor_id": "synthetic-lu",
+      "operation": "reenact",
+      "status": 200,
+      "revision": 10,
+      "replayed": false
+    },
+    {
+      "actor_id": "synthetic-xu",
+      "operation": "lifecycle.complete",
+      "status": 200,
+      "revision": 11,
+      "replayed": false
+    },
+    {
+      "actor_id": "synthetic-lu",
+      "operation": "lifecycle.complete",
+      "status": 200,
+      "revision": 12,
+      "replayed": false
+    },
+    {
+      "actor_id": "synthetic-xu",
+      "operation": "lifecycle.archive",
+      "status": 200,
+      "revision": 13,
+      "replayed": false
+    }
+  ],
+  "command_count": 13,
+  "rotation_request_count": 2,
+  "expiry_cleanup_requests": 2
+}

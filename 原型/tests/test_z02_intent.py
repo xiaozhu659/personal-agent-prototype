@@ -64,7 +64,7 @@ class RequestScopeTests(unittest.TestCase):
                         self.assertIn("这项决定需要被测用户本人确认", answer.reply)
                     else:
                         self.assertNotIn("这项决定需要被测用户本人确认", answer.reply)
-                        self.assertIn("你是想先整理协商方案，还是请代理代办？", answer.follow_up)
+                        self.assertIn("请说明具体问题", answer.follow_up)
 
     def test_actor_and_object_qualifiers(self):
         self.assert_routes((

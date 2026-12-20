@@ -1,0 +1,42 @@
+{
+  "base": "http://127.0.0.1:8786",
+  "desktop": {
+    "scenarioOptions": [
+      "讨论延后 40 分钟 · 中等",
+      "排练改线上并延后 · 高",
+      "互评缩短为 20 分钟 · 低",
+      "个人预演延后 · 本人高度重视"
+    ],
+    "nodeCount": 12,
+    "headline": "两位 Agent 自己安排了 5 天，在日程变化后主动调整或提出备选 1 次",
+    "proactivePanel": "先评估，再决定是否修订自己的计划\n\n小组线上讨论临时延后四十分钟 · 严重程度 中 · 可调整资源 3 项\n\n唐遥在 1 次日程变化评估中主动调整或提出备选 1 次；调整发生在晚间冲突之前，后续晚间只观察新计划兑现。\n\nPLAN-01 · 主动改用耳机\n\n已写回当日模拟计划：耳机线上活动\n\n下午的主动决定，晚间只观察兑现",
+    "ownerContract": [
+      "reschedule_self · simulation_only · 承诺级别 simulation_only · 现实执行前需真人确认",
+      "决定来源 offline_synthetic_profile_memory_mechanism · 表达来源 offline_mechanism_template"
+    ],
+    "ownerPayload": "{\"operation\":\"reschedule_own_attendance_method_before_conflict\",\"scenario_id\":\"discussion-delay-40\",\"affected_resources\":[\"own_evening_schedule\",\"shared_room_quiet\"],\"from\":{\"plan\":\"tang_noisy_online\",\"start\":\"21:00\",\"mode\":\"speaker\"},\"to\":{\"plan\":\"tang_headphones\",\"start\":\"21:40\",\"mode\":\"headphones\"},\"effective\":\"same_simulation_evening\",\"priority_context_bonus\":0}",
+    "branchLabel": "从 run-28e1de1214 的 N01 分支",
+    "branchPanel": "先评估，再决定是否修订自己的计划\n\n小组线上讨论临时延后四十分钟 · 严重程度 中 · 可调整资源 3 项\n\n唐遥在 1 次日程变化评估中主动调整或提出备选 1 次；调整发生在晚间冲突之前，后续晚间只观察新计划兑现。\n\nPLAN-01 · 提出有时段与空间的备选\n\n已写回当日模拟计划：耳机线上活动\n\n下午的主动决定，晚间只观察兑现\nALT-01 · 有边界的备选\n\n21:40–22:00 在寝室耳机；22:00 后如未结束，转到公共学习区，22:20 前结束且不外放。\n\n沈宁确认收到 · 无需她改变计划 · 仅在本次模拟有效",
+    "branchHasAlternative": true,
+    "overflow": false
+  },
+  "mobile": {
+    "launchOverflow": {
+      "doc": 390,
+      "viewport": 390
+    },
+    "launchControlsWithinViewport": true,
+    "nodeCount": 12,
+    "timelineOverflow": {
+      "doc": 390,
+      "viewport": 390
+    },
+    "controlsWithinViewport": true,
+    "contractPayloadLength": 368,
+    "proactivePanel": "先评估，再决定是否修订自己的计划\n\n小组线上讨论临时延后四十分钟 · 严重程度 中 · 可调整资源 3 项\n\n唐遥在 1 次日程变化评估中主动调整或提出备选 1 次；调整发生在晚间冲突之前，后续晚间只观察新计划兑现。\n\nPLAN-01 · 主动改用耳机\n\n已写回当日模拟计划：耳机线上活动\n\n下午的主动决定，晚间只观察兑现"
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": [],
+  "ok": true
+}
