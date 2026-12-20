@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import importlib
 import json
 from pathlib import Path
 import re
@@ -281,9 +282,20 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8792)
     parser.add_argument("--database", type=Path)
     parser.add_argument("--app-script", type=Path)
+    parser.add_argument(
+        "--runtime-module",
+        help="可选的隔离运行时模块，必须导出 WorkbenchRuntime",
+    )
     args = parser.parse_args()
     try:
-        runtime = WorkbenchRuntime(args.database)
+        runtime_type = WorkbenchRuntime
+        if args.runtime_module:
+            if str(HERE.parent) not in sys.path:
+                sys.path.insert(0, str(HERE.parent))
+            runtime_type = importlib.import_module(
+                args.runtime_module
+            ).WorkbenchRuntime
+        runtime = runtime_type(args.database)
         server = make_server(
             args.port,
             runtime=runtime,

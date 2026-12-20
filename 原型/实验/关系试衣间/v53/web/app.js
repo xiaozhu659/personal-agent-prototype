@@ -115,13 +115,14 @@
   function caseRunner(item = currentCase) {
     const provenance = caseProvenance(item);
     const kind = provenance.kind || "";
+    if (kind.startsWith("v54_")) return "v54";
     if (kind.startsWith("v52_")) return "v52";
     if (kind.startsWith("v51_")) return "v51";
     if (kind.startsWith("v50_")) return "v50";
     if (kind.startsWith("v49_")) return "v49";
     if (kind.startsWith("v47_")) return "v47";
     const schema = provenance.schema || "";
-    for (const version of ["v52", "v51", "v50", "v49", "v47"]) {
+    for (const version of ["v54", "v52", "v51", "v50", "v49", "v47"]) {
       if (schema.includes(`-${version}-`)) return version;
     }
     return "v45";
@@ -137,9 +138,12 @@
 
   function applyCaseProvenance() {
     const real = isRealModelCase();
+    const knownDefect = currentCase && currentCase.case_id === "V52LIVE-A";
     const rehearsal =
       caseProvenance().execution_mode === "injected_test_transport";
-    $("brand-subtitle").textContent = real
+    $("brand-subtitle").textContent = knownDefect
+      ? "真实模型单案 · 已发现内容矛盾"
+      : real
       ? "受控真实模型单案 · v43"
       : rehearsal
         ? "注入运输演练单案 · v43"
@@ -443,11 +447,15 @@
       : `${item.planned_days} 天中形成 ${item.counts.dialogue_bubbles} 条${isRealModelCase(item) ? "真实模型气泡" : dialogueExpressionLabel(item) + "气泡"}和 ` +
         `${item.counts.host_records} 条主机记录；所有行动、条款与边界均已随案例逐项封存。`;
     const provenance = caseProvenance(item);
+    const knownDefect = item.case_id === "V52LIVE-A";
     const atomicScopePreserved =
       provenance.atomic_simulation_scope_preserved === true ||
       String(provenance.schema || "").includes("-v52-");
     $("outcome-overview").textContent =
       overview +
+      (knownDefect
+        ? " 人工抽查发现质量缺陷：第 3 天闻舟先反提议把访客入寝安排在 21:20–22:00，随后又说 21:20 后只愿安静。两条气泡都忠实于结构化决定，错误发生在主机没有执行闻舟已写明的“不愿反提议”状态。该归档只保留为缺陷证据，内容质量未通过；v54 已离线修复，尚未用新真实调用替换本案例。"
+        : "") +
       (atomicScopePreserved
         ? " 本案例保留封存原子中明确写出的模拟范围词，防止边界气泡被说成现实世界命令；主机在复核前再次检查该限定。"
           + (
@@ -676,7 +684,7 @@
       caseProvenance().pre_delivery_action_guidance === true ||
       String(caseProvenance().schema || "").includes("-v52-");
     const detailBoundary = realModel
-      ? `这是 ${caseRunner()} 受控真实模型单案。决定与气泡来自 Flash，复核仍由同一 Flash 完成。${guidanceRecorded ? "每次决策生成前均提供本轮行动集合，返回后仍由主机执行事件级进展阈值。" : ""}这是合成开发数据，不等同于独立裁判、本人相似度或生产验收。`
+      ? `这是 ${caseRunner()} 受控真实模型单案。决定与气泡来自 Flash，复核仍由同一 Flash 完成。${guidanceRecorded ? "每次决策生成前均提供本轮行动集合，返回后仍由主机执行事件级进展阈值。" : ""}${currentCase && currentCase.case_id === "V52LIVE-A" ? "人工抽查发现第 3 天闻舟先反提议占用 21:20 后时段、随后又声明该时段只愿安静；本案例内容质量未通过，仅保留为缺陷证据。" : ""}这是合成开发数据，不等同于独立裁判、本人相似度或生产验收。`
       : caseProvenance().execution_mode === "injected_test_transport"
         ? `这是 ${caseRunner()} 注入运输演练。请求经过真实客户端合同和台账，但响应来自离线夹具，没有任何真实模型调用。`
         : `这是离线确定性演示。${isDialogue ? "气泡由脚本夹具生成，复核也由脚本完成；" : "这条记录由主机机制产生；"}没有任何真实模型调用。`;
