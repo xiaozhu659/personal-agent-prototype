@@ -1,0 +1,52 @@
+{
+  "schema": "relationship-fitting-room-v63-presentation-freeze-v1",
+  "created_on": "2026-12-21",
+  "scope": "read_only_complete_result_terms_presentation",
+  "real_authorization_granted": false,
+  "real_model_calls": 0,
+  "api_spend_delta_cny": "0.000000",
+  "base_v62": {
+    "version": "v62",
+    "freeze_file_sha256": "abd04d67ac6f64c81e7570fabc62151f2cfb3590fb4a0580c2656ba09a4128a4",
+    "styles_sha256": "47a0ee293ea091fbb33e909422a6fa7519177312afb0429ecddd53056c0e0ad9",
+    "freeze_unchanged": true,
+    "archive_unchanged": true
+  },
+  "bound_files": [
+    {
+      "path": "__init__.py",
+      "bytes": 77,
+      "sha256": "4943f493148bcd6df630e47b53193decf39ed5040913ddc89f345422886f8d6c"
+    },
+    {
+      "path": "workbench_runtime_v63.py",
+      "bytes": 1082,
+      "sha256": "86f872cce057a664d836036cbe01dcf26e25c656959f6f9987e24173f3028a93"
+    },
+    {
+      "path": "review_server.py",
+      "bytes": 2916,
+      "sha256": "646bbb62fa11057d1113135a625d702368d58f98bc0303468941bfb00623c50b"
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 9686,
+      "sha256": "ec9b4e5a0e2a4d397e7fc0139703aed9686be824d129271dfc0501dca64583ee"
+    },
+    {
+      "path": "web/app.js",
+      "bytes": 55011,
+      "sha256": "668ffc44da6ff263d5358bb14df1ce0deaa9c3cb183954dc8f447ce536738189"
+    }
+  ],
+  "presentation_contract": {
+    "archive_read_only": true,
+    "serves_existing_v62_archives": true,
+    "shows_registered_effect_labels": true,
+    "shows_public_conditions_verbatim_in_order": true,
+    "unknown_effect_or_malformed_terms_fail_visible": true,
+    "condition_punctuation_preserved_without_double_sentence_stop": true,
+    "does_not_modify_v62_freeze_or_source": true
+  },
+  "manifest_digest": "fcbfdffdf6232266209d063e3811082450a0883c6e7273a659589bdf869afb72"
+}
