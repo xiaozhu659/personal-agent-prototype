@@ -54,6 +54,7 @@ v63 新结果卡面对真实 v62 案例时显示：
 
 - `artifacts/development-freeze-v1.json` `1,797` 字节，文件 SHA-256 `c5c40f0ba4d41fca7d04d1749a044e8900871e37db195b3fba8cea55658e9fe9`，内部摘要 `fcbfdffdf6232266209d063e3811082450a0883c6e7273a659589bdf869afb72`。
 - 清单绑定 `__init__.py`、运行时、服务和两个页面文件；`real_authorization_granted=false`、`real_model_calls=0`、`api_spend_delta_cny=0.000000`。
+- 仓库根目录新增 `.gitattributes`，把 Python、JavaScript、HTML、CSS、JSON、Markdown 和文本源码在各类系统上固定为 LF；否则 Windows 的 `core.autocrlf=true` 会在未来检出时改成 CRLF，让按字节计算的冻结摘要漂移。
 
 ## 当前状态
 
