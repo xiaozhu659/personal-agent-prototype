@@ -1,0 +1,50 @@
+{
+  "schema": "relationship-fitting-room-v65-authorization-proposal-v1",
+  "title": "v65 必要公开条件单案授权建议（尚未授权）",
+  "freeze_sha256": "8042dcf67d6fb3bab8798e18b63ed0c08e3c5ed100f3802e3710790acd420b74",
+  "model": "deepseek-flash",
+  "source_case_id": "V65COND",
+  "archived_case_id": "V65LIVE-COND",
+  "scope": "仅 V65COND 一个单日合成共享提醒板案例：公开条件限定提醒板只能记录双方同意公开的事项，缺少它会把方案扩大成无限制共享备忘。观察模型是否在结构化决定中保留该条件，并验证主机接纳、表达和归档逐字保存。条件为空、接受、反提议、拒绝、边界、暂缓或退出都允许，不预设结果。沿用 v62 隔离合同，决策生成、决策复核、表达生成、表达复核均固定 deepseek-flash。决策上限 4、总请求上限 16；失败关闭，不修字、不重试、不扩大范围。",
+  "hard_limits": {
+    "decisions": 4,
+    "external_model_calls": 16,
+    "calls_by_port": {
+      "decision_generation": 4,
+      "decision_review": 4,
+      "expression_generation": 4,
+      "expression_review": 4
+    }
+  },
+  "budget": {
+    "combined_conservative_reservation_cny": "7.129728",
+    "program_hard_cap_cny": "8.00",
+    "not_actual_bill": true
+  },
+  "authorization_marker": "V65_ESSENTIAL_PUBLIC_CONDITION_ONE_CASE",
+  "new_run_directory_outside_repository_required": true,
+  "new_v65_ledgers_required": true,
+  "automatic_retry_fixup_scope_expansion_allowed": false,
+  "host_accepts_on_actor_behalf": false,
+  "dynamic_guidance_in_scope": true,
+  "owner_actor_consistency_enforcement_in_scope": true,
+  "manual_review_required": true,
+  "targeted_acceptance": {
+    "event_order": [
+      "V65C01"
+    ],
+    "issue_classes": [
+      "shared_board_note_is_incomplete_without_its_public_scope",
+      "accepted_public_conditions_appear_as_verbatim_atoms",
+      "accepted_public_conditions_remain_in_archived_terms"
+    ],
+    "positive_controls": [
+      "condition_source_is_public_brief_or_current_actor_fact",
+      "empty_conditions_and_nonproposal_actions_remain_allowed",
+      "real_model_response_and_outcome_are_not_prescribed"
+    ]
+  },
+  "real_authorization_granted": false,
+  "decision": "等待负责人另行明确批准后，才可执行 live",
+  "proposal_sha256": "1332fbad34c0c88383e63e5fdcf7d0c8aaf6d6b1f5dfa54fb07a2a4a80bacb28"
+}
