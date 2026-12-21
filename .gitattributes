@@ -1,5 +1,7 @@
 # Freeze manifests bind working-tree bytes; keep text sources LF on every OS.
 *.py text eol=lf
+*.pyw text eol=lf
+*.cmd text eol=lf
 *.js text eol=lf
 *.html text eol=lf
 *.css text eol=lf

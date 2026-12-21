@@ -1,0 +1,44 @@
+{
+  "schema": "relationship-fitting-room-v64-launcher-freeze-v1",
+  "created_on": "2026-12-21",
+  "scope": "windows_desktop_launcher_for_v63_read_only_workbench",
+  "real_authorization_granted": false,
+  "real_model_calls": 0,
+  "api_spend_delta_cny": "0.000000",
+  "base_v63": {
+    "version": "v63",
+    "freeze_file_sha256": "c5c40f0ba4d41fca7d04d1749a044e8900871e37db195b3fba8cea55658e9fe9",
+    "revision": "v63-complete-result-terms-workbench-v1",
+    "source_and_archive_unchanged": true
+  },
+  "bound_files": [
+    {
+      "path": "launcher_v64.py",
+      "bytes": 4068,
+      "sha256": "e9bcebc01c77adedb1f113f01656dd58097212c997284fe2cc7d6d04e110ef89"
+    },
+    {
+      "path": "start_workbench.pyw",
+      "bytes": 338,
+      "sha256": "1fa247f12604836b23ae4cd29dfacb02c02933ef86b6d1376118178a1424f952"
+    },
+    {
+      "path": "start_workbench.cmd",
+      "bytes": 282,
+      "sha256": "10b425d43f25d5a7e3e55763fff94adf27cc163284c53b7810aace212c8bbb7b"
+    }
+  ],
+  "launcher_contract": {
+    "loopback_only": true,
+    "port_range": [
+      8792,
+      8801
+    ],
+    "requires_exact_service_and_revision": true,
+    "reuses_existing_v63_without_starting_another": true,
+    "skips_other_programs_and_older_revisions": true,
+    "does_not_modify_v63_source_freeze_or_archive": true,
+    "does_not_open_external_network": true
+  },
+  "manifest_digest": "c6dda7ea5e790bea2be3e941d792499f1c8a3d0295a8d88637ead717354f6f5b"
+}
