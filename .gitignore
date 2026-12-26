@@ -10,6 +10,8 @@
 /交付/画像本机逐条确认包.zip
 /交付/画像逐条确认包-v2-补充待确认.zip
 /交付/画像逐条确认包-章梓萱.zip
+/交付/团队完整分享版/
+/交付/校赛初赛/
 /交付/韩旭-v3留出作答包/
 /交付/韩旭-v3留出作答包.zip
 /交付/韩旭-v3-模型先答-本人作答包/
@@ -25,6 +27,10 @@
 *.dpapi
 /secrets/
 /credentials/
+
+# Local build caches and generated previews
+/.codex-build/
+**/.build/
 
 # Python environments and caches
 **/.venv/
