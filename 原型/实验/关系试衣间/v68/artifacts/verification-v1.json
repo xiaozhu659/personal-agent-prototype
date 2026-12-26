@@ -1,0 +1,37 @@
+{
+  "schema": "relationship-fitting-room-v68-offline-verification-v1",
+  "checked_at": "2026-12-21T18:17:43Z",
+  "python_compile": {
+    "ok": true,
+    "file_count": 4
+  },
+  "specialist_tests": {
+    "passed": 8,
+    "total": 8
+  },
+  "production_default_status": {
+    "branch_count": 0,
+    "sealed_offline_branch_count": 0,
+    "explicit_human_branch_selection_required": true,
+    "real_authorization_granted": false,
+    "saved_key_read": false,
+    "live_command_available": false
+  },
+  "prepare_without_branch_id": {
+    "ok": false,
+    "code": "BRANCH_ID_REQUIRED",
+    "exit_code": 2
+  },
+  "runtime_failures": 0,
+  "execution_boundary": {
+    "offline_only": true,
+    "proposal_only": true,
+    "live_runner_available": false,
+    "execution_allowed": false,
+    "saved_key_read": false,
+    "network_access": false,
+    "real_model_calls": 0,
+    "api_spend_delta_cny": "0.000000",
+    "formal_archive_writable": false
+  }
+}

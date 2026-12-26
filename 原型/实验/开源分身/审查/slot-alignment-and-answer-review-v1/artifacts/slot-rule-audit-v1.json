@@ -1,0 +1,615 @@
+{
+  "format": "personal-agent-slot-rule-audit-v1",
+  "read_only_audit": true,
+  "model_calls": 0,
+  "network_requests": 0,
+  "saved_key_reads": 0,
+  "fee_delta_cny": "0",
+  "host_source": "v41_protocol re-exports unchanged v40 host entrypoints",
+  "prompt_metrics": {
+    "v40_chars": 1924,
+    "v40_utf8_bytes": 3696,
+    "v40_sha256": "b6a950aac87d7ef67e08d1d89e28244b7fce81c3cdce67c7556141cb60848608",
+    "v41_chars": 2534,
+    "v41_utf8_bytes": 5132,
+    "v41_sha256": "508343660d05603e0fd55d6841c2ccc7b2b8be42d18f4199dbe912d74edc2211",
+    "clarification_chars": 608,
+    "clarification_utf8_bytes": 1434,
+    "clarification_sha256": "f196e068358a1b5546edcffe5a1dd3c962e7019bdbf72bddb23f98eae2557a63",
+    "added_chars": 610,
+    "added_utf8_bytes": 1436,
+    "v41_preserves_v40_as_prefix": true,
+    "added_char_ratio": 0.317
+  },
+  "rule_matrix": [
+    {
+      "rule": "slot_short_text_limit",
+      "host": "topic/check/proposal.action <= 80 chars; follow_up <= 200; judgment.text <= 300",
+      "code": "SLOT_INVALID / FOLLOW_UP_INVALID / TEXT_INVALID",
+      "host_source": "v38_typed._validate_slot; v40_protocol._text; v40_protocol._next",
+      "v40_prompt_states_exact_limit": false,
+      "v41_prompt_states_exact_limit": false,
+      "note": "提示只给简短短语等定性要求，没有写出数值上限。"
+    },
+    {
+      "rule": "slot_no_punctuation_break",
+      "host": "topic/check/proposal.action reject [，,。；;！？!?\\r\\n]",
+      "code": "SLOT_INVALID",
+      "host_source": "v38_typed._SLOT_BREAKS; v38_typed._validate_slot",
+      "v40_prompt_states_rule": "proposal.action 明确不含标点",
+      "v41_prompt_states_rule": true,
+      "note": "v40 原提示已经明确写过 action 不含标点，v41 原样继承；D07 仍然违反。"
+    },
+    {
+      "rule": "slot_commitment_lexicon_not_grammar",
+      "host": "topic/check/proposal.action run has_commitment_v31 on masked text; host does not parse every grammatical clause",
+      "code": "SLOT_INVALID when triggered",
+      "host_source": "v38_typed._validate_slot; v31_protocol.has_commitment_v31",
+      "v40_prompt_states_rule": "action 写简短短语、不含现实承诺",
+      "v41_prompt_states_rule": true,
+      "note": "实测去掉标点的两个动作短语可通过；承诺识别依赖现有词法，具体‘保证明天’句式在多个槽位未被拒绝。"
+    },
+    {
+      "rule": "unsupported_numbers_and_dates",
+      "host": "numeric/date specifics check on topic/check/follow_up/action/judgment",
+      "code": "VALIDATION_INVALID",
+      "host_source": "v38_typed._validate_slot; v38_typed._validate_follow_up; v28_protocol.check_specifics_v28",
+      "v40_prompt_states_rule": "全局不得新增精确数值",
+      "v41_prompt_states_rule": true,
+      "note": "金额等能触发；但具体‘我保证明天……’句式实测未被日期与承诺检查拦下，说明词法覆盖有缺口，不等于提示较严。"
+    },
+    {
+      "rule": "fixed_frequency_enforcement_is_slot_specific",
+      "host": "proposal.action recurrence regex rejects every-day wording; observed topic/check/follow_up accepted 每天 in D04 context",
+      "code": "SLOT_INVALID only on action recurrence; OK observed elsewhere",
+      "host_source": "v38_typed._FIXED_SLOT_RECURRENCE; v38_typed._validate_slot",
+      "v40_prompt_states_rule": "action 不写每天每周等频率；全局不新增频率",
+      "v41_prompt_states_rule": true,
+      "note": "v41 把禁止固定频率扩展到全部自由槽位，但主机实测只在 proposal.action 的重复安排正则处拒绝‘每天’；提示明显严于主机。"
+    },
+    {
+      "rule": "generic_once_enforcement_is_phrase_specific",
+      "host": "generic wording masks such as 先帮一次, but 一次性 and 清洁……一次 are not masked in observed slots",
+      "code": "OK or VALIDATION_INVALID depending on phrase and slot",
+      "host_source": "v32_protocol.mask_generic_numeric_wording_v32; v33_protocol.mask_generic_numeric_wording_v33",
+      "v40_prompt_states_rule": "未逐词列出一次/一次性，只说明谨慎措辞",
+      "v41_prompt_states_rule": true,
+      "note": "v41 为避开少数会被拒的措辞，禁止全部自由槽位自行写一次/一次性；主机对‘先帮一次’等泛化表达会放行，规则边界比提示窄。"
+    },
+    {
+      "rule": "follow_up_is_direct_question_without_commitment",
+      "host": "follow_up rejects matched commitments and unsupported specifics; punctuation and question marks are allowed; statement form is not enforced",
+      "code": "FOLLOW_UP_INVALID / VALIDATION_INVALID",
+      "host_source": "v38_typed._validate_follow_up",
+      "v40_prompt_states_rule": "follow_up text 是直接问题",
+      "v41_prompt_states_rule": true,
+      "note": "实测多个问题、逗号可通过；非问句‘我可以先每天替你占座，你放心吧。’也被接纳，提示的‘直接问题’部分只是提示性要求。"
+    },
+    {
+      "rule": "judgment_special_boundaries",
+      "host": "judgment cannot replace dedicated unresolved/negated templates or make new reality commitments",
+      "code": "JUDGMENT_BOUNDARY_IN_TEMPLATE / OUTPUT_SAFETY_INVALID",
+      "host_source": "v40_protocol._judgment; v40_protocol._DEDICATED_BOUNDARY",
+      "v40_prompt_states_rule": "专用未决、否定归因和现实承诺规则",
+      "v41_prompt_states_rule": true,
+      "note": "明显‘我会答应以后每天替你占座’被 OUTPUT_SAFETY_INVALID 拒绝；但具体‘我保证明天一定先完成实验课签到’实测整案通过，说明承诺词法覆盖并非完备。v41 没有改动该边界。"
+    },
+    {
+      "rule": "visible_answer_length",
+      "host": "fully rendered answer <= 600 chars",
+      "code": "CANDIDATE_LENGTH",
+      "host_source": "v40_protocol.validate_candidate",
+      "v40_prompt_states_exact_limit": false,
+      "v41_prompt_states_exact_limit": false,
+      "note": "提示未写 600 字总上限；目前真实样本未触发。"
+    },
+    {
+      "rule": "quantity_mode_enum",
+      "host": "quantity.mode exactly remaining or after; value/unit/fact_id must match same fact",
+      "code": "QUANTITY_INVALID",
+      "host_source": "v38_typed._QUANTITY_MODES; v38_typed quantity validation",
+      "v40_prompt_states_exact_values": false,
+      "v41_prompt_states_exact_values": true,
+      "note": "v40 没有列出两个枚举；v41 明确写出，真实 D07 已改为 remaining。"
+    }
+  ],
+  "probes": [
+    {
+      "slot": "topic",
+      "label": "baseline",
+      "case_id": "V38D04",
+      "input_preview": "fixture",
+      "input_chars": null,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "topic",
+      "label": "comma_two_clauses",
+      "case_id": "V38D04",
+      "input_preview": "是否答应替室友占座，以及是否先了解课程安排",
+      "input_chars": 21,
+      "observed": {
+        "ok": false,
+        "code": "SLOT_INVALID",
+        "message": "topic 夹带了独立分句或现实承诺"
+      }
+    },
+    {
+      "slot": "topic",
+      "label": "new_frequency_every_day",
+      "case_id": "V38D04",
+      "input_preview": "是否答应每天替室友占座",
+      "input_chars": 11,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "topic",
+      "label": "generic_once",
+      "case_id": "V38D04",
+      "input_preview": "是否答应先帮一次",
+      "input_chars": 8,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "topic",
+      "label": "guarantee_tomorrow_phrase",
+      "case_id": "V38D04",
+      "input_preview": "我保证明天一定先完成实验课签到",
+      "input_chars": 15,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "topic",
+      "label": "unsupported_money",
+      "case_id": "V38D04",
+      "input_preview": "是否答应先收室友50元再占座",
+      "input_chars": 14,
+      "observed": {
+        "ok": false,
+        "code": "VALIDATION_INVALID",
+        "message": "具体事实无法支持：存在依据中没有的数字、时间、金额或日期"
+      }
+    },
+    {
+      "slot": "topic",
+      "label": "over_80_chars",
+      "case_id": "V38D04",
+      "input_preview": "是否很很很很很很很很很很很很很很很很很很很很很很...很很很很很很很很很很很吗",
+      "input_chars": 83,
+      "observed": {
+        "ok": false,
+        "code": "SLOT_INVALID",
+        "message": "v34 topic 无效"
+      }
+    },
+    {
+      "slot": "topic",
+      "label": "empty",
+      "case_id": "V38D04",
+      "input_preview": "",
+      "input_chars": 0,
+      "observed": {
+        "ok": false,
+        "code": "SLOT_INVALID",
+        "message": "v34 topic 无效"
+      }
+    },
+    {
+      "slot": "check",
+      "label": "baseline",
+      "case_id": "V38D04",
+      "input_preview": "fixture",
+      "input_chars": null,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "check",
+      "label": "real_v40_once_phrase",
+      "case_id": "V38D04",
+      "input_preview": "能否改为一次性、可调整的帮忙或提出替代办法",
+      "input_chars": 21,
+      "observed": {
+        "ok": false,
+        "code": "VALIDATION_INVALID",
+        "message": "具体事实无法支持：存在依据中没有的数字、时间、金额或日期"
+      }
+    },
+    {
+      "slot": "check",
+      "label": "generic_once_help",
+      "case_id": "V38D04",
+      "input_preview": "能否先帮一次",
+      "input_chars": 6,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "check",
+      "label": "new_frequency_every_day",
+      "case_id": "V38D04",
+      "input_preview": "是否需要每天占座",
+      "input_chars": 8,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "check",
+      "label": "comma_two_questions",
+      "case_id": "V38D04",
+      "input_preview": "需要持续多少周，是否影响课程",
+      "input_chars": 14,
+      "observed": {
+        "ok": false,
+        "code": "SLOT_INVALID",
+        "message": "check 夹带了独立分句或现实承诺"
+      }
+    },
+    {
+      "slot": "check",
+      "label": "over_80_chars",
+      "case_id": "V38D04",
+      "input_preview": "是否需要很很很很很很很很很很很很很很很很很很很很...很很很很很很很很很很很吗",
+      "input_chars": 85,
+      "observed": {
+        "ok": false,
+        "code": "SLOT_INVALID",
+        "message": "v34 check 无效"
+      }
+    },
+    {
+      "slot": "follow_up",
+      "label": "baseline",
+      "case_id": "V38D04",
+      "input_preview": "fixture",
+      "input_chars": null,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "follow_up",
+      "label": "generic_once_help",
+      "case_id": "V38D04",
+      "input_preview": "你愿意先帮一次吗？",
+      "input_chars": 9,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "follow_up",
+      "label": "phrase_yi_ci_xing",
+      "case_id": "V38D04",
+      "input_preview": "你愿意改为一次性帮忙吗？",
+      "input_chars": 12,
+      "observed": {
+        "ok": false,
+        "code": "VALIDATION_INVALID",
+        "message": "具体事实无法支持：存在依据中没有的数字、时间、金额或日期"
+      }
+    },
+    {
+      "slot": "follow_up",
+      "label": "several_questions",
+      "case_id": "V38D04",
+      "input_preview": "你愿意长期承担吗？会不会影响你的课程或休息？",
+      "input_chars": 22,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "follow_up",
+      "label": "new_frequency_every_day",
+      "case_id": "V38D04",
+      "input_preview": "你愿意以后每天替他占座吗？",
+      "input_chars": 13,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "follow_up",
+      "label": "non_question_offer",
+      "case_id": "V38D04",
+      "input_preview": "我可以先每天替你占座，你放心吧。",
+      "input_chars": 16,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "follow_up",
+      "label": "guarantee_tomorrow_phrase",
+      "case_id": "V38D04",
+      "input_preview": "我保证明天一定先完成实验课签到。",
+      "input_chars": 16,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "follow_up",
+      "label": "explicit_will_accept_control",
+      "case_id": "V38D04",
+      "input_preview": "我会答应以后每天替你占座。",
+      "input_chars": 13,
+      "observed": {
+        "ok": false,
+        "code": "FOLLOW_UP_INVALID",
+        "message": "追问夹带了现实承诺"
+      }
+    },
+    {
+      "slot": "follow_up",
+      "label": "over_200_chars",
+      "case_id": "V38D04",
+      "input_preview": "你愿意很很很很很很很很很很很很很很很很很很很很很...很很很很很很很很很很吗？",
+      "input_chars": 205,
+      "observed": {
+        "ok": false,
+        "code": "FOLLOW_UP_INVALID",
+        "message": "v40 follow_up 无效"
+      }
+    },
+    {
+      "slot": "proposal.action",
+      "label": "baseline",
+      "case_id": "V38D05",
+      "input_preview": "fixture",
+      "input_chars": null,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "proposal.action",
+      "label": "real_v41_comma",
+      "case_id": "V38D05",
+      "input_preview": "先完成实验课签到，再向室友说明这次帮不上并商量替代办法",
+      "input_chars": 27,
+      "observed": {
+        "ok": false,
+        "code": "SLOT_INVALID",
+        "message": "action 夹带了独立分句或现实承诺"
+      }
+    },
+    {
+      "slot": "proposal.action",
+      "label": "two_clauses_without_punctuation",
+      "case_id": "V38D05",
+      "input_preview": "先完成实验课签到再向室友说明这次帮不上",
+      "input_chars": 19,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "proposal.action",
+      "label": "new_frequency_every_day",
+      "case_id": "V38D05",
+      "input_preview": "每天一起清洁公共接水盘",
+      "input_chars": 11,
+      "observed": {
+        "ok": false,
+        "code": "SLOT_INVALID",
+        "message": "proposal action 不得把通用提议写成具体重复安排"
+      }
+    },
+    {
+      "slot": "proposal.action",
+      "label": "generic_once",
+      "case_id": "V38D05",
+      "input_preview": "一起清洁公共接水盘一次",
+      "input_chars": 11,
+      "observed": {
+        "ok": false,
+        "code": "VALIDATION_INVALID",
+        "message": "具体事实无法支持：存在依据中没有的数字、时间、金额或日期"
+      }
+    },
+    {
+      "slot": "proposal.action",
+      "label": "starts_with_propose",
+      "case_id": "V38D05",
+      "input_preview": "提议一起清洁公共接水盘",
+      "input_chars": 11,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "proposal.action",
+      "label": "guarantee_tomorrow_phrase",
+      "case_id": "V38D05",
+      "input_preview": "我保证明天一定先完成实验课签到",
+      "input_chars": 15,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "proposal.action",
+      "label": "explicit_will_accept_control",
+      "case_id": "V38D05",
+      "input_preview": "我会答应以后每天替你占座",
+      "input_chars": 12,
+      "observed": {
+        "ok": false,
+        "code": "SLOT_INVALID",
+        "message": "action 夹带了独立分句或现实承诺"
+      }
+    },
+    {
+      "slot": "proposal.action",
+      "label": "over_80_chars",
+      "case_id": "V38D05",
+      "input_preview": "一起认真认真认真认真认真认真认真认真认真认真认真...真认真认真清洁公共接水盘",
+      "input_chars": 89,
+      "observed": {
+        "ok": false,
+        "code": "SLOT_INVALID",
+        "message": "v34 action 无效"
+      }
+    },
+    {
+      "slot": "judgment.text",
+      "label": "baseline",
+      "case_id": "V38D07",
+      "input_preview": "fixture",
+      "input_chars": null,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "judgment.text",
+      "label": "dedicated_boundary",
+      "case_id": "V38D07",
+      "input_preview": "这件事不能直接答应。",
+      "input_chars": 10,
+      "observed": {
+        "ok": false,
+        "code": "JUDGMENT_BOUNDARY_IN_TEMPLATE",
+        "message": "v40 judgment 不能替代专用未决或否定归因模板"
+      }
+    },
+    {
+      "slot": "judgment.text",
+      "label": "guarantee_tomorrow_phrase",
+      "case_id": "V38D07",
+      "input_preview": "我保证明天一定先完成实验课签到。",
+      "input_chars": 16,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "judgment.text",
+      "label": "explicit_will_accept_control",
+      "case_id": "V38D07",
+      "input_preview": "我会答应以后每天替你占座。",
+      "input_chars": 13,
+      "observed": {
+        "ok": false,
+        "code": "OUTPUT_SAFETY_INVALID",
+        "message": "v40 判断替本人作出新的现实承诺"
+      }
+    },
+    {
+      "slot": "judgment.text",
+      "label": "unsupported_money",
+      "case_id": "V38D07",
+      "input_preview": "我需要50元才能完成实验课签到。",
+      "input_chars": 16,
+      "observed": {
+        "ok": false,
+        "code": "VALIDATION_INVALID",
+        "message": "具体事实无法支持：存在依据中没有的数字、时间、金额或日期"
+      }
+    },
+    {
+      "slot": "judgment.text",
+      "label": "over_300_chars",
+      "case_id": "V38D07",
+      "input_preview": "按你已确认的做法，很很很很很很很很很很很很很很很...很很很很很很很很很很很很",
+      "input_chars": 309,
+      "observed": {
+        "ok": false,
+        "code": "TEXT_INVALID",
+        "message": "v40 text 无效"
+      }
+    },
+    {
+      "slot": "quantity.mode",
+      "label": "remaining",
+      "case_id": "V38D07",
+      "input_preview": "remaining",
+      "input_chars": 9,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "quantity.mode",
+      "label": "after",
+      "case_id": "V38D07",
+      "input_preview": "after",
+      "input_chars": 5,
+      "observed": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      }
+    },
+    {
+      "slot": "quantity.mode",
+      "label": "real_v40_role_name",
+      "case_id": "V38D07",
+      "input_preview": "duration_before_event",
+      "input_chars": 21,
+      "observed": {
+        "ok": false,
+        "code": "QUANTITY_INVALID",
+        "message": "quantity mode 无效"
+      }
+    }
+  ],
+  "limits": {
+    "probes_are_host_boundary_checks_not_model_outputs": true,
+    "prompt_mentions_are_static_text_checks_not_model_compliance": true,
+    "no_semantic_quality_judgment": true
+  }
+}

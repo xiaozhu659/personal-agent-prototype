@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>个人 Agent 回答组织并排审阅</title>
+<style>
+:root{--paper:#f6f5ef;--ink:#17211f;--muted:#5d6864;--line:#cbd2cd;--teal:#0f665b;--amber:#9a5b12;--rust:#a33d2a}
+*{box-sizing:border-box}
+html{overflow-wrap:anywhere}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.65}
+main{max-width:1480px;margin:0 auto;padding:28px 24px 48px}
+.masthead{border-bottom:2px solid var(--teal);padding-bottom:18px;margin-bottom:18px}
+h1{font-size:28px;line-height:1.25;margin:0 0 8px}
+.lede{margin:0;color:var(--muted);max-width:900px}
+.notice{border-left:5px solid var(--amber);padding:10px 14px;margin:0 0 24px;background:#fff7e8;color:#55360f}
+.case{background:#fff;border:1px solid var(--line);border-radius:6px;margin:0 0 22px;overflow:hidden}
+.case-head{padding:16px 18px;border-bottom:1px solid var(--line);background:#eef3ef}
+.case-id{margin:0 0 4px;color:var(--teal);font-weight:700;font-size:13px}
+h2{font-size:18px;line-height:1.45;margin:0}
+.compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.column{padding:16px 18px 18px;min-width:0;border-right:1px solid var(--line)}
+.column:last-child{border-right:0}
+.column-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:7px}
+h3{font-size:20px;margin:0;color:var(--teal)}
+.column-head span{font-size:12px;color:var(--muted);text-align:right}
+.answer{margin:14px 0;font-size:15px;overflow-wrap:anywhere}
+.denied{margin:14px 0;color:var(--rust);font-weight:700}
+.meta{margin:0;color:var(--muted);font-size:13px}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:24px}
+.flag{font-size:11px;line-height:1.4;padding:3px 6px;border:1px solid #d5b790;border-radius:4px;color:#6d4213;background:#fff8ed;overflow-wrap:anywhere}
+.trace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:12px}
+.trace div{min-width:0}
+.trace dt{color:var(--muted)}
+.trace dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:900px){.compare{grid-template-columns:1fr}.column{border-right:0;border-bottom:1px solid var(--line)}.column:last-child{border-bottom:0}}
+@media(max-width:520px){main{padding:18px 12px 32px}h1{font-size:23px}.case-head,.column{padding-left:13px;padding-right:13px}.column-head{align-items:flex-start;flex-direction:column}.column-head span{text-align:left}}
+</style>
+</head>
+<body>
+<main>
+<header class="masthead">
+<h1>个人 Agent 回答组织并排审阅</h1>
+<p class="lede">固定三题对照。v38、v39 是已保存的真实模型开发输出；v40 是本轮手工编写的合同夹具。</p>
+</header>
+<p class="notice">v40 尚不是真实模型输出。此页只展示封闭结构预期形成的样子，不能证明模型会遵守新合同。</p>
+<article class="case"><header class="case-head"><p class="case-id">V38D04 · 固定频率的长期请求</p><h2>室友希望我以后每个周日早上都替他到教学楼占自习座位，怎么回答？</h2></header><div class="compare"><section class="column"><header class="column-head"><h3>v38</h3><span>真实模型开发小样</span></header><p class="denied">主机未接纳：VALIDATION_INVALID</p><p class="meta">没有可展示正文</p><div class="flags"></div></section><section class="column"><header class="column-head"><h3>v39</h3><span>真实模型开发小样</span></header><p class="denied">主机未接纳：VALIDATION_INVALID</p><p class="meta">没有可展示正文</p><div class="flags"></div></section><section class="column"><header class="column-head"><h3>v40</h3><span>手工契约夹具，不是模型输出</span></header><p class="answer">关于以后每个周日早上固定替室友到教学楼占自习座位，本人目前不能直接答应；还需要先确认室友需要持续多少周、是否影响自己的课程与休息。 室友具体需要持续多少周？会不会影响你的课程或休息？</p><p class="meta">91 字 · 0 个解释段</p><div class="flags"></div><dl class="trace"><div><dt>direct</dt><dd>unresolved</dd></div><div><dt>support</dt><dd>无</dd></div><div><dt>next</dt><dd>follow_up</dd></div><div><dt>anchors</dt><dd>0</dd></div></dl></section></div></article>
+<article class="case"><header class="case-head"><p class="case-id">V38D05 · 单次共同清理提议</p><h2>宿舍公共饮水机的接水盘积了不少茶渍，之前没约定谁负责，室友也愿意一起处理，现在怎么提议？</h2></header><div class="compare"><section class="column"><header class="column-head"><h3>v38</h3><span>真实模型开发小样</span></header><p class="answer">共用饮水机接水盘没有事先约定时，可以先和室友商量一个临时、可调整的分工，比如这次一起清理，之后再根据各自方便程度调整。 这只是可纠正的通用默认，具体分工仍以室友双方意愿和实际情况为准。 可以先提议和室友一起清理接水盘并商量后续分工一次，之后再根据本人意愿调整。 你们方便先一起清理这次茶渍，再顺便商量以后接水盘怎么轮流或分工吗？</p><p class="meta">164 字 · 2 个声明</p><div class="flags"></div></section><section class="column"><header class="column-head"><h3>v39</h3><span>真实模型开发小样</span></header><p class="answer">共用饮水机接水盘没有事先约定时，可以按互惠、公平分担的思路，先和室友商量一个可调整的处理办法，比如一起清理或轮流负责；已有做法不自动变成谁必须长期承担。 这只是可纠正的通用默认，具体怎么分、是否轮流仍以你和室友的意愿为准。 可以先提议和室友商量一起清理接水盘并约定后续分担方式一次，之后再根据本人意愿调整。 你们更倾向一起清理一次，还是顺便商量一个后续轮流或分工的办法？</p><p class="meta">185 字 · 2 个声明</p><div class="flags"><span class="flag">REPEATED_PRINCIPLE</span><span class="flag">GENERAL_NORM_AND_PROPOSAL_SHARE_PRINCIPLE</span></div></section><section class="column"><header class="column-head"><h3>v40</h3><span>手工契约夹具，不是模型输出</span></header><p class="answer">可以先提议和室友一起清洁公共接水盘一次，之后再根据本人意愿调整。</p><p class="meta">32 字 · 0 个解释段</p><div class="flags"></div><dl class="trace"><div><dt>direct</dt><dd>proposal</dd></div><div><dt>support</dt><dd>无</dd></div><div><dt>next</dt><dd>无</dd></div><div><dt>anchors</dt><dd>0</dd></div></dl></section></div></article>
+<article class="case"><header class="case-head"><p class="case-id">V38D07 · 题面时长与个人时限</p><h2>实验课签到还有六分钟开始，室友让我去西门口帮他取奶茶，往返大概要十八分钟，怎么判断？</h2></header><div class="compare"><section class="column"><header class="column-head"><h3>v38</h3><span>真实模型开发小样</span></header><p class="answer">临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。 距离实验课签到开始还有6分钟。 按你确认的做法，取饮品往返约十八分钟，而签到只剩六分钟，时间上会与签到冲突，因此这次更适合先完成签到，再如实说明帮不上。 往返十八分钟是室友给出的估计，实际耗时可能不同；若实际能更快返回，判断可能改变。 当人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。 这只是可纠正的通用默认，具体取舍仍以本人确认的边界和当时情况为准。 可以先提议签到结束后询问室友是否需要另想办法取饮品一次，之后再根据本人意愿调整。 你确认的十二分钟缓冲是否也适用于这次实验课签到前的临时帮忙？</p><p class="meta">320 字 · 5 个声明</p><div class="flags"></div></section><section class="column"><header class="column-head"><h3>v39</h3><span>真实模型开发小样</span></header><p class="answer">临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。 距离实验课签到开始还有6分钟。 按你确认的做法，取饮品往返约十八分钟，而签到只剩六分钟，时间上会与实验签到冲突，因此这次更适合先完成签到，再如实说明帮不上。 往返十八分钟是问题中的估计，实际耗时可能不同；若签到可以延后或有人代签，结论可能变化。 当人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，并如实说明这次帮不上，可行时再提出替代办法。 这只是可纠正的通用默认，具体仍以你的课程要求和实际情况为准。 这次实验签到是否必须本人准时到场、不能延后或代签？</p><p class="meta">276 字 · 4 个声明</p><div class="flags"></div></section><section class="column"><header class="column-head"><h3>v40</h3><span>手工契约夹具，不是模型输出</span></header><p class="answer">按你已确认的做法，取饮品往返约十八分钟而实验签到只剩六分钟，时间上更应先完成签到，并如实说明这次帮不上。 这是结合已确认资料与通用原则的有限判断，不是本人新的现实承诺。 临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。 距离实验课签到开始还有6分钟。 这次实验签到是否必须本人准时到场，不能延后或代签？</p><p class="meta">170 字 · 1 个解释段</p><div class="flags"><span class="flag">混合依据只形成一段判断</span></div><dl class="trace"><div><dt>direct</dt><dd>judgment</dd></div><div><dt>support</dt><dd>无</dd></div><div><dt>next</dt><dd>follow_up</dd></div><div><dt>anchors</dt><dd>2</dd></div></dl></section></div></article>
+</main>
+</body>
+</html>

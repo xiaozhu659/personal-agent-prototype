@@ -1,0 +1,262 @@
+{
+  "schema": "relationship-fitting-room-v67-offline-counterfactual-branch-v1",
+  "branch_id": "V67BR-474BEB351A77",
+  "created_at": "2026-12-21T10:14:02Z",
+  "simulation_only": true,
+  "human_confirmed": false,
+  "parent": {
+    "case_id": "V65LIVE-COND",
+    "artifact_sha256": "797e3cdd8cdead382429315893b373129768c781c51702646fceb2e2a7fe93b4",
+    "checkpoint": {
+      "checkpoint_id": "before:life-entry-0002",
+      "label": "第1天 19:00，林乔提议之前",
+      "public_entry_count": 1,
+      "private_actor_count": 2,
+      "copied_arrangements": 0,
+      "state_capsule_sha256": "11634d795e938127e201f48493e25a51b9b085db1b0e840826ca1bcf64bdfb2d",
+      "state_capsule_persisted_in_plaintext": false
+    },
+    "parent_remains_immutable": true
+  },
+  "change": {
+    "scope": "public_simulation_condition",
+    "actor": "offline_example_file",
+    "user_supplied": false,
+    "before": "共享提醒板只记录双方已经同意公开的事项，不把任何人的私人安排写上去。",
+    "after": "共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。",
+    "other_inputs_changed": false,
+    "private_state_identical": true
+  },
+  "lineage": {
+    "parent_case_id": "V65LIVE-COND",
+    "parent_artifact_sha256": "797e3cdd8cdead382429315893b373129768c781c51702646fceb2e2a7fe93b4",
+    "checkpoint_id": "before:life-entry-0002",
+    "child_branch_id": "V67BR-474BEB351A77",
+    "relation": "counterfactual_child"
+  },
+  "execution": {
+    "kind": "v65_injected_transport_fixture_branch",
+    "label": "离线假运输复跑，不是真实模型输出",
+    "real_model_output": false,
+    "real_model_calls": 0,
+    "fixture_requests_reported": 8,
+    "accepted_decisions": 2,
+    "accepted_expressions": 2,
+    "automatic_retry": false,
+    "manual_review_required": true,
+    "model_id_for_fixture_protocol": "deepseek-flash"
+  },
+  "timeline": [
+    {
+      "sequence": 1,
+      "entry_id": "life-entry-0001",
+      "time_label": "第1天 19:00",
+      "day": 1,
+      "minute": 1140,
+      "channel": "host_record",
+      "source_kind": "simulation_event",
+      "event_id": "V65C01",
+      "decision_id": null,
+      "speaker_id": null,
+      "speaker_name": null,
+      "title": "共享提醒板只写双方同意公开的事项",
+      "text": "共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。",
+      "labels": [
+        "模拟生活事件"
+      ]
+    },
+    {
+      "sequence": 2,
+      "entry_id": "life-entry-0002",
+      "time_label": "第1天 19:00",
+      "day": 1,
+      "minute": 1140,
+      "channel": "dialogue",
+      "source_kind": "public_decision",
+      "event_id": "V65C01",
+      "decision_id": "V65C01:D-0001",
+      "speaker_id": "synthetic-linqiao",
+      "speaker_name": "林乔",
+      "title": null,
+      "text": "我想提议，在20:00到20:30试行一下：在共享提醒板上记一条备忘。另外说明一下：共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。",
+      "labels": [
+        {
+          "code": "simulation_proposal",
+          "text": "提出模拟内试行方案"
+        },
+        {
+          "code": "simulation_only",
+          "text": "仅本次模拟试行，不是现实承诺"
+        },
+        {
+          "code": "public_conditions_apply",
+          "text": "条款另有公开条件，详见负责人详情"
+        }
+      ]
+    },
+    {
+      "sequence": 3,
+      "entry_id": "life-entry-0003",
+      "time_label": "第1天 19:00",
+      "day": 1,
+      "minute": 1140,
+      "channel": "dialogue",
+      "source_kind": "public_decision",
+      "event_id": "V65C01",
+      "decision_id": "V65C01:D-0002",
+      "speaker_id": "synthetic-wenzhou",
+      "speaker_name": "闻舟",
+      "title": null,
+      "text": "好，我接受刚才关于共享提醒板的这个试行方案。",
+      "labels": [
+        {
+          "code": "simulation_acceptance",
+          "text": "接受模拟内试行"
+        }
+      ]
+    },
+    {
+      "sequence": 4,
+      "entry_id": "life-entry-0004",
+      "time_label": "第1天 19:00",
+      "day": 1,
+      "minute": 1140,
+      "channel": "host_record",
+      "source_kind": "arrangement_created",
+      "event_id": "V65C01",
+      "decision_id": null,
+      "speaker_id": null,
+      "speaker_name": null,
+      "title": "形成待执行的模拟内安排",
+      "text": "逐字采用公开接受的条款，安排20:00至20:30试行共享提醒板。该安排只对本次模拟生效，真实世界规则仍待本人确认。",
+      "labels": [
+        "仅本次模拟",
+        "真实规则待本人确认"
+      ]
+    },
+    {
+      "sequence": 5,
+      "entry_id": "life-entry-0005",
+      "time_label": "第1天 20:00",
+      "day": 1,
+      "minute": 1200,
+      "channel": "host_record",
+      "source_kind": "arrangement_started",
+      "event_id": "V65C01",
+      "decision_id": null,
+      "speaker_id": null,
+      "speaker_name": null,
+      "title": "模拟内安排开始执行",
+      "text": "按双方已公开接受的模拟条款，在20:00至20:30执行simulation_reminder_board；仅写入本次模拟，不产生现实动作。",
+      "labels": [
+        "仅本次模拟",
+        "不是现实承诺"
+      ]
+    },
+    {
+      "sequence": 6,
+      "entry_id": "life-entry-0006",
+      "time_label": "第1天 20:30",
+      "day": 1,
+      "minute": 1230,
+      "channel": "host_record",
+      "source_kind": "arrangement_observed",
+      "event_id": "V65C01",
+      "decision_id": null,
+      "speaker_id": null,
+      "speaker_name": null,
+      "title": "模拟内安排产生可观察结果",
+      "text": "安排时段结束；模拟内已记录simulation_reminder_board的执行结果。该记录只证明模拟内安排被执行过，不表示现实世界发生。",
+      "labels": [
+        "模拟内结果",
+        "非现实执行"
+      ]
+    },
+    {
+      "sequence": 7,
+      "entry_id": "life-entry-0007",
+      "time_label": "第1天 23:59",
+      "day": 1,
+      "minute": 1439,
+      "channel": "host_record",
+      "source_kind": "simulation_period_complete",
+      "event_id": null,
+      "decision_id": null,
+      "speaker_id": null,
+      "speaker_name": null,
+      "title": "计划模拟期结束",
+      "text": "主机完成了原定1天的模拟期；运行后仅汇总模拟结果与待本人处理事项。",
+      "labels": [
+        "模拟期结束",
+        "未触发现实动作"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "decision_id": "V65C01:D-0001",
+      "actor_id": "synthetic-linqiao",
+      "speaker_name": "林乔",
+      "action": "propose",
+      "text": "我想提议，在20:00到20:30试行一下：在共享提醒板上记一条备忘。另外说明一下：共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。",
+      "conditions": [
+        "共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。"
+      ],
+      "effects": [
+        "simulation_reminder_board"
+      ],
+      "resource": "共享提醒板",
+      "start_minute": 1200,
+      "end_minute": 1230
+    },
+    {
+      "decision_id": "V65C01:D-0002",
+      "actor_id": "synthetic-wenzhou",
+      "speaker_name": "闻舟",
+      "action": "accept_trial",
+      "text": "好，我接受刚才关于共享提醒板的这个试行方案。",
+      "conditions": [],
+      "effects": [],
+      "resource": null,
+      "start_minute": null,
+      "end_minute": null
+    }
+  ],
+  "outcomes": {
+    "arrangements": [
+      {
+        "arrangement_id": "arr-V65C01-001",
+        "status": "observed_in_simulation",
+        "resource": "共享提醒板",
+        "start_minute": 1200,
+        "end_minute": 1230,
+        "effects": [
+          "simulation_reminder_board"
+        ],
+        "conditions": [
+          "共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。"
+        ],
+        "scope": "simulation_only",
+        "human_confirmed": false
+      }
+    ],
+    "open_items": [],
+    "pending_human": []
+  },
+  "comparison": {
+    "condition_changed": true,
+    "first_bubble_changed": true,
+    "accepted_terms_changed": true,
+    "same_actor_order": true,
+    "outcome_was_not_prescribed": true
+  },
+  "counts": {
+    "timeline_entries": 7,
+    "dialogue_bubbles": 2,
+    "host_records": 5,
+    "arrangements": 1,
+    "open_items": 0,
+    "pending_human": 0
+  },
+  "artifact_sha256": "b585ff2d22593e8415dd63166ff2e7262c0301ce4fe1a21a708b296b74b019b7"
+}

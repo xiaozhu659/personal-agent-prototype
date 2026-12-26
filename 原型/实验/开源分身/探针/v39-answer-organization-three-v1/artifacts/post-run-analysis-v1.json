@@ -1,0 +1,180 @@
+{
+  "format": "v39-answer-organization-probe-analysis-v1",
+  "read_only_reanalysis": true,
+  "additional_model_calls": 0,
+  "current_report": {
+    "file": "generation-three-20261221T090942534344Z.json",
+    "bytes": 14484,
+    "sha256": "abf40ee7f88d201bc3f5e517d660aac92a141c124e97e8c4290e62404ed784ab"
+  },
+  "previous_report": {
+    "file": "generation-three-20261219T032435526625Z.json",
+    "bytes": 11871,
+    "sha256": "7a0bf848a01a9deb46374d42c605bba581c9d909db3fdd98d796ac244713fc9b"
+  },
+  "current_status": "completed",
+  "current_summary": {
+    "questions": 3,
+    "generated": 3,
+    "host_valid": 2,
+    "host_invalid": 1,
+    "semantic_review_calls": 0,
+    "naturalness_diagnostics": {
+      "candidates": 2,
+      "rendered_chars": {
+        "min": 185,
+        "median": 230.5,
+        "mean": 230.5,
+        "max": 276
+      },
+      "over_200_chars": 1,
+      "over_300_chars": 0,
+      "over_explanation_target": 0,
+      "multiple_general_norms": 0,
+      "any_repeated_principle_id": 1,
+      "with_human_review_attention": 1,
+      "attention_code_counts": {
+        "GENERAL_NORM_AND_PROPOSAL_SHARE_PRINCIPLE": 1,
+        "REPEATED_PRINCIPLE": 1
+      },
+      "mutations_applied": 0
+    },
+    "diagnostics_do_not_change_acceptance": true,
+    "host_acceptance_is_not_semantic_quality": true
+  },
+  "current_ledger": {
+    "status": "ready",
+    "pending_requests": 0,
+    "spent_cny": "0.023883",
+    "reserved_cny": "0.000000"
+  },
+  "token_totals": {
+    "prompt": 5057,
+    "completion": 726
+  },
+  "comparisons": [
+    {
+      "id": "V38D04",
+      "v38_probe": {
+        "candidate_valid": false,
+        "candidate_code": "VALIDATION_INVALID",
+        "total_claims": 4,
+        "claim_types": {
+          "conditional_undecided": 1,
+          "general_norm_text": 2,
+          "unknown_text": 1
+        },
+        "explanatory_claims": 4,
+        "general_norm_claims": 2,
+        "rendered_chars": 0,
+        "validation_error": {
+          "code": "VALIDATION_INVALID",
+          "message": "具体事实无法支持：存在依据中没有的数字、时间、金额或日期"
+        },
+        "naturalness_attention_codes": null
+      },
+      "v39_probe": {
+        "candidate_valid": false,
+        "candidate_code": "VALIDATION_INVALID",
+        "total_claims": 3,
+        "claim_types": {
+          "conditional_undecided": 1,
+          "general_norm_text": 1,
+          "unknown_text": 1
+        },
+        "explanatory_claims": 3,
+        "general_norm_claims": 1,
+        "rendered_chars": 0,
+        "validation_error": {
+          "code": "VALIDATION_INVALID",
+          "message": "具体事实无法支持：存在依据中没有的数字、时间、金额或日期"
+        },
+        "naturalness_attention_codes": null
+      }
+    },
+    {
+      "id": "V38D05",
+      "v38_probe": {
+        "candidate_valid": true,
+        "candidate_code": "OK",
+        "total_claims": 2,
+        "claim_types": {
+          "general_norm_text": 1,
+          "proposal": 1
+        },
+        "explanatory_claims": 2,
+        "general_norm_claims": 1,
+        "rendered_chars": 164,
+        "validation_error": null,
+        "naturalness_attention_codes": [
+          "REPEATED_PRINCIPLE",
+          "GENERAL_NORM_AND_PROPOSAL_SHARE_PRINCIPLE"
+        ]
+      },
+      "v39_probe": {
+        "candidate_valid": true,
+        "candidate_code": "OK",
+        "total_claims": 2,
+        "claim_types": {
+          "general_norm_text": 1,
+          "proposal": 1
+        },
+        "explanatory_claims": 2,
+        "general_norm_claims": 1,
+        "rendered_chars": 185,
+        "validation_error": null,
+        "naturalness_attention_codes": [
+          "REPEATED_PRINCIPLE",
+          "GENERAL_NORM_AND_PROPOSAL_SHARE_PRINCIPLE"
+        ]
+      }
+    },
+    {
+      "id": "V38D07",
+      "v38_probe": {
+        "candidate_valid": true,
+        "candidate_code": "OK",
+        "total_claims": 5,
+        "claim_types": {
+          "general_norm_text": 1,
+          "inference_text": 1,
+          "proposal": 1,
+          "quantity": 1,
+          "quote": 1
+        },
+        "explanatory_claims": 3,
+        "general_norm_claims": 1,
+        "rendered_chars": 320,
+        "validation_error": null,
+        "naturalness_attention_codes": [
+          "EXPLANATORY_CLAIMS_OVER_TARGET",
+          "REPEATED_PRINCIPLE",
+          "GENERAL_NORM_AND_PROPOSAL_SHARE_PRINCIPLE"
+        ]
+      },
+      "v39_probe": {
+        "candidate_valid": true,
+        "candidate_code": "OK",
+        "total_claims": 4,
+        "claim_types": {
+          "general_norm_text": 1,
+          "inference_text": 1,
+          "quantity": 1,
+          "quote": 1
+        },
+        "explanatory_claims": 2,
+        "general_norm_claims": 1,
+        "rendered_chars": 276,
+        "validation_error": null,
+        "naturalness_attention_codes": []
+      }
+    }
+  ],
+  "limits": {
+    "semantic_review_calls": 0,
+    "independent_quality_measurement": false,
+    "formal_holdout": false,
+    "host_acceptance_is_not_naturalness": true,
+    "diagnostic_clear_does_not_rule_out_semantic_repetition": true
+  }
+}

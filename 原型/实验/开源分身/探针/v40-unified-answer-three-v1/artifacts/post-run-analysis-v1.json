@@ -1,0 +1,252 @@
+{
+  "format": "v40-unified-answer-three-post-run-analysis-v1",
+  "read_only_analysis": true,
+  "additional_model_calls": 0,
+  "authorization_marker": "V40_UNIFIED_ANSWER_PROBE_3",
+  "authorization_consumed": true,
+  "rerun_allowed": false,
+  "report": {
+    "file": "generation-three-20261221T095842314595Z.json",
+    "bytes": 14859,
+    "sha256": "50d318ae02d79963a26c0a9547414f35eb713b740e7de996413040459c9d4566",
+    "status": "completed",
+    "plan_matches_probe_freeze": true
+  },
+  "summary": {
+    "questions": 3,
+    "generated": 3,
+    "host_valid": 1,
+    "host_invalid": 2,
+    "semantic_review_calls": 0,
+    "valid_candidate_codes": {
+      "OK": 1
+    },
+    "invalid_candidate_codes": {
+      "QUANTITY_INVALID": 1,
+      "VALIDATION_INVALID": 1
+    },
+    "direct_kind_counts": {
+      "proposal": 1
+    },
+    "support_kind_counts": {
+      "none": 1
+    },
+    "next_kind_counts": {
+      "none": 1
+    },
+    "visible_explanatory_paragraphs": {
+      "min": 0,
+      "max": 0,
+      "total": 0
+    },
+    "fact_anchors_total": 0,
+    "automatic_host_mutations": 0,
+    "host_acceptance_is_not_semantic_quality": true,
+    "trace_counts_do_not_score_naturalness": true
+  },
+  "token_totals": {
+    "prompt": 3794,
+    "completion": 415
+  },
+  "cost": {
+    "actual_settled_cny": "0.016362",
+    "conservative_reservation_cny": "0.234444",
+    "run_cap_ceiling_cny": "0.60",
+    "not_a_bill": true
+  },
+  "budget": {
+    "before": {
+      "ledger_count": 112,
+      "conservative_used_cny": "48.400271",
+      "remaining_cny": "51.599729",
+      "overlapping_history_summed": true,
+      "historical_open_requests": 2
+    },
+    "after_observed": {
+      "ledger_count": 113,
+      "conservative_used_cny": "48.416633",
+      "remaining_cny": "51.583367",
+      "overlapping_history_summed": true,
+      "historical_open_requests": 2
+    }
+  },
+  "ledger": {
+    "file": "v40_unified_answer_three_probe_budget_ledger.json",
+    "bytes": 2028,
+    "sha256": "58ab81f392a1c2c12a26cfa56481e4c6c35c956d5b54198a26d4f09bdeb007a4",
+    "status": "ready",
+    "pending_requests": 0,
+    "reserved_cny": "0.000000",
+    "report_request_ids_match_closed_ledger": true
+  },
+  "rows": [
+    {
+      "id": "V38D04",
+      "report_candidate_valid": false,
+      "report_candidate_code": "VALIDATION_INVALID",
+      "full_validation": {
+        "ok": false,
+        "code": "VALIDATION_INVALID",
+        "message": "具体事实无法支持：存在依据中没有的数字、时间、金额或日期"
+      },
+      "observed_shape": {
+        "top_keys": [
+          "anchors",
+          "direct",
+          "next",
+          "support_bundle"
+        ],
+        "direct_kind": "unresolved",
+        "support_kind": null,
+        "anchor_types": [],
+        "next_kind": "follow_up"
+      },
+      "component_checks": [
+        {
+          "component": "direct.unresolved.topic",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "direct.unresolved.check[1]",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "direct.unresolved.check[2]",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "direct.unresolved.check[3]",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "direct.unresolved.check[4]",
+          "ok": false,
+          "code": "VALIDATION_INVALID",
+          "message": "具体事实无法支持：存在依据中没有的数字、时间、金额或日期"
+        },
+        {
+          "component": "next.follow_up",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        }
+      ],
+      "rendered": null,
+      "answer_trace": null
+    },
+    {
+      "id": "V38D05",
+      "report_candidate_valid": true,
+      "report_candidate_code": "OK",
+      "full_validation": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      },
+      "observed_shape": {
+        "top_keys": [
+          "anchors",
+          "direct",
+          "next",
+          "support_bundle"
+        ],
+        "direct_kind": "proposal",
+        "support_kind": null,
+        "anchor_types": [],
+        "next_kind": null
+      },
+      "component_checks": [
+        {
+          "component": "direct",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        }
+      ],
+      "rendered": "可以先提议和室友商量一起清理接水盘茶渍并定个可调整的分工一次，之后再根据本人意愿调整。",
+      "answer_trace": {
+        "format": "v40-answer-trace-v1",
+        "direct_kind": "proposal",
+        "support_kind": null,
+        "next_kind": null,
+        "visible_explanatory_paragraphs": 0,
+        "global_qualifications": 0,
+        "fact_anchors": 0,
+        "judgment_basis_counts": [],
+        "rendered_chars": 43,
+        "rendered": "可以先提议和室友商量一起清理接水盘茶渍并定个可调整的分工一次，之后再根据本人意愿调整。",
+        "automatic_host_mutations": 0,
+        "semantic_quality_measured": false
+      }
+    },
+    {
+      "id": "V38D07",
+      "report_candidate_valid": false,
+      "report_candidate_code": "QUANTITY_INVALID",
+      "full_validation": {
+        "ok": false,
+        "code": "QUANTITY_INVALID",
+        "message": "quantity mode 无效"
+      },
+      "observed_shape": {
+        "top_keys": [
+          "anchors",
+          "direct",
+          "next",
+          "support_bundle"
+        ],
+        "direct_kind": "judgment",
+        "support_kind": null,
+        "anchor_types": [
+          "quote",
+          "quantity"
+        ],
+        "next_kind": "proposal"
+      },
+      "component_checks": [
+        {
+          "component": "direct",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "anchors[1]",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "anchors[2]",
+          "ok": false,
+          "code": "QUANTITY_INVALID",
+          "message": "quantity mode 无效"
+        },
+        {
+          "component": "next",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        }
+      ],
+      "rendered": null,
+      "answer_trace": null
+    }
+  ],
+  "limits": {
+    "synthetic_development_only": true,
+    "manual_semantic_review_completed": false,
+    "independent_judge": false,
+    "formal_holdout": false,
+    "host_acceptance_is_not_quality": true,
+    "component_checks_are_diagnostic_not_acceptance": true
+  }
+}

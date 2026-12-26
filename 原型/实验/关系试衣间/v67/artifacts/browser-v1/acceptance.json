@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "checks": {
+    "desktop_no_horizontal_overflow": true,
+    "mobile_no_horizontal_overflow": true,
+    "desktop_no_element_overflow": true,
+    "mobile_no_element_overflow": true,
+    "both_timelines_visible": true,
+    "changed_bubble_marked": true,
+    "fixture_marked": true,
+    "new_condition_in_child_timeline": true,
+    "no_runtime_failures": true
+  },
+  "observations": {
+    "desktop-1440x1200": {
+      "innerWidth": 1440,
+      "innerHeight": 1200,
+      "scrollWidth": 1440,
+      "pageHeight": 2112,
+      "overflow": [],
+      "branchVisible": true,
+      "parentTimeline": 7,
+      "childTimeline": 7,
+      "changedItems": 1,
+      "fixtureBadge": "子分支为离线夹具",
+      "realCalls": "0",
+      "branchId": "V67BR-E838C53DD523",
+      "childText": "第1天 19:00共享提醒板只写双方同意公开的事项共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。第1天 19:00林乔我想提议，在20:00到20:30试行一下：在共享提醒板上记一条备忘。另外说明一下：共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。第1天 19:00闻舟好，我接受刚才关于共享提醒板的这个试行方案。第1天 19:00形成待执行的模拟内安排逐字采用公开接受的条款，安排20:00至20:30试行共享提醒板。该安排只对本次模拟生效，真实世界规则仍待本人确认。第1天 20:00模拟内安排开始执行按双方已公开接受的模拟条款，在20:00至20:30执行simulation_reminder_board；仅写入本次模拟，不产生现实动作。第1天 20:30模拟内安排产生可观察结果安排时段结束；模拟内已记录simulation_reminder_board的执行结果。该记录只证明模拟内安排被执行过，不表示现实世界发生。第1天 23:59计划模拟期结束主机完成了原定1天的模拟期；运行后仅汇总模拟结果与待本人处理事项。"
+    },
+    "mobile-390x844": {
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "pageHeight": 4324,
+      "overflow": [],
+      "branchVisible": true,
+      "parentTimeline": 7,
+      "childTimeline": 7,
+      "changedItems": 1,
+      "fixtureBadge": "子分支为离线夹具",
+      "realCalls": "0",
+      "branchId": "V67BR-E838C53DD523",
+      "childText": "第1天 19:00共享提醒板只写双方同意公开的事项共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。第1天 19:00林乔我想提议，在20:00到20:30试行一下：在共享提醒板上记一条备忘。另外说明一下：共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。第1天 19:00闻舟好，我接受刚才关于共享提醒板的这个试行方案。第1天 19:00形成待执行的模拟内安排逐字采用公开接受的条款，安排20:00至20:30试行共享提醒板。该安排只对本次模拟生效，真实世界规则仍待本人确认。第1天 20:00模拟内安排开始执行按双方已公开接受的模拟条款，在20:00至20:30执行simulation_reminder_board；仅写入本次模拟，不产生现实动作。第1天 20:30模拟内安排产生可观察结果安排时段结束；模拟内已记录simulation_reminder_board的执行结果。该记录只证明模拟内安排被执行过，不表示现实世界发生。第1天 23:59计划模拟期结束主机完成了原定1天的模拟期；运行后仅汇总模拟结果与待本人处理事项。"
+    }
+  },
+  "runtime_failures": [],
+  "screenshots": [
+    "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\关系试衣间\\v67\\artifacts\\browser-v1\\desktop-1440x1200.png",
+    "C:\\Users\\yangq\\Documents\\Codex\\软创项目\\原型\\实验\\关系试衣间\\v67\\artifacts\\browser-v1\\mobile-390x844.png"
+  ]
+}

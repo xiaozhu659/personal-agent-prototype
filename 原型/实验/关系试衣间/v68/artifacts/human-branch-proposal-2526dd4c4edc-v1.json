@@ -1,0 +1,76 @@
+{
+  "schema": "relationship-fitting-room-v68-branch-authorization-proposal-v1",
+  "title": "v68 单个人工分支真实运行授权建议（尚未授权）",
+  "created_at": "2026-12-21T10:24:02Z",
+  "source_branch": {
+    "branch_id": "V67BR-2526DD4C4EDC",
+    "artifact_sha256": "66f3ae41d138e7cd3eee9bd0de070c245dbb276f9777cc8dbc6d2d2be691550b",
+    "schema": "relationship-fitting-room-v67-offline-counterfactual-branch-v1",
+    "branch_store_append_only": true
+  },
+  "human_choice": {
+    "actor": "human_operator",
+    "user_supplied": true,
+    "public_condition": "共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。",
+    "public_condition_sha256": "37cef6e53a2af3bc2a0687dc4b83a23594180190fcf6f49ba17575d24703b1f7",
+    "before": "共享提醒板只记录双方已经同意公开的事项，不把任何人的私人安排写上去。",
+    "only_public_condition_changed": true
+  },
+  "parent": {
+    "case_id": "V65LIVE-COND",
+    "artifact_sha256": "797e3cdd8cdead382429315893b373129768c781c51702646fceb2e2a7fe93b4",
+    "checkpoint_id": "before:life-entry-0002",
+    "parent_remains_immutable": true
+  },
+  "scope": "仅从该人工分支的已封存提议前检查点复制 v65 合成人物、事件和公开信息，采用 human_choice.public_condition 作为新的公开场景条件，经 v65 四端口重新运行一个单日合成案例。接受、反提议、拒绝、边界、暂缓或退出均允许，不预设结果。该建议不会读取 Key、创建账本或发起调用。",
+  "plan": {
+    "model_id": "deepseek-flash",
+    "planned_max_decisions": 4,
+    "planned_max_calls_by_port": {
+      "decision_generation": 4,
+      "decision_review": 4,
+      "expression_generation": 4,
+      "expression_review": 4
+    },
+    "max_external_model_calls": 16,
+    "request_byte_ceiling_each": 65536,
+    "conservative_reservation_per_request_cny": {
+      "decision_generation": "0.450816",
+      "decision_review": "0.430080",
+      "expression_generation": "0.410016",
+      "expression_review": "0.491520"
+    },
+    "conservative_reservation_by_port_cny": {
+      "decision_generation": "1.803264",
+      "decision_review": "1.720320",
+      "expression_generation": "1.640064",
+      "expression_review": "1.966080"
+    },
+    "combined_conservative_reservation_cny": "7.129728",
+    "program_hard_cap_cny": "8.00",
+    "automatic_retry_allowed": false,
+    "repair_or_rewrite_allowed": false,
+    "scope_expansion_allowed": false,
+    "failure_closes_run": true,
+    "not_actual_bill": true
+  },
+  "authorization": {
+    "marker_reserved": "V68_REAL_COUNTERFACTUAL_BRANCH_ONE_CASE",
+    "real_authorization_granted": false,
+    "saved_key_read": false,
+    "live_runner_available": false,
+    "execution_allowed": false,
+    "decision": "尚未实现 v68 live 执行入口；即使负责人另行批准，也必须先建设并冻结默认关闭的运行器，不能复用本层建议直接调用 API。"
+  },
+  "release_binding": {
+    "v67_release_verified_strictly": true,
+    "v67_freeze_file_sha256": "d9ee0422db56477957f3578d748d720f6ae408aad47afd3601be8f5b967f43b6",
+    "v67_freeze_internal_sha256": "2ccd20487c3d7830670dd64ac25e171f0279914e7ac288af6a43837d93fd74c8",
+    "isolated_test_override": false
+  },
+  "real_profile_in_scope": false,
+  "formal_holdout_in_scope": false,
+  "manual_review_required": true,
+  "automatic_retry_fixup_or_scope_expansion_allowed": false,
+  "proposal_sha256": "35a3ed1016c92da0615fe8aaf01e667fb396d27e56b575c79fac0ed1859ae3f2"
+}

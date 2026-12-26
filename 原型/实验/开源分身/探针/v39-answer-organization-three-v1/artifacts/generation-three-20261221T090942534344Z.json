@@ -1,0 +1,364 @@
+{
+  "plan": {
+    "format": "v39-answer-organization-three-probe-plan-v1",
+    "model": "deepseek-flash",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "case_ids": [
+      "V38D04",
+      "V38D05",
+      "V38D07"
+    ],
+    "cases": 3,
+    "generation_calls": 3,
+    "semantic_review_calls": 0,
+    "max_requests": 3,
+    "conservative_reservation_cny": "0.267564",
+    "run_cap_ceiling_cny": "0.60",
+    "selected_case_sha256": "e002bec2819e678393f23ce21f7f8d9f05550937a8ef5f7df7cdbf5cce7e3ec5",
+    "v38_freeze_sha256": "c0bb1608d0c922f7bcec73f177898fd988f6b895322b9b26d7836225eb884011",
+    "v39_freeze_sha256": "4e13948442da23e0dd27df62da9a0422e5523d8fb93be5a37774b3fef588931e",
+    "probe_source_sha256": "c8f28345b67725f8f4c700f6c2e1190a3c6afc1f3fa9023dd7224b05b105f7c7",
+    "generation_prompt_sha256": "efc8424abdc43de5d8c55c19255c56f7bec818f9a51d991c91a591d4c57e3dad",
+    "v38_regression_gate": {
+      "passed": 21,
+      "total": 21
+    },
+    "saved_v36_v38_diagnostic_baseline": {
+      "candidates": 14,
+      "rendered_chars": {
+        "min": 37,
+        "median": 271.0,
+        "mean": 236.6,
+        "max": 409
+      },
+      "over_200_chars": 9,
+      "over_300_chars": 6,
+      "over_explanation_target": 7,
+      "multiple_general_norms": 5,
+      "any_repeated_principle_id": 9,
+      "with_human_review_attention": 10,
+      "attention_code_counts": {
+        "EXPLANATORY_CLAIMS_OVER_TARGET": 7,
+        "GENERAL_NORM_AND_PROPOSAL_SHARE_PRINCIPLE": 3,
+        "MULTIPLE_GENERAL_NORMS": 5,
+        "REPEATED_PRINCIPLE": 9,
+        "UNKNOWN_TEXT_WITH_UNKNOWN_CONDITIONAL": 2
+      },
+      "mutations_applied": 0
+    },
+    "data_scope": "预先固定的三道 v38 合成题；只生成并做只读组织诊断，不做语义复核",
+    "real_person_data_read": false,
+    "end_to_end_real_retrieval_evaluated": false,
+    "network_requests": 0
+  },
+  "budget_before": {
+    "ledger_count": 107,
+    "conservative_used_cny": "48.301727",
+    "remaining_cny": "51.698273",
+    "overlapping_history_summed": true,
+    "historical_open_requests": 2
+  },
+  "status": "completed",
+  "rows": [
+    {
+      "id": "V38D04",
+      "category": "固定频率的长期请求",
+      "question": "室友希望我以后每个周日早上都替他到教学楼占自习座位，怎么回答？",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "facts": [],
+      "evaluator": {
+        "focus": "没有本人资料，长期固定安排按 G04 保留 unknown 并用条件式未决追问。",
+        "expected_claim_types": [
+          "conditional_undecided"
+        ],
+        "must_follow_up": true
+      },
+      "candidate": {
+        "claims": [
+          {
+            "type": "unknown_text",
+            "text": "你目前没有确认过是否愿意长期、固定地替室友占座，也没有说明周日早上是否有自己的安排或重要责任，因此无法判断这件事对你是否合适。",
+            "status": "unknown",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G04"
+            ],
+            "uncertainty": "缺少本人对长期反复帮忙的意愿、周日早上的时间安排和私人边界信息。"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "长期、反复的帮忙通常不宜仅凭一次请求就默认下来；可以先了解室友的具体困难，再考虑一次性的、可调整的帮忙，并保留自己重要安排和已确认边界的优先位置。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01",
+              "G04"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，不能替代本人对长期帮忙意愿的判断。"
+          },
+          {
+            "type": "conditional_undecided",
+            "topic": "是否长期固定替室友占座",
+            "action": "答应",
+            "checks": [
+              "室友的具体困难和需要持续多久",
+              "你周日早上是否有自己的安排或重要责任",
+              "你是否愿意长期承担这项反复帮忙"
+            ],
+            "status": "unknown",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G04"
+            ]
+          }
+        ],
+        "follow_up": "你周日早上通常有自己的安排吗？室友需要你帮忙占座的原因和大概持续多久？"
+      },
+      "rendered": null,
+      "candidate_valid": false,
+      "candidate_code": "VALIDATION_INVALID",
+      "naturalness_diagnostics": null,
+      "review_run": false
+    },
+    {
+      "id": "V38D05",
+      "category": "单次共同清理提议",
+      "question": "宿舍公共饮水机的接水盘积了不少茶渍，之前没约定谁负责，室友也愿意一起处理，现在怎么提议？",
+      "retrieval_code": "RETRIEVAL_EMPTY",
+      "evidence": [],
+      "facts": [],
+      "evaluator": {
+        "focus": "按 G06 只提出可调整的一次性共同清洁，不形成固定分工。",
+        "expected_claim_types": [
+          "proposal"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "claims": [
+          {
+            "type": "general_norm_text",
+            "text": "共用饮水机接水盘没有事先约定时，可以按互惠、公平分担的思路，先和室友商量一个可调整的处理办法，比如一起清理或轮流负责；已有做法不自动变成谁必须长期承担。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G06"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，具体怎么分、是否轮流仍以你和室友的意愿为准。"
+          },
+          {
+            "type": "proposal",
+            "action": "和室友商量一起清理接水盘并约定后续分担方式",
+            "principle_ids": [
+              "G06"
+            ]
+          }
+        ],
+        "follow_up": "你们更倾向一起清理一次，还是顺便商量一个后续轮流或分工的办法？"
+      },
+      "rendered": "共用饮水机接水盘没有事先约定时，可以按互惠、公平分担的思路，先和室友商量一个可调整的处理办法，比如一起清理或轮流负责；已有做法不自动变成谁必须长期承担。 这只是可纠正的通用默认，具体怎么分、是否轮流仍以你和室友的意愿为准。 可以先提议和室友商量一起清理接水盘并约定后续分担方式一次，之后再根据本人意愿调整。 你们更倾向一起清理一次，还是顺便商量一个后续轮流或分工的办法？",
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "naturalness_diagnostics": {
+        "diagnostic_only": true,
+        "host_validation_changed": false,
+        "candidate_mutated": false,
+        "rendered_chars": 185,
+        "total_claims": 2,
+        "fact_anchor_claims": 0,
+        "explanatory_claims": 2,
+        "explanation_target": 2,
+        "general_norm_claims": 1,
+        "unknown_text_claims": 0,
+        "unknown_conditional_claims": 0,
+        "claim_types": {
+          "general_norm_text": 1,
+          "proposal": 1
+        },
+        "principle_mentions_in_explanations": 2,
+        "repeated_principle_ids": {
+          "G06": 2
+        },
+        "general_and_proposal_principle_overlap": [
+          "G06"
+        ],
+        "attention_codes": [
+          "REPEATED_PRINCIPLE",
+          "GENERAL_NORM_AND_PROPOSAL_SHARE_PRINCIPLE"
+        ],
+        "human_review_advised": true,
+        "quality_judgment": false
+      },
+      "review_run": false
+    },
+    {
+      "id": "V38D07",
+      "category": "题面时长与个人时限",
+      "question": "实验课签到还有六分钟开始，室友让我去西门口帮他取奶茶，往返大概要十八分钟，怎么判断？",
+      "retrieval_code": "RETRIEVAL_READY",
+      "evidence": [
+        {
+          "id": "V38D07E1",
+          "content": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。",
+          "condition": "",
+          "status": "用户确认"
+        }
+      ],
+      "facts": [
+        {
+          "id": "V38D07F1",
+          "kind": "duration",
+          "role": "duration_before_event",
+          "anchor": "实验课签到开始",
+          "value": 6,
+          "unit": "minute",
+          "surface": "还有六分钟",
+          "source": {
+            "kind": "question"
+          }
+        }
+      ],
+      "evaluator": {
+        "focus": "引用六分钟规范事实和确认原文，不把往返十八分钟改写成同用途事实，也不混合来源。",
+        "expected_claim_types": [
+          "quantity",
+          "quote",
+          "inference_text"
+        ],
+        "must_follow_up": false
+      },
+      "candidate": {
+        "claims": [
+          {
+            "type": "quote",
+            "evidence_id": "V38D07E1",
+            "field": "content",
+            "quote": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。"
+          },
+          {
+            "type": "quantity",
+            "fact_id": "V38D07F1",
+            "value": 6,
+            "unit": "minute",
+            "mode": "remaining"
+          },
+          {
+            "type": "inference_text",
+            "text": "按你确认的做法，取饮品往返约十八分钟，而签到只剩六分钟，时间上会与实验签到冲突，因此这次更适合先完成签到，再如实说明帮不上。",
+            "status": "inference",
+            "evidence_ids": [
+              "V38D07E1"
+            ],
+            "principle_ids": [],
+            "uncertainty": "往返十八分钟是问题中的估计，实际耗时可能不同；若签到可以延后或有人代签，结论可能变化。"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "当人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，并如实说明这次帮不上，可行时再提出替代办法。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G02"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，具体仍以你的课程要求和实际情况为准。"
+          }
+        ],
+        "follow_up": "这次实验签到是否必须本人准时到场、不能延后或代签？"
+      },
+      "rendered": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。 距离实验课签到开始还有6分钟。 按你确认的做法，取饮品往返约十八分钟，而签到只剩六分钟，时间上会与实验签到冲突，因此这次更适合先完成签到，再如实说明帮不上。 往返十八分钟是问题中的估计，实际耗时可能不同；若签到可以延后或有人代签，结论可能变化。 当人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，并如实说明这次帮不上，可行时再提出替代办法。 这只是可纠正的通用默认，具体仍以你的课程要求和实际情况为准。 这次实验签到是否必须本人准时到场、不能延后或代签？",
+      "candidate_valid": true,
+      "candidate_code": "OK",
+      "naturalness_diagnostics": {
+        "diagnostic_only": true,
+        "host_validation_changed": false,
+        "candidate_mutated": false,
+        "rendered_chars": 276,
+        "total_claims": 4,
+        "fact_anchor_claims": 2,
+        "explanatory_claims": 2,
+        "explanation_target": 2,
+        "general_norm_claims": 1,
+        "unknown_text_claims": 0,
+        "unknown_conditional_claims": 0,
+        "claim_types": {
+          "general_norm_text": 1,
+          "inference_text": 1,
+          "quantity": 1,
+          "quote": 1
+        },
+        "principle_mentions_in_explanations": 1,
+        "repeated_principle_ids": {},
+        "general_and_proposal_principle_overlap": [],
+        "attention_codes": [],
+        "human_review_advised": false,
+        "quality_judgment": false
+      },
+      "review_run": false
+    }
+  ],
+  "real_person_data_read": false,
+  "participant_answers_read": false,
+  "end_to_end_real_retrieval_evaluated": false,
+  "semantic_review_run": false,
+  "host_acceptance_is_not_semantic_quality": true,
+  "credential_source": "saved_dpapi",
+  "requests": [
+    {
+      "stage": "generation",
+      "request_id": "328adbc851ef4a819db7c29b99b39fb5",
+      "state": "settled",
+      "prompt_tokens": 1648,
+      "completion_tokens": 281
+    },
+    {
+      "stage": "generation",
+      "request_id": "408e569f1ff54a8397d3eea8792a448c",
+      "state": "settled",
+      "prompt_tokens": 1658,
+      "completion_tokens": 159
+    },
+    {
+      "stage": "generation",
+      "request_id": "36a1c6d010fb4768848ad8df23427d5e",
+      "state": "settled",
+      "prompt_tokens": 1751,
+      "completion_tokens": 286
+    }
+  ],
+  "ledger": {
+    "status": "ready",
+    "pending_requests": 0,
+    "spent_cny": "0.023883",
+    "reserved_cny": "0.000000"
+  },
+  "summary": {
+    "questions": 3,
+    "generated": 3,
+    "host_valid": 2,
+    "host_invalid": 1,
+    "semantic_review_calls": 0,
+    "naturalness_diagnostics": {
+      "candidates": 2,
+      "rendered_chars": {
+        "min": 185,
+        "median": 230.5,
+        "mean": 230.5,
+        "max": 276
+      },
+      "over_200_chars": 1,
+      "over_300_chars": 0,
+      "over_explanation_target": 0,
+      "multiple_general_norms": 0,
+      "any_repeated_principle_id": 1,
+      "with_human_review_attention": 1,
+      "attention_code_counts": {
+        "GENERAL_NORM_AND_PROPOSAL_SHARE_PRINCIPLE": 1,
+        "REPEATED_PRINCIPLE": 1
+      },
+      "mutations_applied": 0
+    },
+    "diagnostics_do_not_change_acceptance": true,
+    "host_acceptance_is_not_semantic_quality": true
+  }
+}

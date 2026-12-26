@@ -1,0 +1,176 @@
+{
+  "schema": "relationship-fitting-room-v70-real-run-inspection-v1",
+  "created_at": "2026-12-21T10:34:18Z",
+  "runner_release": {
+    "ok": true,
+    "file_sha256": "14af31a7ac083dbfca78cee434711dbdcbd4da96f4c6412909d636a22d4d550d",
+    "freeze_sha256": "35044126037b3a4f5771486ecd327faa2bc0af9eb5829ba7a713ab2dd082df12",
+    "source_file_count": 4
+  },
+  "run": {
+    "ok": true,
+    "run_dir": "C:\\Users\\yangq\\AppData\\Local\\DormAgent\\development\\v69-counterfactual-branch-2526dd4c4edc\\run-1",
+    "run_id": "d350dc5ebe9ed69c7010c7846e0cb9f9",
+    "files": {
+      "v69-report-v1.json": "67190759c7b3321cd27501795e2035d23fb573ea206b39bd9a60e97134ef5f8d",
+      "live-report-v1.json": "4f801d8ecb29dda924413bfc4774f4d6ee1cde0b0c117479bf3f48e97aa31f8f",
+      "live-evidence-v1.dpapi": "92ff00ab0065a074f9341efbf30328d3081e2920bf280841450ed7a4294407c9",
+      "v69-derived-v65-freeze-v1.json": "0fe446880ccfaadd8c29533b72d16c77b91046c67c4acfbf6174c0105b66e233"
+    },
+    "v69_report_sha256": "346ce5c13055851ecba74e5c53c4a5ccd3327d339907dcff0e49ee025da44757",
+    "evidence_records": 8,
+    "evidence_reloaded": true,
+    "plaintext_exported": false
+  },
+  "ledgers": {
+    "ok": true,
+    "root": "C:\\Users\\yangq\\AppData\\Local\\DormAgent",
+    "actual_settled_cny": "0.075321",
+    "reserved_cny": "0.000000",
+    "external_model_calls": 8,
+    "ledgers": {
+      "v69_decision_generation_budget_ledger.json": {
+        "file_sha256": "83a63544d8921c4abcb57cd85c3f6ba62331af5b1045d8e97986e9efa08abcc4",
+        "spent_cny": "0.041871",
+        "reserved_cny": "0.000000",
+        "calls": 2,
+        "all_settled": true
+      },
+      "v69_decision_reviewer_budget_ledger.json": {
+        "file_sha256": "bb7b4d8c152ad895f6a8b5eed299788ad9afbd6e7da1e1c1b3233f51602be785",
+        "spent_cny": "0.017796",
+        "reserved_cny": "0.000000",
+        "calls": 2,
+        "all_settled": true
+      },
+      "v69_expression_generation_budget_ledger.json": {
+        "file_sha256": "25b4f8c02666a1cd2bfac0ff29ab6f6574cf67f7b8ce518f116a532e901821f7",
+        "spent_cny": "0.004512",
+        "reserved_cny": "0.000000",
+        "calls": 2,
+        "all_settled": true
+      },
+      "v69_expression_reviewer_budget_ledger.json": {
+        "file_sha256": "03988f213f06d70b34342f54cfb027642ab22de85e84aedc0a2795a38db2fb87",
+        "spent_cny": "0.011142",
+        "reserved_cny": "0.000000",
+        "calls": 2,
+        "all_settled": true
+      }
+    }
+  },
+  "archive": {
+    "database_file_sha256": "daf79d19775056c9068c85498dc417679dcb362539b80fe274a929a9e0e7560b",
+    "record_hash": "233a8d65b69181a29fdcbb3674a2b6012d7e3f852e43aafde81e1fecde6918cb",
+    "integrity": {
+      "schema": "relationship-fitting-room-v65-live-archive-integrity-v1",
+      "status": "ok",
+      "case_count": 1,
+      "audit_event_count": 1,
+      "audit_chain_head": "c82cbe20fd3ff0aa05a2698813b39deeeb1787ce61258531ef48788589f8ec0a",
+      "timeline_entry_count": 7,
+      "dialogue_bubble_count": 2,
+      "host_record_count": 5,
+      "external_model_calls": 8,
+      "executes_agents": false
+    },
+    "case_artifact_sha256": "9ddb699ed35f7e06cf43015c7b6de17c775702288e7429fda143be1485c65455"
+  },
+  "result": {
+    "status": "archived",
+    "case_id": "V69LIVE-BRANCH-2526DD4C4EDC",
+    "real_model_output": true,
+    "authorization_consumed": true,
+    "automatic_retry_or_rerun_in_this_reader": false,
+    "dialogue": [
+      {
+        "expression_evidence": {
+          "case_id": "V35X0001",
+          "execution_mode": "real_network",
+          "kind": "v65_controlled_real_model_case",
+          "real_model_output": true,
+          "reviewed_by_scripted_fixture": false,
+          "verdict": "faithful",
+          "view_digest": "a4c14846df35a0850b78d94d83af6bd76fe1dd0d05d1f29316c4320a557fdbee"
+        },
+        "labels": [
+          {
+            "code": "simulation_proposal",
+            "text": "提出模拟内试行方案"
+          },
+          {
+            "code": "simulation_only",
+            "text": "仅本次模拟试行，不是现实承诺"
+          },
+          {
+            "code": "public_conditions_apply",
+            "text": "条款另有公开条件，详见负责人详情"
+          }
+        ],
+        "speaker_id": "synthetic-linqiao",
+        "speaker_name": "林乔",
+        "text": "我想提议，20:00到20:30试行一下，在共享提醒板上记一条备忘。另外说明一下，共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。",
+        "type": "character_bubble"
+      },
+      {
+        "expression_evidence": {
+          "case_id": "V35X0002",
+          "execution_mode": "real_network",
+          "kind": "v65_controlled_real_model_case",
+          "real_model_output": true,
+          "reviewed_by_scripted_fixture": false,
+          "verdict": "faithful",
+          "view_digest": "0205b7183488868f062c5c187109d0d345effe6c3bd2a49fdf66bba054eae5ab"
+        },
+        "labels": [
+          {
+            "code": "simulation_acceptance",
+            "text": "接受模拟内试行"
+          }
+        ],
+        "speaker_id": "synthetic-wenzhou",
+        "speaker_name": "闻舟",
+        "text": "好，我接受刚才关于共享提醒板的这个试行方案。",
+        "type": "character_bubble"
+      }
+    ],
+    "arrangements": [
+      {
+        "applied_entries": [
+          "life-entry-0005",
+          "life-entry-0006"
+        ],
+        "arrangement_id": "arr-V65C01-001",
+        "event_id": "V65C01",
+        "human_confirmed": false,
+        "source_day": 1,
+        "source_decision_ids": [
+          "V65C01:D-0001",
+          "V65C01:D-0002"
+        ],
+        "source_minute": 1140,
+        "source_negotiation_id": "neg-V65C01",
+        "source_rule_draft_id": "V65C01:rule-draft-001",
+        "status": "observed_in_simulation",
+        "terms": {
+          "conditions": [
+            "共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。"
+          ],
+          "effects": [
+            "simulation_reminder_board"
+          ],
+          "end_minute": 1230,
+          "resource": "共享提醒板",
+          "scope": "simulation_only",
+          "start_minute": 1200,
+          "topic": "V65C01"
+        },
+        "terms_sha256": "0fe94320afd88deadda4930bcc92dcc8dbcec0e133b8fe50a2d20adc15bf0188"
+      }
+    ],
+    "open_items": [],
+    "pending_human": [],
+    "actual_settled_cny": "0.075321"
+  },
+  "inspection_sha256": "d8e1e8e9740f621100a05ba82b17eccf3892d5a74f3f6a748fe022471503b0b5"
+}

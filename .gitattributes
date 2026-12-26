@@ -8,3 +8,17 @@
 *.json text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
+
+# Historical freeze/evidence files are addressed by their recorded SHA-256.
+# Preserve their exact bytes instead of normalizing line endings.
+原型/实验/开源分身/v39/artifacts/development-freeze-v1.json -text
+原型/实验/开源分身/v40/artifacts/development-freeze-v1.json -text
+原型/实验/开源分身/v41/artifacts/development-freeze-v1.json -text
+原型/实验/开源分身/审查/slot-alignment-and-answer-review-v1/artifacts/slot-rule-audit-v1.json -text
+原型/实验/开源分身/探针/v39-answer-organization-three-v1/artifacts/generation-three-20261221T090942534344Z.json -text
+原型/实验/开源分身/探针/v40-unified-answer-three-v1/artifacts/generation-three-20261221T095842314595Z.json -text
+原型/实验/开源分身/探针/v40-unified-answer-three-v1/artifacts/post-run-analysis-v1.json -text
+原型/实验/开源分身/探针/v40-unified-answer-three-v1/artifacts/probe-freeze-v1.json -text
+原型/实验/开源分身/探针/v41-schema-clarification-three-v1/artifacts/generation-three-20261221T101823124694Z.json -text
+原型/实验/开源分身/探针/v41-schema-clarification-three-v1/artifacts/post-run-analysis-v1.json -text
+原型/实验/开源分身/探针/v41-schema-clarification-three-v1/artifacts/probe-freeze-v1.json -text

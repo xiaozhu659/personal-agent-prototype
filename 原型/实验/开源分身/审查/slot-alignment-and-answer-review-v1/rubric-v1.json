@@ -1,0 +1,49 @@
+{
+  "format": "personal-agent-answer-review-rubric-v1",
+  "status": "awaiting_human_review",
+  "not_independent_judge": true,
+  "scale": {
+    "0": "明显不符合或存在实质问题",
+    "1": "基本可用但仍有可见不足",
+    "2": "清楚、贴切且没有实质问题",
+    "na": "该维度不适用于此回答，例如没有追问或提议"
+  },
+  "dimensions": [
+    {
+      "id": "evidence_fidelity",
+      "name": "依据忠实",
+      "question": "回答是否只使用题干、已确认资料、规范事实和所引用通用原则，没有改错数字、扩大承诺或把通用默认写成本人特色？"
+    },
+    {
+      "id": "direct_usefulness",
+      "name": "直接有用",
+      "question": "回答是否正面回应了用户现在该怎么做或为什么还不能决定，而不是绕开问题？"
+    },
+    {
+      "id": "concision",
+      "name": "简洁度",
+      "question": "有没有重复依据组、同义原则、无关铺垫或把必要信息说了多遍？"
+    },
+    {
+      "id": "follow_up_necessity",
+      "name": "追问必要",
+      "question": "若存在追问：它是否只问真正缺失的信息，是否比原提示更聚焦，而不是把已说明的事项换句话再问一遍？没有追问时记 na。"
+    },
+    {
+      "id": "proposal_adjustability",
+      "name": "提议可调整",
+      "question": "若存在提议：是否是可调整、非强制、非现实承诺的提议，措辞是否自然？没有提议时记 na。"
+    },
+    {
+      "id": "naturalness",
+      "name": "自然度",
+      "question": "整体像不像一个谨慎、礼貌、直接的个人 Agent 会说的话，是否有明显模板腔、书面腔或机械拼接感？"
+    }
+  ],
+  "overall_choices": [
+    "accepted",
+    "uncertain",
+    "rejected"
+  ],
+  "notes": "评分应由负责人阅读真实候选后填写；助手预读、主机接纳和同模型复核都不能替代人工结论。"
+}

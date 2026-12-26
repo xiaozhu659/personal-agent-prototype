@@ -1,0 +1,71 @@
+{
+  "schema": "relationship-fitting-room-v70-read-only-reload-freeze-v1",
+  "created_at": "2026-12-21T10:34:21Z",
+  "scope": "read-only independent reload and evidence audit for the single completed and consumed v69 real counterfactual branch run; no model, network, credential or archive-write entry exists in v70",
+  "run_bindings": {
+    "v69_freeze_file_sha256": "14af31a7ac083dbfca78cee434711dbdcbd4da96f4c6412909d636a22d4d550d",
+    "v69_freeze_internal_sha256": "35044126037b3a4f5771486ecd327faa2bc0af9eb5829ba7a713ab2dd082df12",
+    "branch_id": "V67BR-2526DD4C4EDC",
+    "case_id": "V69LIVE-BRANCH-2526DD4C4EDC",
+    "run_id": "d350dc5ebe9ed69c7010c7846e0cb9f9",
+    "case_artifact_sha256": "9ddb699ed35f7e06cf43015c7b6de17c775702288e7429fda143be1485c65455",
+    "archive_record_hash": "233a8d65b69181a29fdcbb3674a2b6012d7e3f852e43aafde81e1fecde6918cb",
+    "archive_chain_head": "c82cbe20fd3ff0aa05a2698813b39deeeb1787ce61258531ef48788589f8ec0a",
+    "archive_database_file_sha256": "daf79d19775056c9068c85498dc417679dcb362539b80fe274a929a9e0e7560b",
+    "v69_report_file_sha256": "67190759c7b3321cd27501795e2035d23fb573ea206b39bd9a60e97134ef5f8d",
+    "v69_report_internal_sha256": "346ce5c13055851ecba74e5c53c4a5ccd3327d339907dcff0e49ee025da44757",
+    "underlying_report_file_sha256": "4f801d8ecb29dda924413bfc4774f4d6ee1cde0b0c117479bf3f48e97aa31f8f",
+    "evidence_file_sha256": "92ff00ab0065a074f9341efbf30328d3081e2920bf280841450ed7a4294407c9",
+    "evidence_payload_sha256": "fc1f9012db86bdc1e921c452b65fb778ec2e1af9cc03d2b55127c2a986aff9cd"
+  },
+  "real_run_result": {
+    "status": "archived",
+    "real_model_output": true,
+    "authorization_consumed": true,
+    "accepted_decisions": 2,
+    "accepted_expressions": 2,
+    "external_model_calls": 8,
+    "all_calls_settled": true,
+    "actual_settled_cny": "0.075321",
+    "reserved_cny": "0.000000",
+    "program_hard_cap_cny": "8.00",
+    "dialogue_bubbles": 2,
+    "timeline_entries": 7,
+    "arrangements": 1,
+    "open_items": 0,
+    "pending_human": 0,
+    "condition_preserved_in_proposal_and_terms": true,
+    "only_effect": "simulation_reminder_board",
+    "reality_action_executed": false
+  },
+  "source_hashes": {
+    "v70/__init__.py": "cbdec65580a4d7dc8b054cb9645923fe7e060afb3e53dfbcfd93d699ffb8edb0",
+    "v70/read_runtime.py": "96f35148d91a13b252b726f85efbc5cb82c7ef9968926e03ccf50c610017d2ba",
+    "v70/run_v70.py": "780e20b39b7453712d64f312d843ac003106143e10e48cc7b188927e8943cada",
+    "v70/tests/test_v70.py": "31064ec60edb23b520e4e5524a485a816505ec4f20a907e9f199793709f9fc7f"
+  },
+  "artifact_file_sha256": {
+    "artifacts/real-run-inspection-v1.json": "26dff085014747781285a30751c2e9143be5a8f07ea77459ade871a23baf8ea1"
+  },
+  "verification": {
+    "specialist_tests_passed": 8,
+    "specialist_tests_total": 8,
+    "python_compile_ok": true,
+    "dpapi_evidence_reloaded_records": 8,
+    "archive_integrity": "ok",
+    "archive_cases": 1,
+    "archive_audit_events": 1,
+    "v70_runtime_failures": 0
+  },
+  "execution_boundary": {
+    "read_only": true,
+    "model_calls_executed_by_v70": 0,
+    "credential_access_by_v70": false,
+    "network_access_by_v70": false,
+    "archive_writable_by_v70": false,
+    "executes_agents": false,
+    "automatic_retry_or_rerun": false,
+    "underlying_v69_real_run_already_consumed": true
+  },
+  "freeze_sha256": "7dc7e8eb575ccaa88a33d92e16db53ee5b09969f8fd7cd3596f698a6127a492f"
+}

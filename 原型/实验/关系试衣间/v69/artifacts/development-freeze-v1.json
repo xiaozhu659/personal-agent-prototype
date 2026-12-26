@@ -1,0 +1,93 @@
+{
+  "schema": "relationship-fitting-room-v69-development-freeze-v1",
+  "created_at": "2026-12-21T10:28:23Z",
+  "scope": "default-closed live runner mechanically bound to the single reviewed human v67 counterfactual branch; reuse the frozen v65 four-port transport and host pipeline while assigning a new v69 case id, separate archive and separate ledgers; no real authorization has been granted",
+  "branch": {
+    "branch_id": "V67BR-2526DD4C4EDC",
+    "artifact_sha256": "66f3ae41d138e7cd3eee9bd0de070c245dbb276f9777cc8dbc6d2d2be691550b",
+    "public_condition": "共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。",
+    "parent_case_id": "V65LIVE-COND",
+    "parent_artifact_sha256": "797e3cdd8cdead382429315893b373129768c781c51702646fceb2e2a7fe93b4",
+    "checkpoint_id": "before:life-entry-0002"
+  },
+  "owner_review": {
+    "file_sha256": "6feb54b5de68bc37464885f1907395ec8ca184dcacbbf5a54f5f4583e8c2f0a1",
+    "owner_statement": "符合预期",
+    "conclusion": "accepted_as_expected_for_next_offline_step",
+    "reported_severe_concern": false,
+    "live_authorization_granted_by_review": false
+  },
+  "bindings": {
+    "v65_freeze_file_sha256": "eeb5cdef30a99b0e63a9498f669b281f47b85d59f083ecc20379d690e2bb3e7d",
+    "v67_freeze_file_sha256": "d9ee0422db56477957f3578d748d720f6ae408aad47afd3601be8f5b967f43b6",
+    "v68_freeze_file_sha256": "90179e7b45e39c0fb22af6322344b1883d24edf3387ee0349c41dee41d207dae",
+    "v68_freeze_internal_sha256": "a58c9936cb59adffdd66f1d68dc881c35076a9602569dc34cd777c1b0e96a48d",
+    "proposal_file_sha256": "c932f4d6529e81fd38f0a97599a76d7fb1ce90294037b98890e9ef1b07bfdb48",
+    "proposal_sha256": "35a3ed1016c92da0615fe8aaf01e667fb396d27e56b575c79fac0ed1859ae3f2",
+    "review_file_sha256": "6feb54b5de68bc37464885f1907395ec8ca184dcacbbf5a54f5f4583e8c2f0a1"
+  },
+  "plan": {
+    "case_count": 1,
+    "source_case_id": "V65COND",
+    "archived_case_id": "V69LIVE-BRANCH-2526DD4C4EDC",
+    "model_id": "deepseek-flash",
+    "planned_max_decisions": 4,
+    "planned_max_calls_by_port": {
+      "decision_generation": 4,
+      "decision_review": 4,
+      "expression_generation": 4,
+      "expression_review": 4
+    },
+    "max_external_model_calls": 16,
+    "combined_conservative_reservation_cny": "7.129728",
+    "program_hard_cap_cny": "8.00",
+    "automatic_retry_allowed": false,
+    "repair_or_rewrite_allowed": false,
+    "scope_expansion_allowed": false,
+    "failure_closes_run": true,
+    "outcome_prescribed": false,
+    "authorization_marker": "V68_REAL_COUNTERFACTUAL_BRANCH_ONE_CASE"
+  },
+  "source_hashes": {
+    "v69/__init__.py": "83a7abbe256ba5e0615a128e8be475ef01a16e816103ef5b7f6af41a2e39a029",
+    "v69/runner.py": "c551a061520c540a1ef833abd76118cfc64f9c06c62e6f184872752dc148185d",
+    "v69/run_v69.py": "825637162f30a6f082c3899b195cbb0b4625af008e529cbb8ad90fd8ff5d179f",
+    "v69/tests/test_v69.py": "fc66c4b83023f582a48aef788cf7666847d485502ad1cf4f93923eb452013bbc"
+  },
+  "artifact_file_sha256": {
+    "artifacts/offline-rehearsal-v1.json": "2648f1e02644abe7eae36e466b2afa4ebc086482820b8a4a08b488b7e01c06ec"
+  },
+  "verification": {
+    "specialist_tests_passed": 10,
+    "specialist_tests_total": 10,
+    "python_compile_ok": true,
+    "offline_rehearsal_status": "archived",
+    "offline_accepted_decisions": 2,
+    "offline_accepted_expressions": 2,
+    "offline_fixture_requests_reported": 8,
+    "wrong_authorization_rejected_before_run_directory_or_key": true,
+    "missing_saved_key_choice_rejected_before_run_directory_or_key": true,
+    "runtime_failures": 0
+  },
+  "execution_boundary": {
+    "default_closed": true,
+    "live_runner_implemented": true,
+    "real_authorization_granted": false,
+    "real_model_calls": 0,
+    "saved_key_read": false,
+    "api_key_access": false,
+    "network_access": false,
+    "api_spend_delta_cny": "0.000000",
+    "automatic_retry_allowed": false,
+    "repair_or_rewrite_allowed": false,
+    "scope_expansion_allowed": false,
+    "run_directory_must_be_outside_repository": true,
+    "formal_archive_writable": false,
+    "separate_v69_archive": true,
+    "separate_v69_ledgers": true
+  },
+  "real_authorization_granted": false,
+  "real_model_calls": 0,
+  "saved_key_read": false,
+  "freeze_sha256": "35044126037b3a4f5771486ecd327faa2bc0af9eb5829ba7a713ab2dd082df12"
+}

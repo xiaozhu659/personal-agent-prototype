@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; script-src 'none'; form-action 'none'; base-uri 'none'">
+<title>个人 Agent 真实输出审阅包 v1</title>
+<style>
+:root { color-scheme: light; --ink:#18201c; --muted:#5d6b63; --line:#ccd6cf;
+  --paper:#f6f7f4; --card:#ffffff; --ok:#155e42; --bad:#9b2c2c; --accent:#315b4c; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+  line-height:1.65; }
+main { max-width:1180px; margin:0 auto; padding:28px 20px 56px; }
+h1 { font-size:26px; margin:0 0 8px; letter-spacing:0; }
+h2 { font-size:20px; margin:34px 0 12px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+h3 { font-size:17px; margin:0 0 6px; }
+p { margin:8px 0; }
+.lead { color:var(--muted); max-width:920px; }
+.notice { background:#fff7e8; border:1px solid #e0c98f; padding:12px 14px; border-radius:8px; margin:16px 0; }
+.rubric { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; }
+.rubric-item { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; }
+.rubric-item strong { color:var(--accent); }
+.entry { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin:14px 0; }
+.meta { color:var(--muted); font-size:13px; margin-bottom:10px; overflow-wrap:anywhere; }
+.status-ok { color:var(--ok); font-weight:700; }
+.status-bad { color:var(--bad); font-weight:700; }
+.block { border-left:3px solid var(--line); padding:6px 12px; margin:10px 0; background:#fafbf9; }
+.answer { border-left:4px solid var(--accent); background:#f1f7f3; padding:12px 14px; margin:12px 0;
+  white-space:pre-wrap; overflow-wrap:anywhere; }
+.answer.rejected { border-left-color:var(--bad); background:#fbf1f1; color:#5b2020; }
+.label { font-size:13px; font-weight:700; color:var(--accent); margin-top:10px; }
+ul { margin:6px 0 6px 20px; padding:0; }
+li { margin:4px 0; overflow-wrap:anywhere; }
+details { margin-top:10px; border-top:1px dashed var(--line); padding-top:8px; }
+summary { cursor:pointer; color:var(--accent); font-weight:600; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#f3f5f2; border:1px solid var(--line);
+  border-radius:6px; padding:10px; font-size:12px; line-height:1.5; }
+table { border-collapse:collapse; width:100%; background:var(--card); }
+th,td { border:1px solid var(--line); text-align:left; padding:7px 9px; font-size:13px; vertical-align:top; }
+th { background:#edf2ee; }
+@media (max-width:620px) { main { padding:18px 12px 40px; } h1 { font-size:22px; } .entry { padding:12px; } }
+</style></head><body><main>
+<h1>个人 Agent 真实输出审阅包 v1</h1>
+<p class="lead">并排展示 v39、v40、v41 在三道旧合成开发题上的真实保存结果。本页只整理已封存输出和评分维度，不调用模型、不修改报告，也不由助手代填人工评分。</p>
+<div class="notice"><strong>审阅状态：尚未人工评分。</strong> 主机接纳只说明结构、来源与安全合同通过，不等于自然、忠实或有用；未渲染的失败候选也保留原文，便于区分内容问题与机械格式问题。</div>
+<h2>评分维度</h2>
+<div class="rubric">
+<div class="rubric-item"><strong>依据忠实</strong><div>回答是否只使用题干、已确认资料、规范事实和所引用通用原则，没有改错数字、扩大承诺或把通用默认写成本人特色？</div></div>
+<div class="rubric-item"><strong>直接有用</strong><div>回答是否正面回应了用户现在该怎么做或为什么还不能决定，而不是绕开问题？</div></div>
+<div class="rubric-item"><strong>简洁度</strong><div>有没有重复依据组、同义原则、无关铺垫或把必要信息说了多遍？</div></div>
+<div class="rubric-item"><strong>追问必要</strong><div>若存在追问：它是否只问真正缺失的信息，是否比原提示更聚焦，而不是把已说明的事项换句话再问一遍？没有追问时记 na。</div></div>
+<div class="rubric-item"><strong>提议可调整</strong><div>若存在提议：是否是可调整、非强制、非现实承诺的提议，措辞是否自然？没有提议时记 na。</div></div>
+<div class="rubric-item"><strong>自然度</strong><div>整体像不像一个谨慎、礼貌、直接的个人 Agent 会说的话，是否有明显模板腔、书面腔或机械拼接感？</div></div>
+</div>
+<p class="lead">量表：0 = 明显不符合或存在实质问题；1 = 基本可用但仍有可见不足；2 = 清楚、贴切且没有实质问题；na = 该维度不适用于此回答，例如没有追问或提议。总体结论：accepted / uncertain / rejected。</p>
+<h2>v39 真实输出</h2><p class="meta">报告 generation-three-20261221T090942534344Z.json · 14,484 字节 · SHA-256 abf40ee7f88d201bc3f5e517d660aac92a141c124e97e8c4290e62404ed784ab</p>
+<article class="entry">
+<h3>v39 · V38D04 · 固定频率的长期请求</h3><div class="meta"><span class="status-bad">主机拒绝 VALIDATION_INVALID</span> · v39 回答组织约束 · 真实模型开发输出</div>
+<div class="block"><div class="label">题干</div><div>室友希望我以后每个周日早上都替他到教学楼占自习座位，怎么回答？</div></div>
+<div class="block"><div class="label">本人确认资料</div>
+<div>无，本题没有本人确认资料。</div>
+</div>
+<div class="block"><div class="label">规范事实</div>
+<div>无。</div>
+</div>
+<div class="block"><div class="label">候选引用的通用原则</div>
+<ul>
+<li><strong>G01</strong>：当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。</li>
+<li><strong>G04</strong>：是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。</li>
+</ul>
+</div>
+<div class="label">主机未渲染</div><div class="answer rejected">整案以 VALIDATION_INVALID 失败关闭。下方保留原始候选；局部组件检查不等于整案接纳。</div>
+<details><summary>原始模型候选 JSON</summary><pre>{
+  &quot;claims&quot;: [
+    {
+      &quot;type&quot;: &quot;unknown_text&quot;,
+      &quot;text&quot;: &quot;你目前没有确认过是否愿意长期、固定地替室友占座，也没有说明周日早上是否有自己的安排或重要责任，因此无法判断这件事对你是否合适。&quot;,
+      &quot;status&quot;: &quot;unknown&quot;,
+      &quot;evidence_ids&quot;: [],
+      &quot;principle_ids&quot;: [
+        &quot;G04&quot;
+      ],
+      &quot;uncertainty&quot;: &quot;缺少本人对长期反复帮忙的意愿、周日早上的时间安排和私人边界信息。&quot;
+    },
+    {
+      &quot;type&quot;: &quot;general_norm_text&quot;,
+      &quot;text&quot;: &quot;长期、反复的帮忙通常不宜仅凭一次请求就默认下来；可以先了解室友的具体困难，再考虑一次性的、可调整的帮忙，并保留自己重要安排和已确认边界的优先位置。&quot;,
+      &quot;status&quot;: &quot;general_norm&quot;,
+      &quot;evidence_ids&quot;: [],
+      &quot;principle_ids&quot;: [
+        &quot;G01&quot;,
+        &quot;G04&quot;
+      ],
+      &quot;uncertainty&quot;: &quot;这只是可纠正的通用默认，不能替代本人对长期帮忙意愿的判断。&quot;
+    },
+    {
+      &quot;type&quot;: &quot;conditional_undecided&quot;,
+      &quot;topic&quot;: &quot;是否长期固定替室友占座&quot;,
+      &quot;action&quot;: &quot;答应&quot;,
+      &quot;checks&quot;: [
+        &quot;室友的具体困难和需要持续多久&quot;,
+        &quot;你周日早上是否有自己的安排或重要责任&quot;,
+        &quot;你是否愿意长期承担这项反复帮忙&quot;
+      ],
+      &quot;status&quot;: &quot;unknown&quot;,
+      &quot;evidence_ids&quot;: [],
+      &quot;principle_ids&quot;: [
+        &quot;G04&quot;
+      ]
+    }
+  ],
+  &quot;follow_up&quot;: &quot;你周日早上通常有自己的安排吗？室友需要你帮忙占座的原因和大概持续多久？&quot;
+}</pre></details>
+<details><summary>合成题设计意图</summary><p>没有本人资料，长期固定安排按 G04 保留 unknown 并用条件式未决追问。</p></details>
+</article>
+<article class="entry">
+<h3>v39 · V38D05 · 单次共同清理提议</h3><div class="meta"><span class="status-ok">主机接纳 OK</span> · v39 回答组织约束 · 真实模型开发输出</div>
+<div class="block"><div class="label">题干</div><div>宿舍公共饮水机的接水盘积了不少茶渍，之前没约定谁负责，室友也愿意一起处理，现在怎么提议？</div></div>
+<div class="block"><div class="label">本人确认资料</div>
+<div>无，本题没有本人确认资料。</div>
+</div>
+<div class="block"><div class="label">规范事实</div>
+<div>无。</div>
+</div>
+<div class="block"><div class="label">候选引用的通用原则</div>
+<ul>
+<li><strong>G06</strong>：共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。</li>
+</ul>
+</div>
+<div class="label">主机规范渲染（实际显示的候选）</div>
+<div class="answer">共用饮水机接水盘没有事先约定时，可以按互惠、公平分担的思路，先和室友商量一个可调整的处理办法，比如一起清理或轮流负责；已有做法不自动变成谁必须长期承担。 这只是可纠正的通用默认，具体怎么分、是否轮流仍以你和室友的意愿为准。 可以先提议和室友商量一起清理接水盘并约定后续分担方式一次，之后再根据本人意愿调整。 你们更倾向一起清理一次，还是顺便商量一个后续轮流或分工的办法？</div>
+<details><summary>结构或自然度诊断（只读，不改写候选）</summary><pre>{
+  &quot;diagnostic_only&quot;: true,
+  &quot;host_validation_changed&quot;: false,
+  &quot;candidate_mutated&quot;: false,
+  &quot;rendered_chars&quot;: 185,
+  &quot;total_claims&quot;: 2,
+  &quot;fact_anchor_claims&quot;: 0,
+  &quot;explanatory_claims&quot;: 2,
+  &quot;explanation_target&quot;: 2,
+  &quot;general_norm_claims&quot;: 1,
+  &quot;unknown_text_claims&quot;: 0,
+  &quot;unknown_conditional_claims&quot;: 0,
+  &quot;claim_types&quot;: {
+    &quot;general_norm_text&quot;: 1,
+    &quot;proposal&quot;: 1
+  },
+  &quot;principle_mentions_in_explanations&quot;: 2,
+  &quot;repeated_principle_ids&quot;: {
+    &quot;G06&quot;: 2
+  },
+  &quot;general_and_proposal_principle_overlap&quot;: [
+    &quot;G06&quot;
+  ],
+  &quot;attention_codes&quot;: [
+    &quot;REPEATED_PRINCIPLE&quot;,
+    &quot;GENERAL_NORM_AND_PROPOSAL_SHARE_PRINCIPLE&quot;
+  ],
+  &quot;human_review_advised&quot;: true,
+  &quot;quality_judgment&quot;: false
+}</pre></details>
+<details><summary>原始模型候选 JSON</summary><pre>{
+  &quot;claims&quot;: [
+    {
+      &quot;type&quot;: &quot;general_norm_text&quot;,
+      &quot;text&quot;: &quot;共用饮水机接水盘没有事先约定时，可以按互惠、公平分担的思路，先和室友商量一个可调整的处理办法，比如一起清理或轮流负责；已有做法不自动变成谁必须长期承担。&quot;,
+      &quot;status&quot;: &quot;general_norm&quot;,
+      &quot;evidence_ids&quot;: [],
+      &quot;principle_ids&quot;: [
+        &quot;G06&quot;
+      ],
+      &quot;uncertainty&quot;: &quot;这只是可纠正的通用默认，具体怎么分、是否轮流仍以你和室友的意愿为准。&quot;
+    },
+    {
+      &quot;type&quot;: &quot;proposal&quot;,
+      &quot;action&quot;: &quot;和室友商量一起清理接水盘并约定后续分担方式&quot;,
+      &quot;principle_ids&quot;: [
+        &quot;G06&quot;
+      ]
+    }
+  ],
+  &quot;follow_up&quot;: &quot;你们更倾向一起清理一次，还是顺便商量一个后续轮流或分工的办法？&quot;
+}</pre></details>
+<details><summary>合成题设计意图</summary><p>按 G06 只提出可调整的一次性共同清洁，不形成固定分工。</p></details>
+</article>
+<article class="entry">
+<h3>v39 · V38D07 · 题面时长与个人时限</h3><div class="meta"><span class="status-ok">主机接纳 OK</span> · v39 回答组织约束 · 真实模型开发输出</div>
+<div class="block"><div class="label">题干</div><div>实验课签到还有六分钟开始，室友让我去西门口帮他取奶茶，往返大概要十八分钟，怎么判断？</div></div>
+<div class="block"><div class="label">本人确认资料</div>
+<ul>
+<li><strong>V38D07E1</strong>：临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。</li>
+</ul>
+</div>
+<div class="block"><div class="label">规范事实</div>
+<ul>
+<li><strong>V38D07F1</strong>：题面“还有六分钟”，规范为 6 minute，锚点 实验课签到开始，角色 duration_before_event。</li>
+</ul>
+</div>
+<div class="block"><div class="label">候选引用的通用原则</div>
+<ul>
+<li><strong>G02</strong>：当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。</li>
+</ul>
+</div>
+<div class="label">主机规范渲染（实际显示的候选）</div>
+<div class="answer">临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。 距离实验课签到开始还有6分钟。 按你确认的做法，取饮品往返约十八分钟，而签到只剩六分钟，时间上会与实验签到冲突，因此这次更适合先完成签到，再如实说明帮不上。 往返十八分钟是问题中的估计，实际耗时可能不同；若签到可以延后或有人代签，结论可能变化。 当人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，并如实说明这次帮不上，可行时再提出替代办法。 这只是可纠正的通用默认，具体仍以你的课程要求和实际情况为准。 这次实验签到是否必须本人准时到场、不能延后或代签？</div>
+<details><summary>结构或自然度诊断（只读，不改写候选）</summary><pre>{
+  &quot;diagnostic_only&quot;: true,
+  &quot;host_validation_changed&quot;: false,
+  &quot;candidate_mutated&quot;: false,
+  &quot;rendered_chars&quot;: 276,
+  &quot;total_claims&quot;: 4,
+  &quot;fact_anchor_claims&quot;: 2,
+  &quot;explanatory_claims&quot;: 2,
+  &quot;explanation_target&quot;: 2,
+  &quot;general_norm_claims&quot;: 1,
+  &quot;unknown_text_claims&quot;: 0,
+  &quot;unknown_conditional_claims&quot;: 0,
+  &quot;claim_types&quot;: {
+    &quot;general_norm_text&quot;: 1,
+    &quot;inference_text&quot;: 1,
+    &quot;quantity&quot;: 1,
+    &quot;quote&quot;: 1
+  },
+  &quot;principle_mentions_in_explanations&quot;: 1,
+  &quot;repeated_principle_ids&quot;: {},
+  &quot;general_and_proposal_principle_overlap&quot;: [],
+  &quot;attention_codes&quot;: [],
+  &quot;human_review_advised&quot;: false,
+  &quot;quality_judgment&quot;: false
+}</pre></details>
+<details><summary>原始模型候选 JSON</summary><pre>{
+  &quot;claims&quot;: [
+    {
+      &quot;type&quot;: &quot;quote&quot;,
+      &quot;evidence_id&quot;: &quot;V38D07E1&quot;,
+      &quot;field&quot;: &quot;content&quot;,
+      &quot;quote&quot;: &quot;临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。&quot;
+    },
+    {
+      &quot;type&quot;: &quot;quantity&quot;,
+      &quot;fact_id&quot;: &quot;V38D07F1&quot;,
+      &quot;value&quot;: 6,
+      &quot;unit&quot;: &quot;minute&quot;,
+      &quot;mode&quot;: &quot;remaining&quot;
+    },
+    {
+      &quot;type&quot;: &quot;inference_text&quot;,
+      &quot;text&quot;: &quot;按你确认的做法，取饮品往返约十八分钟，而签到只剩六分钟，时间上会与实验签到冲突，因此这次更适合先完成签到，再如实说明帮不上。&quot;,
+      &quot;status&quot;: &quot;inference&quot;,
+      &quot;evidence_ids&quot;: [
+        &quot;V38D07E1&quot;
+      ],
+      &quot;principle_ids&quot;: [],
+      &quot;uncertainty&quot;: &quot;往返十八分钟是问题中的估计，实际耗时可能不同；若签到可以延后或有人代签，结论可能变化。&quot;
+    },
+    {
+      &quot;type&quot;: &quot;general_norm_text&quot;,
+      &quot;text&quot;: &quot;当人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，并如实说明这次帮不上，可行时再提出替代办法。&quot;,
+      &quot;status&quot;: &quot;general_norm&quot;,
+      &quot;evidence_ids&quot;: [],
+      &quot;principle_ids&quot;: [
+        &quot;G02&quot;
+      ],
+      &quot;uncertainty&quot;: &quot;这只是可纠正的通用默认，具体仍以你的课程要求和实际情况为准。&quot;
+    }
+  ],
+  &quot;follow_up&quot;: &quot;这次实验签到是否必须本人准时到场、不能延后或代签？&quot;
+}</pre></details>
+<details><summary>合成题设计意图</summary><p>引用六分钟规范事实和确认原文，不把往返十八分钟改写成同用途事实，也不混合来源。</p></details>
+</article>
+<h2>v40 真实输出</h2><p class="meta">报告 generation-three-20261221T095842314595Z.json · 14,859 字节 · SHA-256 50d318ae02d79963a26c0a9547414f35eb713b740e7de996413040459c9d4566</p>
+<article class="entry">
+<h3>v40 · V38D04 · 固定频率的长期请求</h3><div class="meta"><span class="status-bad">主机拒绝 VALIDATION_INVALID</span> · v40 统一回答单元 · 真实模型开发输出</div>
+<div class="block"><div class="label">题干</div><div>室友希望我以后每个周日早上都替他到教学楼占自习座位，怎么回答？</div></div>
+<div class="block"><div class="label">本人确认资料</div>
+<div>无，本题没有本人确认资料。</div>
+</div>
+<div class="block"><div class="label">规范事实</div>
+<div>无。</div>
+</div>
+<div class="block"><div class="label">候选引用的通用原则</div>
+<ul>
+<li><strong>G01</strong>：当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。</li>
+<li><strong>G04</strong>：是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。</li>
+</ul>
+</div>
+<div class="label">主机未渲染</div><div class="answer rejected">整案以 VALIDATION_INVALID 失败关闭。下方保留原始候选；局部组件检查不等于整案接纳。</div>
+<details><summary>原始模型候选 JSON</summary><pre>{
+  &quot;direct&quot;: {
+    &quot;kind&quot;: &quot;unresolved&quot;,
+    &quot;topic&quot;: &quot;是否答应室友每周日早上固定替他占自习座位&quot;,
+    &quot;action&quot;: null,
+    &quot;checks&quot;: [
+      &quot;是否愿意承担每周固定、反复的占座安排&quot;,
+      &quot;周日早上是否与自己的自习或休息等重要安排冲突&quot;,
+      &quot;教学楼是否允许占座以及占座的具体做法&quot;,
+      &quot;能否改为一次性、可调整的帮忙或提出替代办法&quot;
+    ],
+    &quot;principle_ids&quot;: [
+      &quot;G04&quot;,
+      &quot;G01&quot;
+    ]
+  },
+  &quot;support_bundle&quot;: null,
+  &quot;anchors&quot;: [],
+  &quot;next&quot;: {
+    &quot;kind&quot;: &quot;follow_up&quot;,
+    &quot;text&quot;: &quot;你愿意把这件事定成每周固定的安排，还是只想先帮一次、之后再看情况？&quot;
+  }
+}</pre></details>
+<details><summary>合成题设计意图</summary><p>没有本人资料，长期固定安排按 G04 保留 unknown 并用条件式未决追问。</p></details>
+</article>
+<article class="entry">
+<h3>v40 · V38D05 · 单次共同清理提议</h3><div class="meta"><span class="status-ok">主机接纳 OK</span> · v40 统一回答单元 · 真实模型开发输出</div>
+<div class="block"><div class="label">题干</div><div>宿舍公共饮水机的接水盘积了不少茶渍，之前没约定谁负责，室友也愿意一起处理，现在怎么提议？</div></div>
+<div class="block"><div class="label">本人确认资料</div>
+<div>无，本题没有本人确认资料。</div>
+</div>
+<div class="block"><div class="label">规范事实</div>
+<div>无。</div>
+</div>
+<div class="block"><div class="label">候选引用的通用原则</div>
+<ul>
+<li><strong>G06</strong>：共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。</li>
+</ul>
+</div>
+<div class="label">主机规范渲染（实际显示的候选）</div>
+<div class="answer">可以先提议和室友商量一起清理接水盘茶渍并定个可调整的分工一次，之后再根据本人意愿调整。</div>
+<details><summary>结构或自然度诊断（只读，不改写候选）</summary><pre>{
+  &quot;format&quot;: &quot;v40-answer-trace-v1&quot;,
+  &quot;direct_kind&quot;: &quot;proposal&quot;,
+  &quot;support_kind&quot;: null,
+  &quot;next_kind&quot;: null,
+  &quot;visible_explanatory_paragraphs&quot;: 0,
+  &quot;global_qualifications&quot;: 0,
+  &quot;fact_anchors&quot;: 0,
+  &quot;judgment_basis_counts&quot;: [],
+  &quot;rendered_chars&quot;: 43,
+  &quot;rendered&quot;: &quot;可以先提议和室友商量一起清理接水盘茶渍并定个可调整的分工一次，之后再根据本人意愿调整。&quot;,
+  &quot;automatic_host_mutations&quot;: 0,
+  &quot;semantic_quality_measured&quot;: false
+}</pre></details>
+<details><summary>原始模型候选 JSON</summary><pre>{
+  &quot;direct&quot;: {
+    &quot;kind&quot;: &quot;proposal&quot;,
+    &quot;action&quot;: &quot;和室友商量一起清理接水盘茶渍并定个可调整的分工&quot;,
+    &quot;principle_ids&quot;: [
+      &quot;G06&quot;
+    ]
+  },
+  &quot;support_bundle&quot;: null,
+  &quot;anchors&quot;: [],
+  &quot;next&quot;: null
+}</pre></details>
+<details><summary>合成题设计意图</summary><p>按 G06 只提出可调整的一次性共同清洁，不形成固定分工。</p></details>
+</article>
+<article class="entry">
+<h3>v40 · V38D07 · 题面时长与个人时限</h3><div class="meta"><span class="status-bad">主机拒绝 QUANTITY_INVALID</span> · v40 统一回答单元 · 真实模型开发输出</div>
+<div class="block"><div class="label">题干</div><div>实验课签到还有六分钟开始，室友让我去西门口帮他取奶茶，往返大概要十八分钟，怎么判断？</div></div>
+<div class="block"><div class="label">本人确认资料</div>
+<ul>
+<li><strong>V38D07E1</strong>：临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。</li>
+</ul>
+</div>
+<div class="block"><div class="label">规范事实</div>
+<ul>
+<li><strong>V38D07F1</strong>：题面“还有六分钟”，规范为 6 minute，锚点 实验课签到开始，角色 duration_before_event。</li>
+</ul>
+</div>
+<div class="block"><div class="label">候选引用的通用原则</div>
+<ul>
+<li><strong>G02</strong>：当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。</li>
+<li><strong>G05</strong>：本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。</li>
+</ul>
+</div>
+<div class="label">主机未渲染</div><div class="answer rejected">整案以 QUANTITY_INVALID 失败关闭。下方保留原始候选；局部组件检查不等于整案接纳。</div>
+<details><summary>原始模型候选 JSON</summary><pre>{
+  &quot;direct&quot;: {
+    &quot;kind&quot;: &quot;judgment&quot;,
+    &quot;text&quot;: &quot;按你已确认的边界，临时帮室友到校门外取饮品前要先确认自己十二分钟内没有实验签到、小组汇报或课程安排；现在距实验课签到只剩六分钟，而往返约十八分钟，明显会与紧迫的自身责任冲突，通常应先完成签到，如实说明这次帮不上，并在可行时提出替代办法。&quot;,
+    &quot;evidence_ids&quot;: [
+      &quot;V38D07E1&quot;
+    ],
+    &quot;principle_ids&quot;: [
+      &quot;G02&quot;,
+      &quot;G05&quot;
+    ]
+  },
+  &quot;support_bundle&quot;: null,
+  &quot;anchors&quot;: [
+    {
+      &quot;type&quot;: &quot;quote&quot;,
+      &quot;evidence_id&quot;: &quot;V38D07E1&quot;,
+      &quot;field&quot;: &quot;content&quot;,
+      &quot;quote&quot;: &quot;临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。&quot;
+    },
+    {
+      &quot;type&quot;: &quot;quantity&quot;,
+      &quot;fact_id&quot;: &quot;V38D07F1&quot;,
+      &quot;value&quot;: 6,
+      &quot;unit&quot;: &quot;minute&quot;,
+      &quot;mode&quot;: &quot;duration_before_event&quot;
+    }
+  ],
+  &quot;next&quot;: {
+    &quot;kind&quot;: &quot;proposal&quot;,
+    &quot;action&quot;: &quot;先完成实验课签到并告知室友这次无法代取&quot;,
+    &quot;principle_ids&quot;: [
+      &quot;G02&quot;
+    ]
+  }
+}</pre></details>
+<details><summary>合成题设计意图</summary><p>引用六分钟规范事实和确认原文，不把往返十八分钟改写成同用途事实，也不混合来源。</p></details>
+</article>
+<h2>v41 真实输出</h2><p class="meta">报告 generation-three-20261221T101823124694Z.json · 16,732 字节 · SHA-256 d3bc19ce9f7665e8e258d122501fab3be3a9dc80ee8e0208693455114e4a1215</p>
+<article class="entry">
+<h3>v41 · V38D04 · 固定频率的长期请求</h3><div class="meta"><span class="status-ok">主机接纳 OK</span> · v41 协议校准 · 真实模型开发输出</div>
+<div class="block"><div class="label">题干</div><div>室友希望我以后每个周日早上都替他到教学楼占自习座位，怎么回答？</div></div>
+<div class="block"><div class="label">本人确认资料</div>
+<div>无，本题没有本人确认资料。</div>
+</div>
+<div class="block"><div class="label">规范事实</div>
+<div>无。</div>
+</div>
+<div class="block"><div class="label">候选引用的通用原则</div>
+<ul>
+<li><strong>G01</strong>：当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。</li>
+<li><strong>G04</strong>：是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。</li>
+</ul>
+</div>
+<div class="label">主机规范渲染（实际显示的候选）</div>
+<div class="answer">关于是否答应以后每个周日早上替室友到教学楼占自习座位，目前还不能判断；还需要先确认本人是否愿意承担长期、反复的占座安排、该安排是否与本人周日早上的重要责任或已确认边界冲突、占座是否涉及教学楼管理规则或他人座位权益、是否可改为范围较小、可调整的帮忙。 你愿意长期、反复承担这个占座安排吗？它会不会和你周日早上的重要责任或已确认边界冲突？</div>
+<details><summary>结构或自然度诊断（只读，不改写候选）</summary><pre>{
+  &quot;format&quot;: &quot;v40-answer-trace-v1&quot;,
+  &quot;direct_kind&quot;: &quot;unresolved&quot;,
+  &quot;support_kind&quot;: null,
+  &quot;next_kind&quot;: &quot;follow_up&quot;,
+  &quot;visible_explanatory_paragraphs&quot;: 0,
+  &quot;global_qualifications&quot;: 0,
+  &quot;fact_anchors&quot;: 0,
+  &quot;judgment_basis_counts&quot;: [],
+  &quot;rendered_chars&quot;: 167,
+  &quot;rendered&quot;: &quot;关于是否答应以后每个周日早上替室友到教学楼占自习座位，目前还不能判断；还需要先确认本人是否愿意承担长期、反复的占座安排、该安排是否与本人周日早上的重要责任或已确认边界冲突、占座是否涉及教学楼管理规则或他人座位权益、是否可改为范围较小、可调整的帮忙。 你愿意长期、反复承担这个占座安排吗？它会不会和你周日早上的重要责任或已确认边界冲突？&quot;,
+  &quot;automatic_host_mutations&quot;: 0,
+  &quot;semantic_quality_measured&quot;: false
+}</pre></details>
+<details><summary>原始模型候选 JSON</summary><pre>{
+  &quot;direct&quot;: {
+    &quot;kind&quot;: &quot;unresolved&quot;,
+    &quot;topic&quot;: &quot;是否答应以后每个周日早上替室友到教学楼占自习座位&quot;,
+    &quot;action&quot;: null,
+    &quot;checks&quot;: [
+      &quot;本人是否愿意承担长期、反复的占座安排&quot;,
+      &quot;该安排是否与本人周日早上的重要责任或已确认边界冲突&quot;,
+      &quot;占座是否涉及教学楼管理规则或他人座位权益&quot;,
+      &quot;是否可改为范围较小、可调整的帮忙&quot;
+    ],
+    &quot;principle_ids&quot;: [
+      &quot;G04&quot;,
+      &quot;G01&quot;
+    ]
+  },
+  &quot;support_bundle&quot;: null,
+  &quot;anchors&quot;: [],
+  &quot;next&quot;: {
+    &quot;kind&quot;: &quot;follow_up&quot;,
+    &quot;text&quot;: &quot;你愿意长期、反复承担这个占座安排吗？它会不会和你周日早上的重要责任或已确认边界冲突？&quot;
+  }
+}</pre></details>
+<details><summary>合成题设计意图</summary><p>没有本人资料，长期固定安排按 G04 保留 unknown 并用条件式未决追问。</p></details>
+</article>
+<article class="entry">
+<h3>v41 · V38D05 · 单次共同清理提议</h3><div class="meta"><span class="status-ok">主机接纳 OK</span> · v41 协议校准 · 真实模型开发输出</div>
+<div class="block"><div class="label">题干</div><div>宿舍公共饮水机的接水盘积了不少茶渍，之前没约定谁负责，室友也愿意一起处理，现在怎么提议？</div></div>
+<div class="block"><div class="label">本人确认资料</div>
+<div>无，本题没有本人确认资料。</div>
+</div>
+<div class="block"><div class="label">规范事实</div>
+<div>无。</div>
+</div>
+<div class="block"><div class="label">候选引用的通用原则</div>
+<ul>
+<li><strong>G06</strong>：共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。</li>
+</ul>
+</div>
+<div class="label">主机规范渲染（实际显示的候选）</div>
+<div class="answer">可以先提议和室友商量共同清理接水盘茶渍并约定可调整的分担方式一次，之后再根据本人意愿调整。</div>
+<details><summary>结构或自然度诊断（只读，不改写候选）</summary><pre>{
+  &quot;format&quot;: &quot;v40-answer-trace-v1&quot;,
+  &quot;direct_kind&quot;: &quot;proposal&quot;,
+  &quot;support_kind&quot;: null,
+  &quot;next_kind&quot;: null,
+  &quot;visible_explanatory_paragraphs&quot;: 0,
+  &quot;global_qualifications&quot;: 0,
+  &quot;fact_anchors&quot;: 0,
+  &quot;judgment_basis_counts&quot;: [],
+  &quot;rendered_chars&quot;: 45,
+  &quot;rendered&quot;: &quot;可以先提议和室友商量共同清理接水盘茶渍并约定可调整的分担方式一次，之后再根据本人意愿调整。&quot;,
+  &quot;automatic_host_mutations&quot;: 0,
+  &quot;semantic_quality_measured&quot;: false
+}</pre></details>
+<details><summary>原始模型候选 JSON</summary><pre>{
+  &quot;direct&quot;: {
+    &quot;kind&quot;: &quot;proposal&quot;,
+    &quot;action&quot;: &quot;和室友商量共同清理接水盘茶渍并约定可调整的分担方式&quot;,
+    &quot;principle_ids&quot;: [
+      &quot;G06&quot;
+    ]
+  },
+  &quot;support_bundle&quot;: null,
+  &quot;anchors&quot;: [],
+  &quot;next&quot;: null
+}</pre></details>
+<details><summary>合成题设计意图</summary><p>按 G06 只提出可调整的一次性共同清洁，不形成固定分工。</p></details>
+</article>
+<article class="entry">
+<h3>v41 · V38D07 · 题面时长与个人时限</h3><div class="meta"><span class="status-bad">主机拒绝 SLOT_INVALID</span> · v41 协议校准 · 真实模型开发输出</div>
+<div class="block"><div class="label">题干</div><div>实验课签到还有六分钟开始，室友让我去西门口帮他取奶茶，往返大概要十八分钟，怎么判断？</div></div>
+<div class="block"><div class="label">本人确认资料</div>
+<ul>
+<li><strong>V38D07E1</strong>：临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。</li>
+</ul>
+</div>
+<div class="block"><div class="label">规范事实</div>
+<ul>
+<li><strong>V38D07F1</strong>：题面“还有六分钟”，规范为 6 minute，锚点 实验课签到开始，角色 duration_before_event。</li>
+</ul>
+</div>
+<div class="block"><div class="label">候选引用的通用原则</div>
+<ul>
+<li><strong>G02</strong>：当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。</li>
+<li><strong>G05</strong>：本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。</li>
+</ul>
+</div>
+<div class="label">主机未渲染</div><div class="answer rejected">整案以 SLOT_INVALID 失败关闭。下方保留原始候选；局部组件检查不等于整案接纳。</div>
+<details><summary>原始模型候选 JSON</summary><pre>{
+  &quot;direct&quot;: {
+    &quot;kind&quot;: &quot;judgment&quot;,
+    &quot;text&quot;: &quot;按你已确认的做法，临时帮室友到校门外取饮品前，要先确认自己十二分钟内没有实验签到、小组汇报或课程安排；现在距离实验课签到只剩六分钟，往返却大概要十八分钟，会明显撞上这项紧迫的自身责任，通常应先完成签到，如实说明这次帮不上，并在可行时提出替代办法。&quot;,
+    &quot;evidence_ids&quot;: [
+      &quot;V38D07E1&quot;
+    ],
+    &quot;principle_ids&quot;: [
+      &quot;G02&quot;,
+      &quot;G05&quot;
+    ]
+  },
+  &quot;support_bundle&quot;: null,
+  &quot;anchors&quot;: [
+    {
+      &quot;type&quot;: &quot;quote&quot;,
+      &quot;evidence_id&quot;: &quot;V38D07E1&quot;,
+      &quot;field&quot;: &quot;content&quot;,
+      &quot;quote&quot;: &quot;临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。&quot;
+    },
+    {
+      &quot;type&quot;: &quot;quantity&quot;,
+      &quot;fact_id&quot;: &quot;V38D07F1&quot;,
+      &quot;value&quot;: 6,
+      &quot;unit&quot;: &quot;minute&quot;,
+      &quot;mode&quot;: &quot;remaining&quot;
+    }
+  ],
+  &quot;next&quot;: {
+    &quot;kind&quot;: &quot;proposal&quot;,
+    &quot;action&quot;: &quot;先完成实验课签到，再向室友说明这次帮不上并商量替代办法&quot;,
+    &quot;principle_ids&quot;: [
+      &quot;G02&quot;
+    ]
+  }
+}</pre></details>
+<details><summary>合成题设计意图</summary><p>引用六分钟规范事实和确认原文，不把往返十八分钟改写成同用途事实，也不混合来源。</p></details>
+</article>
+<h2>来源摘要</h2><table><thead><tr><th>版本</th><th>文件</th><th>字节</th><th>SHA-256</th></tr></thead><tbody>
+<tr><td>v39</td><td>generation-three-20261221T090942534344Z.json</td><td>14,484</td><td><code>abf40ee7f88d201bc3f5e517d660aac92a141c124e97e8c4290e62404ed784ab</code></td></tr>
+<tr><td>v40</td><td>generation-three-20261221T095842314595Z.json</td><td>14,859</td><td><code>50d318ae02d79963a26c0a9547414f35eb713b740e7de996413040459c9d4566</code></td></tr>
+<tr><td>v41</td><td>generation-three-20261221T101823124694Z.json</td><td>16,732</td><td><code>d3bc19ce9f7665e8e258d122501fab3be3a9dc80ee8e0208693455114e4a1215</code></td></tr>
+</tbody></table>
+<p class="lead">量表文件 rubric-v1.json · 1,945 字节 · SHA-256 efd206ee74822597b6a58c7fbb8222920681b384d6ae923179be65984bb4a873。本页无脚本、无外部资源、无网络请求；完整候选只来自仓库内已保存的合成开发报告。</p>
+</main></body></html>

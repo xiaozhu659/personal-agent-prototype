@@ -1,0 +1,50 @@
+{
+  "format": "v40-unified-answer-three-probe-freeze-v1",
+  "frozen_at": "20261221T094520328514Z",
+  "real_authorization_granted": false,
+  "real_model_calls": 0,
+  "network_requests": 0,
+  "fee_delta_cny": 0,
+  "plan": {
+    "format": "v40-unified-answer-three-probe-plan-v1",
+    "model": "deepseek-flash",
+    "documented_version": "DeepSeek-V4.1-Flash-1017",
+    "case_ids": [
+      "V38D04",
+      "V38D05",
+      "V38D07"
+    ],
+    "cases": 3,
+    "generation_calls": 3,
+    "semantic_review_calls": 0,
+    "max_requests": 3,
+    "conservative_reservation_cny": "0.234444",
+    "run_cap_ceiling_cny": "0.60",
+    "selected_case_sha256": "e002bec2819e678393f23ce21f7f8d9f05550937a8ef5f7df7cdbf5cce7e3ec5",
+    "v38_freeze_sha256": "c0bb1608d0c922f7bcec73f177898fd988f6b895322b9b26d7836225eb884011",
+    "v39_freeze_sha256": "4e13948442da23e0dd27df62da9a0422e5523d8fb93be5a37774b3fef588931e",
+    "v40_freeze_sha256": "9a512a7d4bb647444b76011dac6089083f0d951fac7fa6f4e32998c605ace7dc",
+    "probe_source_sha256": "4048bf21ae5b7544503244959d0ab3260ae30e3b326c4bcacba91b96794e5320",
+    "generation_prompt_sha256": "b6a950aac87d7ef67e08d1d89e28244b7fce81c3cdce67c7556141cb60848608",
+    "v38_regression_gate": {
+      "passed": 21,
+      "total": 21
+    },
+    "target_contract_trace": {
+      "visible_explanatory_paragraphs_max": 1,
+      "automatic_host_mutations": 0,
+      "required_direct_units": 1,
+      "next_units_max": 1
+    },
+    "authorization_marker_required_for_live": "V40_UNIFIED_ANSWER_PROBE_3",
+    "real_authorization_granted": false,
+    "data_scope": "预先固定的三道 v38 合成开发题；按 v40 封闭 JSON 合同生成一次，只做主机接纳和结构轨迹统计，不做语义复核",
+    "real_person_data_read": false,
+    "end_to_end_real_retrieval_evaluated": false,
+    "network_requests": 0
+  },
+  "probe_source_sha256": {
+    "run_probe.py": "4048bf21ae5b7544503244959d0ab3260ae30e3b326c4bcacba91b96794e5320",
+    "probe_freeze.py": "b8edf7507923d1596feb742c45da308d266fa096f8ad8e6b5007bf61486c5030"
+  }
+}

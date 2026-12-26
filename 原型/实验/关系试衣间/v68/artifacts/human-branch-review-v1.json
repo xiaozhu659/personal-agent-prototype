@@ -1,0 +1,28 @@
+{
+  "schema": "relationship-fitting-room-v68-human-branch-review-v1",
+  "recorded_at": "2026-12-21T10:26:00Z",
+  "reviewer_role": "project_owner",
+  "recorded_from": "chat",
+  "branch": {
+    "branch_id": "V67BR-2526DD4C4EDC",
+    "artifact_sha256": "66f3ae41d138e7cd3eee9bd0de070c245dbb276f9777cc8dbc6d2d2be691550b",
+    "condition": "共享提醒板只记录双方已经同意公开的复习备忘，不把任何人的私人安排写上去。",
+    "execution_kind": "v65_injected_transport_fixture_branch",
+    "real_model_output": false,
+    "real_model_calls": 0
+  },
+  "reviewed_presentation": {
+    "condition_change_visible": true,
+    "condition_in_child_proposal": true,
+    "condition_in_child_arrangement": true,
+    "acceptance_remained_fixture_output": true,
+    "offline_boundary_visible": true
+  },
+  "owner_statement": "符合预期",
+  "conclusion": "accepted_as_expected_for_next_offline_step",
+  "reported_severe_concern": false,
+  "interpretation": "负责人认可所展示的离线分支表现，没有提出需要停止加新能力的严重担忧；可继续建设默认关闭的真实运行器。这不是真实 API 运行授权。",
+  "live_authorization_granted": false,
+  "saved_key_read": false,
+  "real_model_calls": 0
+}

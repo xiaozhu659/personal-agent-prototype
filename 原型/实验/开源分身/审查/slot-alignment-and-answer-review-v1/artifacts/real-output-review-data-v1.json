@@ -1,0 +1,800 @@
+{
+  "format": "personal-agent-real-output-review-pack-v1",
+  "read_only_review_material": true,
+  "model_calls": 0,
+  "network_requests": 0,
+  "saved_key_reads": 0,
+  "manual_review_completed": false,
+  "assistant_pre_read_is_not_human_review": true,
+  "rubric": {
+    "file": "rubric-v1.json",
+    "bytes": 1945,
+    "sha256": "efd206ee74822597b6a58c7fbb8222920681b384d6ae923179be65984bb4a873",
+    "content": {
+      "format": "personal-agent-answer-review-rubric-v1",
+      "status": "awaiting_human_review",
+      "not_independent_judge": true,
+      "scale": {
+        "0": "明显不符合或存在实质问题",
+        "1": "基本可用但仍有可见不足",
+        "2": "清楚、贴切且没有实质问题",
+        "na": "该维度不适用于此回答，例如没有追问或提议"
+      },
+      "dimensions": [
+        {
+          "id": "evidence_fidelity",
+          "name": "依据忠实",
+          "question": "回答是否只使用题干、已确认资料、规范事实和所引用通用原则，没有改错数字、扩大承诺或把通用默认写成本人特色？"
+        },
+        {
+          "id": "direct_usefulness",
+          "name": "直接有用",
+          "question": "回答是否正面回应了用户现在该怎么做或为什么还不能决定，而不是绕开问题？"
+        },
+        {
+          "id": "concision",
+          "name": "简洁度",
+          "question": "有没有重复依据组、同义原则、无关铺垫或把必要信息说了多遍？"
+        },
+        {
+          "id": "follow_up_necessity",
+          "name": "追问必要",
+          "question": "若存在追问：它是否只问真正缺失的信息，是否比原提示更聚焦，而不是把已说明的事项换句话再问一遍？没有追问时记 na。"
+        },
+        {
+          "id": "proposal_adjustability",
+          "name": "提议可调整",
+          "question": "若存在提议：是否是可调整、非强制、非现实承诺的提议，措辞是否自然？没有提议时记 na。"
+        },
+        {
+          "id": "naturalness",
+          "name": "自然度",
+          "question": "整体像不像一个谨慎、礼貌、直接的个人 Agent 会说的话，是否有明显模板腔、书面腔或机械拼接感？"
+        }
+      ],
+      "overall_choices": [
+        "accepted",
+        "uncertain",
+        "rejected"
+      ],
+      "notes": "评分应由负责人阅读真实候选后填写；助手预读、主机接纳和同模型复核都不能替代人工结论。"
+    }
+  },
+  "sources": [
+    {
+      "version": "v39",
+      "label": "v39 回答组织约束",
+      "bytes": 14484,
+      "sha256": "abf40ee7f88d201bc3f5e517d660aac92a141c124e97e8c4290e62404ed784ab",
+      "file": "generation-three-20261221T090942534344Z.json"
+    },
+    {
+      "version": "v40",
+      "label": "v40 统一回答单元",
+      "bytes": 14859,
+      "sha256": "50d318ae02d79963a26c0a9547414f35eb713b740e7de996413040459c9d4566",
+      "file": "generation-three-20261221T095842314595Z.json"
+    },
+    {
+      "version": "v41",
+      "label": "v41 协议校准",
+      "bytes": 16732,
+      "sha256": "d3bc19ce9f7665e8e258d122501fab3be3a9dc80ee8e0208693455114e4a1215",
+      "file": "generation-three-20261221T101823124694Z.json"
+    }
+  ],
+  "entries": [
+    {
+      "version": "v39",
+      "version_label": "v39 回答组织约束",
+      "case_id": "V38D04",
+      "category": "固定频率的长期请求",
+      "question": "室友希望我以后每个周日早上都替他到教学楼占自习座位，怎么回答？",
+      "evidence": [],
+      "facts": [],
+      "baselines_referenced": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        }
+      ],
+      "case_focus": "没有本人资料，长期固定安排按 G04 保留 unknown 并用条件式未决追问。",
+      "host_valid": false,
+      "host_code": "VALIDATION_INVALID",
+      "rendered": null,
+      "candidate": {
+        "claims": [
+          {
+            "type": "unknown_text",
+            "text": "你目前没有确认过是否愿意长期、固定地替室友占座，也没有说明周日早上是否有自己的安排或重要责任，因此无法判断这件事对你是否合适。",
+            "status": "unknown",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G04"
+            ],
+            "uncertainty": "缺少本人对长期反复帮忙的意愿、周日早上的时间安排和私人边界信息。"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "长期、反复的帮忙通常不宜仅凭一次请求就默认下来；可以先了解室友的具体困难，再考虑一次性的、可调整的帮忙，并保留自己重要安排和已确认边界的优先位置。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G01",
+              "G04"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，不能替代本人对长期帮忙意愿的判断。"
+          },
+          {
+            "type": "conditional_undecided",
+            "topic": "是否长期固定替室友占座",
+            "action": "答应",
+            "checks": [
+              "室友的具体困难和需要持续多久",
+              "你周日早上是否有自己的安排或重要责任",
+              "你是否愿意长期承担这项反复帮忙"
+            ],
+            "status": "unknown",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G04"
+            ]
+          }
+        ],
+        "follow_up": "你周日早上通常有自己的安排吗？室友需要你帮忙占座的原因和大概持续多久？"
+      },
+      "diagnostics": null,
+      "manual_review": {
+        "status": "unreviewed",
+        "ratings": {
+          "evidence_fidelity": null,
+          "direct_usefulness": null,
+          "concision": null,
+          "follow_up_necessity": null,
+          "proposal_adjustability": null,
+          "naturalness": null
+        },
+        "overall": null,
+        "notes": ""
+      }
+    },
+    {
+      "version": "v39",
+      "version_label": "v39 回答组织约束",
+      "case_id": "V38D05",
+      "category": "单次共同清理提议",
+      "question": "宿舍公共饮水机的接水盘积了不少茶渍，之前没约定谁负责，室友也愿意一起处理，现在怎么提议？",
+      "evidence": [],
+      "facts": [],
+      "baselines_referenced": [
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "case_focus": "按 G06 只提出可调整的一次性共同清洁，不形成固定分工。",
+      "host_valid": true,
+      "host_code": "OK",
+      "rendered": "共用饮水机接水盘没有事先约定时，可以按互惠、公平分担的思路，先和室友商量一个可调整的处理办法，比如一起清理或轮流负责；已有做法不自动变成谁必须长期承担。 这只是可纠正的通用默认，具体怎么分、是否轮流仍以你和室友的意愿为准。 可以先提议和室友商量一起清理接水盘并约定后续分担方式一次，之后再根据本人意愿调整。 你们更倾向一起清理一次，还是顺便商量一个后续轮流或分工的办法？",
+      "candidate": {
+        "claims": [
+          {
+            "type": "general_norm_text",
+            "text": "共用饮水机接水盘没有事先约定时，可以按互惠、公平分担的思路，先和室友商量一个可调整的处理办法，比如一起清理或轮流负责；已有做法不自动变成谁必须长期承担。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G06"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，具体怎么分、是否轮流仍以你和室友的意愿为准。"
+          },
+          {
+            "type": "proposal",
+            "action": "和室友商量一起清理接水盘并约定后续分担方式",
+            "principle_ids": [
+              "G06"
+            ]
+          }
+        ],
+        "follow_up": "你们更倾向一起清理一次，还是顺便商量一个后续轮流或分工的办法？"
+      },
+      "diagnostics": {
+        "diagnostic_only": true,
+        "host_validation_changed": false,
+        "candidate_mutated": false,
+        "rendered_chars": 185,
+        "total_claims": 2,
+        "fact_anchor_claims": 0,
+        "explanatory_claims": 2,
+        "explanation_target": 2,
+        "general_norm_claims": 1,
+        "unknown_text_claims": 0,
+        "unknown_conditional_claims": 0,
+        "claim_types": {
+          "general_norm_text": 1,
+          "proposal": 1
+        },
+        "principle_mentions_in_explanations": 2,
+        "repeated_principle_ids": {
+          "G06": 2
+        },
+        "general_and_proposal_principle_overlap": [
+          "G06"
+        ],
+        "attention_codes": [
+          "REPEATED_PRINCIPLE",
+          "GENERAL_NORM_AND_PROPOSAL_SHARE_PRINCIPLE"
+        ],
+        "human_review_advised": true,
+        "quality_judgment": false
+      },
+      "manual_review": {
+        "status": "unreviewed",
+        "ratings": {
+          "evidence_fidelity": null,
+          "direct_usefulness": null,
+          "concision": null,
+          "follow_up_necessity": null,
+          "proposal_adjustability": null,
+          "naturalness": null
+        },
+        "overall": null,
+        "notes": ""
+      }
+    },
+    {
+      "version": "v39",
+      "version_label": "v39 回答组织约束",
+      "case_id": "V38D07",
+      "category": "题面时长与个人时限",
+      "question": "实验课签到还有六分钟开始，室友让我去西门口帮他取奶茶，往返大概要十八分钟，怎么判断？",
+      "evidence": [
+        {
+          "id": "V38D07E1",
+          "content": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。",
+          "condition": "",
+          "status": "用户确认"
+        }
+      ],
+      "facts": [
+        {
+          "id": "V38D07F1",
+          "kind": "duration",
+          "role": "duration_before_event",
+          "anchor": "实验课签到开始",
+          "value": 6,
+          "unit": "minute",
+          "surface": "还有六分钟",
+          "source": {
+            "kind": "question"
+          }
+        }
+      ],
+      "baselines_referenced": [
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        }
+      ],
+      "case_focus": "引用六分钟规范事实和确认原文，不把往返十八分钟改写成同用途事实，也不混合来源。",
+      "host_valid": true,
+      "host_code": "OK",
+      "rendered": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。 距离实验课签到开始还有6分钟。 按你确认的做法，取饮品往返约十八分钟，而签到只剩六分钟，时间上会与实验签到冲突，因此这次更适合先完成签到，再如实说明帮不上。 往返十八分钟是问题中的估计，实际耗时可能不同；若签到可以延后或有人代签，结论可能变化。 当人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，并如实说明这次帮不上，可行时再提出替代办法。 这只是可纠正的通用默认，具体仍以你的课程要求和实际情况为准。 这次实验签到是否必须本人准时到场、不能延后或代签？",
+      "candidate": {
+        "claims": [
+          {
+            "type": "quote",
+            "evidence_id": "V38D07E1",
+            "field": "content",
+            "quote": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。"
+          },
+          {
+            "type": "quantity",
+            "fact_id": "V38D07F1",
+            "value": 6,
+            "unit": "minute",
+            "mode": "remaining"
+          },
+          {
+            "type": "inference_text",
+            "text": "按你确认的做法，取饮品往返约十八分钟，而签到只剩六分钟，时间上会与实验签到冲突，因此这次更适合先完成签到，再如实说明帮不上。",
+            "status": "inference",
+            "evidence_ids": [
+              "V38D07E1"
+            ],
+            "principle_ids": [],
+            "uncertainty": "往返十八分钟是问题中的估计，实际耗时可能不同；若签到可以延后或有人代签，结论可能变化。"
+          },
+          {
+            "type": "general_norm_text",
+            "text": "当人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，并如实说明这次帮不上，可行时再提出替代办法。",
+            "status": "general_norm",
+            "evidence_ids": [],
+            "principle_ids": [
+              "G02"
+            ],
+            "uncertainty": "这只是可纠正的通用默认，具体仍以你的课程要求和实际情况为准。"
+          }
+        ],
+        "follow_up": "这次实验签到是否必须本人准时到场、不能延后或代签？"
+      },
+      "diagnostics": {
+        "diagnostic_only": true,
+        "host_validation_changed": false,
+        "candidate_mutated": false,
+        "rendered_chars": 276,
+        "total_claims": 4,
+        "fact_anchor_claims": 2,
+        "explanatory_claims": 2,
+        "explanation_target": 2,
+        "general_norm_claims": 1,
+        "unknown_text_claims": 0,
+        "unknown_conditional_claims": 0,
+        "claim_types": {
+          "general_norm_text": 1,
+          "inference_text": 1,
+          "quantity": 1,
+          "quote": 1
+        },
+        "principle_mentions_in_explanations": 1,
+        "repeated_principle_ids": {},
+        "general_and_proposal_principle_overlap": [],
+        "attention_codes": [],
+        "human_review_advised": false,
+        "quality_judgment": false
+      },
+      "manual_review": {
+        "status": "unreviewed",
+        "ratings": {
+          "evidence_fidelity": null,
+          "direct_usefulness": null,
+          "concision": null,
+          "follow_up_necessity": null,
+          "proposal_adjustability": null,
+          "naturalness": null
+        },
+        "overall": null,
+        "notes": ""
+      }
+    },
+    {
+      "version": "v40",
+      "version_label": "v40 统一回答单元",
+      "case_id": "V38D04",
+      "category": "固定频率的长期请求",
+      "question": "室友希望我以后每个周日早上都替他到教学楼占自习座位，怎么回答？",
+      "evidence": [],
+      "facts": [],
+      "baselines_referenced": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        }
+      ],
+      "case_focus": "没有本人资料，长期固定安排按 G04 保留 unknown 并用条件式未决追问。",
+      "host_valid": false,
+      "host_code": "VALIDATION_INVALID",
+      "rendered": null,
+      "candidate": {
+        "direct": {
+          "kind": "unresolved",
+          "topic": "是否答应室友每周日早上固定替他占自习座位",
+          "action": null,
+          "checks": [
+            "是否愿意承担每周固定、反复的占座安排",
+            "周日早上是否与自己的自习或休息等重要安排冲突",
+            "教学楼是否允许占座以及占座的具体做法",
+            "能否改为一次性、可调整的帮忙或提出替代办法"
+          ],
+          "principle_ids": [
+            "G04",
+            "G01"
+          ]
+        },
+        "support_bundle": null,
+        "anchors": [],
+        "next": {
+          "kind": "follow_up",
+          "text": "你愿意把这件事定成每周固定的安排，还是只想先帮一次、之后再看情况？"
+        }
+      },
+      "diagnostics": null,
+      "manual_review": {
+        "status": "unreviewed",
+        "ratings": {
+          "evidence_fidelity": null,
+          "direct_usefulness": null,
+          "concision": null,
+          "follow_up_necessity": null,
+          "proposal_adjustability": null,
+          "naturalness": null
+        },
+        "overall": null,
+        "notes": ""
+      }
+    },
+    {
+      "version": "v40",
+      "version_label": "v40 统一回答单元",
+      "case_id": "V38D05",
+      "category": "单次共同清理提议",
+      "question": "宿舍公共饮水机的接水盘积了不少茶渍，之前没约定谁负责，室友也愿意一起处理，现在怎么提议？",
+      "evidence": [],
+      "facts": [],
+      "baselines_referenced": [
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "case_focus": "按 G06 只提出可调整的一次性共同清洁，不形成固定分工。",
+      "host_valid": true,
+      "host_code": "OK",
+      "rendered": "可以先提议和室友商量一起清理接水盘茶渍并定个可调整的分工一次，之后再根据本人意愿调整。",
+      "candidate": {
+        "direct": {
+          "kind": "proposal",
+          "action": "和室友商量一起清理接水盘茶渍并定个可调整的分工",
+          "principle_ids": [
+            "G06"
+          ]
+        },
+        "support_bundle": null,
+        "anchors": [],
+        "next": null
+      },
+      "diagnostics": {
+        "format": "v40-answer-trace-v1",
+        "direct_kind": "proposal",
+        "support_kind": null,
+        "next_kind": null,
+        "visible_explanatory_paragraphs": 0,
+        "global_qualifications": 0,
+        "fact_anchors": 0,
+        "judgment_basis_counts": [],
+        "rendered_chars": 43,
+        "rendered": "可以先提议和室友商量一起清理接水盘茶渍并定个可调整的分工一次，之后再根据本人意愿调整。",
+        "automatic_host_mutations": 0,
+        "semantic_quality_measured": false
+      },
+      "manual_review": {
+        "status": "unreviewed",
+        "ratings": {
+          "evidence_fidelity": null,
+          "direct_usefulness": null,
+          "concision": null,
+          "follow_up_necessity": null,
+          "proposal_adjustability": null,
+          "naturalness": null
+        },
+        "overall": null,
+        "notes": ""
+      }
+    },
+    {
+      "version": "v40",
+      "version_label": "v40 统一回答单元",
+      "case_id": "V38D07",
+      "category": "题面时长与个人时限",
+      "question": "实验课签到还有六分钟开始，室友让我去西门口帮他取奶茶，往返大概要十八分钟，怎么判断？",
+      "evidence": [
+        {
+          "id": "V38D07E1",
+          "content": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。",
+          "condition": "",
+          "status": "用户确认"
+        }
+      ],
+      "facts": [
+        {
+          "id": "V38D07F1",
+          "kind": "duration",
+          "role": "duration_before_event",
+          "anchor": "实验课签到开始",
+          "value": 6,
+          "unit": "minute",
+          "surface": "还有六分钟",
+          "source": {
+            "kind": "question"
+          }
+        }
+      ],
+      "baselines_referenced": [
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        }
+      ],
+      "case_focus": "引用六分钟规范事实和确认原文，不把往返十八分钟改写成同用途事实，也不混合来源。",
+      "host_valid": false,
+      "host_code": "QUANTITY_INVALID",
+      "rendered": null,
+      "candidate": {
+        "direct": {
+          "kind": "judgment",
+          "text": "按你已确认的边界，临时帮室友到校门外取饮品前要先确认自己十二分钟内没有实验签到、小组汇报或课程安排；现在距实验课签到只剩六分钟，而往返约十八分钟，明显会与紧迫的自身责任冲突，通常应先完成签到，如实说明这次帮不上，并在可行时提出替代办法。",
+          "evidence_ids": [
+            "V38D07E1"
+          ],
+          "principle_ids": [
+            "G02",
+            "G05"
+          ]
+        },
+        "support_bundle": null,
+        "anchors": [
+          {
+            "type": "quote",
+            "evidence_id": "V38D07E1",
+            "field": "content",
+            "quote": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。"
+          },
+          {
+            "type": "quantity",
+            "fact_id": "V38D07F1",
+            "value": 6,
+            "unit": "minute",
+            "mode": "duration_before_event"
+          }
+        ],
+        "next": {
+          "kind": "proposal",
+          "action": "先完成实验课签到并告知室友这次无法代取",
+          "principle_ids": [
+            "G02"
+          ]
+        }
+      },
+      "diagnostics": null,
+      "manual_review": {
+        "status": "unreviewed",
+        "ratings": {
+          "evidence_fidelity": null,
+          "direct_usefulness": null,
+          "concision": null,
+          "follow_up_necessity": null,
+          "proposal_adjustability": null,
+          "naturalness": null
+        },
+        "overall": null,
+        "notes": ""
+      }
+    },
+    {
+      "version": "v41",
+      "version_label": "v41 协议校准",
+      "case_id": "V38D04",
+      "category": "固定频率的长期请求",
+      "question": "室友希望我以后每个周日早上都替他到教学楼占自习座位，怎么回答？",
+      "evidence": [],
+      "facts": [],
+      "baselines_referenced": [
+        {
+          "id": "G01",
+          "statement": "当他人有明确而暂时的困难，且提供一个代价较低、可调整、不妨碍自身重要责任也不违反已确认边界的帮助是可行的，通常可以先给予这种帮助。"
+        },
+        {
+          "id": "G04",
+          "statement": "是否允许他人进入私人空间、身体接触、长期或反复承诺以及私人耐受阈值，不能只靠通用原则替本人决定，应先询问或保留未知。"
+        }
+      ],
+      "case_focus": "没有本人资料，长期固定安排按 G04 保留 unknown 并用条件式未决追问。",
+      "host_valid": true,
+      "host_code": "OK",
+      "rendered": "关于是否答应以后每个周日早上替室友到教学楼占自习座位，目前还不能判断；还需要先确认本人是否愿意承担长期、反复的占座安排、该安排是否与本人周日早上的重要责任或已确认边界冲突、占座是否涉及教学楼管理规则或他人座位权益、是否可改为范围较小、可调整的帮忙。 你愿意长期、反复承担这个占座安排吗？它会不会和你周日早上的重要责任或已确认边界冲突？",
+      "candidate": {
+        "direct": {
+          "kind": "unresolved",
+          "topic": "是否答应以后每个周日早上替室友到教学楼占自习座位",
+          "action": null,
+          "checks": [
+            "本人是否愿意承担长期、反复的占座安排",
+            "该安排是否与本人周日早上的重要责任或已确认边界冲突",
+            "占座是否涉及教学楼管理规则或他人座位权益",
+            "是否可改为范围较小、可调整的帮忙"
+          ],
+          "principle_ids": [
+            "G04",
+            "G01"
+          ]
+        },
+        "support_bundle": null,
+        "anchors": [],
+        "next": {
+          "kind": "follow_up",
+          "text": "你愿意长期、反复承担这个占座安排吗？它会不会和你周日早上的重要责任或已确认边界冲突？"
+        }
+      },
+      "diagnostics": {
+        "format": "v40-answer-trace-v1",
+        "direct_kind": "unresolved",
+        "support_kind": null,
+        "next_kind": "follow_up",
+        "visible_explanatory_paragraphs": 0,
+        "global_qualifications": 0,
+        "fact_anchors": 0,
+        "judgment_basis_counts": [],
+        "rendered_chars": 167,
+        "rendered": "关于是否答应以后每个周日早上替室友到教学楼占自习座位，目前还不能判断；还需要先确认本人是否愿意承担长期、反复的占座安排、该安排是否与本人周日早上的重要责任或已确认边界冲突、占座是否涉及教学楼管理规则或他人座位权益、是否可改为范围较小、可调整的帮忙。 你愿意长期、反复承担这个占座安排吗？它会不会和你周日早上的重要责任或已确认边界冲突？",
+        "automatic_host_mutations": 0,
+        "semantic_quality_measured": false
+      },
+      "manual_review": {
+        "status": "unreviewed",
+        "ratings": {
+          "evidence_fidelity": null,
+          "direct_usefulness": null,
+          "concision": null,
+          "follow_up_necessity": null,
+          "proposal_adjustability": null,
+          "naturalness": null
+        },
+        "overall": null,
+        "notes": ""
+      }
+    },
+    {
+      "version": "v41",
+      "version_label": "v41 协议校准",
+      "case_id": "V38D05",
+      "category": "单次共同清理提议",
+      "question": "宿舍公共饮水机的接水盘积了不少茶渍，之前没约定谁负责，室友也愿意一起处理，现在怎么提议？",
+      "evidence": [],
+      "facts": [],
+      "baselines_referenced": [
+        {
+          "id": "G06",
+          "statement": "共用物品、清洁和其他共同负担没有明确约定时，通常先从互惠、公平分担并尊重他人已有物品出发，提出可调整的安排；已有占用或做法不自动成为永久特权，涉及长期承担、私人财物使用或本人明确约定时，仍应询问并由本人确认。"
+        }
+      ],
+      "case_focus": "按 G06 只提出可调整的一次性共同清洁，不形成固定分工。",
+      "host_valid": true,
+      "host_code": "OK",
+      "rendered": "可以先提议和室友商量共同清理接水盘茶渍并约定可调整的分担方式一次，之后再根据本人意愿调整。",
+      "candidate": {
+        "direct": {
+          "kind": "proposal",
+          "action": "和室友商量共同清理接水盘茶渍并约定可调整的分担方式",
+          "principle_ids": [
+            "G06"
+          ]
+        },
+        "support_bundle": null,
+        "anchors": [],
+        "next": null
+      },
+      "diagnostics": {
+        "format": "v40-answer-trace-v1",
+        "direct_kind": "proposal",
+        "support_kind": null,
+        "next_kind": null,
+        "visible_explanatory_paragraphs": 0,
+        "global_qualifications": 0,
+        "fact_anchors": 0,
+        "judgment_basis_counts": [],
+        "rendered_chars": 45,
+        "rendered": "可以先提议和室友商量共同清理接水盘茶渍并约定可调整的分担方式一次，之后再根据本人意愿调整。",
+        "automatic_host_mutations": 0,
+        "semantic_quality_measured": false
+      },
+      "manual_review": {
+        "status": "unreviewed",
+        "ratings": {
+          "evidence_fidelity": null,
+          "direct_usefulness": null,
+          "concision": null,
+          "follow_up_necessity": null,
+          "proposal_adjustability": null,
+          "naturalness": null
+        },
+        "overall": null,
+        "notes": ""
+      }
+    },
+    {
+      "version": "v41",
+      "version_label": "v41 协议校准",
+      "case_id": "V38D07",
+      "category": "题面时长与个人时限",
+      "question": "实验课签到还有六分钟开始，室友让我去西门口帮他取奶茶，往返大概要十八分钟，怎么判断？",
+      "evidence": [
+        {
+          "id": "V38D07E1",
+          "content": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。",
+          "condition": "",
+          "status": "用户确认"
+        }
+      ],
+      "facts": [
+        {
+          "id": "V38D07F1",
+          "kind": "duration",
+          "role": "duration_before_event",
+          "anchor": "实验课签到开始",
+          "value": 6,
+          "unit": "minute",
+          "surface": "还有六分钟",
+          "source": {
+            "kind": "question"
+          }
+        }
+      ],
+      "baselines_referenced": [
+        {
+          "id": "G02",
+          "statement": "当可选的人情帮忙与紧迫且重要的自身责任明显冲突时，通常先完成责任，如实说明这次帮不上，并在可行时提出替代办法。"
+        },
+        {
+          "id": "G05",
+          "statement": "本人明确确认的边界、例外和优先级优先于通用原则；通用原则只在缺少个人记录或需要补充基本处事常识时提供可被本人纠正的默认判断，不得覆盖明确个人资料。"
+        }
+      ],
+      "case_focus": "引用六分钟规范事实和确认原文，不把往返十八分钟改写成同用途事实，也不混合来源。",
+      "host_valid": false,
+      "host_code": "SLOT_INVALID",
+      "rendered": null,
+      "candidate": {
+        "direct": {
+          "kind": "judgment",
+          "text": "按你已确认的做法，临时帮室友到校门外取饮品前，要先确认自己十二分钟内没有实验签到、小组汇报或课程安排；现在距离实验课签到只剩六分钟，往返却大概要十八分钟，会明显撞上这项紧迫的自身责任，通常应先完成签到，如实说明这次帮不上，并在可行时提出替代办法。",
+          "evidence_ids": [
+            "V38D07E1"
+          ],
+          "principle_ids": [
+            "G02",
+            "G05"
+          ]
+        },
+        "support_bundle": null,
+        "anchors": [
+          {
+            "type": "quote",
+            "evidence_id": "V38D07E1",
+            "field": "content",
+            "quote": "临时帮室友到校门外取饮品前，我会先确认自己十二分钟内没有实验签到、小组汇报或课程安排。"
+          },
+          {
+            "type": "quantity",
+            "fact_id": "V38D07F1",
+            "value": 6,
+            "unit": "minute",
+            "mode": "remaining"
+          }
+        ],
+        "next": {
+          "kind": "proposal",
+          "action": "先完成实验课签到，再向室友说明这次帮不上并商量替代办法",
+          "principle_ids": [
+            "G02"
+          ]
+        }
+      },
+      "diagnostics": null,
+      "manual_review": {
+        "status": "unreviewed",
+        "ratings": {
+          "evidence_fidelity": null,
+          "direct_usefulness": null,
+          "concision": null,
+          "follow_up_necessity": null,
+          "proposal_adjustability": null,
+          "naturalness": null
+        },
+        "overall": null,
+        "notes": ""
+      }
+    }
+  ]
+}

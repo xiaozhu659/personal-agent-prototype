@@ -1,0 +1,52 @@
+{
+  "schema": "relationship-fitting-room-v67-development-freeze-v1",
+  "created_at": "2026-12-21T10:14:11Z",
+  "scope": "offline-only counterfactual branch from the sealed V65LIVE-COND parent at the pre-proposal checkpoint; copy the synthetic actor state, modify one public simulation condition, run the frozen v65 four-port path with injected fixtures, and store the child in a separate append-only local database",
+  "parent": {
+    "case_id": "V65LIVE-COND",
+    "artifact_sha256": "797e3cdd8cdead382429315893b373129768c781c51702646fceb2e2a7fe93b4",
+    "checkpoint_id": "before:life-entry-0002",
+    "v65_freeze_file_sha256": "eeb5cdef30a99b0e63a9498f669b281f47b85d59f083ecc20379d690e2bb3e7d"
+  },
+  "source_hashes": {
+    "v67/branch_runtime.py": "11e3bcfd3c27b98b29f0e0644ce210a73606c71ee443493ddbfd3048b7b8760c",
+    "v67/server.py": "fbc16a7c866885f4ebb5e397255bb08911eabe58402183011f77941dbb81cf7b",
+    "v67/run_v67.py": "c0c2315c3aed6337597481e167035413b9eb2c6b37862026e3eb1b7d30d64a12",
+    "v67/web/index.html": "d9259a1bb72eb29b851b0d7270e0b239c9da8c53366e11664133b5c8ca8238ff",
+    "v67/web/styles.css": "3ca7ffb693d111eeabb2e558f26e48dc0aa2f28ad3bff580f1070eacd674b482",
+    "v67/web/app.js": "0c4c392d780ce1b012740561e8a873a1fb39a5aae370209f4a94b8defa9328a6",
+    "v67/tests/test_v67.py": "5e59189766874120fa0c513f9e39a9fb8e3d175044e5189deabd97bb9abbf3b7",
+    "v67/tests/browser_v67.py": "e5278866c95d3d9334ce25974bf21e7c308616545eb39a17876a6968ec40cad1"
+  },
+  "artifact_file_sha256": {
+    "artifacts/offline-branch-v1.json": "42bfaccc4d4a97c31e3f19a109bfeeec77d5f3623ad36750df5ebaea7794c7ce",
+    "artifacts/browser-v1/desktop-1440x1200.png": "af4f328fda892db1d2bd802f7b3a29aa44d968a5a0dcf5d1673bcab65d439ae3",
+    "artifacts/browser-v1/mobile-390x844.png": "6a2aa856588f9715f6827c4bbb2308457a9cff4b490852ae4b1d32a3530ae022",
+    "artifacts/browser-v1/acceptance.json": "aaea779aad3af5cce780ac76b34323568731979ad2a427740f998897cffd4807"
+  },
+  "verification": {
+    "specialist_tests_passed": 10,
+    "specialist_tests_total": 10,
+    "browser_checks_passed": 9,
+    "browser_checks_total": 9,
+    "desktop_viewport": "1440x1200",
+    "mobile_viewport": "390x844",
+    "parent_database_bytes_changed": false,
+    "runtime_failures": 0
+  },
+  "execution_boundary": {
+    "offline_only": true,
+    "branch_execution": "v65_injected_transport_fixture_branch",
+    "fixture_requests_reported": 8,
+    "real_model_output": false,
+    "real_model_calls": 0,
+    "saved_key_read": false,
+    "api_key_access": false,
+    "network_access": false,
+    "automatic_retry": false,
+    "formal_archive_writable": false,
+    "branch_store_append_only": true
+  },
+  "real_authorization_granted": false,
+  "freeze_sha256": "2ccd20487c3d7830670dd64ac25e171f0279914e7ac288af6a43837d93fd74c8"
+}

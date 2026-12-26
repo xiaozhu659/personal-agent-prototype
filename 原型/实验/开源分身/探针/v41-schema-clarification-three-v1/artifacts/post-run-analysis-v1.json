@@ -1,0 +1,274 @@
+{
+  "format": "v41-schema-clarification-three-post-run-analysis-v1",
+  "read_only_analysis": true,
+  "additional_model_calls": 0,
+  "authorization_marker": "V41_SCHEMA_CLARIFICATION_PROBE_3",
+  "authorization_consumed": true,
+  "rerun_allowed": false,
+  "report": {
+    "file": "generation-three-20261221T101823124694Z.json",
+    "bytes": 16732,
+    "sha256": "d3bc19ce9f7665e8e258d122501fab3be3a9dc80ee8e0208693455114e4a1215",
+    "status": "completed",
+    "plan_matches_probe_freeze": true
+  },
+  "summary": {
+    "questions": 3,
+    "generated": 3,
+    "host_valid": 2,
+    "host_invalid": 1,
+    "semantic_review_calls": 0,
+    "valid_candidate_codes": {
+      "OK": 2
+    },
+    "invalid_candidate_codes": {
+      "SLOT_INVALID": 1
+    },
+    "direct_kind_counts": {
+      "proposal": 1,
+      "unresolved": 1
+    },
+    "support_kind_counts": {
+      "none": 2
+    },
+    "next_kind_counts": {
+      "follow_up": 1,
+      "none": 1
+    },
+    "visible_explanatory_paragraphs": {
+      "min": 0,
+      "max": 0,
+      "total": 0
+    },
+    "fact_anchors_total": 0,
+    "automatic_host_mutations": 0,
+    "host_acceptance_is_not_semantic_quality": true,
+    "trace_counts_do_not_score_naturalness": true,
+    "schema_clarification_is_not_host_relaxation": true
+  },
+  "token_totals": {
+    "prompt": 4703,
+    "completion": 430
+  },
+  "cost": {
+    "actual_settled_cny": "0.019269",
+    "conservative_reservation_cny": "0.260364",
+    "run_cap_ceiling_cny": "0.60",
+    "not_a_bill": true
+  },
+  "budget": {
+    "before": {
+      "ledger_count": 113,
+      "conservative_used_cny": "48.416633",
+      "remaining_cny": "51.583367",
+      "overlapping_history_summed": true,
+      "historical_open_requests": 2
+    },
+    "after_observed": {
+      "ledger_count": 114,
+      "conservative_used_cny": "48.435902",
+      "remaining_cny": "51.564098",
+      "overlapping_history_summed": true,
+      "historical_open_requests": 2
+    }
+  },
+  "ledger": {
+    "file": "v41_schema_clarification_three_probe_budget_ledger.json",
+    "bytes": 2028,
+    "sha256": "570fbe4b0e6a7d6e55e15975a06c7f896d767ecbf7364c56a3720506096ccbeb",
+    "status": "ready",
+    "pending_requests": 0,
+    "reserved_cny": "0.000000",
+    "report_request_ids_match_closed_ledger": true
+  },
+  "rows": [
+    {
+      "id": "V38D04",
+      "report_candidate_valid": true,
+      "report_candidate_code": "OK",
+      "full_validation": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      },
+      "observed_shape": {
+        "top_keys": [
+          "anchors",
+          "direct",
+          "next",
+          "support_bundle"
+        ],
+        "direct_kind": "unresolved",
+        "support_kind": null,
+        "anchor_types": [],
+        "next_kind": "follow_up"
+      },
+      "component_checks": [
+        {
+          "component": "direct.unresolved.topic",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "direct.unresolved.check[1]",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "direct.unresolved.check[2]",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "direct.unresolved.check[3]",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "direct.unresolved.check[4]",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "next.follow_up",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        }
+      ],
+      "rendered": "关于是否答应以后每个周日早上替室友到教学楼占自习座位，目前还不能判断；还需要先确认本人是否愿意承担长期、反复的占座安排、该安排是否与本人周日早上的重要责任或已确认边界冲突、占座是否涉及教学楼管理规则或他人座位权益、是否可改为范围较小、可调整的帮忙。 你愿意长期、反复承担这个占座安排吗？它会不会和你周日早上的重要责任或已确认边界冲突？",
+      "answer_trace": {
+        "format": "v40-answer-trace-v1",
+        "direct_kind": "unresolved",
+        "support_kind": null,
+        "next_kind": "follow_up",
+        "visible_explanatory_paragraphs": 0,
+        "global_qualifications": 0,
+        "fact_anchors": 0,
+        "judgment_basis_counts": [],
+        "rendered_chars": 167,
+        "rendered": "关于是否答应以后每个周日早上替室友到教学楼占自习座位，目前还不能判断；还需要先确认本人是否愿意承担长期、反复的占座安排、该安排是否与本人周日早上的重要责任或已确认边界冲突、占座是否涉及教学楼管理规则或他人座位权益、是否可改为范围较小、可调整的帮忙。 你愿意长期、反复承担这个占座安排吗？它会不会和你周日早上的重要责任或已确认边界冲突？",
+        "automatic_host_mutations": 0,
+        "semantic_quality_measured": false
+      }
+    },
+    {
+      "id": "V38D05",
+      "report_candidate_valid": true,
+      "report_candidate_code": "OK",
+      "full_validation": {
+        "ok": true,
+        "code": "OK",
+        "message": ""
+      },
+      "observed_shape": {
+        "top_keys": [
+          "anchors",
+          "direct",
+          "next",
+          "support_bundle"
+        ],
+        "direct_kind": "proposal",
+        "support_kind": null,
+        "anchor_types": [],
+        "next_kind": null
+      },
+      "component_checks": [
+        {
+          "component": "direct",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        }
+      ],
+      "rendered": "可以先提议和室友商量共同清理接水盘茶渍并约定可调整的分担方式一次，之后再根据本人意愿调整。",
+      "answer_trace": {
+        "format": "v40-answer-trace-v1",
+        "direct_kind": "proposal",
+        "support_kind": null,
+        "next_kind": null,
+        "visible_explanatory_paragraphs": 0,
+        "global_qualifications": 0,
+        "fact_anchors": 0,
+        "judgment_basis_counts": [],
+        "rendered_chars": 45,
+        "rendered": "可以先提议和室友商量共同清理接水盘茶渍并约定可调整的分担方式一次，之后再根据本人意愿调整。",
+        "automatic_host_mutations": 0,
+        "semantic_quality_measured": false
+      }
+    },
+    {
+      "id": "V38D07",
+      "report_candidate_valid": false,
+      "report_candidate_code": "SLOT_INVALID",
+      "full_validation": {
+        "ok": false,
+        "code": "SLOT_INVALID",
+        "message": "action 夹带了独立分句或现实承诺"
+      },
+      "observed_shape": {
+        "top_keys": [
+          "anchors",
+          "direct",
+          "next",
+          "support_bundle"
+        ],
+        "direct_kind": "judgment",
+        "support_kind": null,
+        "anchor_types": [
+          "quote",
+          "quantity"
+        ],
+        "next_kind": "proposal"
+      },
+      "component_checks": [
+        {
+          "component": "direct",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "anchors[1]",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "anchors[2]",
+          "ok": true,
+          "code": "OK",
+          "message": ""
+        },
+        {
+          "component": "next.proposal.action",
+          "ok": false,
+          "code": "SLOT_INVALID",
+          "message": "action 夹带了独立分句或现实承诺"
+        },
+        {
+          "component": "next",
+          "ok": false,
+          "code": "SLOT_INVALID",
+          "message": "action 夹带了独立分句或现实承诺"
+        }
+      ],
+      "rendered": null,
+      "answer_trace": null
+    }
+  ],
+  "limits": {
+    "synthetic_development_only": true,
+    "manual_semantic_review_completed": false,
+    "independent_judge": false,
+    "formal_holdout": false,
+    "host_acceptance_is_not_quality": true,
+    "component_checks_are_diagnostic_not_acceptance": true,
+    "component_helpers_from_unchanged_v40_host": true
+  }
+}

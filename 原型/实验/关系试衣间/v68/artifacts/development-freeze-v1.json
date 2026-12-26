@@ -1,0 +1,77 @@
+{
+  "schema": "relationship-fitting-room-v68-authorization-preparation-freeze-v1",
+  "created_at": "2026-12-21T18:18:03Z",
+  "scope": "default-closed offline preparation gate that compiles one explicitly selected, page-submitted and sealed v67 counterfactual branch into a non-executable future authorization proposal; no live runner, credential loader, network transport or formal archive write exists",
+  "release_bindings": {
+    "v65": {
+      "freeze_file_sha256": "eeb5cdef30a99b0e63a9498f669b281f47b85d59f083ecc20379d690e2bb3e7d",
+      "freeze_internal_sha256": "8042dcf67d6fb3bab8798e18b63ed0c08e3c5ed100f3802e3710790acd420b74",
+      "source_count": 46
+    },
+    "v67": {
+      "freeze_file_sha256": "d9ee0422db56477957f3578d748d720f6ae408aad47afd3601be8f5b967f43b6",
+      "freeze_internal_sha256": "2ccd20487c3d7830670dd64ac25e171f0279914e7ac288af6a43837d93fd74c8",
+      "source_count": 8,
+      "artifact_count": 4
+    }
+  },
+  "parent": {
+    "case_id": "V65LIVE-COND",
+    "artifact_sha256": "797e3cdd8cdead382429315893b373129768c781c51702646fceb2e2a7fe93b4",
+    "checkpoint_id": "before:life-entry-0002"
+  },
+  "source_hashes": {
+    "v68/__init__.py": "23bfaa392ed8d52a713368e25f82ffa492d07eda370ff18ba66bbbb1302ed194",
+    "v68/preparation.py": "6f08857809d20e8de7e86661e76f9209263c3518a88b28b1cfa7e82915d70cb3",
+    "v68/run_v68.py": "44a740d574c380772d986dc3911b150678834ff1f28fcd6f7b4e3829236ae0a7",
+    "v68/tests/test_v68.py": "68d62618ec205659032411e7749b307185825cd73d755a349e20c04a380a2ea1"
+  },
+  "artifact_file_sha256": {
+    "artifacts/verification-v1.json": "240d69093222b6e1c187781c65eb4d0f19b8882f6225da656da1eda2c8346b15"
+  },
+  "proposal_contract": {
+    "schema": "relationship-fitting-room-v68-branch-authorization-proposal-v1",
+    "explicit_branch_selection_required": true,
+    "human_page_provenance_required": true,
+    "offline_example_rejected": true,
+    "model_id": "deepseek-flash",
+    "planned_max_decisions": 4,
+    "planned_max_calls_by_port": {
+      "decision_generation": 4,
+      "decision_review": 4,
+      "expression_generation": 4,
+      "expression_review": 4
+    },
+    "max_external_model_calls": 16,
+    "combined_conservative_reservation_cny": "7.129728",
+    "program_hard_cap_cny": "8.00",
+    "automatic_retry_allowed": false,
+    "repair_or_rewrite_allowed": false,
+    "scope_expansion_allowed": false,
+    "failure_closes_run": true,
+    "outcome_prescribed": false,
+    "authorization_marker_reserved": "V68_REAL_COUNTERFACTUAL_BRANCH_ONE_CASE"
+  },
+  "verification": {
+    "specialist_tests_passed": 8,
+    "specialist_tests_total": 8,
+    "python_compile_ok": true,
+    "production_default_branch_count": 0,
+    "prepare_without_branch_id_code": "BRANCH_ID_REQUIRED",
+    "runtime_failures": 0
+  },
+  "execution_boundary": {
+    "offline_only": true,
+    "proposal_only": true,
+    "real_authorization_granted": false,
+    "saved_key_read": false,
+    "api_key_access": false,
+    "network_access": false,
+    "real_model_calls": 0,
+    "api_spend_delta_cny": "0.000000",
+    "live_runner_available": false,
+    "execution_allowed": false,
+    "formal_archive_writable": false
+  },
+  "freeze_sha256": "a58c9936cb59adffdd66f1d68dc881c35076a9602569dc34cd777c1b0e96a48d"
+}

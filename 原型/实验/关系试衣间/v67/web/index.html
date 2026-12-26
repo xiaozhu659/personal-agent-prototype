@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>关系试衣间 · 反事实分支</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/lucide.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="关系试衣间反事实分支">
+      <span class="brand-mark" aria-hidden="true"><i data-lucide="git-branch"></i></span>
+      <span class="brand-copy">
+        <strong>关系试衣间</strong>
+        <small>反事实分支 · v67</small>
+      </span>
+    </a>
+    <div class="topbar-meta" aria-label="运行边界">
+      <span class="badge fixture-badge"><i data-lucide="flask-conical"></i>子分支为离线夹具</span>
+      <span class="badge zero-badge">真实模型调用 0</span>
+      <span class="badge local-badge"><i data-lucide="monitor-dot"></i>仅本机</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="context-band">
+      <div class="inner context-grid">
+        <div>
+          <p class="eyebrow">父案例 · 已封存真实输出</p>
+          <h1 id="parent-title">正在读取 V65LIVE-COND</h1>
+          <p id="parent-meta" class="muted"></p>
+        </div>
+        <dl class="fact-row">
+          <div><dt>检查点</dt><dd id="checkpoint-label">—</dd></div>
+          <div><dt>公开位置</dt><dd id="public-count">—</dd></div>
+          <div><dt>父案例历史调用</dt><dd id="parent-calls">—</dd></div>
+          <div><dt>人工审阅</dt><dd>仍待完成</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="edit-band">
+      <div class="inner">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">从检查点重新推演</p>
+            <h2>修改一项公开的模拟条件</h2>
+          </div>
+          <span id="form-state" class="state-label">等待输入</span>
+        </div>
+        <form id="branch-form" novalidate>
+          <div class="condition-grid">
+            <label class="condition-field">
+              <span>父案例条件</span>
+              <output id="before-condition" class="condition-text"></output>
+            </label>
+            <label class="condition-field edit-field" for="condition-input">
+              <span>子分支条件</span>
+              <textarea
+                id="condition-input"
+                name="condition"
+                maxlength="240"
+                rows="4"
+                placeholder="输入修改后的公开条件，例如收窄共享提醒板可以记录的内容"
+                required
+              ></textarea>
+              <span class="field-foot">
+                <span>只改变公开模拟条件，人物私人状态保持不变</span>
+                <span id="character-count">0 / 240</span>
+              </span>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button id="run-button" class="primary-button" type="submit">
+              <i data-lucide="git-fork" aria-hidden="true"></i>
+              <span>运行离线子分支</span>
+            </button>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="branch-view" class="branch-band" hidden>
+      <div class="inner">
+        <div class="lineage" aria-label="分支血缘">
+          <div class="lineage-node parent-node">
+            <span>父案例</span>
+            <strong>V65LIVE-COND</strong>
+          </div>
+          <span class="lineage-link" aria-hidden="true"><i data-lucide="move-right"></i></span>
+          <div class="lineage-node checkpoint-node">
+            <span>复制时点</span>
+            <strong>提议之前</strong>
+          </div>
+          <span class="lineage-link" aria-hidden="true"><i data-lucide="move-right"></i></span>
+          <div class="lineage-node child-node">
+            <span>离线子分支</span>
+            <strong id="branch-id-label">—</strong>
+          </div>
+        </div>
+
+        <div class="evidence-strip">
+          <div>
+            <span class="evidence-label">子分支执行</span>
+            <strong>v65 四端口 · 注入假运输</strong>
+          </div>
+          <div>
+            <span class="evidence-label">假请求记录</span>
+            <strong id="fixture-calls">—</strong>
+          </div>
+          <div>
+            <span class="evidence-label">真实模型调用</span>
+            <strong id="real-calls">0</strong>
+          </div>
+          <div>
+            <span class="evidence-label">人类确认</span>
+            <strong>否</strong>
+          </div>
+        </div>
+
+        <div class="comparison-heading">
+          <div>
+            <p class="eyebrow">并排核查</p>
+            <h2>同一条生活时间线，两个条件</h2>
+          </div>
+          <span class="artifact-digest" id="branch-digest"></span>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="branch-column parent-column">
+            <header>
+              <span class="column-kicker">原分支 · 真实模型输出</span>
+              <h3>V65LIVE-COND</h3>
+              <p id="original-condition-summary" class="condition-summary"></p>
+            </header>
+            <div id="parent-timeline" class="timeline"></div>
+            <footer id="parent-outcome" class="outcome"></footer>
+          </article>
+
+          <article class="branch-column child-column">
+            <header>
+              <span class="column-kicker">新分支 · 离线夹具输出</span>
+              <h3 id="child-heading">—</h3>
+              <p id="changed-condition-summary" class="condition-summary changed-condition"></p>
+            </header>
+            <div id="child-timeline" class="timeline"></div>
+            <footer id="child-outcome" class="outcome"></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="saved-band">
+      <div class="inner saved-layout">
+        <div>
+          <p class="eyebrow">独立追加库</p>
+          <h2>已保存的离线分支</h2>
+        </div>
+        <div id="saved-branches" class="saved-list" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="inner">
+      <span id="footer-health">正在检查本机服务</span>
+      <span>父归档只读 · 分支库独立追加 · 不读取 Key</span>
+    </div>
+  </footer>
+</body>
+</html>
